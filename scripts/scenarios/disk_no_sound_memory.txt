@@ -1,0 +1,6 @@
+# Too little memory for the AdLib driver: LEGGO goes over to the speaker (type 2) by itself; map, town, dungeon, loading a game and quitting with it
+set fail alloc skip 1
+file LEGEND01.SAV town1.sav
+wait 5
+expect sound_type == SOUND_SPEAKER_FALLBACK
+include sound_tour.inc

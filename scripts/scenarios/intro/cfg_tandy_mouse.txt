@@ -1,0 +1,4 @@
+# Tandy, Mouse
+set config VIDEO=Tandy SOUND=none LOCATOR=Mouse HASH=8 ROUTE=ok
+wait exit
+expect bios_comm.video_type != 0xff

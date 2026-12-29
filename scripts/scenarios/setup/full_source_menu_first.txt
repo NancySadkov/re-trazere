@@ -1,0 +1,4 @@
+# the same, 5.25" disks
+full
+disk a 720 LEGEND01.TZF
+keys enter y down*3 enter y y up*2 enter enter altx y

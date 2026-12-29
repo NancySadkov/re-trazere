@@ -1,0 +1,93 @@
+# LEGPIC - functions, labels, data (tag SM)
+f	0000	legpic_main		Title/load-menu program. Allocates 0x2EE0 para for .TAP animations, sets mode 0Dh (EGA/VGA), 09h (Tandy) or 04h (CGA), hooks INT 9. If the save block at [04F4] does not start with ABCDh: shows the 4XUSA picture for C8h ticks and exits. Otherwise runs the attract loop (4XUSA, M.TAP and D.TAP animations or MCGA.PAC on CGA/Tandy, TITLE.PAC) and the "F1 to load an old game" menu; on load reads LEGEND0n.SAV to the save block. Restores INT 9, exit code 0.
+f	008d	show_first_picture		Loads PACS\4XUSA.PAC, blanks the screen, sets its palette (VGA DAC picture_dac_palette, EGA type 6 picture_ega_palette), depacks and presents it.
+f	02bb	load_pac_file		IN: DX=name offset in seg 204a. Reads up to 5DC0h bytes to 10fb:7D00 (packed picture buffer). No error check.
+f	02e2	keyboard_isr		INT 9: stores make codes (ignores breaks, E0h and up, and left shift 2Ah) in last_scancode, acknowledges port 61h, EOI.
+f	030d	depack_picture		Depacks the picture at 10fb:7D00 into the 4-plane frame buffer 10fb:0000.
+f	031e	clear_frame_buffer		Zeroes 7D00h bytes of the 4-plane frame buffer.
+f	032e	load_tap_file		IN: DX=name offset in seg 204a. Reads an animation of any size into tap_segment:0 in FFF0h-byte reads, advancing DS by 0FFFh per block.
+f	0368	play_tap_animation		IN: SI=script offset in seg 204a. Converts the 16 Atari ST style 0RGB (3 bits/channel, big-endian) words at the start of the .TAP to VGA DAC values (x7), decodes the first delta frame, then interprets the script: 01 n = wait until countdown ends then set n-1; 02 = clear, set palette, rebuild current frame; 03 = present; 04 = wait then restart script; 00 a b d = play frames a..b (either direction) with delay d ticks; FF or key press = return.
+f	054c	wait_countdown		Spins until 0000:04F6 is 0, then falls into seek_animation_frame.
+f	0558	seek_animation_frame		IN: BL=wanted frame. Steps forward or backward applying XOR delta frames until anim_shown_frame == BL; backwards scans the stream for the previous 00 00 frame end.
+f	05cf	apply_xor_frame		Applies one XOR delta frame from anim_delta_ptr to 10fb:0000. Stream: non-zero bytes are XORed; 00 n = skip n bytes; 00 00 = end. OUT: DS:SI after the frame.
+f	05ff	normalize_ds_si		DS:SI -> same address with SI<16. The 0x10fb in the C is the DS value assumed by the decompiler; the code adds the DS it was called with.
+f	0613	print_text		IN: SI=string in DS 10fb. Prints control-coded text into the frame buffer until an unknown code >=80h (FF).
+f	0628	text_control_code		IN: AL=code, DS:SI. FE c=foreground colour, FD c=background colour, FC x y=cursor (DI=y*320+x), F7 b b w=number (skipped, ignored here). OUT: CF=1 end of string.
+f	0665	draw_text_char		IN: AL=ASCII, DI=frame buffer offset. Draws an 8x8 glyph into the 4 planes (1F40h apart) with text_color; background only if text_opaque=FF. OUT: DI+1.
+f	06cb	depack_pac		Decompress .PAC (byte pair encoding). IN: DS:SI=packed data, ES:DI=destination. Each block: BE word (bit15 = another block follows, low 15 = pair count-1), BE word (code length-1), code bytes, second bytes, first bytes, then the codes. Tables at 109b:0000/0100/0200. 0x10fb in the C = SEG_DATA, the destination segment.
+f	0713	depack_expand_byte		IN: AL=code, DX=pair count-1. Expands recursively to literals with STOSB using pac_code_lookup (FFh = search the pair list, 80h+n = pair n, 0 = literal). 0x10fb in the C = SEG_DATA, the destination segment in ES (only the offset DI is returned).
+f	0736	depack_expand_next		Continuation of depack_expand_byte for a lower pair index (BP-1); emits the literal when pairs are exhausted. 0x10fb in the C = SEG_DATA, the destination segment in ES.
+f	0748	depack_build_lookup		Builds the 256-byte code lookup at 109b:0300. IN: DS:SI=code bytes, BX=pair count-1.
+f	077b	present_frame		Shows the frame buffer: EGA/VGA copies 4 planes to the hidden page, flips the CRTC start address and waits for vertical retrace; CGA and Tandy convert through lookup tables to B800.
+f	08c9	set_game_palette		Loads the default palette: VGA (>=7) default_dac_palette for DAC 0-7 and 10h-17h, EGA default_ega_palette, CGA INT10 AH=0Bh BH=1 BL=0 (palette 0).
+f	091e	init_video_hardware		set_game_palette, then for EGA/VGA programs the graphics controller to write mode 0 defaults (mask FFh, set/reset off).
+l	0100	attract_loop_cga_tandy		Video <4: MCGA.PAC picture instead of the M.TAP animation, then TITLE.PAC.
+l	0130	attract_loop_ega		Loads M.TAP and plays script_m_tap.
+l	0190	show_start_menu		Title picture plus msg_menu; waits 2 x 96h ticks for a key, then restarts the attract loop. F1 (3Bh) = load game, any other key = new game (exit).
+l	01d5	ask_save_number		Digit keys 0-9 choose LEGEND0n.SAV, Esc aborts.
+l	0230	load_saved_game		Reads up to FFFFh bytes of the save to the block at [04F4]; the file itself starts with 1F 2E 3D 4C which tells LBOOT/LEGGO a game was loaded. Failure prints msg_load_failure.
+l	0264	check_boot_disk		Checks that PACS\TITLE.PAC can be opened, otherwise asks for the LEGEND boot disk.
+l	0281	wait_any_key		Prints msg_press_any_key and waits for a make code.
+l	029a	legpic_exit		Redraws the picture, restores INT 9 and exits.
+l	07fb	present_frame_cga		Video 0: planes 0/1 to 2bpp through cga_plane0_table/cga_plane1_table, interlaced B800.
+l	0844	present_frame_tandy		Video 1-3: 4 planes to 4bpp through 8 spread tables and tandy_color_remap, 4-way interleaved B800.
+d	1000:02dd	old_int9_segment	w	Saved keyboard vector segment.
+d	1000:02df	old_int9_offset	w	Saved keyboard vector offset.
+d	1000:02e1	last_scancode	b	Last make code, 0 = none.
+d	1000:030b	save_block_segment	w	Copy of 0000:04F4.
+d	1000:0359	tap_segment	w	Segment of the loaded .TAP animation (0x2EE0 para).
+d	1000:035b	draw_page_segment	w	Hidden EGA page A800h/A000h (bit 0800h toggled each present).
+d	1000:035d	anim_delta_offset	w	Offset of the next delta frame.
+d	1000:035f	anim_delta_segment	w	Segment of the next delta frame.
+d	1000:0361	anim_script_start	w	Script offset of the running animation (005Ch = M.TAP, 006Bh = D.TAP).
+d	1000:0363	anim_next_frame	b	Shown frame + 1.
+d	1000:0364	anim_shown_frame	b	Frame currently decoded in the buffer.
+d	1000:0365	anim_frame_delay	b	Ticks per frame of the current play command.
+d	1000:0366	anim_frame_step	b	+1 or FFh (-1).
+d	1000:0367	anim_last_frame	b	Last frame of the current play command.
+d	1000:091d	video_type	b	Copy of 0000:04F0.
+d	1000:096d	default_dac_palette	b[48]	16 VGA DAC RGB triplets (6-bit).
+d	1000:099d	default_ega_palette	b[17]	EGA palette registers + overscan.
+d	109b:0000	pac_pair_codes	b[256]	Current block: codes that stand for a pair.
+d	109b:0100	pac_pair_second	b[256]	Second byte of each pair.
+d	109b:0200	pac_pair_first	b[256]	First byte of each pair.
+d	109b:0300	pac_code_lookup	b[256]	0 literal, 80h+n pair n, FFh duplicated code/needs search.
+d	0000	frame_buffer	b[40]	32000 bytes: 4 planes x 200 rows of 40 bytes (planes 1F40h apart). Only the first row is declared, so that screen offsets and stack words are not shown as this buffer.
+d	3e00	frame_buffer_rest	b[16128]	End of the frame buffer (from just before plane 2), declared separately; see frame_buffer.
+d	7d00	packed_picture	b[24000]	Raw .PAC file.
+d	dac0	text_background_color	b	Set by code FD (not used by the draw routine, which reads dac2).
+d	dac1	text_color	b	Foreground colour 0-15 set by FE; read together with dac2 as DX.
+d	dac2	text_opaque	b	FFh = overwrite background; 0 = transparent (always 0 here). Read as CS:EA72 and as DH.
+d	dac3	msg_menu		"F1 to load an old game / Any key for new game".
+d	daf8	msg_which_file		"Which file do you wish to LOAD? (0-9)".
+d	db35	msg_ready_to_load		"Ready to LOAD file LEGEND0X.SAV ..."; digit patched at msg_save_digit.
+d	db54	msg_save_digit	b	Digit shown in the prompt.
+d	db88	msg_load_failure		"Load failure".
+d	db98	msg_replace_disk		"Please replace LEGEND boot disk".
+d	dbbb	msg_press_any_key		"Press any key to continue".
+d	dbd8	fname_save	c[13]	"LEGEND0X.SAV", X at dbdf patched with the digit.
+d	dbe6	font_8x8	b[1024]	128 glyphs, 8 bytes each, index = ASCII*8.
+d	dfe6	cga_plane1_table	w[256]	Byte of plane 1 -> 8 CGA pixels, high bit.
+d	e1e6	cga_plane0_table	w[256]	Byte of plane 0 -> 8 CGA pixels, low bit.
+d	e3e6	tandy_color_remap	b[256]	Recolours two packed Tandy pixels.
+d	e4e6	tandy_plane3_left	w[256]	Plane 3 byte -> left 4 pixels.
+d	e6e6	tandy_plane3_right	w[256]	Plane 3 byte -> right 4 pixels.
+d	e8e6	tandy_plane2_left	w[256]	Plane 2 byte -> left 4 pixels.
+d	eae6	tandy_plane2_right	w[256]	Plane 2 byte -> right 4 pixels.
+d	ece6	tandy_plane1_left	w[256]	Plane 1 byte -> left 4 pixels.
+d	eee6	tandy_plane1_right	w[256]	Plane 1 byte -> right 4 pixels.
+d	f0e6	tandy_plane0_left	w[256]	Plane 0 byte -> left 4 pixels.
+d	f2e6	tandy_plane0_right	w[256]	Plane 0 byte -> right 4 pixels.
+d	204a:0000	fname_m_tap	c[11]	"PACS\M.TAP" (first logo animation).
+d	204a:000b	fname_d_tap	c[11]	"PACS\D.TAP" (second animation).
+d	204a:0016	fname_sound_driver_unused	c[13]	"PACS\S00.BIN" - not referenced.
+d	204a:0023	fname_music_bank_unused	c[13]	"PACS\R02.BIN" - not referenced.
+d	204a:0030	fname_mcga_pac	c[14]	"PACS\MCGA.PAC"
+d	204a:003e	fname_4xusa_pac	c[15]	"PACS\4XUSA.PAC"
+d	204a:004d	fname_title_pac	c[15]	"PACS\TITLE.PAC"
+d	204a:005c	script_m_tap		Animation script for M.TAP: wait, frame 0, 0-3 delay 1, 0->A delay 6, wait, end (format in play_tap_animation).
+d	204a:006b	script_d_tap		Animation script for D.TAP (186 bytes, FF terminated).
+d	204a:0126	tap_dac_palette	b[48]	VGA DAC palette converted from the .TAP header.
+d	204a:0156	tap_ega_palette	b[17]	EGA palette used with script_m_tap.
+d	204a:0167	picture_ega_palette	b[17]	EGA palette for 4XUSA.
+d	204a:0178	picture_dac_palette	b[48]	VGA DAC palette for 4XUSA (first 8 colours; DAC 10h-17h from +18h).

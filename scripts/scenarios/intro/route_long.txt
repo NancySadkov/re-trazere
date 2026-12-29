@@ -1,0 +1,4 @@
+# more than five digits, and letters behind the number
+set config ROUTE=123456789 VIDEO=VGA
+wait exit
+expect bios_comm.video_type == 0xff

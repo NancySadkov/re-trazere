@@ -1,0 +1,2 @@
+# Differences that lockstep.py does not count for LEGPIC.EXE (format: lockstep_ignore.txt)
+range 109b 0000 0600          stack of the original; the rebuild has its own stack segment

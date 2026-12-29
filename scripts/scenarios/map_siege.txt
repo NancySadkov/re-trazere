@@ -1,0 +1,41 @@
+# Armies before towns and keeps: siege rounds, a town falls, an army is destroyed, armies take men along; patrols liberate or are beaten
+set every 3
+wait 3
+poke site_garrison[0] = 10
+poke army_mobs[0].strength = 60
+poke army_mobs[0].grid = 0x0204
+poke army_mobs[0].wait_timer = 3
+poke army_mobs[0].steps_left = 0xff
+poke site_garrison[2] = 2
+poke army_mobs[1].strength = 100
+poke army_mobs[1].grid = 0x040b
+poke army_mobs[1].wait_timer = 5
+poke site_garrison[3] = 400
+poke army_mobs[2].strength = 9
+poke army_mobs[2].grid = 0x060e
+poke army_mobs[2].wait_timer = 7
+poke site_garrison[8] = 60
+poke army_mobs[3].strength = 50
+poke army_mobs[3].grid = 0x0b0a
+poke army_mobs[3].wait_timer = 9
+poke site_garrison[12] = 0x8003
+poke patrol_mobs[4].strength = 50
+poke patrol_mobs[4].grid = 0x0e07
+poke patrol_mobs[4].wait_timer = 11
+poke site_garrison[14] = 0x8040
+poke patrol_mobs[5].strength = 10
+poke patrol_mobs[5].grid = 0x0f01
+poke patrol_mobs[5].wait_timer = 13
+poke patrol_mobs[1].strength = 20
+poke patrol_mobs[1].grid = 0x080d
+poke patrol_mobs[1].wait_timer = 15
+wait 20
+shot first_round
+print site_garrison[0] site_garrison[2] site_garrison[3] site_garrison[8] site_garrison[12] site_garrison[14]
+expect site_garrison[0] >= 0x8000
+expect site_garrison[2] >= 0x8000
+expect army_mobs[2].strength == 0xff
+expect site_garrison[12] < 0x8000
+expect patrol_mobs[5].strength == 0xff
+wait 400
+shot later

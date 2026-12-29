@@ -1,0 +1,2 @@
+machine mcga
+keys enter y enter enter y enter

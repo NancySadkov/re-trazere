@@ -1,0 +1,6 @@
+/* SELECT data: first animation of the Berserker portrait.
+   The order and sizes give every variable its original offset. */
+#include "program.h"
+
+/* 0000 XOR frames, see apply_portrait_delta */
+uint8_t far berserker_first_animation[14672] = {GAME_DATA};

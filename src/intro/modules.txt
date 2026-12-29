@@ -1,0 +1,7 @@
+# link order: module, place (A = code in front of the data, B = code behind it, otherwise the data segment)
+codevars S1000
+introdat DATA
+machdata S107F
+intro B
+machine B
+dos B

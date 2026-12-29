@@ -1,0 +1,3 @@
+# Alt-X at each question about the directory: no, no, yes
+full
+keys enter y down*3 enter altx n y altx n n altx y

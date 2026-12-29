@@ -1,0 +1,119 @@
+# numbers in out/SELECT.c without a constant in Ghidra; format: tools/constnames.py
+# video ports and planes
+*	out(0x3c5,1)	out(PORT_VGA_SEQ_DATA,PLANE0_BIT)
+*	out(0x3c5,2)	out(PORT_VGA_SEQ_DATA,PLANE1_BIT)
+*	out(0x3c5,4)	out(PORT_VGA_SEQ_DATA,PLANE2_BIT)
+*	out(0x3c5,8)	out(PORT_VGA_SEQ_DATA,PLANE3_BIT)
+*	out(0x3c5,0xf)	out(PORT_VGA_SEQ_DATA,ALL_PLANES)
+*	0x3c5	PORT_VGA_SEQ_DATA
+*	out(0x3c4,	out(PORT_VGA_SEQ,
+*	out(PORT_VGA_SEQ,2)	out(PORT_VGA_SEQ,SEQ_REG_MAP_MASK)
+*	out(PORT_VGA_GC,4)	out(PORT_VGA_GC,GC_REG_READ_MAP)
+*	out(PORT_VGA_GC,3)	out(PORT_VGA_GC,GC_REG_FUNCTION)
+*	out(PORT_VGA_GC,GC_FUNCTION_REPLACE)	out(PORT_VGA_GC,GC_REG_FUNCTION)
+*	out(0x3cf,8)	out(PORT_VGA_GC_DATA,GC_FUNCTION_VALUE_AND)
+*	out(0x3cf,0x10)	out(PORT_VGA_GC_DATA,GC_FUNCTION_VALUE_OR)
+*	0x3cf	PORT_VGA_GC_DATA
+0273,0483	sequencer_map_mask_shadow = 0x802	sequencer_map_mask_shadow = SEQ_MAP_MASK_PLANE3
+0eac,0eba,0ee2	plane_mask = 8	plane_mask = PLANE3_BIT
+146c	plane_bit = 8	plane_bit = PLANE3_BIT
+146c	port = 0x300	port = VGA_PORT_HIGH << 8
+*	draw_page_segment ^ 0x800	draw_page_segment ^ EGA_PAGE_TOGGLE << 8
+*	draw_page_segment & 0x800	draw_page_segment & EGA_PAGE_TOGGLE << 8
+1062,1068	page_low) ^ 0x800	page_low) ^ EGA_PAGE_TOGGLE << 8
+1062,1068	start_high = 0x80	start_high = EGA_PAGE1_START
+1062	3 < video_type	VIDEO_FIRST_PLANAR - 1 < video_type
+1062,128f	page_flip_pending = 0xff	page_flip_pending = PAGE_FLIP_REQUESTED
+# rows of the pointer in video memory
+0eac,0eba,0ee2	+ 0x14	+ SCREEN_ROW_WORDS
+0ee2	+ -300	- (CURSOR_ROWS - 1) * SCREEN_ROW_WORDS
+0ee2	& 0xf	& ROTATE_COUNT_MASK
+0ddf	~TANDY_BANKS_BYTES <	TANDY_BANKS_BYTES - 1 <
+0d28,0dc9	0x7fff <	TANDY_BANKS_BYTES - 1 <
+0d28,0d3e,0dc9,0ddf	+ 0xa0a0	+ CGA_BANK_BYTES - TANDY_BANKS_REWIND
+0ddf,0dc9	+ 0x2000	+ CGA_BANK_BYTES
+0d28,0d3e	pointer_y & 3)	pointer_y & TANDY_BANK_MASK)
+0d28,0d3e	(TandyCursorRow *)0x1a0	(TandyCursorRow *)(CURSOR_IMAGE_OFF_TANDY + CURSOR_TANDY_PHASE_BYTES)
+0d28	(word *)0x7e	(word *)cursor_save_buffer_a.pixels
+0d3e,0e09	(uint *)0x7e	(uint *)cursor_save_buffer_a.pixels
+0d28,0d3e	*(uint *)(screen_ptr + 2)	((TandyCursorRow *)screen_ptr)->colour_1
+0d28,0d3e	*(byte *)(screen_ptr + 4)	((TandyCursorRow *)screen_ptr)->colour_2
+0dc9,0ddf	*(word *)(screen_ptr + 2)	((TandyCursorRow *)screen_ptr)->colour_1
+0dc9,0ddf	*(undefined1 *)(screen_ptr + 4)	((TandyCursorRow *)screen_ptr)->colour_2
+0d28,0d3e	(int)save_ptr + 5	(int)save_ptr + CURSOR_TANDY_ROW_BYTES
+0dc9,0ddf	(int)saved_ptr + 5	(int)saved_ptr + CURSOR_TANDY_ROW_BYTES
+0e09	*(byte *)(uint *)(screen_ptr + 2)	((CgaCursorRow *)screen_ptr)->colour_1
+0e09	*(uint *)(screen_ptr + 2)	*(uint *)&((CgaCursorRow *)screen_ptr)->colour_1
+0e81	*(char *)(word *)(screen_ptr + 2)	*(char *)&((CgaCursorRow *)screen_ptr)->colour_1
+0e09	(int)save_ptr + 3	(int)save_ptr + CURSOR_CGA_ROW_BYTES
+0e81	(int)saved_ptr + 3	(int)saved_ptr + CURSOR_CGA_ROW_BYTES
+0e09	address.bit * 0x30	address.bit * CURSOR_CGA_PHASE_BYTES
+118d	(word *)(shifted_ptr + 2)	(word *)&((CgaCursorRow *)shifted_ptr)->colour_1
+118d	(int)image_ptr + 3	(int)image_ptr + CURSOR_CGA_ROW_BYTES
+118d	shifted_ptr + 3	shifted_ptr + CURSOR_CGA_ROW_BYTES
+118d	image_word & 0xff	image_word & KEEP_LOW_BYTE
+1171	y * 0x28	y * SCREEN_ROW_BYTES
+1171	& 0x7ffff	& ((ulong)(PIXELS_PER_BYTE - 1) << 0x10 | KEEP_LOW_WORD)
+# the screen as a whole
+0483	(screen_offset < (byte *)portrait_scroll_strips + 0x40 + (int)(byte *)portrait_scroll_strips)	(screen_offset < PLANE2_OFFSET)
+0483	(screen_offset < (byte *)font_8x8 + 0x2c0 + (int)(byte *)shifted_scroll_strips	(screen_offset < FRAME_BYTES
+128f	(byte *)picture_buffer + 0x1fff <	CGA_BANK_BYTES - 1 <
+128f	~TANDY_BANKS_BYTES <	TANDY_BANKS_BYTES - 1 <
+128f	*(undefined2 *)(tandy_ptr + 2)	((word *)tandy_ptr)[1]
+128f	tandy_ptr + 4	tandy_ptr + TANDY_GROUP_BYTES
+128f	tandy_ptr + 0x1f64	tandy_ptr + TANDY_GROUP_BYTES + TANDY_BANK_STEP
+128f	tandy_ptr + 0xa004	tandy_ptr + TANDY_GROUP_BYTES + TANDY_BANK_STEP - TANDY_BANKS_REWIND
+11df,1227,124a	CONCAT22(0x1158,	CONCAT22(SEG_PICTURE,
+1227,124a	lookup_code + -0x80	lookup_code - PAC_LOOKUP_PAIR
+125c	(code_value + PAC_LOOKUP_OFF) = 0xff	(code_value + PAC_LOOKUP_OFF) = PAC_LOOKUP_SEARCH
+# text and numbers
+13b5	* 0x140	* TEXT_ROW_BYTES
+13b5	*(undefined2 *)(args + 2)	((word *)args)[1]
+146c	(uint)ch * 8	(uint)ch * GLYPH_ROWS
+146c	text_opaque ^ 0xff	text_opaque ^ TEXT_OPAQUE
+146c	text_opaque != 0xff	text_opaque != TEXT_OPAQUE
+146c	_text_color & 0xff	_text_color & KEEP_LOW_BYTE
+08b8,0900,0904,0908,090c,0941,094b	text_opaque = 0xff	text_opaque = TEXT_OPAQUE
+150d	& 0x80000000	& (ulong)NUMF_LEADING_SPACE << 0x10
+150d	& 0x40000000	& (ulong)NUMF_MINUS << 0x10
+150d	& 0x3fff;	& (NUM_VALUE_MASK << 8 | KEEP_LOW_BYTE);
+150d	value & 0x3fff0000	value & (ulong)(NUM_VALUE_MASK << 8 | KEEP_LOW_BYTE) << 0x10
+150d	(ulong *)(powers_of_ten + 7)	(ulong *)DS_LARGEST_POWER
+# main program, portrait
+# picture_buffer[2111]: high byte of the return address that a CALL stores at SP = 083eh
+0000	~picture_buffer[2111] = 0;	
+0000	items_left = 0x3c	items_left = NAMES_WORDS
+0000	class_number * 8	class_number * STAT_COUNT
+0a5d	(uint)current_class * 8	(uint)current_class * STAT_COUNT
+00e5	(HotArea *)hotspot_rects,9	(HotArea *)hotspot_rects,HOTSPOT_LAST
+0273	+ 0x10	+ SCROLL_STRIP_SKIP
+0273	rows_left = 0x80	rows_left = SCROLL_WINDOW_ROWS
+0273	words_left = 8	words_left = SCROLL_WINDOW_WORDS
+06d5	outer_left = 0x80	outer_left = SCROLL_WINDOW_ROWS
+06d5	inner_left = 8	inner_left = SCROLL_WINDOW_WORDS
+038d,03df	backward = 0xff	backward = MORPH_BACKWARD
+038d	anim_state & 7	anim_state & PORTRAIT_LAST_FRAME
+05e7,05ec	outer_left = 3	outer_left = SCROLL_SHIFTED_COPIES
+05ec	(byte *)(store_ptr + 1)	(byte *)store_ptr + 1
+05e7	current_class - SLOT_TROUBADOUR & SLOT_RUNEMASTER	current_class - 1 & CLASS_MASK
+05ec	current_class + SLOT_TROUBADOUR & SLOT_RUNEMASTER	current_class + 1 & CLASS_MASK
+0b68	(word *)((int)cursor_save_buffer_b.pixels + 0x20)	(word *)GENDER_ICON_BYTES
+0b0e	*(byte *)(element + 6)	*(byte *)(element + DS_ELEMENT_ICON_FRAME)
+# class values
+0900,0904,0908	*(byte *)(current_class + 2)	*(byte *)(current_class + DS_CLASS_FLAGS)
+0900,0904,0908,090c,0941	work_stats.armour_bonus - 10	work_stats.armour_bonus - ARMOUR_CLASS_BASE
+0900,0904,0908,090c,0941,094b	total = 0x14	total = ATTACK_BASE_RUNEMASTER * 2
+094b,0900,0904,0908,090c,0941	total = 10	total = DEFENCE_BASE_RUNEMASTER * 2
+0900,0904,0908,090c,0941,094b	strength_bonus * 6	strength_bonus * ATTACK_PER_STRENGTH_BONUS
+0900,0904,0908,090c,0941,094b	stat_value * 5	stat_value * ATTACK_PER_DEXTERITY_BONUS_X2
+0900,0904,0908,090c,0941,094b	stat_value * 9	stat_value * DEFENCE_PER_DEXTERITY_BONUS
+0900,0904,0908,090c,0941,094b	entry_offset + 8	entry_offset + sizeof(StatNumberText)
+0900,0904,0908,090c,0941,094b	((StatNumberText *)(stat_number_text + 4))->cursor_code	stat_number_text[4].cursor_code
+# pointer: the two key bytes are read as one word
+0bc8	~Ram00010ba0	held_direction_keys._0_2_
+0bc8	& 0xff00	& KEEP_HIGH_BYTE
+0bc8	& 0xff20	& (KEEP_HIGH_BYTE | DIR_FIRE_KP5)
+0bc8	& 0xff,	& KEEP_LOW_BYTE,
+0bc8	& 0xff;	& KEEP_LOW_BYTE;
+0bc8	(held_keys & 2) >> 1	(held_keys & DIR_DOWN) >> 1
+0bc8	(held_keys & 4) >> 2	(held_keys & DIR_LEFT) >> 2

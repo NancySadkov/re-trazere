@@ -1,0 +1,3 @@
+# Alt-X in the menu of the source drive
+full
+keys enter y down*3 enter y y up altx n up altx y

@@ -1,0 +1,2 @@
+args -MONO x
+keys enter y enter enter y enter

@@ -1,0 +1,6 @@
+/* SELECT data: picture of the statistics panel.
+   The order and sizes give every variable its original offset. */
+#include "program.h"
+
+/* 0000 144x104 4-plane. */
+uint8_t far stats_panel_image[7488] = {GAME_DATA};

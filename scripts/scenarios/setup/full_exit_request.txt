@@ -1,0 +1,4 @@
+# Alt-X at the request for the first disk
+full
+disk a 720 dist1
+keys enter y down*3 enter y y up*2 enter enter enter y altx n altx y

@@ -1,0 +1,4 @@
+# no original disk: asked for twice, then Alt-X
+full
+original none
+keys enter enter enter altx y

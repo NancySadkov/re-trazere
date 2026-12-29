@@ -1,0 +1,66 @@
+# Pointer moved by the keys (locator 0): all directions, speed, edges, fire keys, two directions at once, clicks on map, town and dungeon
+set locator 0
+every 1
+wait 3
+hold up 20
+wait 5
+hold down 60
+wait 14
+shot down
+hold up 100
+wait 22
+expect pointer_y == 0
+hold down 120
+wait 26
+expect pointer_y > 150
+hold left 100
+wait 22
+print pointer_x pointer_y
+hold right 100
+wait 22
+print pointer_x pointer_y
+press up left
+wait 6
+release up left
+press down right
+wait 6
+release up down
+release right down
+press right kp5
+wait 5
+release kp5 right
+press ctrl left
+wait 5
+release left ctrl
+press up down left right
+wait 5
+release up down left right
+press kp5
+wait 3
+release kp5
+hold ctrl 10
+wait 5
+key 0xe0 0x2a kp5 space
+wait 5
+town 1
+until screen_mode_flags & 0x40 max 60
+wait 5
+poke pointer_x = 10
+poke pointer_y = 160
+hold ctrl 3
+wait 5
+hold kp5 3
+wait 8
+shot town
+dungeon 0
+wait 25
+poke pointer_x = 160
+poke pointer_y = 90
+hold ctrl 3
+wait 10
+shot dungeon
+hold left 30
+wait 8
+hold kp5 5
+wait 12
+shot walked

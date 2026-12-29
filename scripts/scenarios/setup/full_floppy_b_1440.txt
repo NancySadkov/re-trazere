@@ -1,0 +1,7 @@
+# to one 1.44 MB disk in drive B
+full
+disk a 720 dist1
+disk a 720 dist2
+disk b 1440
+installed 15
+keys enter y down*2 enter y up*2 enter up enter enter enter y enter enter swap:a2 enter enter enter enter

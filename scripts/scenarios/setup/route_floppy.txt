@@ -1,0 +1,3 @@
+dos mount a "DRIVE_D" -t floppy
+dos set PATH=A:\;C:\
+keys enter y enter enter y enter

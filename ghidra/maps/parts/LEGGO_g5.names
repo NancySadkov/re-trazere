@@ -1,0 +1,149 @@
+# globals of towns, shops, overland map, files, PAC decompression
+d	34bf:0224	dungeon_index	DungeonId	Current dungeon; DUNGEON_FIELD_BATTLE while fighting an Evil army
+d	34bf:0249	current_site	SiteId	Site the party is in
+d	34bf:024b	current_scene	SceneId	Scene whose picture and menu are shown
+d	34bf:024d	quest_stage	QuestStage	Low 7 bits: task of the moment (QuestStage), advanced by the towns, giving crystals and type 10h triggers; bit 7 audience text, bit 14 sewer offered, bit 15 rumour of this stage heard
+d	34bf:0257	game_month	b	0..11, name word 6e+month
+d	34bf:025a	weekday	Weekday	name word 67+n
+d	34bf:02ab	site_shops	SiteShops[24]	Shop scenes per site, filled by init_site_shops
+d	34bf:0330	site_node	b[23]	Site grid cell, x*16+y; the UnShrine cell follows in unshrine_node
+d	34bf:0347	unshrine_node	b	site_node[17h]: current UnShrine cell x*16+y, 0 when absent
+d	34bf:0348	site_garrison	sw[18]	Garrison of sites 0..11h; bit 15 (negative) = enemy occupied, bits 0-14 men
+d	34bf:036c	king_garrison	sw	site_garrison[12h]; negative starts the defeat countdown
+d	34bf:0378	party_mob	MapMob	MapMob 0: the player party
+d	34bf:0390	patrol_mobs	MapMob[8]	MapMob 1..8: friendly patrols, 2 per keep in keep_sites order
+d	34bf:0450	army_mobs	MapMob[8]	MapMob 9..16: Evil armies
+d	34bf:868c	dungeon_entry_table	DungeonEntry[7]	Entry level, room and cell per dungeon
+d	34bf:877e	menu_line_command_sets	TownCommand[96]	6 bytes per scene: commands of the 6 clickable text lines
+d	34bf:87e4	menu_line_commands	TownCommand[6]	Commands of the 6 clickable text lines of the current page
+d	34bf:8832	keep_sites	SiteByte[4]	Delmortis, Eb's Pass, Boot Hill, Hightower
+d	34bf:8836	keep_aid_priority	SiteByte[32]	8 sites per keep in order of priority, SITE_LIST_END ends; The King first
+d	34bf:a6fa	level_exp_table	ulong[29]	Experience/8 needed at level n
+d	34bf:a94d	site_marker_xy	ScreenXY[19]	Marker position of sites 0..12h; y is 3 too large
+d	34bf:a99d	loaded_town_pages	SceneByte[5]	Scenes loaded in save_block_segment, 2ee0h bytes each: 0 = the site itself, 1-4 its shops
+d	34bf:a9fd	town_scancodes	ScanCode[16]	Keys of the town screens
+d	34bf:aa0d	town_key_commands	TownCommand[16]	Command of each key
+d	34bf:88dc	centred_word_column	b	
+d	34bf:88dd	centred_word_row	b	
+d	34bf:88df	centred_word_colour	b	
+d	34bf:88e2	centred_word_index	Word	
+d	34bf:88e5	centred_item_word_column	b	
+d	34bf:88e6	centred_item_word_row	b	
+d	34bf:88e8	centred_item_word_colour	b	
+d	34bf:88ec	centred_item_word_index	b	
+d	34bf:88f2	equipped_item_text_code	b	f9h item word follows; without an item the slot byte is stored here
+d	34bf:88f3	equipped_item_word1	b	
+d	34bf:88f4	equipped_item_word2_code	b	
+d	34bf:88f5	equipped_item_word2	b	
+d	34bf:88fe	hero_name_word1	Word	18h+2*hero
+d	34bf:88ff	hero_name_word2	Word	19h+2*hero
+d	34bf:969e	numbered_line_row	b	Row in txt_numbered_line
+d	34bf:969f	numbered_line_digit	b	Digit character in txt_numbered_line
+d	34bf:90cb	keep_menu_garrison	sw	Number shown in txt_keep_menu
+d	34bf:9253	horse_offer_price	b	Low byte of the price in txt_horse_offer
+d	34bf:9770	rune_offer_glyph	b	Rune sign in txt_rune_offer
+d	34bf:9778	rune_offer_price	w	Number shown in txt_rune_price
+d	34bf:887b	status_line_site	Word	
+d	34bf:887c	status_line_dash	b	66h = the word printed as dash, ffh ends the line
+d	34bf:887d	status_line_word1	Word	
+d	34bf:887e	status_line_word2	Word	
+d	34bf:8887	date_line_weekday	Word	
+d	34bf:888a	date_line_day	b	
+d	34bf:888d	date_line_suffix	Word	
+d	34bf:888f	date_line_month	Word	
+d	34bf:8891	date_line_year	w	
+d	34bf:9502	txt_hide_failed	c	Control text
+d	34bf:94a3	txt_hide_success	c	Control text
+d	34bf:9563	txt_army_destroyed	c	Control text
+d	34bf:9604	txt_horses_eaten	c	Control text
+d	34bf:95bb	txt_army_moves_on	c	Control text
+d	34bf:8b48	txt_king_guards	c	Control text
+d	34bf:8f8d	txt_riddle_1	c	Control text
+d	34bf:8fdb	txt_riddle_2	c	Control text
+d	34bf:902a	txt_riddle_3	c	Control text
+d	34bf:8e7a	txt_moonhenge_question	c	Control text
+d	34bf:8ec7	txt_unshrine_portents	c	Control text
+d	34bf:8f15	unshrine_direction_texts	b[4]	Offsets from this table to the texts North, East, South, West
+d	34bf:8e06	txt_dark_tower_question	c	Control text
+d	34bf:8d33	txt_gates_locked	c	Control text
+d	34bf:8d52	txt_gate_opened	c	Control text
+d	34bf:9183	txt_last_crystal	c	Control text
+d	34bf:9119	txt_crystal_given	c	Control text
+d	34bf:92a4	txt_donate_menu	c	Control text
+d	34bf:91f4	txt_horse_menu	c	Control text
+d	34bf:924d	txt_horse_offer	c	Control text
+d	34bf:96a2	txt_no_runes_on_item	c	Control text
+d	34bf:96d5	txt_runes_on_item	c	Control text
+d	34bf:9709	txt_present_item	c	Control text
+d	34bf:972e	txt_all_runes_known	c	Control text
+d	34bf:9753	txt_choose_rune	c	Control text
+d	34bf:9769	txt_rune_offer	c	Control text
+d	34bf:9772	txt_rune_price	c	Control text
+d	34bf:a569	txt_training_not_yet	c	Control text
+d	34bf:a4fd	txt_training_offer	c	Control text
+d	34bf:a623	txt_rename	c	Control text
+d	34bf:a662	txt_rename_rest	c	Control text
+d	34bf:a68b	txt_rename_from	c	Control text
+d	34bf:a5bd	txt_reclothe	c	Control text
+d	34bf:a5f0	txt_level_gained	c	Control text
+d	34bf:9c76	txt_buy_arms	c	Control text
+d	34bf:9c96	txt_buy_items	c	Control text
+d	34bf:9c51	txt_what_selling	c	Control text
+d	34bf:9c2c	txt_no_trade	c	Control text
+d	34bf:9a39	txt_reagent_offer	c	Control text
+d	34bf:9ade	txt_prayer_menu	c	Control text
+d	34bf:9b53	txt_prayer_no_luck	c	Control text
+d	34bf:9a96	txt_prayer_luck	c	Control text
+d	34bf:9b99	txt_prayer_maximum	c	Control text
+d	34bf:9f03	txt_barkeep_offer	c	Control text
+d	34bf:a44c	txt_minstrel_elsewhere	c	Control text
+d	34bf:9ede	txt_all_songs_known	c	Control text
+d	34bf:a490	txt_song_list	c	Control text
+d	34bf:a4b5	txt_song_line_2	c	Control text
+d	34bf:a4bb	txt_song_offer	c	Control text
+d	34bf:9f4e	txt_barkeep	c	Control text
+d	34bf:9f5d	txt_barkeep_rips_off	c	Control text
+d	34bf:9f6f	txt_barkeep_colleague	c	Control text
+d	34bf:a6be	txt_escape_to_quit	c	Control text
+d	34bf:a6a8	txt_incorrect	c	Control text
+d	34bf:9bda	txt_sell_offer	c	Control text
+d	34bf:9be4	sell_offer_price	w	Number shown in txt_sell_offer
+d	34bf:9a42	reagent_offer_price	b	Low byte of the number in txt_reagent_offer
+d	34bf:9aaa	prayer_new_luck	w	Number shown in txt_prayer_luck
+d	34bf:a571	training_missing_high	w	High word of the number in txt_training_not_yet
+d	34bf:a573	training_missing_low	w	Low word of the number in txt_training_not_yet
+d	34bf:a509	training_price_high	w	High word of the number in txt_training_offer
+d	34bf:a50b	training_price_low	w	Low word of the number in txt_training_offer
+d	34bf:a653	field_common_name	TextField	Typed common name (11 characters)
+d	34bf:a677	field_rest_of_name	TextField	Typed rest of the name (up to 14)
+d	34bf:a698	field_home_place	TextField	Typed home place (up to 12)
+d	34bf:a6d4	txt_answer_field	c	Colours, then field_answer
+d	34bf:a6d8	field_answer	TextField	Typed riddle answer (14 characters)
+d	34bf:a6db	text_input_buffer	c[14]	Typed riddle answer
+d	29f4:9598	border_colour_maps	ColourMap[9]	colour maps of the scene frames and the re-clothe panel (number 4)
+d	29f4:95ce	border_colour_index	SceneBorderColours[17]	colour map numbers per SceneId, SCENE_KING_AUDIENCE included; hero_clothes_maps follows
+d	29f4:95f0	hero_clothes_maps	ColourMap[64]	8 colour maps for each of 4 heroes, then the same for the alternate pictures
+d	1ca3:0a30	main_stack_top_word	w	top word of the program stack: return address of calls made after SP was reset to 0a32
+f	1000:b4a0	start_scene_anim		IN: AX=animation id 0..31. Ignored if already active, if any animation of its 4-byte exclusion mask (work buffer SceneHeader.exclusion_masks+4*id) is active, or if its script starts with ff; otherwise appended to active_anims with position 0 and flagged in anim_active_bits. AX, CX, DX are not kept (BX, BP, SI, DI, DS, ES are). CX on return, read from the code: unchanged if the animation was already active (return at b4cc); byte-swapped header word [+0a] if refused by the exclusion mask; byte-swapped header word [+06] if the script starts with ff or the animation was started
+f	1000:b522	tick_scene_animation		One scene frame: blit the 96-row background ([+02]) to buffer offset 282, pick random id=rand&1f and start it when scene chance byte [+04][id] < rand byte, then step each active script: byte 0=blank, 1..7f=draw frame n, ff=end, 80|id=chain to another animation (own id = loop). Frames: BE offset table [+00], rects [+08] (8 bytes: w-1,h-1 words, x,y), drawn at +16,+16. DS here is the work buffer: *(save_magic+n) and heroes[0] fields in the listing are SceneHeader words, visible_inventory_slots+0c is SCENE_PICTURE_OFFSET. Chaining, read from the code: the call at b5bd returns with CX changed (see start_scene_anim) unless the chained animation was already active, and the loop goes on with the next script byte using that CX as the animation number. If an 80|id follows, the own-id test at b5b5 compares with the wrong number; if ff follows, b592-b5ad clear bit CX&7 of byte a999+((CX^1f)>>3) with CX = a table offset, i.e. a wrong bit, possibly outside the 4 bytes of anim_active_bits. The bit of the ended animation then stays set, so it cannot start again. Of the shipped scenes only script 8 of A02.PAC (gate of Fagranc) ends this way; scripts 7 and 8 of A0A.PAC start two others in a row
+f	1000:a3b9	handle_guild_subpage		Guild sub pages. High byte 2 re-clothe: PgUp/PgDn cycles colour set 0-7 and copies 6 palette bytes from 29f4:95f0+6*((hero+4 if [4Ch]&10h)*8+set) to hero_palettes. High byte 1 train confirm: Y costs 500*level gold; level++, two random attributes +1 (train_attribute_pick, 0/5 twice as likely), max HP += 20h + base constitution + rnd(0-15), cap 999, HP=max. The two random attribute numbers are pushed at a4c5 inside the loop; the listing shows them as text positions: the word printed first is that of the second pick, then that of the first
+f	1000:c84f	load_file_to_segment		IN: AX=segment, DS:DX=name. Loads at offset 0. OUT: CF as left by load_file, always 0 because load_file repeats until it succeeds; the caller at 413a tests it
+f	1000:c84c	load_file_to_screen_buffer		load_file_to_segment with AX=4176 (back buffer used as scratch). OUT: CF=0, not used by the caller
+f	1000:bd58	dispatch_keep_patrols		Every 64 frames: each non-occupied keep (Delmortis, Eb's Pass, Boot Hill, Hightower) with a free one of its 2 patrol slots serves the first aid-flagged site in keep_aid_priority. Men sent: friendly target cap-garrison (cap>=80 ->32h), min 1; enemy-held target garrison/2+0a. If the keep has too few it sends all and flags itself. offset = 30h*keep: offset+39d is patrol_mobs[2*keep].strength, +3a8 the second patrol of the keep, +3b5 its strength
+f	1000:c271	find_mob_route_avoiding		Breadth-first search over the 16x16 road grid from destination +0a back to +08. IN: DI=mob, BL=cell (y<<4 or x) to avoid. OUT: CH=0 and route +0e..+13 (16 three-bit directions, first in top bits), +14=steps-1 (max 0f); CH=ff if unreachable. Party tries N,E,S,W before diagonals; others start from a random direction. DS=ES=work buffer: 7598 (shown as dungeon_hot_areas[0xb].y0) = visited bytes per cell, 7698 (stationary_spell_heights) = first queue, 7798 (health_column_save+b2) = second queue. route_mob_offset = mob + -0x25 is DI - party_mob (378h = 25h records of 18h bytes), 0 for the party. The constants 10000h, 8000h, 7fffh and 4000h are the carries of the three-word shift
+f	1000:c359	expand_route_node		BFS step. IN: AL,AH=cell x,y, DL=first direction, CL=goal cell, ES:DI=queue tail. Marks unvisited neighbours in [068d]:7598 with 80 or (dir^4) and appends them. OUT: ZF=1 when the goal was reached. 7598 in the work buffer is shown as dungeon_hot_areas[0xb].y0
+f	1000:c97d	unpack_pac		PAC decompressor (byte-pair substitution, verified on WORLD.PAC). IN: DS:SI=source, ES:DI=destination. Blocks: BE word n (bit15=more blocks follow), BE word len-1, codes[n+1], second[n+1], first[n+1], data. OUT: SI,DI advanced. The tables are in segment 1ca3: PAC_CODES 432 (shown as patrol_mobs[6].route+4), PAC_SECONDS 532, PAC_FIRSTS 632, PAC_LOOKUP 732
+f	1000:9758	town_handle_command		Translates the key and dispatches it by current page type DS:024b (0-15) through town_menu_handlers (JMP at 976c): King, Ancient, Fagranc, Dark Tower, MoonHenge, UnShrine, castle, city, town, Guild, Blacksmith, Apothecary, Temple, Tavern, Artificer, Enemy Banner. Sub-state in DS:024f (FFFF = top menu). Temple: index = offset of the hero record (4, 84h, ...), so index+1 = cell.y with the dead bit, +22 hp, +24 hp_max. Apothecary: index+204 = reagent_stock. work buffer word [2] (shown as save_magic+1) = SceneHeader.pictures
+d	34bf:5644	shop_stock	w[64]	Goods: low byte price/16 as sort key (from a price of 1000h on the low byte of the price: the division is skipped, read from the code a981), high byte item; ffff ends. The tavern stores the numbers of unknown songs here, draw_overland_mobs its {y, mob} list
+d	29f4:99d8	border_corner_gfx		16x32 picture drawn at the right border of the scene frame, row 30h
+f	1000:b00d	draw_party_portrait		IN: AL=character 0..3, CX=x. Draws the portrait (17 rows of 32 pixels, 110h bytes) at y=0x98 from 29f4:9ad8+(char+4 if char.+4c bit4)*0x110; the box is filled first, colour 0, or 0c if char.+1 bit7 is set (dead/absent); then the portrait is left out. OUT: CX+=0x18, AX kept
+f	1000:b329	seed_rng_by_place_day		Repeatable random for prices/stock: x=2*(site_type[site]+scene), day_of_month added to its low byte without carry; the low byte of x>>1 (16-bit shift) is the seed, then x>>1 plus 1 steps (up to 100h more than the seed says). IN: [0249],[024b],[0256]. OUT: AL=random. BX kept
+f	1000:b6f7	load_overland_graphics		Load and start the overworld music, then load/unpack PACS WORLD.PAC to [068d]:0, keep its first 2990h bytes at 1d47:1adc and the packed EGA map (2c74 bytes) or, for video type 0 (CGA), the alternative map (157e) at 1d47:446c; then SPELBITS.PAC to 29f4:0, ABORDPC.PAC to 29f4:9088, UINV.PAC to 29f4:9858. 1d47:1adc is shown as floor_items_db+0x7e6
+f	1000:af14	draw_party_status_panel		Redraw the active character's strip: name word 0x18+2*char, gold (+42 dword), equipped item name, row of carried item icons (rebuilds visible_inventory_slots, equipped slot +3f drawn in colour 0b) and the four portraits (active first)
+f	1000:b3b3	draw_scene_frame_layer		IN: SI=border gfx in 29f4, DI=colour-set base, BX=type. Picks 6-byte colour map 29f4:9598+6*[9598+2*type+DI], draws top/bottom edges (9 tiles of 32px), sides (3 tiles, right side via 72ec) and the 16x32 picture 29f4:99d8 at the right border, row 30h
+d	4176:1f40	back_buffer_plane_1	w	second of the 4 planes of 1f40h bytes; in post_map_message only the plane size 1f40h (PLANE_BYTES) added to an offset
+f	1000:9a28	resolve_field_battle		Runs the field battle unless hidden; afterwards 'You destroyed the Evil army' if DS:0234 bit 15, else flee text and all horses are lost (horse_type=0). DI is a leftover: every text sets its own position
+f	9a40	after_field_battle		Back from a battle in the open: shows the enemy banner scene with the result page. DI is a leftover: every text sets its own position
+f	1000:b88e	overland_frame_loop		The endless frame loop of overland_main_loop, a jump target there; Ghidra shows the body in both functions
+f	1000:c084	step_mob_route		IN: DI=mob. Take the top 3 bits of the 48-bit route as direction, compute the next cell; site rules: friendly site - patrol/party stop only at destination, armies besiege it unless they can route around; enemy site - armies absorb 1/4 of the garrison (garrison becomes 1/4 too) and wait 28h frames, patrol attacks, party is refused. Then sets target pixel, shifts route, +14--, speed=max-((min+2)>>2) of |dx|,|dy|; party speed by mount: foot (3s+2)/4, Nag s, Charger (3s+2)/2, Destrier 2s. mob + -0x26 is DI - patrol_mobs (390h = 26h records of 18h bytes); divided by MOB_BYTES it is the number of the patrol, negative for the party
+f	1000:ba8b	resolve_site_arrivals		For each active mob with wait timer +17>=0: count down; when it passes 0 act on the site at its cell. Party: enter the site if not enemy-held. Patrol: free enemy site (battle round) or add its strength to a friendly garrison. Army at a friendly site: battle round; if garrison<0 the site falls with garrison 8000|army/2 (keep) or army/4 (others) and requests aid. Posts the result line. mob + -0x26 is DI - patrol_mobs (390h = 26h records of 18h bytes); divided by MOB_BYTES it is the number of the patrol

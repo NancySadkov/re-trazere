@@ -1,0 +1,6 @@
+/* SELECT data: banners with the names of the classes.
+   The order and sizes give every variable its original offset. */
+#include "program.h"
+
+/* 0000 96x13 banner of each class, 8 frames */
+uint8_t far class_name_images[4][8][624] = {GAME_DATA};

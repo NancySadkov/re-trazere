@@ -1,0 +1,4 @@
+# machine check on another machine (tandy)
+set machine tandy
+wait exit
+print fingerprint_crc machine_fingerprint.bios_model machine_fingerprint.disk_total_clusters bios_comm.video_type

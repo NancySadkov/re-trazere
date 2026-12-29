@@ -1,0 +1,367 @@
+s	0x7d00	PlanarWords		one 320x200 4-plane buffer (segment 4176 or the work buffer) seen from a word inside plane 0 | +0000 w[4000] plane0 | +1f40 w[4000] plane1 | +3e80 w[4000] plane2 | +5dc0 w[4000] plane3
+c	SEG_TILES	0x1d47	floor shapes, item icons, HUD graphics
+c	SEG_MIXING_GFX	0x29f4	PACS\SPELBITS.PAC while the mixing screen is open, else object graphics
+c	PROGRAM_SLOTS	0x10	missile or continuous spell programs at a time
+c	PROGRAM_SLOT_LAST	0xf
+c	PROGRAM_SLOT_FLAG	0x80	in a rune list after Missile or Continuous: 80h+slot of a program stored before
+c	PROGRAM_SLOT_MASK	0x7f
+c	SPELL_LIST_MAX	0x30	entries of missile_list, effect_flashes and continuous_spell_list
+c	SPELL_LIST_LAST	0x2f
+c	LIST_SLOT_MASK	0xf	program slot in the high byte of a list entry
+c	NODE_BYTES	0x10
+c	NODE_WORDS	0x8
+c	SPELL_RUNES_LAST	0xf	16 runes
+c	SPELL_RUNES_MAX	0x10
+c	PROGRAM_RUNES_LAST	0xe	15 runes behind the counter byte
+c	PROGRAM_UNUSED	0xff	refs_minus_1 of a program without list entry
+c	NODE_NONE	0xffff	no node: free slot of the program tables and prepared_spells
+c	NO_TARGET	0xffff
+c	DIRECTIONS	0x8
+c	DIRECTION_LAST	0x7
+c	DIRECTION_MASK	0x7
+c	DIRECTION_OPPOSITE	0x2	XOR turns a direction around
+c	DIRECTION_FIRST_DIAGONAL	0x4
+c	SURROUND_POWER_LIMIT	0x100	power x3 is capped at 255
+c	POWER_MAX	0xff
+c	ROOM_WIDTH	0xa	cells per side
+c	ROOM_LAST_ROW	0x9
+c	ACTOR_FIRST_MONSTER	0x4	actor index 0-3 hero, 4-0b monster
+c	ACTOR_HERO_MASK	0x3
+c	ACTOR_NOBODY	0xff
+c	CASTER_ITEM_FLAG	0x80	spell_caster: spell came from an item
+c	CASTER_MASK	0x7f
+c	CASTER_MONSTER	0xff
+c	TILE_SPELL_RUNE	0xb0	floor tile that reacts to rune tile-b0h
+c	FLASH_KIND_MASK	0xf
+c	FLASH_KIND_FULL_HEAL	0xd	flash of the healing item power
+c	SFX_EFFECT_FLASH_MASK	0x3	random sound 1-3
+c	SFX_FLASH_8FRAME_1	0x1	SoundEffect: flash of 8 frames, random choice of three
+c	SFX_FLASH_8FRAME_2	0x2
+c	SFX_FLASH_8FRAME_3	0x3	also for the random value 0
+c	SFX_UNLOCK_BIAS	0x4	SoundEffect 6-8: + door picture 2-4 (do_shut 3858)
+c	SFX_UNLOCK_DOOR_2	0x6
+c	SFX_UNLOCK_DOOR_3	0x7
+c	SFX_UNLOCK_DOOR_4	0x8
+c	SFX_MOVE_DOOR_2	0xc	SFX_DOOR_BIAS + door picture 2-4
+c	SFX_MOVE_DOOR_3	0xd	same number as SFX_CONTAINER
+c	SFX_MOVE_DOOR_4	0xe
+c	FLASH_FRAME_MASK	0xf
+c	SKILL_FIRST_STEP	0x5	uses for the first skill bonus; doubles per step
+c	SKILL_BONUS_STEP	0x5
+c	SKILL_COUNTER_MAX	0xff
+c	SPELL_EFFECTS	0xc
+c	RESIST_CONSTITUTION	0xc	each point above it takes one off the spell power
+c	DAMAGE_POWER_MINUS	0x8
+c	MONSTER_LETHAL_IMMUNE	0x80	MonsterStats.type_flags: not reduced lethal damage, can be paralysed and disrupted
+c	DELAY_FROZEN	0xff	action_delay: waits for a spell target, or not in the room
+c	DELAY_PARALYZE_MAX	0xfe
+c	DELAY_PARALYZE_LIMIT	0xff
+c	FLAGS_DISPELL_KEEP	0xc2	ACTOR_TURNED_BACK, ACTOR_AIMING_SPELL, ACTOR_REGENERATION
+c	FLAGS_NOT_AIMING	0xbf
+c	FLAGS_NOT_REGENERATION	0xfd
+c	ACTIONS_NOT_CLASS	0xdf	mask for the low byte of ActorOrder: clears ACT_CLASS
+c	DS_WINDOW_PALETTE	0xbf36	offset of window_palette, used while DS is another segment (set_colour_map loads DS itself)
+c	DS_MIXING_PANEL_COLOUR_MAP	0xbf3c	offset of mixing_panel_colour_map
+c	DS_COLOUR_MAPS	0xbc96	offset of colour_maps[0]
+c	DS_BIT_MASKS_WORD	0x6e20	offset of bit_masks_word
+c	FLAGS_RAGE	0x21	ACTOR_BERSERK and ACTOR_HASTE
+c	PATH_NONE	0xff
+c	PREY_NONE	0x80
+c	CONTROLLER_NONE	0xff
+c	ATTACK_IDLE	0xff
+c	FRAME_PARALYZED	0x2	idle frame bit set on a paralysed figure
+c	DISRUPT_BASE_DAMAGE	0x3e8	makes Disrupt a certain kill
+c	CHEAT_INVULNERABLE	0x80	HeroRecord.misc_flags
+c	MAGIC_WEAPON_FIRST	0x59	item of hero 0 made by Make Weapon (Mystic Axe)
+c	DOOR_LOCKED_FIRST	0x4c
+c	DOOR_LOCK_BIAS	0x4a	gfx of a locked door minus the plain door
+c	DOOR_FIRST_TYPE	0x2	animated door types start here
+c	DOOR_GFX_MASK	0x7f
+c	GFX_FLIPPED	0x80
+c	DOOR_PHASE_MASK	0xf
+c	DOOR_PHASE_OPEN	0x8
+c	CORPSE_FIRST	0x99	item number of the corpse of hero 0
+c	CORPSES	0x4
+c	OCC_HERO_FIRST	0xf0
+c	OCC_FIXTURE_BIAS	0x80
+c	OCC_FIXTURES	0x10
+c	FRAME_STOPS_MISSILE	0x80	ObjectFrame.flags
+c	REAGENT_STOCK	0x204	reagent_stock
+c	REAGENT_STOCK_LAST	0xe	byte offset of reagent 0
+c	REAGENT_LAST	0x7	XOR 7 turns a reagent into its stock index
+c	REAGENTS	0x8
+c	BOWL_MAX	0x3	reagents in the bowl
+c	AIM_POSE_FIRST	0x14	sprite frame: aiming pose, + 5*facing
+c	CAST_POSE_FIRST	0x15	sprite frame: casting pose, + 5*facing (+1 for diagonal directions)
+c	ITEM_TYPE_MASK	0x30	ItemType.flags
+c	ITEM_TYPE_SPELL	0x20
+c	ITEM_POWER_BITS	0x30	spell power bonus after flags >> 2
+c	ITEM_PARAM_NUMBER	0x1f	ItemType.param: spell or power number
+c	ITEM_CHARGES_MASK	0xe0	ItemType.param: charges
+c	ITEM_ONE_CHARGE	0x20
+c	ITEM_TWO_CHARGES	0x40
+c	ITEM_WEAR_CHANCE	0x33	of 256
+c	EQUIPMENT_SLOT_NONE	0xff
+c	LUCK_PLUS_1	0x101	luck and luck_max together
+c	LUCK_PLUS_3	0x303
+c	MISSILE_HALF_STEP	0x80	MissileEntry.motion
+c	MISSILE_DIRECTION_BITS	0x70
+c	MISSILE_CELL_LAST	0x9	missiles stop on the outer ring of cells
+c	CONTINUOUS_PERIOD_MASK	0x1f	every program fires once in 32 frames
+c	CONTINUOUS_LAST_OFFSET	0x1e
+c	SLOPE_MASK_START	0xff
+c	TABLE_HORIZONTAL	0x4	direction_nibble_table group: x distance is larger
+c	TABLE_DIAGONAL	0x8	direction_nibble_table group: diagonal
+c	OBJECT_ANIM_MASK	0xf
+c	OBJECT_CYCLE_FRAMES	0x1f0	object_cycle_frames, 8 per animation
+c	CYCLE_FRAME_MASK	0x7
+c	OBJECT_IMAGE_DIMS	0x248	object_image_dims
+c	OBJECT_IMAGE_Y	0x24a	object_image_dims: offset upwards x4, big endian
+c	OBJECT_IMAGE_OFFSETS	0x444	object_image_offsets
+c	OBJECT_IMAGE_DATA	0x542	object_image_data
+c	DIMS_MINUS_1_FIX	0x101	adds 1 to words and rows
+c	IMAGE_NONE	0xff
+c	OBJ_CODE_FLASH	0x10	draw_display_object codes
+c	OBJ_CODE_CONTINUOUS	0x40
+c	OBJ_CODE_MISSILE	0x50
+c	OBJ_CODE_FIXTURE	0x80
+c	OBJ_CODE_ACTOR	0xf0
+c	FULL_CELL_WORDS	0x2	an image of this width fills the 32-pixel cell
+c	FLOOR_MASK	0x1adc	floor_diamond_mask
+c	FLOOR_SHAPES	0x1b1c	floor_shapes, c0h bytes each
+c	FLOOR_CELL_ROWS	0x10
+c	TILE_PROPERTIES	0x799c	tile_property_table
+c	TILE_FIXED_COLOUR_MASK	0x7f
+c	TILE_GROUP_WALL	0xc0	first tile of floor colour group 2
+c	TILE_GROUP_3	0xe5
+c	TILE_GROUP_1	0xf2
+c	FLOOR_COLOUR_GROUPS	0x3	floor_colour_groups
+c	PALETTE_COLOURS	0x10
+c	PALETTE_BLOCK	0x8	VGA mode 0Dh uses DAC 0-7 and 10h-17h
+c	PALETTE_HIGH_DAC	0x10
+c	INT10_PALETTE	0x10
+c	INT10_ALL_EGA_REGISTERS	0x2
+c	GAME_PALETTE_DAC	0x817e	palette_dac
+c	GAME_PALETTE_DAC_HIGH	0x8196	vga_palette_high
+c	GAME_PALETTE_EGA	0x81ae	palette_ega
+c	MIX_PALETTE_DAC	0x85ea	mixing_palette_vga
+c	MIX_PALETTE_DAC_HIGH	0x8602	mixing_palette_vga colours 8-15
+c	MIX_PALETTE_EGA	0x861a	mixing_palette_ega
+c	PIXELS_PER_BYTE	0x8
+c	PIXEL_LEFTMOST	0x80
+c	BYTE_ALL_PIXELS	0xff
+c	GRAMMAR_MISSILE_COUNT	0x3	missile_back_direction while mixing: Missile runes so far
+c	GRAMMAR_MISSILE_LIMIT	0x2
+c	GRAMMAR_MISSILE_FROM_SURROUND	0x20	a Missile was mixed after a Surround: no more Continuous
+c	GRAMMAR_CONTINUOUS_USED	0x40	Continuous mixed since the last Forward, Surround or Missile
+c	GRAMMAR_STEP_USED	0x80	Forward or Surround mixed since the last Missile
+c	GRAMMAR_STEP_BITS	0xc0	XOR: sets STEP_USED and clears CONTINUOUS_USED
+c	GRAMMAR_MISSILE_KEEP	0x3f
+c	MIX_NO_SELECTION	0x10	mix_selected_rune
+c	MIX_ANIM_BASE_RUNE	0x0	mix_anim_id
+c	MIX_ANIM_EFFECT_RUNE	0x1
+c	MIX_ANIM_STORED	0x2
+c	MIX_ANIM_RESET	0x3
+c	MIX_ANIM_FAILED	0x4
+c	MIX_ANIM_IDLE	0xff
+c	MIX_CREATURE_OFFSET	0xcd0	x 0, row 82: small animated creature
+c	MIX_CREATURE_ROWS	0xb
+c	MIX_CREATURE_WORDS	0x2
+c	MIX_CREATURE_PLANE_STEP	0x1f3c	next plane after 4 bytes
+c	MIX_CREATURE_ROW_BACK	0x5d9c	back to plane 0, one row down
+c	MIX_CREATURE_CHANCE_MASK	0x1f	1 of 32 frames starts a script
+c	MIX_CREATURE_SCRIPT_MASK	0x7
+c	ANIM_NONE	0xffff
+c	IDLE_FRAME_OFFSETS_BASE1	0x8342	idle_frame_offsets - 2, frames count from 1
+c	IDLE_FRAME_HEIGHTS_BASE1	0x8349	idle_frame_heights - 1
+c	MIX_FOREGROUND_OFFSET	0x107c	x 160, row 105
+c	MIX_FOREGROUND_ROWS	0x10
+c	MIX_FOREGROUND_WORDS	0x4
+c	MIX_FOREGROUND_ROW_SKIP	0x20
+c	POSE_BODY_MASK	0x30
+c	POSE_BODY_2	0x20
+c	POSE_ARM_MASK	0xf
+c	POSE_GROUP_PARTS	0x4
+c	FLASK_LIFTED	0x10	extra rows
+c	FLASK_FRAME_MASK	0x3
+c	FLASK_WORDS	0x2
+c	MIX_REAGENT_ICONS	0x2d90	8 icons 32x24, 4 planes
+c	MIX_REAGENT_ICON_BYTES	0x180
+c	MIX_REAGENT_ICON_DIMS	0x1802	rows, words
+c	MIX_RUNE_BUTTON	0x3990	rune button 16x16, 3 planes
+c	MIX_RUNE_BUTTON_DIMS	0x1001
+c	MIX_RUNE_GLYPHS	0x39f0	16 glyphs 16x14, 3 planes
+c	MIX_RUNE_GLYPH_BYTES	0x54
+c	MIX_RUNE_GLYPH_DIMS	0xe01
+c	MIX_RUNE_GLYPH_CHART_DIMS	0xd01	last row not drawn in the chart
+c	MIX_PANEL_PIECE	0x3f30	16x14 piece behind the glyphs
+c	MIX_LARGE_RUNES	0x3f84	16 glyphs 32x32, 3 planes
+c	MIX_LARGE_RUNE_DIMS	0x2002
+c	MIX_BACKGROUND	0x5784	packed background picture
+c	MIX_BOWL_X	0xe0	last reagent dropped
+c	MIX_BOWL_Y	0x30
+c	MIX_BOWL_STEP_X	0x18
+c	MIX_BOWL_STEP_Y	0x10
+c	MIX_REAGENT_ROW_X	0x10
+c	MIX_REAGENT_ROW_Y	0x90
+c	MIX_REAGENT_SPACING	0x20
+c	MIX_REAGENT_SPACING_MASK	0x1f
+c	MIX_REAGENT_WIDTH	0x18
+c	MIX_STOCK_TEXT	0x1a42	text row 21, column 2
+c	MIX_STOCK_TEXT_STEP	0x4
+c	MIX_RUNES_Y	0x20	effect runes 4-15
+c	MIX_RUNES_COLUMN_BITS	0x30
+c	MIX_SHAPE_RUNES_Y	0x8
+c	MIX_SHAPE_RUNES	0x4	runes 0-3 have their own row
+c	MIX_PANEL_X_HIGH	0x1	high byte of x: the rune buttons start at x 256
+c	MIX_PANEL_PIECE_X	0x130
+c	MIX_STATUS_Y	0xb9
+c	MIX_STATUS_SPACING	0x10
+c	MIX_STATUS_TEXT	0x1cc0	text row 23
+c	MIX_REAGENT_TEXT	0x1e00	text row 24
+c	MIX_LARGE_RUNE_X	0x58
+c	MIX_LARGE_RUNE_Y	0x20
+c	MIX_SPELL_NUMBER_TEXT	0x10f1	pixel row 108, column 17
+c	MIX_REGIONS_TIMES_2	0x18
+c	WORD_FIRST_REAGENT	0x10	word_list
+c	WORD_FIRST_HERO	0x18	word_list, 2 per hero
+c	CHAR_COMMA	0x2c
+c	CHAR_PERIOD	0x2e
+c	CHAR_X	0x78
+c	CHAR_1	0x31
+c	FRAME_TICKS_DUNGEON	0x6	tick_countdown per frame
+c	FRAME_TICKS_TOWN	0x8
+c	PRESENT_ALL	0xc0	both parts of present_flags
+c	SPELL_SLOTS	0xa	prepared spells
+c	SPELL_SLOT_LAST	0x9
+c	SPELL_SLOT_NONE	0xff
+c	CASTINGS_MAX	0x63
+c	CHARGES_OFFSET	0x14	prepared_spell_charges behind prepared_spells
+c	PREPARED_SPELLS	0x4814
+c	PREPARED_CHARGES	0x4828
+c	TEXT_ROW_BYTES	0x140	8 pixel rows
+c	CHART_WIDTH	0x140
+c	CHART_HEIGHT	0xc0
+c	CHART_ROWS_LAST	0x8
+c	CHART_ROW_PIXELS	0x18
+c	CHART_COLUMN_2	0x80
+c	CHART_RIGHT	0x13f
+c	CHART_LINE_COLOUR	0x9
+c	CHART_REAGENT_SPACING	0x18
+c	SPELL_LIST_ROWS_Y	0x38
+c	SPELL_LIST_X	0x30
+c	SPELL_LIST_Y	0x20
+c	SPELL_LIST_WIDTH	0xd0
+c	SPELL_LIST_HEIGHT	0x69
+c	SPELL_LIST_TEXT	0x8c9	text row 7, column 9
+c	SPELL_LIST_NUMBERS	0x8c7	text row 7, column 7
+c	SPELL_LIST_REGIONS_X2	0x8
+c	SPELL_LIST_REGION_ROWS	0x1
+c	SPELL_LIST_BUTTONS_X	0xec
+c	SPELL_LIST_BUTTONS_Y	0x3f
+c	SPELL_LIST_BUTTONS_STEP	0x16
+c	SPELL_LIST_BUTTONS_LAST	0x2
+c	SPELL_LIST_BUTTON_BACK	0x11
+c	SPELL_LIST_COLOUR_PAPER	0xf
+c	ITEM_ICON_SPRITES	0x84ae	item_icon_sprites, 16x15, 3 planes
+c	ITEM_ICON_SPRITE_BYTES	0x5a
+c	ITEM_ICON_SPRITE_DIMS	0xf01
+c	MIX_WARNING_X	0x4e
+c	MIX_WARNING_Y	0x50
+c	MIX_WARNING_WIDTH	0x90
+c	MIX_WARNING_HEIGHT	0x11
+c	RECIPE_RUNES_X	0x10
+c	RECIPE_RUNES_WIDTH	0x90
+c	RECIPE_RUNES_HEIGHT	0x29
+c	RECIPE_RUNES_TEXT	0x784	text row 6, column 4
+c	RECIPE_COLUMNS	0x18
+c	RECIPE_LINE_PIXELS	0x8
+c	RECIPE_REAGENTS_X	0x90
+c	RECIPE_REAGENTS_Y	0x50
+c	RECIPE_REAGENTS_WIDTH	0x88
+c	RECIPE_REAGENTS_HEIGHT	0x21
+c	TOWN_REGION_LAST	0xc
+c	MENU_BUY_LIST	0x2	high byte of menu_state in the shops
+c	GUILD_RECLOTHE_PAGE	0x2	high byte of menu_state in the Guild
+c	SHOP_LIST_X	0xb8
+c	SHOP_LIST_WIDTH	0x70
+c	SHOP_LIST_Y	0x38
+c	SHOP_LIST_HEIGHT	0x28
+c	SHOP_LINES_PER_PAGE	0x5
+c	GOLD_REMAINDER_MASK	0x3
+c	HERO_RECORD_BYTES	0x80
+c	HEROES	0x4
+c	STUB_CALL_COLOUR_2	0x79	patches the CALL at 7467: distance to the first colour stub 74e3
+c	STUB_CALL_COLOUR_3	0x70	same for the CALL at 7470
+c	STUB_CALL_COLOUR_4	0x5b	same for the CALL at 7485
+c	STUB_CALL_COLOUR_5	0x4d	same for the CALL at 7493
+c	STUB_CALL_COLOUR_6	0x3f	same for the CALL at 74a1
+c	STUB_CALL_COLOUR_7	0x33	same for the CALL at 74ad
+c	VIDEO_EGA_FIRST	0x4	VideoType: 4-6 use the 16 EGA palette registers
+c	ITEM_TYPES_FLAGS	0x61c4	item_types[0].flags
+c	ITEM_TYPES_PARAM	0x61c5	item_types[0].param
+c	INVENTORY_SLOTS	0x10
+c	DIRECTION_NONE	0xff
+c	INK_TEXT	0x6
+c	INK_NUMBER	0x9
+c	INK_RUNE_NAME	0xb
+c	INK_TITLE	0xc
+c	INK_HIGHLIGHT	0xd
+c	RUNE_LAST	0xf
+c	BUTTON_NONE	0xffff
+c	RECIPE_RUNES_Y	0x10
+enum	Rune	1		spell runes; 04h and up are effects; ffh ends a rune list
+c	RUNE_FORWARD	0x0
+c	RUNE_SURROUND	0x1
+c	RUNE_MISSILE	0x2
+c	RUNE_CONTINUOUS	0x3
+c	RUNE_DAMAGE	0x4
+c	RUNE_HEALING	0x5
+c	RUNE_DISPELL	0x6
+c	RUNE_SPEED	0x7
+c	RUNE_PARALYZE	0x8
+c	RUNE_ANTIMAGE	0x9
+c	RUNE_THRALL	0xa
+c	RUNE_MAKE_WEAPON	0xb
+c	RUNE_TELEPORT	0xc
+c	RUNE_REGENERATION	0xd
+c	RUNE_DISRUPT	0xe
+c	RUNE_VIVIFY	0xf
+c	RUNE_END	0xff	end of a rune list, unused place
+s	0x7d00	PlanarBytes		same buffer seen from a byte inside plane 0 | +0000 b[8000] plane0 | +1f40 b[8000] plane1 | +3e80 b[8000] plane2 | +5dc0 b[8000] plane3
+s	0x8	Pixels4		16 pixels of a 4-plane picture | +0 w plane0 | +2 w plane1 | +4 w plane2 | +6 w plane3
+s	0x4	MaskRow32		32-pixel wide mask row, 0 bits are cleared | +0 w left | +2 w right
+s	0x6	ColourMap		logical colours for source colours 2-7 of a 3-plane picture | +0 b[6] colours
+s	0x4	ObjectFrame		29f4:0000, door or fixture picture (F?.PAC) | +0 b image_a image number, ff none | +1 b image_b second image to the right, ff none | +2 b flags bit7 = stops missiles | +3 b animation low nibble = object_cycle_frames sequence, 0 = still
+s	0x10	SpellProgram		16-byte node of a missile or continuous spell | +0 sb refs_minus_1 entries that use the program minus 1; freed when it goes negative | +1 Rune[15] runes
+s	0x2	SpellPower		power and caster of a continuous spell | +0 b power | +1 b caster
+s	0x2	ContinuousSpell		continuous_spell_list entry | +0 b cell_xy x<<4 or y | +1 b slot index of continuous_spell_nodes
+s	0x2	EffectFlash		effect_flashes entry | +0 b cell_xy x<<4 or y | +1 b frame colour nibble, frame nibble
+s	0x3	MixingPart		body part of the figure in the mixing screen | +0 b sprite index of mixing_sprite_sizes | +1 b x | +2 b y
+s	0x2	IconButton		button icon | +0 b colour_map | +1 b icon
+s	0x8	HotArea		mouse rectangle | +0 w x0 | +2 w x1 exclusive | +4 w y0 | +6 w y1 exclusive
+enum	DriverTune	1		tune number of S00 (SongNumber there); the driver mailbox gets number + 1. Entries of song_tune_map, argument of play_music
+c	TUNE_WARRIORS_AWAKING	0x0
+c	TUNE_SMITHIE_SONG	0x1
+c	TUNE_MARCH_OF_THE_BOLD_ONES	0x2
+c	TUNE_BALLAD_ELEANOR	0x3
+c	TUNE_DANCE_OF_THE_FAERIE_QUEEN	0x4
+c	TUNE_KIJAMS_LITANY	0x5
+c	TUNE_THIEF_OF_DOLIK_PASS	0x6
+c	TUNE_ADIEU_SWEET_DULLARD	0x7
+enum	DriverSound	1		effect number of S00 (SongNumber there); the driver mailbox gets number + 1. Entries of sound_effect_map
+c	DRV_FLASH_4FRAME	0x9	SoundEffect 4
+c	DRV_FLASH_8FRAME_1	0xd	SoundEffect 1
+c	DRV_FLASH_8FRAME_2	0xe	SoundEffect 2
+c	DRV_FLASH_8FRAME_3	0xf	SoundEffect 3
+c	DRV_UNLOCK_DOOR_2	0x10	SoundEffect 6
+c	DRV_UNLOCK_DOOR_3	0x11	SoundEffect 7
+c	DRV_UNLOCK_DOOR_4	0x12	SoundEffect 8
+c	DRV_MELEE_HIT	0x17	SoundEffect 5
+c	DRV_PRESSURE_TILE	0x18	SoundEffect 9
+c	DRV_BUTTON	0x1a	SoundEffect 0a
+c	DRV_LEVER	0x1b	SoundEffect 0b
+c	DRV_DAMAGE	0x1c	SoundEffect 0 and 0f
+c	DRV_MOVE_DOOR_2	0x1d	SoundEffect 0c
+c	DRV_MOVE_DOOR_3	0x1f	SoundEffect 0d, containers too
+c	DRV_MOVE_DOOR_4	0x20	SoundEffect 0e

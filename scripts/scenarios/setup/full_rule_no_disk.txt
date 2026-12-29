@@ -1,0 +1,8 @@
+# rule 2 has no play disk for a hard disk, rule 3 disk 2: both are left out
+full
+disk a 720 dist1
+disk a 720 dist2
+poke file_rules+60 0000
+poke file_rules+84 0200
+installed 10
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 enter

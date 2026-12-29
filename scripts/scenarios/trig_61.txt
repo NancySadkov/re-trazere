@@ -1,0 +1,102 @@
+# cell triggers of level 61 (dungeon and level): every record fired in its room. Written by gen_trig.py
+set at fire_cell_trigger
+wait 3
+poke level_room_bitmaps+0x1120 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # all rooms visited before: no monsters
+
+# record 276: room a cell 17 type 0f args 96 00 00 00: stand
+dungeon 6 1 0xc5 0x17
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke occupancy_map[72] = 0x0
+poke heroes[0].cell = 0x701
+poke heroes[0].target = 0x701
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 1
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[71] = 0xf0
+wait 1
+expect level_room_map[105] == 0xc400
+wait 3
+
+# record 277: room a cell 13 type 0f args 67 ff 00 00: stand
+dungeon 6 1 0xc5 0x13
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke occupancy_map[32] = 0x0
+poke heroes[0].cell = 0x301
+poke heroes[0].target = 0x301
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 1
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[31] = 0xf0
+wait 1
+expect level_room_map[118] == 0x6400
+wait 3
+
+# record 278: room a cell 31 type 0f args 98 ff 00 00: stand
+dungeon 6 1 0xc5 0x31
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke occupancy_map[23] = 0x0
+poke heroes[0].cell = 0x103
+poke heroes[0].target = 0x103
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 1
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[13] = 0xf0
+wait 1
+expect level_room_map[137] == 0xa400
+wait 3
+
+# record 279: room a cell 71 type 0f args cb 00 00 00: stand
+call click_exit_inventory        # empties the stack: every entry by a call leaves something there
+wait 1
+dungeon 6 1 0xc5 0x71
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke occupancy_map[27] = 0x0
+poke heroes[0].cell = 0x107
+poke heroes[0].target = 0x107
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 1
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[17] = 0xf0
+wait 1
+expect level_room_map[188] == 0x6400
+wait 3
+
+# record 280: room b cell 40 type 02 args 0a 45 00 00: push
+dungeon 6 1 0x85 0x41
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke occupancy_map[24] = 0x0
+poke heroes[0].cell = 0x104
+poke heroes[0].target = 0x104
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[14] = 0xf0
+poke heroes[0].order.action_mode = 0x1
+wait 1
+expect room_templates[10].objects[0].gfx == 0
+wait 3

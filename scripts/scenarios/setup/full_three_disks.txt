@@ -1,0 +1,8 @@
+# three play disks: the text with a list
+full
+disk a 720 dist1
+disk a 720 dist2
+poke play_disk_count_720k 0300
+poke text_automagic_done 'Play_Disk_#3'
+poke play_labels_720k+4 @text_automagic_done
+keys enter y down enter n enter

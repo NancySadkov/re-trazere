@@ -1,0 +1,117 @@
+/* LEGGO data: texts of temple, shops, inn, minstrel and trainer, rename form.
+   The order and sizes give every variable its original offset. */
+#include "leg.h"
+
+char txt_prayer_luck = -2;  /* 9a96 Control text */
+/* 9a97  */
+uint8_t gap_34bf_9a97[19] = {GAME_DATA};
+uint16_t prayer_new_luck = 0;  /* 9aaa Number shown in txt_prayer_luck */
+/* 9aac  */
+uint8_t gap_34bf_9aac[50] = {GAME_DATA};
+char txt_prayer_menu = -2;  /* 9ade Control text */
+/* 9adf  */
+uint8_t gap_34bf_9adf[116] = {GAME_DATA};
+char txt_prayer_no_luck = -2;  /* 9b53 Control text */
+/* 9b54  */
+uint8_t gap_34bf_9b54[69] = {GAME_DATA};
+char txt_prayer_maximum = -2;  /* 9b99 Control text */
+/* 9b9a  */
+uint8_t gap_34bf_9b9a[55] = {GAME_DATA};
+uint8_t prayer_tries[3] = {1, 4, 0x10};  /* 9bd1 1,4,16 */
+uint16_t prayer_costs[3] = {0x19, 0x64, 0x190};  /* 9bd4 25,100,400 */
+char txt_sell_offer = -2;  /* 9bda Control text */
+uint8_t gap_34bf_9bdb[9] = {0xa, 0xfd, 0xf, 0xfc, 0x17, 7, 0xf7, 0, 0};  /* 9bdb  */
+uint16_t sell_offer_price = 0;  /* 9be4 Number shown in txt_sell_offer */
+/* 9be6  */
+uint8_t gap_34bf_9be6[70] = {GAME_DATA};
+char txt_no_trade = -2;  /* 9c2c Control text */
+/* 9c2d  */
+uint8_t gap_34bf_9c2d[36] = {GAME_DATA};
+char txt_what_selling = -2;  /* 9c51 Control text */
+/* 9c52  */
+uint8_t gap_34bf_9c52[36] = {GAME_DATA};
+char txt_buy_arms = -2;  /* 9c76 Control text */
+/* 9c77  */
+uint8_t gap_34bf_9c77[31] = {GAME_DATA};
+char txt_buy_items = -2;  /* 9c96 Control text */
+/* 9c97  */
+uint8_t gap_34bf_9c97[32] = {GAME_DATA};
+uint8_t txt_item_price[10] = {0xfe, 6, 0xfd, 0xf, 0xfc, 0x19, 0xc, 0xf7, 0, 0};  /* 9cb7 template: price field with "Gold" */
+uint16_t txt_item_price_value = 0;  /* 9cc1 patched price (low word of the 32-bit number) */
+uint8_t gap_34bf_9cc3[8] = {0x20, 0x47, 0x6f, 0x6c, 0x64, 0x20, 0x20, 0xff};  /* 9cc3  */
+uint8_t txt_item_price_blank[15] = {0xfd, 0xf, 0xfc, 0x19, 0xc, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0xff};  /* 9ccb blanks the price field */
+NEAR_PTR(uint8_t) barkeep_joke_texts[8] = {0x9cea, 0x9d1b, 0x9d54, 0x9d93, 0x9dc2, 0x9df6, 0x9e40, 0x9e85};  /* 9cda Jokes when no news */
+/* 9cea  */
+uint8_t gap_34bf_9cea[500] = {GAME_DATA};
+char txt_all_songs_known = -2;  /* 9ede Control text */
+/* 9edf  */
+uint8_t gap_34bf_9edf[36] = {GAME_DATA};
+char txt_barkeep_offer = -2;  /* 9f03 Control text */
+/* 9f04  */
+uint8_t gap_34bf_9f04[74] = {GAME_DATA};
+char txt_barkeep = -2;  /* 9f4e Control text */
+uint8_t gap_34bf_9f4f[14] = {0xa, 0xfd, 0xf, 0xfc, 0x1a, 4, 0x42, 0x61, 0x72, 0x6b, 0x65, 0x65, 0x70, 0xff};  /* 9f4f  */
+char txt_barkeep_rips_off = -4;  /* 9f5d Control text */
+/* 9f5e  */
+uint8_t gap_34bf_9f5e[17] = {GAME_DATA};
+char txt_barkeep_colleague = -4;  /* 9f6f Control text */
+/* 9f70  */
+uint8_t gap_34bf_9f70[65] = {GAME_DATA};
+NEAR_PTR(uint8_t) barkeep_rumour_texts[14] = {0x9fcd, 0xa01e, 0xa082, 0xa0d1, 0xa10f, 0xa172, 0xa1af, 0xa208, 0xa263, 0xa2b3, 0xa2f5, 0xa354, 0xa39f, 0xa3ed};  /* 9fb1 Quest hints by stage 0-13 */
+/* 9fcd  */
+uint8_t gap_34bf_9fcd[1151] = {GAME_DATA};
+char txt_minstrel_elsewhere = -2;  /* a44c Control text */
+/* a44d  */
+uint8_t gap_34bf_a44d[67] = {GAME_DATA};
+char txt_song_list = -2;  /* a490 Control text */
+/* a491  */
+uint8_t gap_34bf_a491[36] = {GAME_DATA};
+char txt_song_line_2 = -4;  /* a4b5 Control text */
+uint8_t gap_34bf_a4b6[5] = {0x17, 0xa, 0x32, 0x2e, 0xff};  /* a4b6  */
+char txt_song_offer = -4;  /* a4bb Control text */
+/* a4bc  */
+uint8_t gap_34bf_a4bc[65] = {GAME_DATA};
+char txt_training_offer = -2;  /* a4fd Control text */
+uint8_t gap_34bf_a4fe[11] = {0xa, 0xfd, 0xf, 0xfc, 0x17, 5, 0x46, 0x6f, 0x72, 0x20, 0xf7};  /* a4fe  */
+uint16_t training_price_high = 0;  /* a509 High word of the number in txt_training_offer */
+uint16_t training_price_low = 0;  /* a50b Low word of the number in txt_training_offer */
+/* a50d  */
+uint8_t gap_34bf_a50d[92] = {GAME_DATA};
+char txt_training_not_yet = -2;  /* a569 Control text */
+uint8_t gap_34bf_a56a[7] = {0xa, 0xfd, 0xf, 0xfc, 0x17, 6, 0xf7};  /* a56a  */
+uint16_t training_missing_high = 0;  /* a571 High word of the number in txt_training_not_yet */
+uint16_t training_missing_low = 0;  /* a573 Low word of the number in txt_training_not_yet */
+/* a575  */
+uint8_t gap_34bf_a575[72] = {GAME_DATA};
+char txt_reclothe = -2;  /* a5bd Control text */
+/* a5be  */
+uint8_t gap_34bf_a5be[50] = {GAME_DATA};
+char txt_level_gained = -2;  /* a5f0 Control text */
+/* a5f1  */
+uint8_t gap_34bf_a5f1[50] = {GAME_DATA};
+char txt_rename = -2;  /* a623 Control text */
+/* a624  */
+uint8_t gap_34bf_a624[47] = {GAME_DATA};
+TextField field_common_name = {TXT_CURSOR, 0x17, 6, {32}};  /* a653 Typed common name (11 characters) */
+uint8_t gap_34bf_a657[11] = {0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0xff};  /* a657  */
+char txt_rename_rest = -4;  /* a662 Control text */
+/* a663  */
+uint8_t gap_34bf_a663[20] = {GAME_DATA};
+TextField field_rest_of_name = {TXT_CURSOR, 0x17, 8, {32}};  /* a677 Typed rest of the name (up to 14) */
+uint8_t gap_34bf_a67b[16] = {0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0xff};  /* a67b  */
+char txt_rename_from = -4;  /* a68b Control text */
+uint8_t gap_34bf_a68c[12] = {0x17, 9, 0xfe, 0xa, 0x46, 0x72, 0x6f, 0x6d, 0x3a, 0xfe, 6, 0xff};  /* a68c  */
+TextField field_home_place = {TXT_CURSOR, 0x17, 0xa, {32}};  /* a698 Typed home place (up to 12) */
+uint8_t gap_34bf_a69c[12] = {0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0xff};  /* a69c  */
+char txt_incorrect = -2;  /* a6a8 Control text */
+/* a6a9  */
+uint8_t gap_34bf_a6a9[21] = {GAME_DATA};
+char txt_escape_to_quit = -2;  /* a6be Control text */
+/* a6bf  */
+uint8_t gap_34bf_a6bf[21] = {GAME_DATA};
+char txt_answer_field = -2;  /* a6d4 Colours, then field_answer */
+uint8_t gap_34bf_a6d5[3] = {7, 0xfd, 0xe};  /* a6d5  */
+TextField field_answer = {TXT_CURSOR, 0x17, 0xa, {32}};  /* a6d8 Typed riddle answer (14 characters) */
+uint8_t gap_34bf_a6dc[14] = {0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0xff};  /* a6dc  */
+uint8_t train_attribute_pick[8] = {0, 1, 2, 3, 4, 5, 0, 5};  /* a6ea 0,1,2,3,4,5,0,5 -> base attribute byte [+11h+2*n] */
+uint8_t train_attribute_words[8] = {0xa3, 0xa0, 0xa5, 0xa6, 0x9f, 0xa2, 0xa3, 0xa2};  /* a6f2 Word numbers: armour class, strength, intelligence, speed, dexterity, constitution */

@@ -1,0 +1,51 @@
+c	OFF_FNAME_SAVE	0xdbd8	offset of fname_save
+c	OFF_MSG_REPLACE_DISK	0xdb98	offset of msg_replace_disk
+c	DELTA_WINDOW	0x8000	the delta pointer is moved back 32 KB so that the backward scan cannot wrap
+c	DELTA_WINDOW_PARAS	0x800
+c	SEG_CODE	0x1000
+c	OFF_KEYBOARD_ISR	0x2e2
+c	OFF_DEFAULT_DAC_LOW	0x96d	default_dac_palette, colours 0-7
+c	OFF_DEFAULT_DAC_HIGH	0x985	default_dac_palette, colours 8-15
+c	OFF_DEFAULT_EGA_PALETTE	0x99d
+c	OFF_TAP_DAC_LOW	0x126	tap_dac_palette, colours 0-7
+c	OFF_TAP_DAC_HIGH	0x13e	tap_dac_palette, colours 8-15
+c	OFF_TAP_EGA_PALETTE	0x156
+c	OFF_PICTURE_EGA_PALETTE	0x167
+c	OFF_PICTURE_DAC_LOW	0x178	picture_dac_palette, colours 0-7
+c	OFF_PICTURE_DAC_HIGH	0x190	picture_dac_palette, colours 8-15
+c	SCANCODE_TO_DIGIT	0x2f	digit key make code + 2Fh = ASCII digit
+c	PAC_SECOND_OFF	0x100	tables in segment 109b
+c	PAC_FIRST_OFF	0x200
+c	PAC_LOOKUP_OFF	0x300
+c	PROGRAM_END_SEG	0x2065
+c	TAP_BUFFER_PARAS	0x2ee0
+c	PICTURE_TICKS	0xc8	a picture stays 3.7 seconds
+c	MENU_TICKS	0x96	one of the two menu waits, 2.7 seconds
+c	MENU_WAITS	0x2
+c	INT9_VECTOR_OFFSET	0x24
+c	PAC_FILE_MAX	0x5dc0
+c	TAP_READ_BYTES	0xfff0
+c	TAP_READ_PARAS	0xfff
+c	TAP_PALETTE_COLOURS	0x10
+c	TAP_CHANNEL_MASK	0x7	3 bits per colour channel; also the factor to 6 bits
+c	TAP_FIRST_DELTA	0x20	the palette is in front of it
+c	SEG_FNAMES	0x204a
+c	SEG_DATA	0x10fb
+c	SEG_PAC_TABLES	0x109b
+c	OFF_FNAME_M_TAP	0x0
+c	OFF_FNAME_D_TAP	0xb
+c	OFF_FNAME_MCGA	0x30
+c	OFF_FNAME_4XUSA	0x3e
+c	OFF_FNAME_TITLE	0x4d
+c	OFF_SCRIPT_M_TAP	0x5c
+c	OFF_SCRIPT_D_TAP	0x6b
+# named in the C by maps/LEGPIC.expr
+c	TAP_STEP_BACKWARD	0xff	anim_frame_step
+c	SAVE_NAME_DIGIT	0x7	place of the digit in fname_save
+enum	TapOp	1		command byte of a .TAP animation script
+c	TAP_PLAY	0x0	first last delay: play frames in either direction
+c	TAP_WAIT	0x1	n: set the countdown to n-1 and wait for it
+c	TAP_RESET	0x2	clear the screen, set the palette, rebuild the current frame
+c	TAP_PRESENT	0x3	show the frame
+c	TAP_RESTART	0x4	wait for the countdown, then start again
+c	TAP_END	0xff	any other value ends the script

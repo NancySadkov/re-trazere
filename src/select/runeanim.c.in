@@ -1,0 +1,6 @@
+/* SELECT data: first animation of the Runemaster portrait.
+   The order and sizes give every variable its original offset. */
+#include "program.h"
+
+/* 0000 XOR frames */
+uint8_t far runemaster_first_animation[17296] = {GAME_DATA};

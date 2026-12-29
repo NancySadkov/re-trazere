@@ -1,0 +1,24 @@
+/* LEGGO data: colour maps.
+   The order and sizes give every variable its original offset. */
+#include "leg.h"
+
+/* b696 by MonsterStats.colour_map */
+ColourMap monster_colour_maps[208] = {GAME_DATA};
+/* bb76 by the high nibble of EffectFlash.frame */
+ColourMap burst_colour_maps[16] = {GAME_DATA};
+/* bbd6 by effect rune - 4 */
+ColourMap stationary_spell_colour_maps[16] = {GAME_DATA};
+/* bc36 by effect rune - 4 */
+ColourMap missile_colour_maps[16] = {GAME_DATA};
+/* bc96 6 logical colours each, for source colours 2-7; map 0 also marks the selected rune button */
+ColourMap colour_maps[112] = {GAME_DATA};
+ColourMap window_palette = {{0xc, 0xd, 0xe, 0xf, 8, 0xd}};  /* bf36 default colours of draw_ornate_window (= colour map 70h) */
+ColourMap mixing_panel_colour_map = {{0xc, 0xd, 0xe, 0xf, 3, 5}};  /* bf3c colours of the piece at the bottom right of the mixing screen */
+ColourMap large_rune_colour_map = {{0xd, 0xe, 0xf, 7, 0x30, 0x31}};  /* bf42 colours of the large rune in the mixing screen */
+uint8_t gap_34bf_bf48[2] = {0x32, 0x33};  /* bf48  */
+uint8_t hud_tile_colours_normal[6] = {1, 2, 3, 4, 5, 0};  /* bf4a  */
+uint8_t hud_tile_colours_lit[6] = {0xc, 0xd, 0xe, 0xf, 5, 0};  /* bf50  */
+uint8_t slab_colours_normal[4] = {0xc, 0xd, 0xc, 0xd};  /* bf56 reads 6 bytes, overlaps the next map */
+uint8_t slab_colours_lit[4] = {2, 3, 4, 5};  /* bf5a reads 6 bytes, overlaps the next map */
+uint8_t action_text_colours_normal[4] = {0xe, 0xf, 0xf, 0xf};  /* bf5e CGA uses +2 */
+uint8_t action_text_colours_lit[2] = {8, 8};  /* bf62  */

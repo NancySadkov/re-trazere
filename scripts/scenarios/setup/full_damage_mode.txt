@@ -1,0 +1,6 @@
+# an unknown packing mode: explode refuses
+full
+disk a 720 dist1
+disk a 720 dist2
+damage LEGEND01.TZF 40 07
+keys enter y down*3 enter y y up*2 enter enter enter y enter enter

@@ -1,0 +1,28 @@
+c	SEG_DATA	0x1024
+c	SEG_STACK	0x1029
+c	OFF_TIMER_ISR	0x1e6
+c	R42_SONG_REQUEST	0x1
+c	SOUND_DRIVER_PARAS	0x2f8	block for S00.BIN or R42.BIN
+c	MUSIC_BANK_PARAS	0x377	block for the MIDI bank
+c	SAVE_BLOCK_PARAS	0xf00	block published at 0000:04F4
+c	PIT_MODE3_CH0	0x3e	control word: channel 0, low/high byte, square wave
+c	PIT_TICK_DIVISOR_BYTE	0x55	divisor 5555h = 54.6 Hz
+c	PIT_BIOS_DIVISOR_BYTE	0xff	divisor FFFFh = 18.2 Hz
+c	TICKS_PER_BIOS_TICK	0x3
+c	R42_ENTRY_SILENCE	0x4	R42.BIN offset
+c	DRIVER_STUB_WORDS	0xa
+c	RETF_RETF	0xcbcb	two far returns
+c	S00_FN_TICK	0x2	S00.BIN function in AH
+c	S00_FN_SHUTDOWN	0xa
+c	S00_INIT_ADLIB	0x1	AL of function 0
+c	S00_INIT_ROLAND	0x4	AL of function 0
+c	S00_PLAY_SONG0_LOOPED	0x180	AH=1 play, AL=80h: song 0, repeat
+c	DOS_SET_VECTOR_FN	0x25
+c	DOS_GET_VECTOR_FN	0x35
+c	MUSIC_BANK_SPEAKER	0x34	digit 4: R42.BIN
+c	MUSIC_BANK_ROLAND	0x30	digit 0: R02.BIN
+c	MUSIC_BANK_ADLIB	0x38	digit 8: R82.BIN
+c	STACK_PARAS	0x8	128 byte stack
+c	SEG_CODE	0x1000
+c	SP_AT_START	0x80	initial SP in the EXE header
+c	MUSIC_BANK_DIGIT	0x6	place of the digit in fname_music_bank

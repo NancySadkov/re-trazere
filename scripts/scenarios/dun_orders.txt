@@ -1,0 +1,227 @@
+# every order for every hero, with keys and with the mouse; pause, rally, quick items. Written by gen_dun.py
+wait 3
+poke level_room_bitmaps+0x1520 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # no monsters
+dungeon 0 0 0x80 0x50
+wait 1
+poke heroes[0].hp = 900
+poke heroes[0].hp_max = 900
+poke heroes[1].hp = 900
+poke heroes[1].hp_max = 900
+poke heroes[2].hp = 900
+poke heroes[2].hp_max = 900
+poke heroes[3].hp = 900
+poke heroes[3].hp_max = 900
+wait 19
+wait 6
+
+# hero 0
+key f1
+wait 1
+expect selected_hero == 0
+key f5
+wait 2
+key f6
+wait 2
+key f7
+wait 2
+key f8
+wait 2
+key f9
+wait 2
+shot hero0
+click dungeon_hot_areas[4]
+wait 2
+click dungeon_hot_areas[5]
+wait 2
+click dungeon_hot_areas[6]
+wait 2
+click dungeon_hot_areas[9]
+wait 1
+expect selected_hero == 1
+click dungeon_hot_areas[8]
+wait 1
+expect selected_hero == 0
+click dungeon_hot_areas[12]
+wait 2
+click dungeon_hot_areas[13]
+wait 2
+click dungeon_hot_areas[14]
+wait 2
+click dungeon_hot_areas[15]
+wait 2
+click dungeon_hot_areas[16]
+wait 2
+key f10
+wait 2
+expect heroes[0].flags & 32
+key space
+wait 2
+click dungeon_hot_areas[17]
+wait 2
+key f10
+wait 2
+
+# hero 1
+key f2
+wait 1
+expect selected_hero == 1
+key f5
+wait 2
+key f6
+wait 2
+key f7
+wait 2
+key f8
+wait 2
+key f9
+wait 2
+shot hero1
+click dungeon_hot_areas[4]
+wait 2
+click dungeon_hot_areas[5]
+wait 2
+click dungeon_hot_areas[6]
+wait 2
+click dungeon_hot_areas[10]
+wait 1
+expect selected_hero == 2
+click dungeon_hot_areas[9]
+wait 1
+expect selected_hero == 1
+click dungeon_hot_areas[12]
+wait 2
+click dungeon_hot_areas[13]
+wait 2
+click dungeon_hot_areas[14]
+wait 2
+click dungeon_hot_areas[15]
+wait 2
+click dungeon_hot_areas[16]
+wait 2
+poke songs_known = 0xff
+poke heroes[1].inventory[14] = 0xaa
+poke heroes[1].equipment[8] = 14
+key f10
+wait idle
+shot songs
+key 3
+wait 3
+expect active_song & 2
+key f10
+wait idle
+key 3
+wait 3
+expect active_song == 0xff
+key f10
+wait idle
+click 160 60
+wait 3
+
+# hero 2
+key f3
+wait 1
+expect selected_hero == 2
+key f5
+wait 2
+key f6
+wait 2
+key f7
+wait 2
+key f8
+wait 2
+key f9
+wait 2
+shot hero2
+click dungeon_hot_areas[4]
+wait 2
+click dungeon_hot_areas[5]
+wait 2
+click dungeon_hot_areas[6]
+wait 2
+click dungeon_hot_areas[11]
+wait 1
+expect selected_hero == 3
+click dungeon_hot_areas[10]
+wait 1
+expect selected_hero == 2
+click dungeon_hot_areas[12]
+wait 2
+click dungeon_hot_areas[13]
+wait 2
+click dungeon_hot_areas[14]
+wait 2
+click dungeon_hot_areas[15]
+wait 2
+click dungeon_hot_areas[16]
+wait 2
+key f10
+wait 2
+expect heroes[2].flags & 4
+key space
+wait 2
+click dungeon_hot_areas[17]
+wait 2
+key f10
+wait 2
+
+# hero 3
+key f4
+wait 1
+expect selected_hero == 3
+key f5
+wait 2
+key f6
+wait 2
+key f7
+wait 2
+key f8
+wait 2
+key f9
+wait 2
+shot hero3
+click dungeon_hot_areas[4]
+wait 2
+click dungeon_hot_areas[5]
+wait 2
+click dungeon_hot_areas[8]
+wait 1
+expect selected_hero == 0
+click dungeon_hot_areas[11]
+wait 1
+expect selected_hero == 3
+click dungeon_hot_areas[12]
+wait 2
+click dungeon_hot_areas[13]
+wait 2
+click dungeon_hot_areas[14]
+wait 2
+click dungeon_hot_areas[15]
+wait 2
+click dungeon_hot_areas[16]
+wait 2
+key f10
+wait idle
+shot spells
+key esc
+wait 3
+key 1
+wait 2
+
+# pause, rally, retreat
+key f1
+wait 1
+key kpminus
+wait idle
+key kpminus
+wait idle
+key a
+wait 2
+key enter
+wait 8
+click dungeon_hot_areas[7]
+wait 8
+click dungeon_hot_areas[3]
+wait 3
+expect room_state_flags & 0x10
+shot retreat
+wait 25

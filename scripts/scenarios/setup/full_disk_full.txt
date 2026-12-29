@@ -1,0 +1,6 @@
+# DOS writes fewer bytes than wanted: the disk is full
+full
+disk a 720 dist1
+disk a 720 dist2
+fail 40 skip 9 short 1000
+keys enter y down*3 enter y y up*2 enter enter enter y enter enter

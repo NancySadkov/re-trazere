@@ -1,0 +1,3 @@
+# the same with rebuilt programs
+set rebuilt LEGPIC SELECT LEGGO
+include load_game

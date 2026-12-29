@@ -1,0 +1,94 @@
+# Tavern (Zorendorf): barkeep and minstrel, all songs, prices
+wait 3
+town 1
+until current_scene != 0xff max 60
+wait 5
+key 1
+wait 3
+shot tavern
+key 1
+wait 3
+shot drink
+key n
+wait 3
+key 1
+wait 3
+key space
+wait 3
+key 1
+wait 3
+key esc
+wait 3
+key 1
+wait 3
+key y
+wait 3
+shot rumour0
+poke heroes[0].gold_lo = 5
+key 1
+wait 3
+key 1
+wait 3
+key y
+wait 3
+shot no_credit
+poke heroes[0].gold_lo = 9000
+key esc
+wait 3
+key 2
+wait 3
+shot minstrel
+key 1
+wait 3
+# the minstrel comes here on one of these days
+poke day_of_month = 2
+key 2
+wait 3
+key esc
+wait 3
+poke day_of_month = 4
+key 2
+wait 3
+key esc
+wait 3
+poke day_of_month = 6
+key 2
+wait 3
+key esc
+wait 3
+poke day_of_month = 8
+key 2
+wait 3
+key esc
+wait 3
+poke day_of_month = 10
+key 2
+wait 3
+key esc
+wait 3
+poke day_of_month = 12
+key 2
+wait 3
+key esc
+wait 3
+poke day_of_month = 14
+key 2
+wait 3
+key esc
+wait 3
+poke day_of_month = 16
+key 2
+wait 3
+key esc
+wait 3
+poke day_of_month = 18
+key 2
+wait 3
+key esc
+wait 3
+poke day_of_month = 20
+key 2
+wait 3
+key esc
+wait 3
+shot end

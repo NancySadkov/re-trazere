@@ -1,0 +1,3 @@
+# Differences that lockstep.py does not count for INTRO.EXE (format: lockstep_ignore.txt)
+range 1031 0000 0190          stack of the original; the rebuild has its own stack segment
+block sound_driver 0b96 0c9c  S00.BIN: SS:SP of the caller, the own stack of the driver and the flags of the caller

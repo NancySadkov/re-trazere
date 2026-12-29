@@ -1,0 +1,6 @@
+/* SELECT data: turning weapons of the classes.
+   The order and sizes give every variable its original offset. */
+#include "program.h"
+
+/* 0000 48x64 weapon of each class (double axe, sword, dagger, staff), 8 frames */
+uint8_t far class_weapon_images[4][8][1536] = {GAME_DATA};

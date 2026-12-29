@@ -1,0 +1,99 @@
+/* LEGGO data: state of the game, start of a saved game: heroes, date, sites, armies.
+   The order and sizes give every variable its original offset. */
+#include "leg.h"
+
+uint16_t save_magic[2] = {0x2e1f, 0x4c3d};  /* 0000 1F 2E 3D 4C; start of the 67c4h-byte game state written to LEGEND0n.SAV */
+/* 0004 stride 80h, struct Character: Berserker, Troubadour, Assassin, Runemaster records, stride 80h */
+HeroRecord heroes[4] = {
+    {{0, 0}, {0, 0}, ACTION_WALKING, 0, 0, 0, 0, 0, 0, FACE_NORTH, ACTOR_NONE, {ACT_NONE}, 2, 2, 0xf, 0xf, 9, 9, 0xd, 0xd, 0xe, 0xe, 0xe, 0xe, 6, 6, 0, 0, 0x52, 0x52, {
+    ITEM_NONE, ITEM_NONE, ITEM_LEATHER_BOOTS, ITEM_LEATHER_BUCKLER,
+    ITEM_CHAIN_MAIL, ITEM_LEATHER_GLOVES, ITEM_SHORT_SWORD, ITEM_NONE,
+    ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE,
+    ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE}, {0xff, 0xff, 2, 3, 4, 5, 6, 0xff, 0xff}, 0xff, 0xff, 1, 0x64, 0, 8, 0, CLASS_BERSERKER, 0, 0, {0}},
+    {{0, 0}, {0, 0}, ACTION_WALKING, 0, 0, 0, 0, 0, 0, FACE_NORTH, ACTOR_NONE, {ACT_NONE}, 1, 1, 0xe, 0xe, 0xc, 0xc, 0xe, 0xe, 0xf, 0xf, 0xc, 0xc, 6, 6, 0, 0, 0x49, 0x49, {
+    ITEM_NONE, ITEM_NONE, ITEM_LEATHER_BOOTS, ITEM_LEATHER_BUCKLER,
+    ITEM_CHAIN_MAIL, ITEM_LEATHER_GLOVES, ITEM_SHORT_SWORD, ITEM_HORN,
+    ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE,
+    ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE}, {0xff, 0xff, 2, 3, 4, 5, 6, 0xff, 7}, 0xff, 0xff, 1, 0x64, 0, 8, 0, CLASS_TROUBADOUR, 0, 0, {0}},
+    {{0, 0}, {0, 0}, ACTION_WALKING, 0, 0, 0, 0, 0, 0, FACE_NORTH, ACTOR_NONE, {ACT_NONE}, 0, 0, 0xd, 0xd, 0xd, 0xd, 0x10, 0x10, 0x10, 0x10, 0xc, 0xc, 6, 6, 0, 0, 0x38, 0x38, {
+    ITEM_NONE, ITEM_NONE, ITEM_LEATHER_BOOTS, ITEM_LEATHER_BUCKLER,
+    ITEM_LEATHERS, ITEM_LEATHER_GLOVES, ITEM_DAGGER, ITEM_NONE,
+    ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE,
+    ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE}, {0xff, 0xff, 2, 3, 4, 5, 6, 0xff, 0xff}, 0xff, 0xff, 1, 0x64, 0, 8, 0, CLASS_ASSASSIN, 0, 0, {0}},
+    {{0, 0}, {0, 0}, ACTION_WALKING, 0, 0, 0, 0, 0, 0, FACE_NORTH, ACTOR_NONE, {ACT_NONE}, 0, 0, 0xa, 0xa, 0x10, 0x10, 0xa, 0xa, 0xc, 0xc, 8, 8, 6, 6, 0, 0, 0x26, 0x26, {
+    ITEM_NONE, ITEM_NONE, ITEM_LEATHER_BOOTS, ITEM_NONE,
+    ITEM_ROBES, ITEM_LEATHER_GLOVES, ITEM_STAFF, ITEM_MIXING_BOWL,
+    ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE,
+    ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE}, {0xff, 0xff, 2, 0xff, 4, 5, 6, 0xff, 7}, 0xff, 8, 1, 0x64, 0, 8, 0, CLASS_RUNEMASTER, 0, 0, {0}}};
+uint16_t reagent_stock[8] = {0xf, 0xf, 0xf, 0x32, 0xf, 0xf, 0x32, 0x32};  /* 0204 Party stock of reagents in REVERSED order: word[7-id]; id 0 Wing of Bat,1 Brimstone,2 Mandrake,3 Crystal,4 Hedjog Venom,5 Dragon Tooth,6 Nightshade,7 Phoenix Claw; max 999 */
+HeroIndex selected_hero = HERO_BERSERKER;  /* 0214 Active hero; the Runemaster is the only one who may open spell mixing in town */
+RoomStateFlags room_state_flags = 0;  /* 0215 80 room untouched since entry, 40 first visit: generate contents, 20 previous room was untouched, 10 party fleeing/retreating to entrance, 08 boss requested by trigger 14h */
+uint16_t current_actor_index = 0xffff;  /* 0216 Index of actor being updated: 0-3 heroes, 4-11 monsters */
+Cell room_entry_cell = {0, 0};  /* 0218 cell where the party entered (from dungeon_entry_table on dungeon start) */
+DiskOperation disk_operation = DISK_BUSY;  /* 021a DISK_BUSY while saving or loading; only written in LEGGO */
+uint8_t ambient_anim_frame = 0;  /* 021b overland: random 0..15 sun frame (moon uses >>2); reused as another animation counter in dungeons */
+uint16_t ambient_anim_sequence = 0;  /* 021c Idle animation script 0-7, FFFF none (mixing screen) */
+uint16_t room_map_x = 0;  /* 021e Map column 0-15 of the room, west to east; random 3..0a in a field battle */
+uint16_t room_map_y = 0;  /* 0220 Room row 0-15; ff after leaving the dungeon through the north */
+uint16_t dungeon_level = 0;  /* 0222 Current level inside the dungeon */
+DungeonId dungeon_index = DUNGEON_GUILD_CELLAR;  /* 0224 Current dungeon; DUNGEON_FIELD_BATTLE while fighting an Evil army */
+FieldBattle field_battle_flag = FIELD_NEW;  /* 0226 0 dungeon, ff new wilderness battle, 80 wilderness battle already populated */
+Rune mix_selected_rune = RUNE_FORWARD;  /* 0227 rune selected for mixing 0-15, >=10h none */
+uint8_t missile_back_direction = 0;  /* 0228 Spell grammar while mixing: bits0-1 Missiles used, 20h a Missile was mixed after a Surround (blocks Continuous), 40h Continuous used, 80h last shape was Forward/Surround. During casts reused as direction not to spread into */
+uint8_t spell_slot_rev = 0xff;  /* 0229 Selected spell slot as 9-slot, FF none */
+NEAR_PTR(SpellNode) spell_node_free_list = 0xffff;  /* 022a Head of free 16-byte block list, ffff empty */
+NEAR_PTR(SpellNode) spell_node_heap_top = 0x483e;  /* 022c next never-used 16-byte node, starts at 483e */
+uint16_t effect_flash_count = 0xffff;  /* 022e Number of effect flashes minus 1 (ffff none) */
+uint16_t missile_count = 0xffff;  /* 0230 Number of missiles in flight minus 1 (ffff none, max 30h) */
+uint16_t continuous_spell_count = 0xffff;  /* 0232 Number of continuous spell fields minus 1 (ffff none) */
+uint16_t monster_reserve = 0xffff;  /* 0234 monster budget of the current area; ambush: army strength in, remaining strength out; negative = exhausted/cleared */
+uint16_t current_room_id = 0;  /* 0236 room_id_map entry (logical): bit15 random room, low nibble fixed-room template, top 3 bits of low byte orientation */
+uint8_t gap_34bf_0238[2] = {0};  /* 0238  */
+uint16_t runes_known = 0x34;  /* 023a Bit mask of runes (0-15) the party knows */
+uint8_t songs_known = 0x20;  /* 023c Bit mask of 8 bard songs known */
+uint8_t active_song = 0xff;  /* 023d FF none; stopped when the instrument is destroyed. Low 3 bits song, upper bits strength */
+uint8_t mix_anim_id = 0;  /* 023e Mixing figure animation 0-4, FF idle */
+uint8_t mix_anim_frame = 0;  /* 023f Frame in current mixing figure animation */
+uint8_t backstab_flag = 0;  /* 0240 0 = backstab (attack score x2, damage x3) */
+uint8_t guard_flag = 0;  /* 0241 0 = target guards (defence x2) */
+uint8_t spell_power = 0;  /* 0242 Power of the spell being executed */
+uint8_t spell_caster = 0;  /* 0243 Hero index of caster, bit7 = from item, ff = monster/trap */
+SteedType steed_type = STEED_NAG;  /* 0244 0 none,1 Nags,2 Chargers,3 Destriers; lost when fleeing a field battle */
+uint8_t dead_heroes_mask = 0;  /* 0245 Bit n = hero n is dead and his corpse item exists; cleared on revival */
+uint8_t game_over_countdown = 0;  /* 0246 frames until defeat screen after the King's castle falls (starts 32h); ff = forced disk menu */
+ScreenModeFlags screen_mode_flags = 0;  /* 0247 Which screen is open */
+HeroIndex selected_character_saved = HERO_BERSERKER;  /* 0248 Selection to restore when the inventory closes */
+SiteId current_site = SITE_LEERCOTE;  /* 0249 Site the party is in */
+SceneId current_scene = SCENE_KING;  /* 024b Scene whose picture and menu are shown */
+QuestStage quest_stage = QUEST_START;  /* 024d Low 7 bits: task of the moment (QuestStage), advanced by the towns, giving crystals and type 10h triggers; bit 7 audience text, bit 14 sewer offered, bit 15 rumour of this stage heard */
+uint16_t menu_state = 0xffff;  /* 024f sub-menu state of the current scene; ffff = top menu; meaning depends on scene */
+uint16_t unshrine_phase = 0xffff;  /* 0251 0..7 appearing/shown, ffff hidden, ff07 down to ff00 fading; started at weekday 6 hour 0, ended at hour 7 */
+uint8_t monster_level = 1;  /* 0253 Dungeon monster level = average hero level + stage/2 + dungeon bonus */
+uint8_t game_minute = 0;  /* 0254 0..59, +2 per overland frame */
+uint8_t game_hour = 7;  /* 0255 0..23, starts at 7 */
+uint8_t day_of_month = 0;  /* 0256 Day of month (0 based), used in shop seeds */
+uint8_t game_month = 0;  /* 0257 0..11, name word 6e+month */
+uint16_t game_year = 0;  /* 0258 displayed +1200 */
+Weekday weekday = DAY_MOONDY;  /* 025a name word 67+n */
+uint8_t evil_level = 7;  /* 025b starts 7, +1 per month up to 0c; army strength per slot index */
+uint8_t evil_base = 0x14;  /* 025c starts 14h, +5 per month while below 27h; base strength of roaming armies */
+uint8_t reinforcements_enabled = 0;  /* 025d 0 = no random reinforcements in dungeons; set by trigger type 19h */
+DamagePopup damage_popups[4] = {0};  /* 025e per hero */
+uint8_t party_sprite_files[4] = {0x1a, 0x1b, 0x1c, 0x1d};  /* 026e SPIT\Mnn numbers of the heroes, 1a-1d or 1e-21 */
+uint8_t monster_sprite_files[4] = {1, 3, 4, 5};  /* 0272 Tileset ids of current level (copied from dungeon_level_tilesets) */
+uint8_t visible_inventory_slots[16] = {0};  /* 0276 Town inventory strip: inventory slot shown at each of 16 positions, FF empty */
+uint8_t gap_34bf_0286[37] = {0};  /* 0286  */
+SiteShops site_shops[24] = {0};  /* 02ab Shop scenes per site, filled by init_site_shops */
+uint8_t site_aid_requested[19] = {0};  /* 030b 1 = a keep should send a patrol here */
+/* 031e apothecary stock bit mask per site, bit n = reagent n (word 10+n) */
+uint8_t site_reagent_stock[18] = {GAME_DATA};
+/* 0330 Site grid cell, x*16+y; the UnShrine cell follows in unshrine_node */
+uint8_t site_node[23] = {GAME_DATA};
+uint8_t unshrine_node = 0;  /* 0347 site_node[17h]: current UnShrine cell x*16+y, 0 when absent */
+/* 0348 Garrison of sites 0..11h; bit 15 (negative) = enemy occupied, bits 0-14 men */
+int16_t site_garrison[18] = {GAME_DATA};
+int16_t king_garrison = 0x3e8;  /* 036c site_garrison[12h]; negative starts the defeat countdown */
+uint8_t gap_34bf_036e[10] = {0};  /* 036e  */
+MapMob party_mob = {0, 0, 0, 0, {0}, {0}, 0, 0, {0}, 0, 0, 0, 0};  /* 0378 MapMob 0: the player party */
+MapMob patrol_mobs[8] = {0};  /* 0390 MapMob 1..8: friendly patrols, 2 per keep in keep_sites order */
+MapMob army_mobs[8] = {0};  /* 0450 MapMob 9..16: Evil armies */

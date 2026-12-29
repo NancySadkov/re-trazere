@@ -1,0 +1,77 @@
+# map: the party reaches a town that has fallen, patrol and garrison destroy each other, the last men of a town fall, a full army takes more men, patrols to full garrisons, the encounter left by the exit button, vanguard met
+# written by gen_seldom.py
+wait 3
+poke site_garrison[12] = 0x8001
+poke patrol_mobs[0].strength = 1
+poke patrol_mobs[0].grid = 0xe07
+poke patrol_mobs[0].steps_left = 0xff
+poke patrol_mobs[0].wait_timer = 2
+poke site_garrison[14] = 0x8002
+poke patrol_mobs[1].strength = 1
+poke patrol_mobs[1].grid = 0xf01
+poke patrol_mobs[1].steps_left = 0xff
+poke patrol_mobs[1].wait_timer = 2
+poke site_garrison[0] = 1
+poke army_mobs[0].strength = 1
+poke army_mobs[0].grid = 0x204
+poke army_mobs[0].steps_left = 0xff
+poke army_mobs[0].wait_timer = 2
+poke site_garrison[2] = 2
+poke army_mobs[1].strength = 1
+poke army_mobs[1].grid = 0x40b
+poke army_mobs[1].steps_left = 0xff
+poke army_mobs[1].wait_timer = 2
+wait 8
+expect site_garrison[12] == 0x0
+expect site_garrison[0] < 0x8000
+shot nobody_left
+# an army on its way goes through a lost town with many men
+poke site_garrison[3] = 0x8258
+poke army_mobs[2].grid = 0x70e
+poke army_mobs[2].dest = 0xa06
+poke army_mobs[2].x = 0x64 0x64 0x64 0x64
+poke army_mobs[2].route = 0 0 0
+poke army_mobs[2].steps_left = 5
+poke army_mobs[2].speed = 8
+poke army_mobs[2].wait_timer = 0xff
+poke army_mobs[2].strength = 0x64
+wait 6
+print army_mobs[2].strength site_garrison[3]
+# keeps send men to sites that have more than they need
+poke site_garrison = 0x384 0x384 0x384 0x384 0x384 0x384 0x384 0x384 0x384 0x384 0x384 0x384 0x384 0x384 0x384 0x384 0x384 0x384
+poke site_aid_requested = 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+poke patrol_mobs[0].strength = 0xff
+poke patrol_mobs[0].strength = 0xff
+poke patrol_mobs[1].strength = 0xff
+poke patrol_mobs[2].strength = 0xff
+poke patrol_mobs[3].strength = 0xff
+poke patrol_mobs[4].strength = 0xff
+poke patrol_mobs[5].strength = 0xff
+poke patrol_mobs[6].strength = 0xff
+poke patrol_mobs[7].strength = 0xff
+wait 70
+expect patrol_mobs[0].strength == 0x1
+shot patrols
+# the town has fallen before the party arrives
+poke site_garrison[2] = 0x8020
+poke party_mob.grid = 0x40b
+poke party_mob.wait_timer = 1
+wait 5
+expect screen_mode_flags == 0x0
+poke site_garrison[2] = 0x32
+# Enemy banner: the exit button; hiding with other random numbers
+poke current_scene = 0xff
+click 199 90
+wait 3
+poke army_mobs[4].strength = 0x28
+poke army_mobs[4].x = @party_mob.x
+poke army_mobs[4].y = @party_mob.y
+until current_scene == 15 max 30
+wait 5
+poke rng_state = 0x5a
+key 1
+wait 3
+shot hide0
+key space
+wait 14
+print screen_mode_flags field_battle_flag monster_reserve

@@ -1,0 +1,48 @@
+/* LEGGO data: the current level and room: templates, monsters, missiles, spells, occupancy.
+   The order and sizes give every variable its original offset. */
+#include "leg.h"
+
+/* 3b76 level file contents (2048 bytes, Rxy.PAC); before the first load: 4-byte initial object list {level code, room, cell, item}, ended by a byte >=80h */
+RoomTemplate room_templates[16] = {GAME_DATA};
+uint16_t level_room_map[256] = {0};  /* 4376 word per square [y*16+x]: low byte bit7 = corridor (or empty), high byte = template (low nibble) + transform bits; byte-swapped into current_room_word */
+uint16_t empty_squares[16] = {0};  /* 4576 Squares of the level map without a corridor: bit 15-x of row y, bytes swapped. A clear bit on a square without a room is a corridor (get_neighbour_exit_mask) */
+uint16_t visited_rooms[16] = {0};  /* 4596 Per-row room bit masks of current level (auto-map/visited), saved with the level */
+uint8_t template_exit_masks[56] = {0};  /* 45b6 exit mask per template*4+side (see get_neighbour_exit_mask) */
+NEAR_PTR(Monster) figure_pointers[4] = {0};  /* 45ee indexed by actor index: 0-3 unused, 4-0bh = monster_actors, ffff none */
+/* 45f6 monsters in the room, ffff free slot */
+NEAR_PTR(Monster) monster_actors[8] = {
+    (Monster *)0xffff, (Monster *)0xffff, (Monster *)0xffff, (Monster *)0xffff,
+    (Monster *)0xffff, (Monster *)0xffff, (Monster *)0xffff, (Monster *)0xffff};
+uint8_t shadow_palette[6] = {0};  /* 4606 Palette for hidden actors */
+/* 460c 6 logical colours per hero (copied from 29f4:95f0 when created or edited) */
+uint8_t hero_colour_maps[24] = {GAME_DATA};
+/* 4624 4 tileset ids per level of current dungeon */
+uint8_t dungeon_level_tilesets[32] = {GAME_DATA};
+EffectFlash effect_flashes[48] = {0};  /* 4644 running effect pictures, effect_flash_count + 1 entries */
+MissilePayload missile_slot_params[16] = {0};  /* 46a4 target, power and caster per missile program slot */
+NEAR_PTR(SpellProgram) missile_spell_nodes[16] = {0};  /* 46e4 programs of flying missiles, ffff free */
+MissileEntry missile_list[48] = {0};  /* 4704 Missiles in flight, missile_count+1 entries */
+NEAR_PTR(SpellProgram) continuous_spell_nodes[16] = {0};  /* 4764 programs of continuous spells, ffff free */
+SpellPower continuous_spell_params[16] = {0};  /* 4784 power and caster per continuous program slot */
+ContinuousSpell continuous_spell_list[48] = {0};  /* 47a4 cells with a continuous spell, continuous_spell_count + 1 entries */
+Rune item_spell_runes[16] = {0};  /* 4804 copy of the built-in rune list of an item while it is cast */
+NEAR_PTR(Rune) prepared_spells[10] = {0};  /* 4814 mixed spells: pointers to 16-byte rune lists, FFFF empty */
+uint8_t prepared_spell_charges[10] = {0};  /* 4828 Castings left per mixed spell, max 99 */
+uint8_t rune_use_counters[12] = {0};  /* 4832 casts per effect rune 4-0f, feeds rune_skill_bonus */
+uint8_t node_pool[1536] = {0};  /* 483e 16 byte nodes: up to 96 before room_floor 4e3e */
+uint8_t room_tiles[100] = {0};  /* 4e3e Live tile per cell y*10+x: 0 none, 1-4 exits (3/4 also change level), 5+ floor, a0-af pressure tiles, b0-bf spell-sensitive (rune=low nibble), c0-cb void/floor */
+uint8_t trigger_cell_map[100] = {0};  /* 4ea2 ff where an active trigger exists that is fired by stepping */
+uint8_t path_grid[100] = {0};  /* 4f06 working copy for the path search (80+direction when visited) */
+OccupancyCode occupancy_map[100] = {0};  /* 4f6a y*10+x */
+uint16_t fixture_count = 0xffff;  /* 4fce Count minus 1 */
+RoomObject room_fixtures[14] = {0};  /* 4fd0 furniture of the room */
+uint16_t door_count = 0xffff;  /* 5008 Count minus 1 */
+RoomObject room_doors[14] = {0};  /* 500a doors of the room */
+Offset inscription_offsets[16] = {0};  /* 5042 Big-endian text offsets relative to this table */
+Inscription room_inscriptions[16] = {0};  /* 5062 loaded with M80+n.PAC (1 to 15 entries), ended by a byte >=80h; the texts follow */
+uint8_t gap_34bf_50a2[928] = {0};  /* 50a2  */
+Cell path_queue[128] = {0};  /* 5442 cells of the current wave, ends with a byte ff */
+Cell path_queue_next[128] = {0};  /* 5542 cells of the next wave */
+uint16_t draw_list_count = 0xffff;  /* 5642 entries-1 in draw_sort_list (shared with the dungeon renderer and shop lists) */
+uint16_t shop_stock[64] = {0};  /* 5644 Goods: low byte price/16 as sort key (from a price of 1000h on the low byte of the price: the division is skipped, read from the code a981), high byte item; ffff ends. The tavern stores the numbers of unknown songs here, draw_overland_mobs its {y, mob} list */
+uint8_t gap_34bf_56c4[384] = {0};  /* 56c4  */

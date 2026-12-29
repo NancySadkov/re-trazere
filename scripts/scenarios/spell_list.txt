@@ -1,0 +1,132 @@
+# list of spells: select, swap, recipe, mix another, Limit of 99, Ingredients Low, delete, full list
+# written by gen_heroes.py
+wait 3
+town 1
+until screen_mode_flags & 0x40 max 60
+wait 8
+click town_regions[2]
+wait 3
+click town_regions[12]
+wait 6
+poke runes_known = 0xffff
+poke reagent_stock = 0x63 0x63 0x63 0x63 0x63 0x63 0x63 0x63
+poke spell_node_heap_top = 0x497e
+poke node_pool[960] = 0 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke prepared_spells[0] = 0x4bfe
+poke prepared_spell_charges[0] = 1
+poke node_pool[976] = 3 4 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke prepared_spells[1] = 0x4c0e
+poke prepared_spell_charges[1] = 0x62
+poke node_pool[992] = 6 7 8 9 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke prepared_spells[2] = 0x4c1e
+poke prepared_spell_charges[2] = 0x63
+poke node_pool[1008] = 9 0xa 0xb 0xc 0xd 0xe 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke prepared_spells[3] = 0x4c2e
+poke prepared_spell_charges[3] = 5
+poke node_pool[1024] = 0xc 0xd 0xe 0xf 0 1 2 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke prepared_spells[4] = 0x4c3e
+poke prepared_spell_charges[4] = 1
+poke node_pool[1040] = 0xf 0 1 2 3 4 5 6 7 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke prepared_spells[5] = 0x4c4e
+poke prepared_spell_charges[5] = 1
+poke node_pool[1056] = 2 3 4 5 6 7 8 9 0xa 0xb 0xc 0xff 0xff 0xff 0xff 0xff
+poke prepared_spells[6] = 0x4c5e
+poke prepared_spell_charges[6] = 1
+poke node_pool[1072] = 5 6 7 8 9 0xa 0xb 0xc 0xd 0xe 0xf 0 0xff 0xff 0xff 0xff
+poke prepared_spells[7] = 0x4c6e
+poke prepared_spell_charges[7] = 1
+poke node_pool[1088] = 8 9 0xa 0xb 0xc 0xd 0xe 0xf 0 1 2 3 4 5 0xff 0xff
+poke prepared_spells[8] = 0x4c7e
+poke prepared_spell_charges[8] = 1
+poke node_pool[1104] = 0xb 0xc 0xd 0xe 0xf 0 1 2 3 4 5 6 7 8 9 0xa
+poke prepared_spells[9] = 0x4c8e
+poke prepared_spell_charges[9] = 3
+click mixing_regions[4] 8 8
+wait 1
+# speed
+click mixing_regions[1] 8 56
+wait 1
+click mixing_regions[6] 44 8
+wait 1
+click mixing_regions[6] 76 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+click mixing_regions[3] 8 8
+wait 3
+shot no_slot
+click 100 60
+wait 2
+click 100 132
+wait 2
+expect prepared_spell_charges[0] == 0x3
+expect prepared_spell_charges[9] == 0x1
+shot swapped
+click 100 68
+wait 2
+click spell_list_regions[3] 8 8
+wait 2
+expect prepared_spell_charges[1] == 0x63
+click spell_list_regions[3] 8 8
+wait idle
+shot limit
+click 20 20
+wait 3
+click 100 60
+wait 2
+click spell_list_regions[2] 8 8
+wait idle
+shot recipe0
+click 20 20
+wait 2
+click 100 132
+wait 2
+click spell_list_regions[2] 8 8
+wait idle
+shot recipe9
+click 20 20
+wait 2
+click 100 92
+wait 2
+click spell_list_regions[2] 8 8
+wait idle
+shot recipe4
+click 20 20
+wait 2
+click 100 84
+wait 2
+click spell_list_regions[4] 8 8
+wait 2
+expect prepared_spells[3] == 0xffff
+click spell_list_regions[4] 8 8
+wait 2
+click 100 84
+wait 2
+click spell_list_regions[2] 8 8
+wait 2
+click 100 84
+wait 2
+click spell_list_regions[3] 8 8
+wait 2
+click mixing_regions[5] 8 8
+wait 3
+click spell_list_regions[3] 8 8
+wait 2
+click mixing_regions[5] 8 8
+wait 3
+poke reagent_stock = 0 0 0 0 0 0 0 0
+click 100 100
+wait 2
+click spell_list_regions[3] 8 8
+wait idle
+shot low
+click 20 20
+wait 3
+click mixing_regions[5] 8 8
+wait 3
+click 5 5
+wait 3
+click mixing_regions[3] 8 8
+wait 3
+click mixing_regions[2] 8 8
+wait 5

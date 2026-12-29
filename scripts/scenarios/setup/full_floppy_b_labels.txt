@@ -1,0 +1,9 @@
+# wrong disks in drive B: a play disk (its label is never accepted), a distribution disk with a label, one without
+full
+disk a 720 dist1
+disk a 720 dist2
+disk b 720 label=LEGEND1
+disk b 720 label=SOMETHING dist1
+disk b 720 dist2
+disk b 720
+keys enter y down enter y up*2 enter up enter enter enter y enter enter enter swap:b2 enter enter swap:b3 enter enter swap:b4 enter altx y

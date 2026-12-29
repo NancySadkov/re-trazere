@@ -1,0 +1,46 @@
+# Mouse: left, right and both buttons, held buttons, movement with a button down, positions behind the edge
+wait 3
+buttons 1 152 91
+wait 3
+buttons 0 152 91
+wait 3
+expect party_mob.steps_left == 0xff
+buttons 2 201 87
+wait 4
+buttons 0 201 87
+wait 4
+buttons 3 152 91
+wait 3
+buttons 1 152 91
+wait 3
+buttons 2 152 91
+wait 3
+buttons 0 152 91
+wait 3
+buttons 1 20 20
+wait 1
+buttons 1 60 120
+wait 2
+buttons 0 60 120
+wait 2
+move 319 199
+wait 3
+expect pointer_x == 310
+expect pointer_y == 184
+move 1000 1000
+wait 3
+move 0 0
+wait 3
+expect pointer_x == 0
+dungeon 0
+wait 25
+buttons 2 160 80
+wait 4
+buttons 0 160 80
+wait 14
+expect heroes[0].cell == 0x404
+buttons 3 190 100
+wait 3
+buttons 0 190 100
+wait 12
+shot dungeon

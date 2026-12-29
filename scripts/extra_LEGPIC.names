@@ -1,0 +1,5 @@
+# corrections of ghidra/maps for the C source: real sizes, and without the names that exist only for the display in Ghidra
+x	10fb:05fe
+x	10fb:3e00
+# full size only here: Ghidra takes accesses through CS for this segment and would show them as parts of the array
+d	10fb:0000	frame_buffer	b[32000]	4 planes x 200 rows of 40 bytes

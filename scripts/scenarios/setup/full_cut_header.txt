@@ -1,0 +1,6 @@
+# an archive ends inside a header
+full
+disk a 720 dist1
+disk a 720 dist2
+cut LEGEND01.TZF 20
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 enter enter

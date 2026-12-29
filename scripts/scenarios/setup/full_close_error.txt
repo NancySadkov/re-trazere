@@ -1,0 +1,7 @@
+# closing fails: not noticed
+full
+disk a 720 dist1
+disk a 720 dist2
+installed 15   # all but NOEXT: a name without a point does not fit "*.*"
+fail 3e skip 3 times 4 code 6
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 enter

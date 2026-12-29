@@ -1,0 +1,23 @@
+# Keys of the map: V version, keypad minus pause, Num Lock quit question with other key and Y; all other keys do nothing
+wait 3
+key v
+wait idle
+shot version
+key space
+wait 5
+hold kpminus 60
+wait 6
+key a s d f1 f2
+wait 6
+key esc enter space 1 2
+wait 6
+key numlock
+wait idle
+shot quit
+key n
+wait 5
+expect screen_mode_flags == 0
+key numlock
+wait idle
+key y
+wait exit

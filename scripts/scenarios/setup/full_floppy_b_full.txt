@@ -1,0 +1,6 @@
+# the disk in drive B gets full
+full
+disk a 720 dist1
+disk a 720 dist2
+disk b 720 free=20
+keys enter y down enter y up*2 enter up enter enter enter y enter enter enter

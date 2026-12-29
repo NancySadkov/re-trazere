@@ -1,0 +1,45 @@
+# pointer at all edges and over the hot spots
+move 0 0
+wait 3
+move 319 0
+wait 3
+move 319 199
+wait 3
+move 0 199
+wait 3
+move 310 190
+wait 3
+move 303 184
+wait 3
+move 304 185
+wait 3
+move 1 1
+wait 3
+move 160 100
+wait 3
+move 7 40
+wait 3
+move 9 41
+wait 3
+move 155 177
+wait 3
+move 159 181
+wait 3
+move 158 181
+wait 3
+move 178 181
+wait 3
+move 177 192
+wait 3
+move 178 191
+wait 3
+click 0 0
+wait 5
+click 319 199
+wait 5
+click 158 181
+wait 5
+click 177 191
+wait 9
+key esc
+wait exit

@@ -1,0 +1,87 @@
+# Temple: dead heroes brought back, prayers of each price, maximum of luck, potion with and without room or gold
+wait 3
+town 1
+until current_scene != 0xff max 60
+wait 5
+key 2
+wait 3
+shot temple
+key 1
+wait 3
+poke heroes[0].inventory[9] = 0x9b
+poke heroes[0].held_index = 9
+poke heroes[2].cell.y = 0xff
+poke heroes[2].hp = 0
+poke heroes[3].inventory[9] = 0x9a
+poke heroes[1].cell.y = 0x85
+click town_regions[11] 40 4
+wait 3
+shot revived
+expect heroes[2].hp != 0
+expect heroes[1].cell.y == 5
+expect heroes[0].inventory[9] == 0
+key 2
+wait 3
+shot prayer
+key 1
+wait 3
+key 2
+wait 3
+key esc
+wait 3
+key 2
+wait 3
+key 2
+wait 3
+shot prayed
+key space
+wait 3
+key 2
+wait 3
+key 3
+wait 3
+shot no_credit
+poke heroes[0].gold_lo = 5000
+key 3
+wait 3
+shot prayed4
+key 5
+wait 3
+key 2
+wait 3
+click town_regions[11] 40 44
+wait 3
+shot prayed16
+key 1
+wait 3
+poke heroes[0].luck_max = 15
+key 2
+wait 3
+key 4
+wait 3
+shot maximum
+print heroes[0].luck heroes[0].luck_max
+key 1
+wait 3
+poke heroes[0].luck_max = 16
+key 2
+wait 3
+key 2
+wait 3
+shot no_luck
+key 1
+wait 3
+key 4
+wait 3
+key 3
+wait 3
+click town_regions[11] 40 36
+wait 3
+shot potion
+poke heroes[0].gold_lo = 10
+key 3
+wait 3
+poke heroes[0].inventory[0] = 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+key 3
+wait 3
+shot potion_full

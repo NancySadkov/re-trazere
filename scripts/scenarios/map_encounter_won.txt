@@ -1,0 +1,29 @@
+# A small army with nobody left in reserve: the party destroys it and keeps the horses
+set every 2
+wait 3
+poke steed_type = 3
+poke current_scene = 0xff
+click 199 90
+wait 5
+poke army_mobs[4].strength = 1
+poke army_mobs[4].x = @party_mob.x
+poke army_mobs[4].y = @party_mob.y
+until current_scene == 15 max 30
+wait 5
+click town_regions[11] 40 12
+wait 3
+until field_battle_flag != 0 max 40
+wait 20
+shot battle
+print monster_reserve heroes[0].cell
+wait 40
+shot fight
+poke monster_reserve = 0x8000
+click dungeon_hot_areas[1]
+wait 12
+shot destroyed
+key space
+wait 10
+expect steed_type == 3
+expect army_mobs[4].strength == MOB_STRENGTH_MAX
+expect screen_mode_flags == 0

@@ -1,0 +1,291 @@
+# LEGGO.EXE 8470-a8ff: item effects, spell projectiles, spell mixing, town/shop menus (tag L5)
+f	8475	item_effect_hide_user		Special-item effect 0 (item type 0x30, Moon Ring/Moon Potion/Moon Staff class): sets char flags [DI+0Dh] |= 04h (hidden, same bit the Hide in Shadow action toggles at 221d). IN: DI=char
+f	847a	item_effect_berserk_user		Special-item effect 1 (Hero Helm/Staff/Scroll/Potion, Battle Horn): char flags [DI+0Dh] |= 21h (speed 01h + berserk rage 20h, same as OR at 234b). IN: DI=char
+f	847f	item_effect_full_heal		Special-item effect 2 (75g healing potion, item A7h): HP [DI+22h] = max HP [DI+24h], then queues tile effect kind 0Dh on the user's tile. IN: DI=char
+f	8499	item_effect_nothing		Special-item effect 3: plain RET. (Bytes at 8496 are a separate table entry: CALL 847f; RET)
+f	84a8	consume_item_charge		Uses up one charge of the readied item. Charges are the top 3 bits of item_defs[item].param (per item TYPE, not per instance). 0=unlimited; 1=destroyed now; >=2: with chance 33h/256 (20%) decrement, and if it was 2 the param is reset to 7 charges and the item destroyed. Destroy = clear equip slot, inventory byte, selected/active slot; if class 2 loses slot 8 (instrument) stops the song (DS:023d=FF) and recalcs stats. IN: DI=char BP=equip slot [checked in emulator]
+f	8520	add_missile_spell		Appends a flying spell to missile_list (max 30h entries; when full evicts the oldest and frees its spell node if refcount goes negative). Entry = CL pos (x<<4 OR y), CH = 80h OR dir<<4 OR payload slot. IN: CL=pos CH=slot DL=direction
+f	8574	update_missile_spells		Per-tick missile spell mover: each entry's bit 80h is toggled so a missile moves one tile every 2nd tick; missiles with a target pos re-aim with direction_to_target. Stops on creature, room rim (x or y 0/9+), blocking object or missing floor; the hit entries are pushed and then cast: power/caster from missile_payload, remaining runes executed at impact tile through 7b14 with DS:0228 = dir^2 (excluded backward direction)
+f	86c8	direction_to_target		Direction 0-7 from tile CX to tile BX (CL/BL=x CH/BH=y). Pure axis -> that axis; equal |dx|,|dy| -> diagonal; else shifts a mask by the ratio and picks diagonal randomly. OUT: DL = value of direction_nibble_table (dir in both nibbles: 0=N 1=E 2=S 3=W 4=NE 5=SE 6=SW 7=NW) or FF, SF set if already there. AX kept
+f	8709	add_tile_effect		Queues a visual spell effect: tile_effect_list entry {pos, effect_start_frame[kind]}; max 30h entries and at most 2 per tile. Plays sound 4 when (frame&0Fh)==8 else random 1-3. IN: CL=pos CH=kind (0-0Fh; for spells = effect rune-4). OUT: DS=34bf
+f	8765	add_continuous_spell		Registers a Continuous spell on a tile: first removes any older one on the same tile (7f4f), then appends {pos,slot} to continuous_list (max 30h, oldest evicted with refcount release). IN: CL=pos CH=slot of continuous_spell_ptrs
+f	87af	update_continuous_spells		Per-tick: on even ticks picks payload slot (1Eh-(tick&1Fh))/2, so each of 16 slots fires once per 32 ticks; for all tiles with that slot casts the stored runes (7b14, DL=0) with power/caster from continuous_payload
+f	880b	set_mixing_screen_palette		Loads the palette of the spell mixing screen: video 8 = INT10/1012 16 DAC colours from DS:85ea; 7 = two blocks of 8 (DAC 0-7 and 10h-17h); 4-6 = INT10/1002 EGA registers from DS:861a; below 4 nothing
+f	886d	restore_cauldron_animation_background		Copies 32x11 pixels at x=0,y=82 (offset 0CD0h) for 4 planes from work buffer (cs:068d) to screen buffer 4176
+f	889e	animate_mixing_idle_creature		Small idle animation at x=0,y=82 of the mixing screen: when idle (DS:021c<0) 1/32 chance to start one of 8 scripts (tick&7) from idle_anim_scripts; draws frame 1-3 (offsets DS:8344, heights DS:834a); script byte 0 = blank, FF = end. Advances only when timer cs:067f is 0
+f	8909	draw_mixing_flask		Draws the animated flask/flame part of the runemaster picture; frame = tick&3, variant 0-2 from pose bits 4-5 and from whether the current spell is empty (DS:8333) and which animation runs (DS:023e). IN: BL=pose byte
+f	8976	overlay_mixing_foreground		Re-applies the saved 64x16 pixel foreground at x=160,y=105 (offset 107Ch) from work buffer over the screen buffer, masking non-zero pixels of all 4 planes
+f	89dc	animate_runemaster_mixing		Steps the runemaster figure animation: DS:023e = animation (0 base rune mixed,1 effect rune mixed,2 spell stored,3 spell reset,4 wrong reagents; FF idle), DS:023f = frame; pose byte bits 4-5 = body group, bits 0-3 = arm group
+f	8a31	draw_mixing_sprite_group		Draws up to 4 sprites of a pose. IN: BX=group, SI=group table (4 part numbers, FF end), DI=part table {sprite,x,y}; sprite size/offset from mixing_sprite_sizes / mixing_sprite_offsets in seg 29f4
+f	8a72	draw_selected_reagents		Prints reagent stock and draws the reagents (up to 3) currently dropped in the mixing bowl, last at x=E0h,y=30h and earlier ones 18h left/10h up each. Reads mix_reagent_count / mix_reagent_ids
+f	8ab4	draw_reagent_stock_counts		Prints the 8 reagent counts (3 digits) on row y=168 at x=16+32*i, i=reagent 0..7 (stock words are stored reversed: DS:0204[7-i])
+f	8ae1	draw_reagent_icons		Draws the 8 reagent icons (24 px each, seg 29f4:2d90 stride 180h) at y=144, x=16+32*i
+f	8b03	draw_rune_panel		Draws all 16 rune buttons through draw_rune_button and the panel piece at x=130h,y=B9h
+f	8b28	draw_rune_button		Draws one rune button, highlighted if it is the selected rune; glyph is drawn only when bit AL of runes_known is set. Position: rune 0-3 -> y=8,x=256+16*n; 4-15 -> y=32+16*(n&3), x=256+4*(n&0Ch). IN: AX=rune 0-15
+f	8baf	draw_mixing_screen		Loads PACS\SPELBITS.PAC to seg 29f4 if in a dungeon (DS:0247 bit 7), unpacks background 29f4:5784, draws runes, reagents, caster name, selected rune, current spell, spell number; sets palette and presents
+f	8c1b	draw_selected_rune_large		Draws the 32x32 glyph of the rune chosen for mixing (DS:0227, >=10h none) at x=58h,y=20h from 29f4:3f84+180h*rune
+f	8c4c	draw_mixing_status_line		Bottom line of the mixing screen: if no rune is selected and no reagent dropped draws the runes of the spell so far (DS:8333, count DS:831d); otherwise prints selected rune name and the comma separated reagent names
+f	8cf9	print_mixing_spell_number		Prints 'Spell n' with n = 10 - spell_slot_index_rev (target slot 1-10); digits updated only when no animation runs
+f	8d2a	run_spell_mixing_screen		Modal spell mixing screen (runemaster only: S key in town or clicking the Mixing Bowl in dungeon). Resets the current spell, draws, then loops 6-tick frames; mouse hit-tests 12 regions at DS:8275 and calls mixing_click_handlers. Sets DS:0247 bit 4 while active. Leaves through mix_click_exit which drops the return address
+f	8dc1	mix_click_shape_rune		Click on runes 0-3 (Forward, Surround, Missile, Continuous; x/16). Grammar from DS:0228: no more shape runes after 2 Missiles; Continuous refused when bit 40h (already used) or bit 20h (a Missile was mixed after a Surround) is set; Forward/Surround not when bit 80h is set; Missile otherwise free. Continues in the known-rune check at 8e19
+f	8dfb	mix_click_effect_rune		Click on runes 4-15: rune = (y-32)/16 + 4*column; common tail 8e19 requires bit in runes_known and spell length <16 then stores DS:0227
+f	8e35	mix_click_exit		Leaves the mixing screen (drops handler return address, clears DS:0247 bit 4)
+f	8e43	mix_click_store_spell		Stores the current spell in the first free of 10 slots: count=1, spell node allocated and 16 rune bytes copied from DS:8333, then resets. With no free slot opens the spells-in-use manager. Empty spell only plays animation 2
+f	8e8d	mix_click_reset_spell		Clears current spell (16 bytes FF at DS:8333), reagents, rune selection and grammar state, starts animation 3. Reagents are not returned
+f	8ebe	find_free_spell_slot		Finds first free entry of party_spell_ptrs. OUT: DS:0229=CL= 9-slot, or FF if all 10 used
+f	8ed2	mix_click_add_reagent		Drops a reagent in the bowl (max 3): id=(x-16)/32 (0-7); appends to mix_reagent_ids and decrements its stock; undone if stock was 0
+f	8f16	mix_click_remove_reagent_first		Takes back the reagent two before the last one (BP=2), stock+1
+f	8f1b	mix_click_remove_reagent_middle		Takes back the reagent before the last one (BP=1), stock+1
+f	8f20	mix_click_remove_reagent_last		Takes back the last dropped reagent (BP=0); shared body compacts mix_reagent_ids and increments the stock word
+f	8f4f	mix_click_mix_rune		Mixes the selected rune: OR of the dropped reagents' bits must equal rune_reagent_masks[rune] with no duplicates; then rune is appended to DS:8333 and grammar state DS:0228 updated (base rune toggles 80h, Missile counts in bits 0-1 and sets 20h if a Surround is already in the spell, Continuous sets 40h, effect runes leave it). On mismatch the whole spell is lost (reset, animation 4). Reagents are consumed either way
+f	8fda	show_rune_recipe_chart		Shows the rune recipe chart with grid lines and waits for a click
+f	901a	draw_rune_recipe_chart		Draws two columns of 8 rows: rune glyph, name and its reagent icons from rune_reagent_masks; only for runes in runes_known
+f	90c9	run_spell_list_dialog		'Spells In Use' dialog from the mixing screen: hit-tests 5 regions at DS:82ed (list, info, mix another, delete) and calls spell_list_handlers; click outside closes it. CH=hovered slot, DS:0229 = 9-selected slot
+f	9178	spell_list_abort_action		Drops the caller's return address and re-selects the first free slot if none is selected (falls into 917b)
+f	9185	spell_list_click_slot		Click on a slot: selects it, or with a filled slot already selected swaps the two spells (count and pointer). IN: CH=9-slot SI=4814
+f	91cb	spell_list_delete_spell		Clears the selected slot (count 0, pointer FFFF, node freed)
+f	91f5	spell_list_mix_another		Makes one more casting of the selected spell: needs count<99 ('Limit of 99 Mixed') and enough of all reagents (sum over runes, 'Ingredients Low'); subtracts them and count++
+f	92a4	spell_list_show_recipe		Lists the runes of the selected spell and the total number of each reagent needed for one casting
+f	9390	count_spell_reagents		Sums reagent usage of a spell. IN: SI=rune list (FF end, max 16). OUT: DS:81fa[8] = units per reagent 0-7 (one per set bit of rune_reagent_masks). DI kept
+f	93c0	draw_spell_list_panel		Draws the 'Spells In Use' window (saves/restores the random state), numbers, and 10 rows of rune glyphs with the count; body from 93e8 redraws rows only
+f	9454	draw_spell_slot_numbers_plain		Draws slot numbers with nothing highlighted (CX=FFFF), falls into 9457
+f	9457	draw_spell_slot_numbers		Draws '1.'..'10.' at DI=8c7h. IN: CL=selected (9-slot, colour 6), CH=hovered (colour 0Dh)
+f	945d	draw_spell_slot_number_range		Same loop for caller-supplied position DI and end index SI (also used by in-dungeon cast menu 2206)
+f	94a0	draw_spell_list_buttons		Draws the 3 dialog buttons at x=ECh from icon table DS:826f {palette,icon}; IN: DX=index of hovered button (FFFF none) drawn highlighted
+f	9500	enter_town		Enters a location from the overland map. IN: SI=location index 0-23 -> DS:0249; loads its building pictures (c8f8), on failure returns to overland
+f	9511	run_town_screen		Draws menu page 0 of the location and runs the town loop: keys via town_scancodes, mouse via 13 regions DS:86dc and town_click_handlers; background animation every 8 ticks. Never returns normally (jumps to overland b882)
+f	9590	show_hovered_item_price		In Blacksmith/Artificer buy lists (DS:024f page state 2) prints the price of the line under the pointer (item = page*5+line), else blanks the field
+f	95f9	town_click_leave		Exit button: building (>=9) -> back to the town page; Enemy Banner (15) -> flee into field battle result 9a28; town/special location -> overland map
+f	9611	leave_town_to_overland		JMP b882 (run overland map)
+f	9614	town_select_portrait_first		Portrait click: select the 1st non-active hero (BL=1)
+f	9618	town_select_portrait_second		Portrait click: select the 2nd non-active hero (BL=2)
+f	961c	town_select_portrait_third		Portrait click: 3rd non-active hero; shared body maps button to hero (skips current), refuses dead ones ([DI+1] bit 7), stores DS:0214 and redraws; in Guild re-clothe page redraws the figure
+f	964f	town_split_gold		Divides the party's gold evenly between the 4 heroes (dword [+42h] >>2), remainder 1-3 goes to the selected hero and the first others
+f	9697	town_pool_gold		Gives all party gold to the selected hero
+f	969d	collect_party_gold		Sums and zeroes gold of all 4 heroes, gives the total to the selected one. OUT: DX:AX=total DI=selected char
+f	96c5	town_open_inventory		JMP 197b (character/inventory screen)
+f	96c8	town_open_spell_mixing		Only if hero 3 (Runemaster) is selected: runs the mixing screen, then resets SP=0A32h, reloads the current building page and re-enters the town loop
+f	96fc	town_click_inventory_slot		Toggles selection ([DI+3Fh]) of the inventory item under the pointer (x-8)/16 using DS:0276 visible-slot map
+f	9720	translate_town_key		Maps scancode AL to a town command via town_scancodes/town_key_commands: 1-8 digits, 9 Y, 0Ah N, 0Bh PgUp, 0Ch PgDn, 0Dh Enter, 0Eh S(mix), 0Fh Esc, 10h Space. OUT: AL (unchanged scancode if unknown)
+f	9732	town_click_mix		Mixing button -> command 0Eh
+f	9736	town_click_cancel		Click on picture area -> command 0Fh (Esc)
+f	973a	town_click_page_up		Scroll arrow -> command 0Bh
+f	973e	town_click_page_down		Scroll arrow -> command 0Ch
+f	9742	town_click_menu_line		Click on text line n (y/8-7, 0-5) -> command menu_line_commands[n]
+f	9754	town_dispatch_command		OR AL,AL then joins the dispatcher at 975b. IN: AL=command, negative ignored
+f	9758	town_handle_command		Translates the key and dispatches it by current page type DS:024b (0-15) through town_menu_handlers (JMP at 976c): King, Ancient, Fagranc, Dark Tower, MoonHenge, UnShrine, castle, city, town, Guild, Blacksmith, Apothecary, Temple, Tavern, Artificer, Enemy Banner. Sub-state in DS:024f (FFFF = top menu)
+f	9770	calc_party_level		OUT: AH = average hero level (sum of [+41h] of 4 /4), AL = average + quest_stage/2 (((2*avg+stage)&7Fh)>>1)
+f	97e8	load_dungeon_monster_gfx		Builds SPIT\Mxx.PAC name with xx = 80h OR dungeon number and loads it to DS:5042
+f	9805	start_dungeon		Sets up and runs a dungeon. IN: SI=4 tileset ids per level, CX=levels-1, DX=difficulty bonus, BX=dungeon 0-6 (0 Guild cellar,1 Fagranc,2 Dark Tower,3 Ratmen sewer,4 MoonHenge,5 UnShrine,6 King). monster_level DS:0253 = avg level + stage/2 + DX; entry level/room/tile from dungeon_entry_table; loads level, runs 13a0; afterwards reloads town pictures and re-enters town
+f	9875	change_dungeon_level		Stairs: saves the level (997d), level += stair_level_delta[BX] XOR dungeon_entry_table[dungeon].level_dir (FE flips the sign for towers), falls into load_dungeon_level. IN: BX=exit side 0-3
+f	9890	load_dungeon_level		Expands level (dungeon<<3 OR level) from the packed table DS:22f6/2376 into visited/door masks 4576,4596, room flags 45b6 and 16x16 room map DS:4376 (up to 64 entries); loads ROOMS\Rxx.PAC room data (xx=dungeon<<4 OR level) to DS:3b76; re-applies opened state from list DS:0510 (byte -4Ah), loads 4 tilesets
+f	997d	save_dungeon_level		Packs 4576/4596/45b6 and the 16x16 room map (non-empty cells, max 64, yx<<... pos byte) back into the level store at DS:2376; no-op when dungeon >=8 (field battle)
+f	9aaa	wait_key_with_town_animation		Waits for a key or click while the location picture keeps animating
+f	9bf3	ask_riddle		Prints question, reads up to 14 chars and checks the answer. IN: SI=question text DI=expected lowercase word (0 end; first byte FF = do not check). OUT: SF set (AL=FF) correct, AL=1 wrong ('Incorrect!'), ZF cancelled; input text at DS:a6db
+f	9c41	match_answer_word		Case-insensitive search of word DI in the typed text SI: finds first occurrence of its first letter within 13 chars then compares. OUT: ZF=match
+f	9e32	show_castle_page		Sets DS:024f=AX, clears the panel and prints text SI
+f	9e3b	handle_castle_subpage		Castle/keep sub pages. State 0 donate: options 2-4 cost 100/1000/10000 gold and add 5/50/500 men to location_men (max 7F00h). State 1 horses: 2 Nags 10g, 3 Chargers 50g, 4 Destriers 100g per 1 -> 'g for four?' confirm page (state high byte 1-3), Y pays and sets horse_type 1-3. IN: AL=command CX=DS:024f
+f	9f8a	show_rune_purchase_page		Ancient's rune shop: lists up to 5 runes not yet in runes_known. IN: DL=page (1-based). DS:024f high=page, low=first rune, bit 7 of low = last page
+f	9ff9	find_rune_purchase_page		Finds first unknown rune of page DX (5 per page). OUT: AL=rune, CF=1 if more unknown runes follow the page
+f	a033	handle_rune_purchase		Rune shop input: PgUp/PgDn pages, 1-5 picks a rune -> shows description (rune_description_texts) and price rune_prices[rune]; Y pays and sets bit in runes_known, N cancels. IN: AL=command CX=DS:024f
+f	a2b2	input_text_field		Line editor for names/riddles (town animation keeps running). IN: SI=text template (3 byte position + buffer at SI+3) CX=max chars DS=34bf. Backspace, Caps toggle; first letter upper case. OUT: BP=length, Enter: AX=FFFF NZ; Esc/click: AX=0 ZF=1 and page redrawn
+f	a36f	show_reclothe_page		Guild re-clothe page (DS:024f=200h): prints help, draws the clothing panel and the hero figure
+f	a3b9	handle_guild_subpage		Guild sub pages. High byte 2 re-clothe: PgUp/PgDn cycles colour set 0-7 and copies 6 palette bytes from 29f4:95f0+6*((hero+4 if [4Ch]&10h)*8+set) to hero_palettes. High byte 1 train confirm: Y costs 500*level gold; level++, two random attributes +1 (train_attribute_pick, 0/5 twice as likely), max HP += 20h + base constitution + rnd(0-15), cap 999, HP=max
+f	a61a	calc_item_sell_price		Price paid by a shop for the item in state DS:024f (hero<<4 OR slot): base*(4+r)/8 with r=(shop_seed+day+item)&3 (0.5-0.875 of base); x1.5 if the shop does not stock it. OUT: AX=price CL=item BX=slot DI=char
+f	a669	calc_item_buy_price		Shop price of an item: base*(36-r)/32 with r=(shop_seed+day+item)&7, i.e. 1.125 down to 0.906 of item_prices[item]. IN: BX=item. OUT: AX=price
+f	a6aa	handle_item_shop_subpage		Blacksmith/Artificer pages: high byte 2 buy list (5 per page, PgUp/PgDn, 1-5 buys: needs gold and an empty inventory slot, new item selected); high byte 1 sell confirm (Y pays calc_item_sell_price, removes item and its equipment link). IN: AL=command CX=DS:024f
+f	a775	show_item_buy_list		Shows buy list page 0 (entry a78a: page in CX low byte): 5 item names truncated to 13 chars. Title is 'Buy Arms' only if page type==6, which never happens here, so Blacksmith also shows 'Buy Items' (apparent bug)
+f	a844	build_blacksmith_stock		Rebuilds shop_stock for the Blacksmith: always Dagger 42h and Short Sword 43h, then 33h pseudo-random draws (seed = shop_seed+month+day/4) of items 1-7Fh that are wearable categories 0,2-6, special type <2 and base price <= shop_price_caps[stage]; no duplicates; then sorts by price. AX kept
+f	a8d5	build_artificer_stock		Same for the Artificer: always Horn A9h and Mixing Bowl B2h, item=(r+1)/2*1.5+1 <B2h, amulets, wands, scrolls, potions, instruments and magical arms (category 1,7,8 or special type >=2). Tail a96e stores entries {price/16, item}, sorts with 582c. AX kept
+l	8496	item_effect_full_heal_entry		Special-item effect table entry 4: CALL 847f; RET (bytes E8 E6 FF C3, not disassembled yet)
+l	849a	item_effect_luck_plus_one		Special-item effect 5: ADD word [DI+1Ch],0101h = luck +1 (current and base); RET. Not disassembled yet
+l	84a0	item_effect_unused_six		Special-item effect 6: RET
+l	84a1	item_effect_unused_seven		Special-item effect 7: RET
+l	84a2	item_effect_luck_plus_three		Special-item effect 8: ADD word [DI+1Ch],0303h = luck +3; RET. Not disassembled yet
+l	8e19	mix_try_select_rune		Common tail: rune BX must be known and spell shorter than 16 runes; stores DS:0227
+l	8f22	mix_remove_reagent_common		Common body of the three take-back handlers, BP=distance from last
+l	93e8	redraw_spell_list_rows		Redraws the 10 spell rows of the dialog
+l	961e	town_select_hero_common		Common body of portrait clicks
+l	96d2	town_reenter_after_modal		Resets SP to 0A32h, finds the loaded picture of the current page and restarts the town loop
+l	975b	town_dispatch_command_tail		Common dispatcher entry, flags from AL
+l	976c	town_menu_switch		JMP [town_menu_handlers + 2*DS:024b]
+l	979b	town_page_city		Menu 7 (city) and 8 (town): digits 1-4 enter building location_buildings[loc][n]; 5 enters the Ratmen sewer dungeon 3 when stage==6 with bit 4000h set or stage>=7 (no check here that the city is Balenhalm)
+l	9808	start_dungeon_with_level		Entry with AL=base monster level (Guild cellar uses AL=1)
+l	986f	return_to_town_after_dungeon		Reloads town pictures and restarts the town loop
+l	98df	load_level_room_map_loop		Expands {pos,room} words to the 16x16 map
+l	9a03	town_page_enemy_banner		Menu 15, party caught by an enemy army: 1 try to hide (rnd 0-5: 0-1 fails, 2-5 success sets DS:0234 bit 15), 2 attack
+l	9a28	resolve_field_battle		Runs the field battle unless hidden; afterwards 'You destroyed the Evil army' if DS:0234 bit 15, else flee text and all horses are lost (horse_type=0)
+l	9af2	town_page_king		Menu 0: with Permit (state 1ss) option 1 swaps it for the Ornate Key 90h, +1000 gold, stage 1->2; at stage 0Dh option 1 shows the King, option 1 again starts dungeon 6 (3 levels, bonus 9)
+l	9ba8	town_page_unshrine		Menu 5: three riddles tetrahagael / skalet rha / mystic, all right starts dungeon 5 (2 levels, bonus 8)
+l	9c64	town_page_moonhenge		Menu 4: answer 'zendites' starts dungeon 4 (2 levels, bonus 5); 'druid' tells the direction where the UnShrine appears next Moonday
+l	9ce7	town_page_dark_tower		Menu 3: answer 'kilijan' starts dungeon 2 (5 levels, bonus 2)
+l	9d16	town_page_fagranc		Menu 2: locked below stage 2; Ornate Key 90h is consumed to open the gate, afterwards starts dungeon 1 (8 levels, bonus 1)
+l	9d72	town_page_castle		Menu 6 (keep/castle): 1 donate gold for men, 2 buy horses, 3 give a Crystal (items 95h-98h)
+l	9d9a	castle_give_crystal		Consumes the crystal, stage+1 for Chaos Crystal 98h or when stage==7; destroys the 8 enemy armies at DS:0450 (byte +0Dh=FF) and restores enemy-held locations to default garrison (100 castle, default_garrisons otherwise)
+l	9f1b	town_page_ancient		Menu 1: 1 identifies the selected item (names the spell runes on spell items), 2 buys runes
+l	a119	town_page_guild		Menu 9: 1 train (needs exp/8 >= level_exp_table[level]), 2 rename, 3 re-clothe, 4 enter cellar (dungeon 0, 2 levels, monster level 1)
+l	a430	reclothe_draw_hero		Draws the selected hero in the re-clothe panel
+l	a524	town_page_blacksmith		Menu 10: rebuilds stock, 1 buy, 2 sell the selected item (only categories 0,2-6 of special type <2)
+l	a58d	town_page_artificer		Menu 14: 1 buy, 2 sell (amulets, magical and misc items)
+l	a993	town_page_apothecary		Menu 11: digit picks the n-th reagent in apothecary_stock_masks[loc]; quantity 1/10/100 (options 2-4), total <1000, price calc_reagent_price each
+l	aa54	town_page_temple		Menu 12: 1 resurrect all heroes whose corpse item 99h+hero is carried (free, full HP), 2 prayer 25/100/400 gold = 1/4/16 tries of rnd8 >= luck*16 -> luck+1, max 16, 3 healing potion A7h for 75 gold
+l	ab8c	town_page_tavern		Menu 13: 1 barkeep secret for 10 gold (quest rumour by stage, joke if already heard, or name of town where it is told), 2 minstrel: song for 500 gold if he is in this town today
+d	0204	reagent_stock	w[8]	Party stock of reagents in REVERSED order: word[7-id]; id 0 Wing of Bat,1 Brimstone,2 Mandrake,3 Crystal,4 Hedjog Venom,5 Dragon Tooth,6 Nightshade,7 Phoenix Claw; max 999
+d	0214	selected_hero	b	Active hero 0-3; hero 3 is the Runemaster (only he may open spell mixing in town)
+d	0218	party_tile_pos	w	Party entry tile, low byte x high byte y (from dungeon_entry_table on dungeon start)
+d	021b	idle_anim_frame	b	Frame counter of the mixing-screen idle animation (reused by other screens)
+d	021c	idle_anim_script	w	Idle animation script 0-7, FFFF none (mixing screen)
+d	021e	dungeon_room_x	w	Current room column 0-15 in level map
+d	0220	dungeon_room_y	w	Current room row 0-15 in level map
+d	0222	dungeon_level	w	Current level inside the dungeon
+d	0224	dungeon_id	w	0 Guild cellar,1 Fagranc,2 Dark Tower,3 Sewer,4 MoonHenge,5 UnShrine,6 King's castle,0Fh field battle
+d	0226	field_battle_flag	b	FF while in an overland field battle, 0 in dungeons
+d	0227	mix_selected_rune	b	Rune selected for mixing 0-15, >=10h none
+d	0228	mix_grammar_state	b	Spell grammar while mixing: bits0-1 Missiles used, 20h a Missile was mixed after a Surround (blocks Continuous), 40h Continuous used, 80h last shape was Forward/Surround. During casts reused as direction not to spread into
+d	0229	spell_slot_rev	b	Selected spell slot as 9-slot, FF none
+d	022e	tile_effect_last	w	Number of tile_effect_list entries -1
+d	0230	missile_last	w	Number of missile_list entries -1
+d	0232	continuous_last	w	Number of continuous_list entries -1
+d	0234	enemy_army_strength	w	Enemy army strength for the field battle; bit 15 set = battle over/evaded
+d	023a	runes_known	w	Bit mask of runes (0-15) the party knows
+d	023c	songs_known	b	Bit mask of 8 bard songs known
+d	023d	active_song	b	FF none; stopped when the instrument is destroyed. Low 3 bits song, upper bits strength
+d	023e	mix_anim_id	b	Mixing figure animation 0-4, FF idle
+d	023f	mix_anim_frame	b	Frame in current mixing figure animation
+d	0242	spell_power	b	Power of the spell being executed
+d	0243	spell_caster	b	Caster id of the spell being executed (80h OR hero)
+d	0244	horse_type	b	0 none,1 Nags,2 Chargers,3 Destriers; lost when fleeing a field battle
+d	0247	screen_mode_flags	b	80h dungeon,40h town,20h inventory screen,10h spell mixing,01h field battle
+d	0248	town_selected_hero	b	Copy of selected_hero taken in town/inventory
+d	0249	current_location	w	Location index 0-23 (word names 46h+index)
+d	024b	town_page_type	w	0 King,1 Ancient,2 Fagranc,3 Dark Tower,4 MoonHenge,5 UnShrine,6 castle,7 city,8 town,9 Guild,10 Blacksmith,11 Apothecary,12 Temple,13 Tavern,14 Artificer,15 Enemy Banner
+d	024d	quest_stage	w	Quest progress 0-0Dh in low bits; 80h bit = temporary marker while the King prints the post-audience text, 4000h sewer briefing heard, 8000h tavern rumour of this stage heard
+d	024f	town_page_state	w	FFFF top menu; low byte = selection/page/slot, high byte = sub page
+d	0253	monster_level	b	Dungeon monster level = average hero level + stage/2 + dungeon bonus
+d	0256	game_day	b	Day of month (0 based), used in shop seeds
+d	0257	game_month	b	Month 0-11
+d	025a	game_weekday	b	Weekday 0-6 (0 Moondy)
+d	0272	room_tilesets	b[4]	Tileset ids of current level (copied from dungeon_level_tilesets)
+d	0276	visible_inventory_slots	b[16]	Town inventory strip: inventory slot shown at each of 16 positions, FF empty
+d	02ab	location_buildings	b[96]	4 bytes per location: page types 9-14 of menu lines 1-4, FF none
+d	031e	apothecary_stock_masks	b[18]	Per location: bit n = reagent n sold (FF where no apothecary)
+d	0330	location_positions	b[24]	Overland x<<4 OR y of each location
+d	0348	location_men	w[24]	Garrison of each location; negative = enemy occupied. Initially 1000/1001 King/castles, 100 cities, 16 towns
+d	4376	level_room_map	w[256]	16x16 room map of current level, FFFF none, index y*16+x
+d	4576	level_masks_a	w[16]	UNSURE: per-row room bit masks of current level (saved with the level)
+d	4596	level_visited_masks	w[16]	Per-row room bit masks of current level (auto-map/visited), saved with the level
+d	45b6	level_room_flags	b[64]	Per-room bytes saved with the level
+d	4624	dungeon_level_tilesets	b[32]	4 tileset ids per level of current dungeon
+d	460c	hero_palettes	b[24]	6 palette bytes per hero, changed by Guild re-clothe
+d	4644	tile_effect_list	w[48]	{pos, frame} visual effects
+d	46a4	missile_payload	w[32]	16 entries of 4 bytes: target pos word (FFFF none), power byte, caster byte
+d	46e4	missile_spell_ptrs	w[16]	Refcounted spell nodes of flying spells (byte 0 refcount, then runes, FF end); FFFF free
+d	4704	missile_list	w[48]	{pos, 80h phase OR dir<<4 OR payload slot}
+d	4764	continuous_spell_ptrs	w[16]	Refcounted spell nodes of Continuous spells, FFFF free
+d	4784	continuous_payload	w[16]	power low byte, caster high byte
+d	47a4	continuous_list	w[48]	{pos, payload slot}
+d	4814	party_spell_ptrs	w[10]	Mixed spells: pointers to 16-byte rune lists, FFFF empty
+d	4828	party_spell_counts	b[10]	Castings left per mixed spell, max 99
+d	5642	shop_stock_last	w	Number of stock entries -1
+d	5644	shop_stock	w[64]	Stock entries: low byte price/16 (sort key), high byte item id; FFFF end. Tavern reuses it for unknown songs
+d	5844	word_dictionary_a		Length-prefixed words: 0-0Fh runes, 10h-17h reagents, 18h-1Fh hero names, 46h-5Dh locations, 5Eh-64h buildings, 8Fh.. song titles, 9Fh-A6h attributes
+d	5e98	item_word_dictionary		Length-prefixed words used by item names (index = item_defs name bytes); 63h.. rune glyph strings of spell items
+d	61c0	item_defs	b[1456]	182 items of 8 bytes (struct ItemDef)
+d	6e18	bit_masks_byte	b[8]	1<<n
+d	6e20	bit_masks_word	w[16]	1<<n
+d	737c	item_prices	w[182]	Base price per item, FFFF not tradable
+d	7620	dir_dx	sb[8]	0,1,0,-1,1,1,-1,-1 for N E S W NE SE SW NW
+d	7628	dir_dy	sb[8]	-1,0,1,0,-1,1,1,-1
+d	81d8	special_item_handlers	w[9]	Call table (site 845e) for items of special type 3: hide, berserk, full heal, none, full heal, luck+1, none, none, luck+3
+d	81ea	rune_reagent_masks	b[16]	Reagent bit mask per rune (bit n=reagent n): 80 40 01 08 02 10 20 06 04 60 44 88 C0 38 32 94
+d	81fa	reagent_need_counts	b[8]	Units of each reagent for the spell last counted
+d	8202	txt_limit_of_99		Message 'Limit of 99 Mixed'
+d	8217	txt_ingredients_low		Message 'Ingredients Low'
+d	822a	txt_listing_of_spell		'Listing of Spell n'
+d	8242	txt_listing_spell_digit	b	Patched digit
+d	8249	txt_ingredients		'Ingredients'
+d	825f	txt_mixing_hero_name		Name line of mixing screen, byte +7 patched with 18h+2*hero
+d	8268	txt_chart_rune_name		Chart rune name template {x,y,rune} patched
+d	826f	spell_list_button_icons	b[6]	{palette,icon} for 3 dialog buttons
+d	8275	mixing_regions	w[48]	12 mouse rectangles x0,x1,y0,y1
+d	82d5	mixing_click_handlers	w[12]	shape rune, effect rune, exit, store, reset, spell list, add reagent, take back first/middle/last, mix, recipe chart
+d	82ed	spell_list_regions	w[20]	5 mouse rectangles (whole panel, rows, 3 buttons)
+d	8315	spell_list_handlers	w[4]	select/swap, show recipe, mix another, delete
+d	831d	mix_spell_length	w	Runes in the spell being mixed
+d	831f	mix_reagent_count	b	Reagents in the bowl -1 (FF none, max 2)
+d	8320	mix_reagent_ids	b[3]	Reagent ids in the bowl
+d	8323	txt_mixing_spell_number		'Spell n' template
+d	8333	current_spell_runes	b[16]	Rune list being mixed or executed, FF padded
+d	8344	idle_frame_offsets	w[3]	Sprite offsets of idle frames 1-3 in 29f4
+d	834a	idle_frame_heights	b[3]	6,8,11
+d	834d	idle_anim_scripts	w[8]	Pointers to idle frame scripts, FF end
+d	838e	mixing_sprite_sizes	w[12]	Width words / height of figure parts
+d	83a6	mixing_sprite_offsets	w[12]	Offsets of figure parts in 29f4
+d	83be	mix_anim_scripts	w[5]	Pointers to pose scripts, FF end
+d	83fd	mixing_body_groups	b[16]	4 groups of 4 part numbers
+d	840d	mixing_arm_groups	b[44]	11 groups of 4 part numbers
+d	8439	mixing_body_parts	b[33]	{sprite,x,y}
+d	845a	mixing_arm_parts	b[63]	{sprite,x,y}
+d	8499	flask_frame_offsets	w[12]	3 variants x 4 frames
+d	84b1	flask_positions	b[6]	{x,y} per variant
+d	84b7	flask_heights	b[3]	Heights per variant
+d	84ba	item_spell_ptrs	w[31]	Rune lists (FF end) cast by spell items, index=item param&1Fh
+d	8596	direction_nibble_table	b[12]	Result table of direction_to_target
+d	85a2	effect_start_frame	b[16]	First animation frame per effect kind
+d	85b2	path_spelbits_pac	c[18]	PACS\SPELBITS.PAC
+d	85d5	txt_spells_in_use		'Spells In Use'
+d	85ea	mixing_palette_vga	b[48]	16 RGB DAC triples
+d	861a	mixing_palette_ega	b[17]	EGA palette registers
+d	8630	tilesets_sewer	b[4]	1 level
+d	8634	tilesets_king	b[12]	3 levels
+d	8640	tilesets_unshrine	b[8]	2 levels
+d	8648	tilesets_moonhenge	b[8]	2 levels
+d	8650	tilesets_dark_tower	b[20]	5 levels
+d	8664	tilesets_fagranc	b[32]	8 levels
+d	8684	tilesets_guild_cellar	b[8]	2 levels
+d	868c	dungeon_entry_table	b[28]	7 entries of 4: start level, room x<<4 OR y, party tile x<<4 OR y, level direction (0 down, FE inverted)
+d	86a8	stair_level_delta	sb[4]	-1,1,1,-1 by exit side
+d	86ac	days_in_month	b[12]	31,28,31,30...
+d	86b8	reagent_quantities	b[4]	0,1,10,100
+d	86be	shop_price_caps	w[15]	Highest base price stocked per quest stage: 75,125,250,250,500,750,1000,1000,1500,1750,2000,2500,3000,3000,3000
+d	86dc	town_regions	w[52]	13 mouse rectangles x0,x1,y0,y1
+d	8744	town_click_handlers	w[13]	3 portraits, split gold, inventory, pool gold, leave, item strip, cancel, page up, page down, menu line, mix
+d	875e	town_menu_handlers	w[16]	Jump table by town_page_type
+d	877e	menu_line_command_sets	b[96]	6 click commands per page type, 10h none
+d	87e4	menu_line_commands	b[6]	Commands of the 6 clickable text lines of the current page
+d	8856	donation_costs	w[3]	100,1000,10000 gold
+d	885c	donation_men	w[3]	5,50,500 men
+d	8862	horse_prices	b[4]	-,10,50,100 gold
+d	88db	txt_centered_word_a		Template used by b358 for dictionary A words
+d	890f	town_intro_handlers	w[7]	Jump table (b1cb) for page types 0-6
+d	8a83	txt_king_has_permit		King page with permit
+d	8eb7	answer_moonhenge		FF 'zendites' 0 'druid' 0
+d	8e1c	answer_dark_tower		'kilijan'
+d	907d	answer_unshrine_first		'tetrahagael'
+d	9089	answer_unshrine_second		'skalet rha'
+d	9094	answer_unshrine_third		'mystic'
+d	969c	txt_numbered_line		Menu line template {row, digit} patched for lists
+d	97a3	rune_prices	w[16]	500,2000,1000,1500,1000,1000,2000,1500,1500,3000,1500,3000,4000,8000,15000,20000
+d	97c3	rune_description_texts	w[16]	Descriptions printed by the Ancient
+d	9bd1	prayer_tries	b[3]	1,4,16
+d	9bd4	prayer_costs	w[3]	25,100,400
+d	9cda	barkeep_joke_texts	w[8]	Jokes when no news
+d	9fb1	barkeep_rumour_texts	w[14]	Quest hints by stage 0-13
+d	a6db	text_input_buffer	c[15]	Typed riddle answer
+d	a6ea	train_attribute_pick	b[8]	0,1,2,3,4,5,0,5 -> base attribute byte [+11h+2*n]
+d	a6f2	train_attribute_words	b[8]	Word numbers: armour class, strength, intelligence, speed, dexterity, constitution
+d	a6fa	level_exp_table	w[58]	Dwords: experience/8 needed at level n: 0,2000,6000,12000,25000,50000,100000,200000,...
+d	a76e	scancode_to_char	b[60]	FF ignore,0 caps,1 backspace,2 escape,0Dh enter
+d	a923	location_kinds	b[24]	Low nibble page type, high nibble kingdom 0-7
+d	a93b	default_garrisons	w[9]	Men restored after a crystal is given, by page type: 1000 King, 127 city, 31 town
+d	a99d	loaded_town_pages	b[5]	Page types whose pictures are loaded (0 = town itself,1-4 buildings)
+d	a9fd	town_scancodes	b[16]	1-8 Y N PgUp PgDn Enter S Esc Space
+d	aa0d	town_key_commands	b[16]	1-10h
+d	aa1d	path_rooms_pac	c[14]	ROOMS\Rxx.PAC
+d	1000:2473	rng_state	b	Free-running random LFSR state (2457)
+d	1000:24f3	seeded_rng_state	b	Reproducible LFSR state (24cd) used for shop stock, prices, rumours; shops seed it with location_kinds[loc]+page type+day/2 (b329)
+d	1000:24f4	game_seed	b	Random seed drawn once at program start (017f-019c), added to tavern rumour/minstrel town/MoonHenge portent rolls; not used by shop stock or prices, so those town picks differ after a restart
+s	0x8	ItemDef		item_defs entry at DS:61c0 | +0 b icon | +1 b palette | +2 b name word 1 (item_word_dictionary) | +3 b name word 2, FF none | +4 b flags: bits0-3 classes that may NOT use it (1<<class: 0 Berserker,1 Runemaster,2 Troubadour,3 Assassin), bits4-5 special type 0 none,1 attribute bonus,2 casts spell,3 special handler, bits6-7 spell power (added as <<4) | +5 b param: type1 low3=attribute 0 AC,1 str,2 int,3 speed,4 dex,5 con,6 luck,7 healing rate/other word +1Eh; high5=bonus; type2/3 low5=spell/handler index high3=charges | +6 b UNSURE second icon | +7 b UNSURE second palette
+s	0x4	MissilePayload		missile_payload entry | +0 w target pos FFFF none | +2 b power | +3 b caster
+s	0x4	DungeonEntry		dungeon_entry_table entry | +0 b start level | +1 b room x<<4 OR y | +2 b party tile x<<4 OR y | +3 b level direction XOR
+s	0x80	HeroRecord		4 records from DS:0004 | +0 w tile pos x,y | +1 b bit7 dead/absent | +0d b flags 01h speed 02h regeneration 04h hidden 08h teleport pending 10h antimage 20h berserk | +10 b7x2 current/base attribute pairs (AC,str,int,speed,dex,con,luck; current even base odd) | +22 w hp | +24 w max hp | +26 b16 inventory item ids | +36 b9 equipment slots -> inventory index (0 head,1 neck,2 feet,3 shield,4 body,5 hands,6 weapon,7 readied item,8 instrument/mixing bowl) FF none | +3f b selected inventory slot | +40 b active equipment slot | +41 b level | +42 d gold | +46 d experience | +4a b class 0 Berserker 1 Runemaster 2 Troubadour 3 Assassin | +4c b bit 10h alternate body (4 more figures)

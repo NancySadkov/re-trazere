@@ -1,0 +1,7 @@
+# the disk in drive B has another label: it gets the new one
+full
+disk a 720 dist1
+disk a 720 dist2
+disk b 720 label=OLD_NAME
+disk b 720 label=X
+keys enter y down enter y up*2 enter up enter enter enter y enter enter swap:b2 enter swap:a2 enter enter enter

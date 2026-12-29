@@ -1,0 +1,158 @@
+# every class forwards and backwards: first animation, both genders, change of the class while the picture moves
+until anim_state & ANIM_IDLE max 400
+wait 3
+shot class0
+click hotspot_rects[1]
+wait 5
+wait 12
+click hotspot_rects[1]
+wait 5
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[0]
+wait 5
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[1]
+wait 5
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[3]
+wait 5
+until ui_flags !& UI_SCROLLING max 400
+wait 2
+until anim_state & ANIM_IDLE max 400
+wait 3
+shot class1
+click hotspot_rects[1]
+wait 5
+wait 12
+click hotspot_rects[1]
+wait 5
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[0]
+wait 5
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[1]
+wait 5
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[3]
+wait 5
+until ui_flags !& UI_SCROLLING max 400
+wait 2
+until anim_state & ANIM_IDLE max 400
+wait 3
+shot class2
+click hotspot_rects[1]
+wait 5
+wait 12
+click hotspot_rects[1]
+wait 5
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[0]
+wait 5
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[1]
+wait 5
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[3]
+wait 5
+until ui_flags !& UI_SCROLLING max 400
+wait 2
+until anim_state & ANIM_IDLE max 400
+wait 3
+shot class3
+click hotspot_rects[1]
+wait 5
+wait 12
+click hotspot_rects[1]
+wait 5
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[0]
+wait 5
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[1]
+wait 5
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[3]
+wait 5
+until ui_flags !& UI_SCROLLING max 400
+wait 2
+until anim_state & ANIM_IDLE max 400
+wait 3
+expect current_class == 0
+click hotspot_rects[0]
+wait 5
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[2]
+wait 5
+until ui_flags !& UI_SCROLLING max 400
+wait 2
+click hotspot_rects[0]
+wait 5
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[2]
+wait 5
+until ui_flags !& UI_SCROLLING max 400
+wait 2
+click hotspot_rects[0]
+wait 5
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[2]
+wait 5
+until ui_flags !& UI_SCROLLING max 400
+wait 2
+click hotspot_rects[0]
+wait 5
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[2]
+wait 5
+until ui_flags !& UI_SCROLLING max 400
+wait 2
+click hotspot_rects[0]
+wait 5
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[2]
+wait 5
+until ui_flags !& UI_SCROLLING max 400
+wait 2
+click hotspot_rects[3]
+wait 5
+until ui_flags !& UI_SCROLLING max 400
+wait 2
+click hotspot_rects[2]
+wait 5
+until ui_flags !& UI_SCROLLING max 400
+wait 2
+click hotspot_rects[3]
+wait 5
+wait 4
+click hotspot_rects[3]
+wait 5
+click hotspot_rects[2]
+wait 5
+click hotspot_rects[1]
+wait 5
+click hotspot_rects[6]
+wait 5
+click hotspot_rects[4]
+wait 5
+wait 80
+click hotspot_rects[5]          # ends the line editor, which the click on rename has opened after the scrolling
+wait 9
+click hotspot_rects[5]
+wait exit

@@ -1,0 +1,5 @@
+# link order: module, place (A = code in front of the data, B = code behind it, otherwise the data segment)
+codevars S1000
+lbootdat DATA
+lboot B
+dos B

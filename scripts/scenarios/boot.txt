@@ -1,0 +1,8 @@
+# start with a new party, the overland map runs on its own (sun, clock, armies, growth)
+wait 5
+shot start
+expect party_mob.x == 0x99
+expect screen_mode_flags == 0
+wait 300
+shot later
+print day_of_month game_hour party_mob.grid

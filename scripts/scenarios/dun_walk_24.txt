@@ -1,0 +1,48 @@
+# the party walks through level 24 from room to room. Written by gen_dun.py
+wait 3
+dungeon 2 4 0x57 0x3
+wait 1
+poke heroes[0].hp = 900
+poke heroes[0].hp_max = 900
+poke heroes[1].hp = 900
+poke heroes[1].hp_max = 900
+poke heroes[2].hp = 900
+poke heroes[2].hp_max = 900
+poke heroes[3].hp = 900
+poke heroes[3].hp_max = 900
+wait 14
+click 112 39
+wait 13
+expect room_map_x == 4
+expect room_map_y == 7
+wait 10
+click 96 47
+wait 40
+# not reached: something is in the way
+click 256 111
+wait 2
+expect room_map_x == 3
+expect room_map_y == 7
+wait 10
+click 240 119
+wait 7
+expect room_map_x == 4
+expect room_map_y == 7
+wait 10
+shot walk
+click 96 47
+wait 14
+expect room_map_x == 3
+expect room_map_y == 7
+wait 10
+click 240 119
+wait 7
+expect room_map_x == 4
+expect room_map_y == 7
+wait 10
+click 96 47
+wait 14
+expect room_map_x == 3
+expect room_map_y == 7
+wait 10
+shot end

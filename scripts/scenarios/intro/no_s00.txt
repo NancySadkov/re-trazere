@@ -1,0 +1,5 @@
+# Roland without the driver file
+set config VIDEO=VGA SOUND=roland LOCATOR=Mouse HASH=8 ROUTE=ok
+set sound 1
+set missing PACS/R00.BIN
+wait exit

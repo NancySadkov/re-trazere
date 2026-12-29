@@ -1,0 +1,338 @@
+c	O_DENY_MASK	0xf0	sharing bits of open() access
+c	STACK_MARGIN	0x200	bytes that __brk/__sbrk keep free below SP
+c	OPENFD_FREE	0xffff	_openfd entry of a closed handle
+c	SBRK_FAILED	0xffff	__sbrk result without memory
+c	DOS_ERROR_MAX	0x58	last code of _dosErrorToSV
+c	DOS_ERROR_UNKNOWN	0x57	used for codes out of range
+c	DOS_ERROR_FILE_EXISTS	0x50	
+c	SYS_NERR	0x23	_sys_nerr
+c	LTOA_MAX_RADIX	0x24	
+c	CPU_FLAG_CARRY	0x1	
+c	PRINTF_BUFFER_SIZE	0x50	output buffer of __VPRINTER
+c	PRINTF_FIRST_CHAR	0x20	first entry of printf_char_class
+c	PRINTF_CHAR_CLASSES	0x60	entries of printf_char_class
+c	NEAR_HEAP_MIN_BLOCK	0x8	smallest near heap block, header included
+c	NEAR_HEAP_HEADER	0x4	size and previous block in front of the user data
+c	NEAR_HEAP_ROUNDING	0x5	header + 1 before rounding to even
+c	FAR_HEAP_ROUNDING	0x13	header + 15 before conversion to paragraphs
+c	FAR_HEAP_HEADER	0x4	user data offset in a far block
+c	BIOS_DATA_SEG	0x40	
+c	BIOS_SCREEN_ROWS	0x84	0040:0084 rows on screen - 1
+c	BIOS_EGA_INFO	0x87	0040:0087 EGA control byte; bit 0 = no cursor emulation
+c	CGA_LAST_ROW	0x18	value of BIOS_SCREEN_ROWS for 25 lines
+c	TEXT_SEG_COLOR	0xb800	
+c	TEXT_SEG_MONO	0xb000	
+c	ROM_COMPAQ_SEG	0xf000	
+c	ROM_COMPAQ_OFF	0xffea	F000:FFEA "COMPAQ" in Compaq ROMs
+c	TEXT_COLUMNS	0x50	
+c	TEXT_ROWS	0x19	
+c	TEXT_SCREEN_BYTES	0xfa0	80 x 25 x 2
+c	COLOR_SCHEME_SIZE	0x2e	sizeof(ColorScheme)
+c	TEXT_ATTR_NORMAL	0x7	light grey on black
+c	TEXT_ATTR_PANEL	0x1f	white on blue
+c	TEXT_ATTR_WAIT	0x30	black on cyan
+c	TEXT_ATTR_WAIT_BLINK	0xb0	blinking black on cyan
+c	DESKTOP_CHAR	0xb0	light shade character of the background
+c	KEY_REJECTED	0x7f	get_key: character not acceptable, read again
+c	CTRLBRK_CONTINUE	0x1	ctrlbrk handler result: do not abort
+c	MENU_SPACER	0x3e	'>' prefix of a menu string: one empty line above it
+c	MENU_MIN_WIDTH	0x1e	
+c	TEXTBOX_DEFAULT_WIDTH	0x26	
+c	PROGRESS_BAR_LENGTH	0x22	
+c	PATH_INPUT_MAX	0x3c	
+c	INT24_NOT_DISK	0x8000	INT 24h AX bit 15: device error or bad FAT
+c	INT24_WRITE	0x100	INT 24h AH bit 0: write operation
+c	INT24_AREA_MASK	0x6	INT 24h AH bits 1-2: DOS, FAT, directory, data area
+c	DEVICE_ATTR_CHAR	0x8000	device header attribute: character device
+c	DEVICE_HEADER_SIZE	0x12	
+c	SPAWN_TAIL_MAX	0x7f	
+c	DOS_PARSE_FCB_AX	0x2901	int21h/29h, skip leading separators
+c	DOS_EXEC_AX	0x4b00	int21h/4Bh, load and run
+c	PKWARE_SEG	0x1a97	code segment of the PKWARE library
+c	DATA_SEG	0x1bb0	DGROUP
+c	DOS_FN_CREATE_TEMP	0x5a	int21h AH
+c	DOS_FN_CREATE_NEW	0x5b	int21h AH
+c	DOS_FN_GET_VERIFY	0x54	int21h AH; used by hardretn to get DOS out of the critical error state
+c	DOS_FN_OPEN	0x3d	int21h AH
+c	DOS_FN_GET_EXIT_CODE	0x4d	int21h AH
+c	VIDEO_READ_CELL	0x8	int10h AH: character and attribute at the cursor
+c	VIDEO_WRITE_CELL	0x9	int10h AH: character and attribute
+c	VIDEO_GET_CURSOR	0x3	int10h AH
+c	VIDEO_SET_PAGE	0x5	int10h AH
+c	INT_VIDEO	0x10	
+c	INT_CRITICAL_ERROR	0x24	
+c	INT_ABSOLUTE_READ	0x25	leaves the flags on the stack
+c	INT_ABSOLUTE_WRITE	0x26	leaves the flags on the stack
+c	INT24_HANDLER_OFFSET	0x712d	rtl_int24_handler
+c	CTRL_BREAK_HANDLER	0x99c5	offset of ctrl_break_handler
+c	CRITICAL_ERROR_HANDLER	0x8f67	offset of critical_error_handler
+c	HARDERR_FRAME_SIZE	0x1a	from the saved SP to the DOS registers of the INT 21h caller
+c	HARDERR_FLAGS_OFFSET	0x14	flags of the INT 21h caller above the DOS registers
+c	OPCODE_PUSH_BP	0x55	
+c	OPCODE_INT	0xcd	
+c	OPCODES_POP_BP_RETF	0xcb5d	
+c	IOCTL_IS_DEVICE	0x80	int21h/4400h DX bit 7
+c	IOCTL_RAW_MODE	0x20	int21h/4401h DX bit 5
+c	CTRL_Z	0x1a	end of a text file
+c	FAR_COPY_PARAGRAPHS	0x1000	64 KB per pass
+c	FAR_HEAP_LIMIT_MASK	0xfff0	requests of 1 MB and more are refused
+c	PSP_TAIL_LENGTH	0x80	
+c	DISPLAY_PATH_LAST	0x27	
+c	BLINK	0x80	
+c	CURSOR_HIDDEN	0x20	start line with bit 5 = cursor off
+c	TEXTBOX_LINE_SIZE	0x51	80 characters + 0
+c	SCREEN_CENTER_COLUMN	0x27	
+c	SCREEN_MIDDLE	0x28	column
+c	SCREEN_MIDDLE_ROW	0xc	
+c	EXIT_MESSAGE_WIDTH	0x47	
+c	PANEL_LEFT_TOP	0x3	left column and top row of the text panel
+c	PANEL_RIGHT	0x4d	
+c	PANEL_BOTTOM	0x17	
+c	PANEL_TEXT_WIDTH	0x49	
+c	BOX_HORIZONTAL_CHAR	0xffc4	single line, sign extended
+c	NUM_LOCK_MASK	0xdf	clears bit 5
+c	FIND_ALL_FILES	0x27	read-only, hidden, system, archive
+c	KEYCHAR_ENTER	0xd	
+c	KEYCHAR_SPACE	0x20	
+c	KEYCHAR_BACKSPACE	0x8	
+c	KEYCHAR_YES	0x59	
+c	WAIT_BOX_COLUMNS	0x33	
+c	WRAP_BUFFER_PERCENT	0x96	expanded text buffer = 150 % of the text length
+c	PERCENT	0x64	
+c	PANEL_LINE_CHARS	0x4a	
+c	CPU_TICKS_CLASS_1	0x32	benchmark ticks above this: class 1
+c	CPU_TICKS_CLASS_2	0x1e	above this: class 2
+c	CPU_TICKS_CLASS_3	0x13	above this: class 3
+c	CPU_TICKS_CLASS_4	0xd	above this: class 4
+c	PROGRESS_WRITING_COLUMN	0x28	
+c	PROGRESS_SEARCHING_COLUMN	0x15	
+c	ROUND_HALF_PERCENT	0x32	
+c	CYLINDER_HIGH_BITS	0xc0	bits 8-9 of the cylinder in CL
+c	ASCII_CASE_BIT	0x20	
+c	CHAR_UPPER_A	0x41	
+c	CHAR_LOWER_A	0x61	
+c	DOS_GETCH_AX	0x700	int21h: direct input without echo
+c	SOFT_HYPHEN	0xf9	only shown at a line end, as '-'
+c	CMP_HASH_PAIRS	0x480	
+c	CMP_LEN2_MAX_DISTANCE	0x100	longest distance for a repetition of 2 bytes
+c	CMP_MIN_DSIZE_BITS	0x4	
+c	CMP_MAX_DSIZE_BITS	0x6	
+c	EXPLODE_WORKER_OFFSET	0xca2	pkware_explode_worker
+c	EXPLODE_LITERAL_TABLE	0x2c1e	offset in ExplodeWork
+c	EXPLODE_LITERAL_TABLE_4	0x2d1e	offset in ExplodeWork
+c	EXPLODE_LITERAL_TABLE_6	0x2e1e	offset in ExplodeWork
+c	EXPLODE_LITERAL_TABLE_8	0x2e9e	offset in ExplodeWork
+c	CMP_LITERAL_END	0x305	end of stream code
+c	CMP_LITERAL_ERROR	0x306	decoder ran out of input
+c	CMP_FIRST_LENGTH_CODE	0x100	codes 0..FFh are literal bytes
+c	CMP_LENGTH_BIAS	0xfe	code - FEh = repeat length
+c	CMP_MAX_REPEAT	0x204	longest repetition
+c	CMP_MAX_REPEAT_PLUS1	0x205	
+c	CMP_MAX_REPEAT_MINUS2	0x202	
+c	CMP_KMP_MIN_LENGTH	0xe	match length from which find_repetition uses the KMP table
+c	CMP_DICT_1K	0x400	
+c	CMP_DICT_2K	0x800	
+c	CMP_DICT_4K	0x1000	
+c	CMP_IN_BUFFER_SIZE	0x800	
+c	CMP_OUT_BLOCK	0x1000	bytes per write of explode
+c	CMP_OUT_WINDOW_END	0x2000	
+c	CMP_IMPLODE_INPUT	0x1000	bytes per input block of implode
+c	CMP_IMPLODE_OUT_BLOCK	0x800	
+c	CMP_IMPLODE_OUT_BUFFER	0x802	
+c	CMP_LITERAL_COUNT	0x100	
+c	CMP_LENGTH_CODES	0x10	
+c	CMP_DISTANCE_CODES	0x40	
+c	CMP_HASH_ENTRIES	0x900	
+c	CMP_BINARY_CODE_BITS	0x909	two entries of 9 bits
+c	PKWARE_STACK_TOP	0x4096	private stack of find_repetition
+c	CS_DIST_BITS	0x82	1a97:0082 distance code lengths
+c	CS_DIST_CODES	0xc2	1a97:00c2 distance codes
+c	CS_EX_LEN_BITS	0x102	1a97:0102 extra length bits
+c	CS_LEN_BASE	0x112	1a97:0112 base lengths
+c	CS_LEN_BITS	0x132	1a97:0132 length code lengths
+c	CS_LEN_CODES	0x142	1a97:0142 length codes
+c	CS_CH_BITS_ASC	0x152	1a97:0152 literal code lengths
+c	CS_CH_CODES_ASC	0x252	1a97:0252 literal codes
+c	LETTER_TO_DOS_DRIVE	0xffc0	-'A' + 1: drive letter to number, A = 1
+c	DOS_FILE_ATTRIBUTES	0x43	int21h AH
+c	DOS_IOCTL	0x44	int21h AH
+c	DOS_SEEK	0x42	int21h AH
+c	DOS_INPUT_STATUS	0xb	int21h AH: key waiting?
+c	UPPERCASE_DELTA	0xffe0	'A' - 'a'
+c	UPPER_LETTER_LAST	0x19	'z' - 'a'
+c	EGA_CURSOR_EMULATION_ON	0xfe	clears bit 0 of the EGA control byte
+c	CURSOR_SHAPE_UNDERLINE	0x607	scan lines 6-7
+c	CURSOR_SHAPE_8X8	0x600	int10h/01h CX for the 8 x 8 font of 43/50 line modes
+c	VIDEO_ALT_PRINT_SCREEN	0x20	int10h AH=12h BL
+c	DIVISION_BITS	0x20	steps of the 32 bit division
+c	FAR_SEG_STEP	0x1000	paragraphs of 64 KB: offset overflow of a huge pointer
+c	HEAP_EVEN_MASK	0xfffe	
+c	PROGRESS_WINDOW_X1	0xf	also show_wait_box
+c	PROGRESS_WINDOW_Y1	0xb	
+c	PROGRESS_WINDOW_WIDTH	0x32	x2 - x1
+c	PROGRESS_WINDOW_Y2	0x16	
+c	WAIT_BOX_Y2	0x13	
+c	WAIT_TEXT_SIZE	0xd	sizeof("Please Wait!")
+c	PROGRESS_BAR_BLANKS	0x21	
+c	PERCENT_MAX	0x63	
+c	BAR_EMPTY_CHAR	0xffb0	light shade, sign extended
+c	BAR_FULL_CHAR	0xffdb	full block, sign extended
+c	PROGRESS_BAR_COLUMN	0xa	the total bar also is in row 10
+c	PROGRESS_NAME_COLUMN	0x7	
+c	PROGRESS_FILE_BAR_ROW	0x7	
+c	PROGRESS_TOTAL_TEXT_ROW	0x9	
+c	TITLE_FIXED_CHARS	0xb	characters of " %s  Version %s " besides the two texts
+c	FOOTER_RIGHT_COLUMN	0x4c	
+c	PANEL_TITLE_GAP	0xf	text column behind the title
+c	PANEL_ROWS_BASE	0xa	bottom row of a panel whose text fits beside the title, + 1
+c	PRESS_KEY_YEAR_X1	0x1a	window with the copyright line
+c	PRESS_KEY_YEAR_Y1	0x13	
+c	PRESS_KEY_X1	0x33	window without it
+c	PRESS_KEY_Y1	0x14	
+c	PRESS_KEY_X2	0x4b	
+c	PRESS_KEY_Y2	0x16	
+c	CMP_LEN_BASE_SIZE	0x20	sizeof(pkware_len_base)
+c	CMP_ASC_LOW_BITS	0x3f	low 6 code bits 0: the literal code is longer, next table
+c	CMP_KEEP_DISTANCE_MAX	0x80	lazy match: below this distance the shorter repetition is kept if only 1 byte shorter
+enum	FileAttrs	2		FileAttr as an int argument (dos.h)
+c	FA_NORMAL	0x0	
+c	FA_RDONLY	0x1	
+c	FA_HIDDEN	0x2	
+c	FA_SYSTEM	0x4	
+c	FA_LABEL	0x8	
+c	FA_DIREC	0x10	
+c	FA_ARCH	0x20	
+enum	TextMode	1		conio text_modes
+c	BW40	0x0	
+c	C40	0x1	
+c	BW80	0x2	
+c	C80	0x3	
+c	MONO	0x7	
+c	C4350	0x40	
+enum	HardErrorAction	2		hardresume() argument
+c	HARDERR_IGNORE	0x0	
+c	HARDERR_RETRY	0x1	
+c	HARDERR_ABORT	0x2	
+enum	PrintfFlags	2		__VPRINTER conversion flags
+c	PF_ALT_FORMAT	0x1	'#'
+c	PF_LEFT_JUSTIFY	0x2	'-'
+c	PF_NOT_ZERO	0x4	value is not zero
+c	PF_FILL_ZEROS	0x8	'0'
+c	PF_LONG	0x10	'l'
+c	PF_FAR_POINTER	0x20	'F'
+c	PF_PREFIX_0X	0x40	print 0x before the digits
+c	PF_LONG_DOUBLE	0x100	'L'
+enum	PrintfStage	1		__VPRINTER progress within one conversion
+c	PS_FLAGS	0x0	
+c	PS_ZERO_FILL	0x1	
+c	PS_WIDTH	0x2	
+c	PS_WIDTH_STAR	0x3	
+c	PS_PRECISION	0x4	
+c	PS_MODIFIER	0x5	
+enum	PrintfClass	1		printf_char_class entries; index of the __VPRINTER jump table
+c	PC_SIGN	0x0	
+c	PC_HASH	0x1	
+c	PC_STAR	0x2	
+c	PC_MINUS	0x3	
+c	PC_POINT	0x4	
+c	PC_DIGIT	0x5	
+c	PC_LONG	0x6	
+c	PC_LONG_DOUBLE	0x7	
+c	PC_SHORT	0x8	
+c	PC_ZERO	0x9	
+c	PC_DECIMAL	0xa	
+c	PC_OCTAL	0xb	
+c	PC_UNSIGNED	0xc	
+c	PC_HEX	0xd	
+c	PC_POINTER	0xe	
+c	PC_FLOAT	0xf	
+c	PC_CHAR	0x10	
+c	PC_STRING	0x11	
+c	PC_COUNT	0x12	
+c	PC_OTHER	0x13	
+c	PC_DECIMAL_CLASS	0x14	not used by the table
+c	PC_PERCENT	0x15	
+c	PC_NEAR	0x16	
+c	PC_FAR	0x17	
+enum	RealType	2		__REALCVT argument type
+c	REAL_DOUBLE	0x6	
+c	REAL_LONG_DOUBLE	0x8	
+enum	CopyPhase	1		show_copy_progress state
+c	COPY_READING	0x0	
+c	COPY_WRITING	0x1	
+c	COPY_SEARCHING	0x2	
+c	COPY_CLOSE	0x3	closes the window
+enum	BoxRow	2		row argument of message_box/draw_text_box; other values are screen rows
+c	ROW_CENTER	0xffff	centred, two thirds of the screen
+c	ROW_GIVEN_WINDOW	0xfffe	use the coordinates of the TextWindow
+c	ROW_FIT_TEXT	0xfffd	centred, as wide as the text
+enum	BorderStyle	1		TextWindow.border: sides with double lines
+c	BORDER_SINGLE	0x0	
+c	BORDER_DOUBLE_LEFT	0x1	
+c	BORDER_DOUBLE_TOP	0x2	
+c	BORDER_DOUBLE_RIGHT	0x4	
+c	BORDER_DOUBLE_BOTTOM	0x8	
+c	BORDER_DOUBLE	0xf	
+enum	SaveBuffer	2		TextWindow.save_buffer; else near pointer to the saved screen
+c	SAVE_NONE	0x0	
+c	SAVE_ALLOCATE	0xffff	
+enum	ColorSchemeIndex	2		index of color_schemes
+c	SCHEME_COLOR	0x0	
+c	SCHEME_MONO	0x1	
+enum	ExtendedKey	1		second getch() code: PC scan code of a non ASCII key
+c	XKEY_ALT_X	0x2d	
+c	XKEY_HOME	0x47	
+c	XKEY_UP	0x48	
+c	XKEY_LEFT	0x4b	
+c	XKEY_RIGHT	0x4d	
+c	XKEY_END	0x4f	
+c	XKEY_DOWN	0x50	
+enum	CmpType	2		PKWARE DCL compression type
+c	CMP_BINARY	0x0	
+c	CMP_ASCII	0x1	
+enum	CmpResult	2		PKWARE DCL result
+c	CMP_NO_ERROR	0x0	
+c	CMP_INVALID_DICTSIZE	0x1	
+c	CMP_INVALID_MODE	0x2	
+c	CMP_BAD_DATA	0x3	
+c	CMP_ABORT	0x4	
+s	0x6	fatinfo		dos.h | +0 b fi_sclus | +1 b fi_fatid | +2 w fi_nclus | +4 sw fi_bysec
+s	0x8	NearHeapBlock		near heap block header | +0 w size bit 0 = in use | +2 NearHeapBlock* prev physically previous block | +4 NearHeapBlock* prev_free user data starts here when in use | +6 NearHeapBlock* next_free
+s	0xa	FarHeapBlock		far heap block header, at offset 0 of its segment | +0 w paragraphs | +2 w prev_seg previous block, 0 = this block is free | +4 w prev_free user data starts here when in use | +6 w next_free | +8 w saved_prev_seg previous block while free
+s	0xe	ExecParameters		int21h/4Bh block | +0 w environment_seg 0 = inherit | +2 void~far* command_tail | +6 void~far* fcb1 | +a void~far* fcb2
+s	0x12	DeviceHeader		DOS device driver header | +0 void~far* next | +4 w attributes bit 15 = character device | +6 w strategy | +8 w interrupt | +a char[8] name
+s	0x1a	TextWindow		Window record of open_window/close_window | +0 w x1 | +2 w y1 | +4 w x2 | +6 w y2 | +8 BorderStyle border sides with double lines | +9 w border_attr | +b w text_attr | +d SaveBuffer save_buffer screen contents below the window | +f b old_left conio text_info at open time | +10 b old_top | +11 b old_right | +12 b old_bottom | +13 b old_attr | +14 b old_normattr | +15 b old_mode | +16 b old_screenheight | +17 b old_screenwidth | +18 b old_cursor_x | +19 b old_cursor_y
+s	0x311e	ExplodeWork		PKWARE DCL explode work buffer | +0 w unused_0 never accessed | +2 CmpType ctype | +4 w output_pos | +6 w dsize_bits | +8 w dsize_mask | +a w bit_buff | +c w extra_bits valid bits above the low byte | +e w in_pos | +10 w in_bytes | +12 fp read_buf | +16 fp write_buf | +1a b[8708] out_buff | +221e b[2048] in_buff | +2a1e b[256] dist_pos_codes | +2b1e b[256] length_codes | +2c1e b[256] literal_table | +2d1e b[256] literal_table_4 after 4 skipped bits | +2e1e b[128] literal_table_6 after 6 skipped bits | +2e9e b[256] literal_table_8 after 8 skipped bits | +2f9e b[256] ch_bits_asc | +309e b[64] dist_bits | +30de b[16] len_bits | +30ee b[16] ex_len_bits | +30fe w[16] len_base
+s	0x89b8	ImplodeWork		PKWARE DCL implode work buffer | +0 w distance of the last repetition - 1 | +2 w out_bytes | +4 w out_bits | +6 w dsize_bits | +8 w dsize_mask | +a CmpType ctype | +c w dsize_bytes | +e b[64] dist_bits | +4e b[64] dist_codes | +8e b[774] nchbits | +394 w[774] nchcodes | +9a0 fp read_buf | +9a4 fp write_buf | +9a8 w[2304] phash_to_index | +1ba8 w phash_to_index_end | +1baa b[2050] out_buff | +23ac b[8708] work_buff | +45b0 w[8708] phash_offs
+s	0x2e	ColorScheme		text attributes of the installer (color_scheme_table row); no code reads the unused_ fields | +0 w unused_0 1Fh color, 0Fh mono; same value as TEXT_ATTR_PANEL | +2 w unused_1 01h, 0Fh | +4 w unused_2 70h, 0Fh | +6 w screen_title | +8 w unused_4 70h, 0Fh | +a w exit_text exit question | +c w exit_border | +e w message message_box and final message | +10 w press_key_text | +12 w press_key_border | +14 w menu_text | +16 w menu_selected | +18 w menu_border | +1a w menu_title | +1c w input_border | +1e w input_text | +20 w input_field | +22 w progress_border | +24 w progress_text | +26 w phase_active | +28 w file_name | +2a w progress_bar | +2c w critical_error
+c	BSS_BYTES	0x1730	c0.asm clears bss_start to bss_end
+c	FAR_BRK_ROUNDING	0x40	paragraphs: the DOS block grows in steps of 1 KB
+c	PARAGRAPHS_PER_KB	0x40	
+c	NEAR_HEAP_TOP_MAX	0xfe00	___sbrk leaves 512 bytes below 64 KB
+c	NEAR_HEAP_REQUEST_LIMIT	0xfffb	size + header of 4 bytes, rounded to a word, must fit into 64 KB
+c	VIDEO_DISPLAY_CODE_OK	0x1a	AL of INT 10h fn 1Ah if the BIOS has it (VGA)
+c	OPCODES_POP_SS_MEM	0x68f36	36 8F 06 = POP word ptr SS:[mem16]: INT 25h/26h leave the flags on the stack
+c	FNSPLIT_CASE_WILDCARD	0x5790	code offsets in FNSPLIT_CASE_TABLE: '*' and '?'
+c	FNSPLIT_CASE_DOT	0x56fd	
+c	FNSPLIT_CASE_SLASH	0x5756	'/' and '\'
+c	FNSPLIT_CASE_COLON	0x572d	
+c	FNSPLIT_DOT_CASE_COLON	0x5642	code offset in FNSPLIT_DOT_CASE_TABLE
+c	COMPAQ_ROM_TEXT	0xffea	"COMPAQ" at F000:FFEA in the ROM of a Compaq
+c	HEX_DIGIT_BIAS	0x90	conversion of 0-15 to a hex digit: ADD AL,90h; DAA; ADC AL,40h; DAA
+c	HEX_DIGIT_ADD	0x40	
+c	BCD_MAX	0x99	DAA adds 60h above it
+c	PRINTF_BUFFER_WORDS	0x4b	BP - 96h: the buffer in the frame of __VPRINTER, counted in words
+c	PRINTF_LEFT_WORDS	0xa	BP - 14h: free bytes of the buffer, counted in words
+c	CARRY_OUT_OF_WORD	0x10000	bit shifted out of a 16 bit register (RCL)
+c	SEG_HIGH_BYTE	0x100	ADD/SUB of a high byte register: bits 16-19 of a distance go to the top digit of the segment
+c	FAR_PTR_NORMAL_MASK	0xffff000f	normalised far pointer: offset 0-15
+c	SEG_TOP_DIGIT_SHIFT	0x1c	top 4 bits of the segment in a far pointer
+c	PSP_SAVED_SP	0x2e	SP:SS of the last INT 21h, changed by EXEC in DOS 2
+c	CPU_FLAG_AUX	0x10	bits of the flags register
+c	CPU_FLAG_ZERO	0x40	
+c	CPU_FLAG_SIGN	0x80	
+c	CPU_FLAG_TRAP	0x100	
+c	CPU_FLAG_INTERRUPT	0x200	
+c	CPU_FLAG_OVERFLOW	0x800	
+c	CPU_FLAG_NESTED	0x4000	
+c	NOT_ZERO_LIMIT	0xfffe	NOT_ZERO_LIMIT < ~x: x is 0, the carry of NOT + 1 (negation of a long)

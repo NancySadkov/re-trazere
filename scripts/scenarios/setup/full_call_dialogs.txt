@@ -1,0 +1,5 @@
+# windows and questions that nobody opens
+full
+disk a 720 dist1
+disk a 720 dist2
+keys enter call:show_wait_box("Rearranging",1) altx n call:show_wait_box("",0) call:show_error("An_error",0) enter call:show_file_error("C:\FILE","is_bad",0) enter call:confirm_options_brief() y call:confirm_options_brief() n call:count_menu_items(@menu_video) call:max_menu_item_length(@menu_video) call:num_lock_off() call:ctrl_break_handler() altx y

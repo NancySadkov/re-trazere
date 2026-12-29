@@ -1,0 +1,43 @@
+# disk menu inside a dungeon: save, walk away, load. Written by gen_dun.py
+wait 3
+dungeon 1 0 0x90 0x50
+wait 1
+wait 12
+click dungeon_hot_areas[2]
+wait idle
+click inventory_hot_areas[3]
+wait idle
+shot menu
+key f10
+wait idle
+key 4
+wait idle
+key y
+wait idle
+key space
+wait idle
+click inventory_hot_areas[4]
+wait 5
+click 80 119
+wait 40
+click 112 135
+wait 23
+wait 8
+click dungeon_hot_areas[2]
+wait idle
+click inventory_hot_areas[3]
+wait idle
+key f1
+wait idle
+key 4
+wait idle
+key y
+wait idle
+key space
+wait idle
+expect room_map_x == 9
+expect room_map_y == 0
+shot loaded
+click inventory_hot_areas[4]
+wait 10
+shot dungeon

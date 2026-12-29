@@ -1,0 +1,397 @@
+# locked doors: without a key, with a wrong key, with the right one in the weapon hand and in the off hand. Written by gen_dun.py
+wait 3
+
+# lock 40: level 11 room 8 cell 04, Skull Key
+poke level_room_bitmaps+0x320 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # no monsters
+dungeon 1 1 0xb2 0x40
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke heroes[0].inventory[15] = 0
+poke heroes[0].equipment[6] = 0xff
+poke heroes[0].equipment[7] = 0xff
+poke occupancy_map[14] = 0
+poke heroes[0].cell = 0x401
+poke heroes[0].target = 0x401
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 3
+poke heroes[0].sprite_frame = 3
+poke occupancy_map[41] = 0xf0
+poke heroes[0].order.action_mode = 0x0
+poke heroes[0].target = 0x400
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 8
+wait 1
+expect room_doors[1].gfx_other & 0x40
+poke heroes[0].inventory[15] = 0x86
+poke heroes[0].equipment[6] = 15
+poke heroes[0].target = 0x400
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 8
+wait 1
+expect room_doors[1].gfx_other & 0x40
+shot locked_0
+poke heroes[0].inventory[15] = 0x85
+poke heroes[0].target = 0x400
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 8
+wait 1
+wait 7
+expect room_doors[1].gfx_other !& 0x40
+expect locked_door_table[40].key == 0xff
+expect heroes[0].inventory[15] == 0
+expect heroes[0].equipment[6] == 0xff
+wait 7
+shot open_0
+key f9
+wait 1
+click 112 55
+wait 8
+
+# lock 10: level 00 room d cell 06, Silver Key
+poke level_room_bitmaps+0x1520 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # no monsters
+dungeon 0 0 0x83 0x96
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke heroes[0].inventory[15] = 0
+poke heroes[0].equipment[6] = 0xff
+poke heroes[0].equipment[7] = 0xff
+poke occupancy_map[68] = 0
+poke heroes[0].cell = 0x601
+poke heroes[0].target = 0x601
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 3
+poke heroes[0].sprite_frame = 3
+poke occupancy_map[61] = 0xf0
+poke heroes[0].order.action_mode = 0x0
+poke heroes[0].target = 0x600
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 8
+wait 1
+expect room_doors[3].gfx_other & 0x40
+poke heroes[0].inventory[15] = 0x85
+poke heroes[0].equipment[6] = 15
+poke heroes[0].target = 0x600
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 8
+wait 1
+expect room_doors[3].gfx_other & 0x40
+shot locked_2
+poke heroes[0].inventory[15] = 0x87
+poke heroes[0].target = 0x600
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 8
+wait 1
+wait 7
+expect room_doors[3].gfx_other !& 0x40
+expect locked_door_table[10].key == 0xff
+expect heroes[0].inventory[15] == 0
+expect heroes[0].equipment[6] == 0xff
+wait 7
+shot open_2
+key f9
+wait 1
+click 80 71
+wait 8
+
+# lock 16: level 01 room a cell 58, Gold Key
+poke level_room_bitmaps+0x120 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # no monsters
+dungeon 0 1 0xe0 0x13
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke heroes[0].inventory[15] = 0
+poke heroes[0].equipment[6] = 0xff
+poke heroes[0].equipment[7] = 0xff
+poke occupancy_map[41] = 0
+poke heroes[0].cell = 0x805
+poke heroes[0].target = 0x805
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 2
+poke heroes[0].sprite_frame = 2
+poke occupancy_map[85] = 0xf0
+poke heroes[0].order.action_mode = 0x0
+poke heroes[0].target = 0x905
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 8
+wait 1
+expect room_doors[0].gfx_other & 0x40
+poke heroes[0].inventory[15] = 0x85
+poke heroes[0].equipment[6] = 15
+poke heroes[0].target = 0x905
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 8
+wait 1
+expect room_doors[0].gfx_other & 0x40
+poke heroes[0].inventory[15] = 0x89
+poke heroes[0].target = 0x905
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 8
+wait 1
+wait 7
+expect room_doors[0].gfx_other !& 0x40
+expect locked_door_table[16].key == 0xff
+expect heroes[0].inventory[15] == 0
+expect heroes[0].equipment[6] == 0xff
+wait 7
+wait 1
+key f9
+wait 1
+click 112 119
+wait 8
+
+# lock 7: level 00 room a cell 58, Crystal Key
+poke level_room_bitmaps+0x1520 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # no monsters
+dungeon 0 0 0x80 0x4
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke heroes[0].inventory[15] = 0
+poke heroes[0].equipment[6] = 0xff
+poke heroes[0].equipment[7] = 0xff
+poke occupancy_map[41] = 0
+poke heroes[0].cell = 0x805
+poke heroes[0].target = 0x805
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 2
+poke heroes[0].sprite_frame = 2
+poke occupancy_map[85] = 0xf0
+poke heroes[0].order.action_mode = 0x0
+poke heroes[0].target = 0x905
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 8
+wait 1
+expect room_doors[0].gfx_other & 0x40
+poke heroes[0].inventory[15] = 0x85
+poke heroes[0].equipment[6] = 15
+poke heroes[0].target = 0x905
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 8
+wait 1
+expect room_doors[0].gfx_other & 0x40
+poke heroes[0].inventory[15] = 0x8b
+poke heroes[0].target = 0x905
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 8
+wait 1
+wait 7
+expect room_doors[0].gfx_other !& 0x40
+expect locked_door_table[7].key == 0xff
+expect heroes[0].inventory[15] == 0
+expect heroes[0].equipment[6] == 0xff
+wait 7
+wait 1
+key f9
+wait 1
+click 112 119
+wait 8
+
+# lock 1: level 00 room 3 cell 70, Emerald Key
+poke level_room_bitmaps+0x1520 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # no monsters
+call click_exit_inventory        # empties the stack: every entry by a call leaves something there
+wait 1
+dungeon 0 0 0x74 0x79
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke heroes[0].inventory[15] = 0
+poke heroes[0].equipment[6] = 0xff
+poke heroes[0].equipment[7] = 0xff
+poke heroes[0].cell = 0x107
+poke heroes[0].target = 0x107
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[17] = 0xf0
+poke heroes[0].order.action_mode = 0x0
+poke heroes[0].target = 0x7
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 8
+wait 1
+expect room_doors[0].gfx_other & 0x40
+poke heroes[0].inventory[15] = 0x85
+poke heroes[0].equipment[6] = 15
+poke heroes[0].target = 0x7
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 8
+wait 1
+expect room_doors[0].gfx_other & 0x40
+poke heroes[0].inventory[15] = 0x8d
+poke heroes[0].target = 0x7
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 8
+wait 1
+wait 7
+expect room_doors[0].gfx_other !& 0x40
+expect locked_door_table[1].key == 0xff
+expect heroes[0].inventory[15] == 0
+expect heroes[0].equipment[6] == 0xff
+wait 7
+wait 1
+key f9
+wait 1
+click 256 79
+wait 8
+
+# lock 12: level 00 room f cell 82, Topaz Key
+poke level_room_bitmaps+0x1520 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # no monsters
+dungeon 0 0 0xc5 0x4
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke heroes[0].inventory[15] = 0
+poke heroes[0].equipment[6] = 0xff
+poke heroes[0].equipment[7] = 0xff
+poke occupancy_map[41] = 0
+poke heroes[0].cell = 0x208
+poke heroes[0].target = 0x208
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 2
+poke heroes[0].sprite_frame = 2
+poke occupancy_map[28] = 0xf0
+poke heroes[0].order.action_mode = 0x0
+poke heroes[0].target = 0x308
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 8
+wait 1
+expect room_doors[2].gfx_other & 0x40
+poke heroes[0].inventory[15] = 0x85
+poke heroes[0].equipment[6] = 15
+poke heroes[0].target = 0x308
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 8
+wait 1
+expect room_doors[2].gfx_other & 0x40
+poke heroes[0].inventory[15] = 0x8f
+poke heroes[0].target = 0x308
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 8
+wait 1
+wait 7
+expect room_doors[2].gfx_other !& 0x40
+expect locked_door_table[12].key == 0xff
+expect heroes[0].inventory[15] == 0
+expect heroes[0].equipment[6] == 0xff
+wait 7
+wait 1
+key f9
+wait 1
+click 256 95
+wait 8
+
+# lock 55: level 20 room 8 cell 48, Dark Key
+poke level_room_bitmaps+0xa20 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # no monsters
+dungeon 2 0 0x50 0x40
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke heroes[0].inventory[15] = 0
+poke heroes[0].equipment[6] = 0xff
+poke heroes[0].equipment[7] = 0xff
+poke occupancy_map[14] = 0
+poke heroes[0].cell = 0x804
+poke heroes[0].target = 0x804
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 2
+poke heroes[0].sprite_frame = 2
+poke occupancy_map[84] = 0xf0
+poke heroes[0].order.action_mode = 0x0
+poke heroes[0].target = 0x904
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 8
+wait 1
+expect room_doors[0].gfx_other & 0x40
+poke heroes[0].inventory[15] = 0x85
+poke heroes[0].equipment[6] = 15
+poke heroes[0].target = 0x904
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 8
+wait 1
+expect room_doors[0].gfx_other & 0x40
+poke heroes[0].inventory[15] = 0x91
+poke heroes[0].target = 0x904
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 8
+wait 1
+wait 7
+expect room_doors[0].gfx_other !& 0x40
+expect locked_door_table[55].key == 0xff
+expect heroes[0].inventory[15] == 0
+expect heroes[0].equipment[6] == 0xff
+wait 7
+wait 1
+key f9
+wait 1
+click 96 111
+wait 8
+
+# lock 195: level 50 room 8 cell 48, UnKey
+poke level_room_bitmaps+0xf20 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # no monsters
+dungeon 5 0 0x80 0x40
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke heroes[0].inventory[15] = 0
+poke heroes[0].equipment[6] = 0xff
+poke heroes[0].equipment[7] = 0xff
+poke occupancy_map[14] = 0
+poke heroes[0].cell = 0x804
+poke heroes[0].target = 0x804
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 2
+poke heroes[0].sprite_frame = 2
+poke occupancy_map[84] = 0xf0
+poke heroes[0].order.action_mode = 0x0
+poke heroes[0].target = 0x904
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 8
+wait 1
+expect room_doors[0].gfx_other & 0x40
+poke heroes[0].inventory[15] = 0x85
+poke heroes[0].equipment[6] = 15
+poke heroes[0].target = 0x904
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 8
+wait 1
+expect room_doors[0].gfx_other & 0x40
+poke heroes[0].inventory[15] = 0x93
+poke heroes[0].target = 0x904
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 8
+wait 1
+wait 7
+expect room_doors[0].gfx_other !& 0x40
+expect locked_door_table[195].key == 0xff
+expect heroes[0].inventory[15] == 0
+expect heroes[0].equipment[6] == 0xff
+wait 7
+wait 1
+key f9
+wait 1
+click 96 111
+wait 8

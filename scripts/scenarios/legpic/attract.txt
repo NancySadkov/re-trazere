@@ -1,0 +1,37 @@
+# all pictures and animations without a key, the menu, and the beginning again
+wait 90
+shot at0
+print anim_shown_frame last_scancode
+wait 90
+shot at1
+print anim_shown_frame last_scancode
+wait 90
+shot at2
+print anim_shown_frame last_scancode
+wait 90
+shot at3
+print anim_shown_frame last_scancode
+wait 90
+shot at4
+print anim_shown_frame last_scancode
+wait 90
+shot at5
+print anim_shown_frame last_scancode
+wait 90
+shot at6
+print anim_shown_frame last_scancode
+wait 90
+shot at7
+print anim_shown_frame last_scancode
+wait 90
+shot at8
+print anim_shown_frame last_scancode
+wait 90
+shot at9
+print anim_shown_frame last_scancode
+wait 90
+shot at10
+print anim_shown_frame last_scancode
+wait 90
+shot at11
+print anim_shown_frame last_scancode

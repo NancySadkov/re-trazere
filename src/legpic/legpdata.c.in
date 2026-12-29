@@ -1,0 +1,50 @@
+/* LEGPIC data: main data segment: frame buffer, texts, font, conversion tables.
+   The order and sizes give every variable its original offset. */
+#include "program.h"
+
+uint8_t frame_buffer[32000] = {0};  /* 0000 4 planes x 200 rows of 40 bytes */
+uint8_t packed_picture[24000] = {0};  /* 7d00 .PAC file as loaded */
+uint8_t text_background_color = 0;  /* dac0 Set by code FD (not used by the draw routine, which reads dac2). */
+uint8_t text_color = 0;  /* dac1 Foreground colour 0-15 set by FE; read together with dac2 as DX. */
+uint8_t text_opaque = 0;  /* dac2 FFh = overwrite background; 0 = transparent (always 0 here). Read as CS:EA72 and as DH. */
+/* dac3 "F1 to load an old game" / "Any key for new game". */
+uint8_t msg_menu[53] = {GAME_DATA};
+/* daf8 "Which file do you wish" / "to LOAD? (0-9)" / "Escape to abort". */
+uint8_t msg_which_file[61] = {GAME_DATA};
+/* db35 "Ready to LOAD file" / "LEGEND0"; continues with the digit. */
+uint8_t msg_ready_to_load[31] = {GAME_DATA};
+uint8_t msg_save_digit = 0x58;  /* db54 Digit shown in the prompt. */
+/* db55 ".SAV" / "Escape to abort" / "Press any key to continue". */
+uint8_t msg_ready_to_load_tail[51] = {GAME_DATA};
+uint8_t msg_load_failure[16] = {0xfc, 0xe, 0xb, 0x4c, 0x6f, 0x61, 0x64, 0x20, 0x66, 0x61, 0x69, 0x6c, 0x75, 0x72, 0x65, 0xff};  /* db88 "Load failure". */
+/* db98 "Please replace LEGEND boot disk". */
+uint8_t msg_replace_disk[35] = {GAME_DATA};
+/* dbbb "Press any key to continue". */
+uint8_t msg_press_any_key[29] = {GAME_DATA};
+char fname_save[13] = "LEGEND0X.SAV";  /* dbd8 "LEGEND0X.SAV", X at dbdf patched with the digit. */
+uint8_t gap_10fb_dbe5[1] = {0x90};  /* dbe5  */
+/* dbe6 128 glyphs, 8 bytes each, index = ASCII*8. */
+uint8_t font_8x8[1024] = {GAME_DATA};
+/* dfe6 Byte of plane 1 -> 8 CGA pixels, high bit. */
+uint16_t cga_plane1_table[256] = {GAME_DATA};
+/* e1e6 Byte of plane 0 -> 8 CGA pixels, low bit. */
+uint16_t cga_plane0_table[256] = {GAME_DATA};
+/* e3e6 Recolours two packed Tandy pixels. */
+uint8_t tandy_color_remap[256] = {GAME_DATA};
+/* e4e6 Plane 3 byte -> left 4 pixels. */
+uint16_t tandy_plane3_left[256] = {GAME_DATA};
+/* e6e6 Plane 3 byte -> right 4 pixels. */
+uint16_t tandy_plane3_right[256] = {GAME_DATA};
+/* e8e6 Plane 2 byte -> left 4 pixels. */
+uint16_t tandy_plane2_left[256] = {GAME_DATA};
+/* eae6 Plane 2 byte -> right 4 pixels. */
+uint16_t tandy_plane2_right[256] = {GAME_DATA};
+/* ece6 Plane 1 byte -> left 4 pixels. */
+uint16_t tandy_plane1_left[256] = {GAME_DATA};
+/* eee6 Plane 1 byte -> right 4 pixels. */
+uint16_t tandy_plane1_right[256] = {GAME_DATA};
+/* f0e6 Plane 0 byte -> left 4 pixels. */
+uint16_t tandy_plane0_left[256] = {GAME_DATA};
+/* f2e6 Plane 0 byte -> right 4 pixels. */
+uint16_t tandy_plane0_right[256] = {GAME_DATA};
+uint8_t gap_10fb_f4e6[10] = {0};  /* f4e6  */

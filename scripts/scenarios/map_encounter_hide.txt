@@ -1,0 +1,46 @@
+# Enemy banner: other keys, clicks, inventory without saving, hide several times: the army passes or the vanguard is met
+wait 3
+poke current_scene = 0xff
+click 199 90
+wait 5
+poke army_mobs[4].strength = 40
+poke army_mobs[4].x = @party_mob.x
+poke army_mobs[4].y = @party_mob.y
+until current_scene == 15 max 30
+wait 5
+shot banner
+expect screen_mode_flags == 0x41
+key 5
+wait 3
+key space
+wait 3
+key esc
+wait 3
+click town_regions[1]
+wait 3
+click town_regions[4]
+wait 3
+wait idle
+shot inventory
+click inventory_hot_areas[3]
+wait idle
+click inventory_hot_areas[4]
+wait 6
+shot banner_again
+key numlock
+wait idle
+shot disk_no_save
+key esc
+wait idle
+key enter
+wait idle
+click inventory_hot_areas[4]
+wait 6
+poke rng_state = 1
+key 1
+wait 3
+shot hide1
+key space
+wait 14
+shot after1
+print screen_mode_flags army_mobs[4].strength steed_type

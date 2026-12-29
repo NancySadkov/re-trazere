@@ -1,0 +1,144 @@
+# entry points reached only indirectly (tables, vectors, pointer args)
+04c5
+0504 int24_handler
+0611 int9_handler
+14bd tab_75f0_2
+152a tab_75cc_0
+1806 tab_75cc_1
+197b tab_75cc_2
+19da
+1a47
+1b6c
+1d34
+1dca
+1e41
+1e45
+1e49
+1e4d
+1eac tab_75cc_3
+1ede tab_75cc_4
+1ee7 tab_75cc_5
+1f0b tab_75cc_6
+20fa tab_75cc_7
+2160 tab_75cc_8
+2165 tab_75cc_9
+216a tab_75cc_10
+216f tab_75cc_11
+21e8 tab_75cc_12
+21ee tab_75cc_13
+21f4 tab_75cc_14
+21fa tab_75cc_15
+2200 tab_75cc_16
+2206 tab_75cc_17
+3492 tab_6d88_0
+34ea tab_6d88_1
+3612 tab_6d88_2
+3742 tab_6d88_3
+3746 tab_6d88_4
+392c tab_6d88_5
+3b4a tab_721a_0
+3ba5 tab_721a_1
+3c17 tab_721a_2
+3c5d tab_721a_3
+3ce5 tab_721a_4
+3d13 tab_721a_5
+3d81 tab_721a_6
+3da4 tab_721a_7
+3e83 tab_721a_8
+3ebd tab_721a_9
+3f43 tab_721a_10
+3f70 tab_721a_11
+3f92 tab_721a_12
+3fe6 tab_721a_13
+3fff tab_721a_14
+4049 tab_721a_15
+4087 tab_721a_16
+409a tab_721a_17
+4108 tab_721a_18
+411a tab_721a_19
+4153 tab_721a_20
+4159 tab_721a_21
+41e4 tab_721a_22
+41ed tab_721a_23
+4253 tab_721a_24
+425f tab_721a_25
+5043 tab_6eae_0
+504b tab_6eae_1
+5056 tab_6eae_2
+6983 unref
+6d5b unref
+74b1 unref
+7e90 tab_81c0_0
+7f01 tab_81c0_1
+7f35 tab_81c0_2
+8024 tab_81c0_3
+803d tab_81c0_4
+8087 tab_81c0_5
+8095 tab_81c0_6
+80d8 tab_81c0_7
+8184 tab_81c0_8
+8197 tab_81c0_9
+81ad tab_81c0_10
+81f9 tab_81c0_11
+8475 tab_81c0_12
+847a tab_81c0_13
+847f tab_81d8_2
+8496 tab_81d8_4
+8499 tab_81d8_3
+849a tab_81d8_5
+84a0 tab_81d8_6
+84a1 tab_81d8_7
+84a2 tab_81d8_8
+8dc1
+8dfb
+8e35
+8e43
+8e8d
+8ed2
+8f16
+8f1b
+8f20
+8f4f
+8fda
+90c9
+9185
+91cb
+91f5
+92a4
+95f9
+9614
+9618
+961c
+964f
+9697
+96c5
+96fc
+9732
+9736
+973a
+973e
+9742
+979b
+9a03 tab_875e_15
+9af2
+9ba8
+9c64
+9ce7
+9d16
+9d72
+9f1b
+a119
+a524
+a58d
+a993
+aa54
+ab8c
+b1cd
+b22b
+b275
+b292
+b298
+b29e
+b2a4
+049d timer_install
+1c66 load_game

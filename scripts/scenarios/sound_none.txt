@@ -1,0 +1,5 @@
+# Tunes, effects, loading a game and quitting with sound type 4 (no sound): play_music 02a9, play_sound_effect 02f2, shutdown_sound_driver 033e
+set sound 4
+file LEGEND01.SAV town1.sav
+wait 5
+include sound_tour.inc

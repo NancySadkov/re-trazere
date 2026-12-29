@@ -1,0 +1,11 @@
+# a disk of another product in drive B
+full
+disk a 720 dist1
+disk a 720 dist2
+disk b 720 label=OTHER7
+disk b 720 label=OTHER1
+disk b 720
+poke text_automagic_done 'OTHER'
+poke disk_label_prefixes+2 @text_automagic_done
+poke product_count 0200
+keys enter y down enter y up*2 enter up enter enter enter y enter enter swap:b2 enter enter swap:b3 enter altx y

@@ -1,0 +1,23 @@
+# the kingdom has fallen, the disk menu does not end before a saved game is loaded; the game goes on with it
+# written by gen_seldom.py
+file LEGEND03.SAV story_03.sav
+wait 3
+poke king_garrison = 0x8010
+poke game_over_countdown = 3
+wait idle
+shot fallen
+key space
+wait idle
+key f1
+wait idle
+key 3
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+shot loaded
+expect king_garrison < 0x8000
+click inventory_hot_areas[4]
+wait 10
+shot goes_on

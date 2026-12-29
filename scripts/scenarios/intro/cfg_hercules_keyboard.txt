@@ -1,0 +1,4 @@
+# hercules, Keyboard
+set config VIDEO=hercules SOUND=none LOCATOR=Keyboard HASH=8 ROUTE=ok
+wait exit
+expect bios_comm.video_type != 0xff

@@ -1,0 +1,200 @@
+c	NO_MONSTER	0xffff	free slot of monster_actors
+c	NO_ACTOR	0xffff	
+c	ROOM_CELL_COUNT	100	cells of a room
+c	MONSTER_SLOTS	8	
+c	ACTOR_FIRST_MONSTER	4	actor index 0-3 hero, 4-0bh monster
+c	ACTOR_INDEX_END	0xc	higher attacker indexes are neither hero nor monster
+c	CELL_NONE	0xffff	no cell
+c	CELL_ABSENT_BITS	0x8080	Cell as word: x bit7 not on the map or y bit7 dead
+c	CELL_COORD_BITS	0x0f0f	Cell as word without the bit7 marks
+c	TILE_LEVEL_EXIT	3	exit tiles 3 and 4 also change the level
+c	TILE_STAINABLE	8	floor tiles 8-8bh have a stained variant with bit0 set
+c	TILE_STAINABLE_END	0x8c	
+c	TILE_TOGGLE	0xa0	tiles a0-af are floor plates; bit0 = pressed
+c	TILE_TOGGLE_END	0xb0	
+c	TILE_VOID	0xc0	tiles c0-ca are void cells (stored as c0)
+c	GFX_PLAQUE	0x36	fixtures 36,37 are plaques with text
+c	GFX_LEVER	0x38	fixtures 38-4b are levers and buttons
+c	GFX_LEVER_END	0x4c	
+c	SEG_STACK_DATA	0x1ca3	
+c	VIDEO_PLANAR_FIRST	4	video types 0-3 are CGA and Tandy
+c	MONSTERS_ALL_FOLLOW	6	fewer pursuing monsters than this: all of them follow
+c	RESERVE_PER_LOST_MONSTER	4	reserve points for a monster that stays behind
+c	RESERVE_PER_LOST_PLAIN	3	same for a monster of rank 0
+c	RESERVE_PER_LOST_RANKED	5	same for ranks 1 and 3
+c	MONSTER_CAST_LEVEL	0xf4	random byte from which a caster monster casts (12 of 256)
+c	BLINK_DELAY	0x0c	frames after a phantom prepares a teleport
+c	NEW_PREY_MIN	0x10	random byte from which a monster without prey picks one
+c	LOSE_HIDDEN_PREY_MIN	0xe0	random byte from which a monster loses a hidden hero
+c	RANDOM_CELL_MASK	0x0303	x and y 0-3
+c	RANDOM_CELL_BASE	0x0303	+3: cells 3-6, the middle of the room
+c	MONSTER_SPELL_DELAY	8	frames after a monster spell; a monster with delay >= 10 does not cast
+c	PREFIX_DISPELL_MIN	0xc8	random byte from which a monster spell starts with Dispell
+c	COMBO_SPELL_CHOICES	7	8 prepared spells
+c	POSE_ACTION_FIRST	0x14	sprite frames: 14h + 5*facing + action pose
+c	EFFECT_DEATH_PUFF	0x0f	add_tile_effect kind
+c	CELL_MIDDLE	0x0505	target of monsters that enter a room
+c	ATTACK_ACTIONS	7	actions 1-7 are attacks and are followed by a pause
+c	SPEED_BASE	0x18	pause after an attack = (18h - speed) / 2 frames
+c	DOOR_TURN_BACK_DELAY	8	
+c	DOOR_CLOSING_FIRST	9	door phase
+c	SFX_DOOR_BIAS	0x0a	+ plain door type: sound of the moving door
+c	SFX_BUTTON	0x0a	
+c	SFX_LEVER	0x0b	
+c	SFX_CONTAINER	0x0d	
+c	GFX_BUTTON	0x3c	fixtures 3c-4b use the other lever sound
+c	FRAME_CAN_OPEN	0x40	ObjectFrame.flags: container that can be opened
+c	FRAME_CAN_SHUT	0x20	ObjectFrame.flags
+c	FRAME_LOOT_MASK	0x0f	ObjectFrame.flags: loot class, 0 none
+c	ITEM_GOLD_BAG_END	0x5e	
+c	ITEM_NO_ITEM	0xff	
+c	KEY_ITEM_BASE_MINUS_1	0x84	LockedDoor.key + 85h = item; the code adds 1 later
+c	KEY_UNOPENABLE	0x7f	LockedDoor.key
+c	TAKE_DELAY	8	frames
+c	TAKE_NEXT_GOLD_DELAY	2	frames until the hero walks to the next bag of gold
+c	UNLOCK_DELAY	6	frames
+c	WORD_MONSTERS	0x43	
+c	WORD_MONSTER	0x44	
+c	WORD_BLASTS	0x37	
+c	WORD_FIRST_BLOW	0x25	bashes ...: verbs of the 8 attack actions
+c	WORD_FIRST_DODGE	0x2d	dodge, ward, block, parry
+c	WORD_A	0x33	
+c	WORD_SOME	0x39	
+c	WINDOW_TEXT_COLOUR	0x0a	
+c	WINDOW_TEXT_DY	9	
+c	TRIGGER_TYPE_COUNT	0x1a	
+c	RANDOM_ROOM_BITS	0xf0	low byte of the room word: transformed rooms have no triggers
+c	FIXTURES_MAX	0x10	
+c	TILE_VOID_OPEN	0xcb	void cell that can be walked on
+c	DEFENCE_ACTION_FIRST	8	actions 9-12 are dodge, ward, block, parry
+c	GUARD_DELAY_MAX	8	
+c	COLOUR_GROUP_MYSTIC_ONLY	4	colour maps 20h-27h: only Mystic weapons hurt
+c	ROLL_LIMIT	0x40	
+c	HIT_GOOD	0x28	damage + 1/2 below this quality (1-40h)
+c	HIT_VERY_GOOD	0x19	damage + 1/1
+c	HIT_BEST	0x0a	damage + 3/2
+c	MONSTER_WEAPON	0x0308	3 flat, die 8
+c	MONSTER_STAT_BASE	9	strength and dexterity of a monster = level/2 + 9
+c	STAT_BONUS_BASE	0x0d	
+c	WEAPON_ITEM_FIRST	0x42	
+c	WEAPON_ITEM_END	0x5d	
+c	LUCK_MIN_FOR_SAVE	4	
+c	POPUP_FRAMES	0x0f	
+c	POPUP_MAX	999	
+c	POPUP_LIMIT	1000	
+c	GAME_OVER_FRAMES	0x14	
+c	MESSAGE_FRAMES	0x5a	
+c	MESSAGE_ROW_HEIGHT	8	
+c	MESSAGE_RING_ROWS	0x18	
+c	MESSAGE_RING_LAST	0x19	
+c	MESSAGE_PANEL_ROW	0xb0	
+c	MESSAGE_LAST_COLUMN	0x25	
+c	PATH_STEPS_MAX	0x0f	a path holds 16 directions
+c	PATH_WAVES_UNLIMITED	0x80	
+c	PATH_CELL_TAKEN	0x80	path_grid: visited or blocked
+c	MONSTER_GROUP_WAVES	7	monsters start at most this many steps from the entrance
+c	BATTLE_CAPTAIN_LEVELS	5	
+c	BATTLE_MAGE_LEVELS	3	
+c	BATTLE_LEADER_HP	2000	
+c	LOOT_TIER_MAX	0x0b	
+c	LEVEL_WEAK_MONSTERS	0x62	dungeon 6 level 2: only rank 0 sprites
+c	LEVEL_RANK1_A	0x24	dungeon 2 level 4: ranks 0 and 1
+c	LEVEL_RANK1_B	0x51	dungeon 5 level 1: ranks 0 and 1
+c	RANK2_LEVEL_LEAD	4	
+c	RANK_CASTER	3	
+c	UGLY_TEETH_SPRITE_SET	2	
+c	BOSS_HP	8000	
+c	BOSS_FRAME	0x20	
+c	UPGRADE_HP	100	
+c	UPGRADE_LEVEL_HP	50	
+c	UPGRADE_SPEED	4	
+c	MONSTER_SPEED_BASE	0x0c	
+c	MONSTER_HP_BASE	25	
+c	HP_FACTOR_LEVEL_25	0xfa	
+c	HP_FACTOR_LEVEL_16	0xc8	
+c	FOLLOWER_FIRST_DELAY	0x20	
+c	FOLLOWER_DELAY_STEP	0x0c	
+c	HERO_ENTER_DELAY_STEP	8	heroes enter 8 frames apart
+c	RARE_ITEM_CHANCE	0x28	of 256
+c	CATEGORY_FIRST_SCROLL	0x73	
+c	CATEGORY_FIRST_ITEM_9D	0x9d	
+c	CATEGORY_FIRST_BAG	0x5e	
+c	DRAW_LIST_BUFFER	0x5642	candidate list of pick_item_by_price_tier
+c	DAMAGE_POPUPS	0x25e	damage_popups, .damage
+c	DAMAGE_POPUP_TIMERS	0x260	damage_popups, .timer
+c	DIRECTION_VARIABLES	0x952	direction_variables
+c	DOOR_BACK_DIRECTIONS	0x760c	door_back_directions
+c	GFX_DOORWAY_FLIPPED	0x81	open doorway on the other axis; 1 = open doorway
+c	MISSILE_LOW_DIRECTION_BITS	0x30	MissileEntry.motion: direction & 3
+c	BATTLE_MAP_WRAP	0x0e	XOR: rooms 0 and 0fh of the battlefield continue at 0eh and 1
+c	PLAYING_SONG_UNKNOWN	0xf8	equals no song number, so the music is started again
+c	MESSAGE_ROWS_FULL	0x20	four lines waiting
+c	HP_TABLE_LEVELS	0x10	levels below use monster_hp_per_level
+c	HP_FACTOR_LEVEL	0x19	
+c	ASCII_N	0x6e	
+c	MONSTER_SPRITE_FILES	0x272	monster_sprite_files: SPIT/Mnn number by rank
+c	ONE_IN_32_MASK	0x1f	random byte: 0 in 1 of 32 cases
+c	FIRST_RUNE_MASK	0x1f	random index into monster_first_runes and the table behind it
+c	RESERVE_WAITING	0x8000	monster_reserve sleeps until spawn_reinforcements wakes it
+c	ROOM_GENERATED	0x8000	current_room_id: random room without a template
+c	NEW_PREY_CHANCE_MASK	0x30	random bits: 0 = a new prey is drawn (1 of 4)
+c	GOLD_RANDOM_MASK	0x3f	random part of a bag of gold
+c	TILE_PROPERTY_TABLE	0x799c	1d47:799c tile_property_table
+enum	OccupancyCode	1		occupancy_map; 80h+n fixture n, f0h+n actor n
+c	OCC_FREE	0	
+c	OCC_FIXTURE	0x80	first of 16 fixtures
+c	OCC_FIXTURE_END	0x90	
+c	OCC_EXIT	0xb0	exit tile
+c	OCC_TOGGLE_TILE	0xb1	floor plate
+c	OCC_BLOCKED	0xc0	solid or void tile
+c	OCC_ACTOR	0xf0	first of 12 actors
+c	OCC_NOTHING	0xff	
+enum	CommandResult	1		AH of the hero command handlers
+c	COMMAND_DONE	0	command bit is cleared
+c	COMMAND_RETRY	1	try again next frame
+c	COMMAND_CANCEL_ALL	0xff	all commands are cancelled
+enum	PathStatus	1		result of the path search
+c	PATH_FOUND	0	
+c	PATH_ACTOR_ABSENT	0x80	actor not on the map
+c	PATH_NONE	0xff	unreachable, or all waves done
+enum	TriggerType	1		RoomTrigger opcode, bits 0-5; 26 handlers at DS:721a, higher values do nothing
+c	TRIG_UNLOCK_DOOR	0x0	
+c	TRIG_LOCK_DOOR	0x1	
+c	TRIG_REMOVE_FIXTURE	0x2	
+c	TRIG_PLACE_FIXTURE	0x3	
+c	TRIG_FLIP_FIXTURE	0x4	
+c	TRIG_SET_TILE	0x5	
+c	TRIG_SET_TILE_PAIR	0x6	
+c	TRIG_MOVE_PLATFORM	0x7	
+c	TRIG_CHANGE_DIRECTION_VAR	0x8	
+c	TRIG_TELEPORT_CELL	0x9	
+c	TRIG_TELEPORT_STEPPER	0xa	
+c	TRIG_OPEN_MAP_SQUARE	0xb	
+c	TRIG_BLOCK_MAP_SQUARE	0xc	
+c	TRIG_SET_FIXED_ROOM	0xd	
+c	TRIG_CLEAR_FIXED_ROOM	0xe	
+c	TRIG_ROTATE_ROOM	0xf	
+c	TRIG_ADVANCE_STORY	0x10	
+c	TRIG_CAST_SPELL	0x11	
+c	TRIG_SET_TRIGGER_TYPE	0x12	
+c	TRIG_WIN_GAME	0x13	
+c	TRIG_REQUEST_BOSS	0x14	
+c	TRIG_TOGGLE_VOID_CELLS	0x15	
+c	TRIG_FIXTURE_MISSILE	0x16	
+c	TRIG_RELAY_SPELL	0x17	
+c	TRIG_ARMED_FIXTURE_MISSILE	0x18	fixture shoots a spell missile
+c	TRIG_ENABLE_REINFORCEMENTS	0x19	
+c	TRIG_DORMANT	0x3f	no handler; a type 12h trigger writes the real type here later
+c	TRIG_ONE_SHOT	0x40	flag
+c	TRIG_SPENT	0x80	flag
+s	0x2	DrawEntry		draw_list entry | +0 b cell_xy x<<4 or y | +1 b id 10h+ effect flash, 40h+ continuous spell, 50h+ missile, f0-f3 hero, f4-fb monster
+s	0x4	TextWindow		framed text window; the text follows, ended by ff | +0 b columns width in 8 pixel units | +1 b rows height | +2 b column left edge, counted from 1 | +3 b row top edge, counted from 1
+s	0x84	HeroBlock		address 80h*hero_index in DS: the record starts 4 bytes later | +00 w[2] before | +04 HeroRecord hero
+s	0x4	DamagePopup		damage_popups entry | +0 w damage last damage | +2 sw timer frames left
+s	0x4	ScreenXY		 | +0 w x | +2 w y
+s	0x7	HitMessage		msg_hits_for | +0 b name_word | +1 b verb_word | +2 b[2] for_text word "for", then a number | +4 w damage | +6 b end
+s	0x8	LuckMessage		msg_luck_save | +0 b name_word | +1 b[5] text | +6 b dodge_word | +7 b end
+s	0x9	OutOfLuckMessage		msg_out_of_luck | +0 b name_word | +1 b[8] text
+s	0x4	Inscription		room_inscriptions entry; a level with bit7 ends the list | +0 b level | +1 b room | +2 b cell_xy | +3 b text_index into inscription_offsets
+s	0x2	ItemCategoryRange		 | +0 Item first_item | +1 b last_index number of items - 1
+s	0x8	RoomTrigger		Room script trigger, dispatched at 3b2c | +0 b dungeon_level dungeon<<4 plus level | +1 b room room template | +2 b cell_xy packed (x<<4)+y | +3 TriggerType opcode 0-19h, 3fh dormant; bit6 one-shot, bit7 spent (list ends with a byte >=80) | +4 b[4] args

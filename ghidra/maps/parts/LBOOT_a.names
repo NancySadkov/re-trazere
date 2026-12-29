@@ -1,0 +1,13 @@
+d	0000:0020	int8_vector	FarVector	Timer interrupt vector.
+d	0000:04f0	bios_comm	BiosCommArea	Shared by all programs.
+d	1000:01e1	old_int8_vector	FarVector	Previous INT 8 handler.
+d	1000:0231	sound_driver_entry	FarVector	Far driver pointer: offset 0 normally, 4 for the R42 silence entry; segment of S00.BIN or R42.BIN.
+d	1000:0237	sound_type	SoundType	Copy of 0000:04F2.
+d	1024:00ca	caller_Stack_0ca	w	Display only: word on the stack (SP starts at the top of segment 1024): return address, or 1000h = CS pushed by a far call.
+d	1024:00cc	caller_Stack_0cc	w	Display only: word on the stack (SP starts at the top of segment 1024): return address, or 1000h = CS pushed by a far call.
+d	1024:00ce	caller_Stack_0ce	w	Display only: word on the stack (SP starts at the top of segment 1024): return address, or 1000h = CS pushed by a far call.
+d	0000:0231	sound_driver_entry_alias0	FarVector	Display only: same dropped CS prefix with DS = 0. Read sound_driver_entry.
+d	1024:0231	sound_driver_entry_alias1		Display only: same dropped CS prefix with DS = 1024. Read sound_driver_entry.
+d	1024:01e1	old_int8_vector_alias		Display only: dropped CS prefix. Read old_int8_vector.
+l	00b5	request_song_1		DS:DI = driver segment:0: writes R42 byte 8 (song request), not fname_legpic, which has the same offset in DS 1024.
+l	00e1	hook_timer		sp_after_driver is a decompiler artefact (it lets far calls pop 2 instead of 4 bytes); SP is balanced here.

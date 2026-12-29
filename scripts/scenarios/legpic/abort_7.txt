@@ -1,0 +1,7 @@
+# a key after 420 waits ends the pictures; any other key than F1 in the menu starts a new game
+wait 420
+key space
+until bios_comm.tick_countdown == 0x96
+shot menu
+key enter
+wait exit

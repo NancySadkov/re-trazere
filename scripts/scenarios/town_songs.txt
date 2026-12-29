@@ -1,0 +1,286 @@
+# Tavern: the minstrel is here: pages, offer, no, no credit, buying every song; the rumour of every stage, jokes, the colleague; click on the picture
+wait 3
+poke day_of_month = 0
+poke game_month = 0
+poke songs_known = 0
+poke session_random_seed = 29
+poke heroes[0].gold_lo = 60000
+town 1
+until current_scene != 0xff max 60
+wait 5
+key 1
+wait 3
+key 2
+wait 3
+shot songs
+key pgdn
+wait 3
+shot songs2
+key pgdn
+wait 3
+key pgdn
+wait 3
+key pgdn
+wait 3
+key pgup
+wait 3
+key 1
+wait 3
+shot offer
+key n
+wait 3
+key 2
+wait 3
+key 2
+wait 3
+key y
+wait 3
+shot bought
+expect songs_known != 0
+click town_regions[8] 3 3
+wait 3
+key 2
+wait 3
+key a
+wait 3
+click town_regions[8] 3 3
+wait 3
+poke heroes[0].gold_lo = 3
+key 2
+wait 3
+key 1
+wait 3
+key y
+wait 3
+shot no_credit
+poke heroes[0].gold_lo = 60000
+key space
+wait 3
+key 2
+wait 3
+key 1
+wait 3
+key y
+wait 3
+poke songs_known = 0xfe
+key 2
+wait 3
+key 2
+wait 3
+shot last_song
+key 1
+wait 3
+key y
+wait 3
+expect songs_known == 0xff
+key 2
+wait 3
+shot all_known
+key space
+wait 3
+poke quest_stage = 0
+poke session_random_seed = 0
+key 1
+wait 3
+key 1
+wait 3
+key y
+wait 3
+shot rumour0
+key space
+wait 3
+poke quest_stage = 1
+poke session_random_seed = 0
+key 1
+wait 3
+key 1
+wait 3
+key y
+wait 3
+shot rumour1
+key space
+wait 3
+poke quest_stage = 2
+poke session_random_seed = 0
+key 1
+wait 3
+key 1
+wait 3
+key y
+wait 3
+shot rumour2
+key space
+wait 3
+poke quest_stage = 3
+poke session_random_seed = 1
+key 1
+wait 3
+key 1
+wait 3
+key y
+wait 3
+shot rumour3
+key space
+wait 3
+poke quest_stage = 4
+poke session_random_seed = 0
+key 1
+wait 3
+key 1
+wait 3
+key y
+wait 3
+shot rumour4
+key space
+wait 3
+poke quest_stage = 5
+poke session_random_seed = 65
+key 1
+wait 3
+key 1
+wait 3
+key y
+wait 3
+shot rumour5
+key space
+wait 3
+poke quest_stage = 6
+poke session_random_seed = 64
+key 1
+wait 3
+key 1
+wait 3
+key y
+wait 3
+shot rumour6
+key space
+wait 3
+poke quest_stage = 7
+poke session_random_seed = 63
+key 1
+wait 3
+key 1
+wait 3
+key y
+wait 3
+shot rumour7
+key space
+wait 3
+poke quest_stage = 8
+poke session_random_seed = 62
+key 1
+wait 3
+key 1
+wait 3
+key y
+wait 3
+shot rumour8
+key space
+wait 3
+poke quest_stage = 9
+poke session_random_seed = 61
+key 1
+wait 3
+key 1
+wait 3
+key y
+wait 3
+shot rumour9
+key space
+wait 3
+poke quest_stage = 10
+poke session_random_seed = 60
+key 1
+wait 3
+key 1
+wait 3
+key y
+wait 3
+shot rumour10
+key space
+wait 3
+poke quest_stage = 11
+poke session_random_seed = 59
+key 1
+wait 3
+key 1
+wait 3
+key y
+wait 3
+shot rumour11
+key space
+wait 3
+poke quest_stage = 12
+poke session_random_seed = 58
+key 1
+wait 3
+key 1
+wait 3
+key y
+wait 3
+shot rumour12
+key space
+wait 3
+poke quest_stage = 13
+poke session_random_seed = 0
+key 1
+wait 3
+key 1
+wait 3
+key y
+wait 3
+shot rumour13
+key space
+wait 3
+poke quest_stage = 0x8003
+poke quest_stage = 3
+poke session_random_seed = 0
+key 1
+wait 3
+key 1
+wait 3
+key y
+wait 3
+shot colleague
+key space
+wait 3
+poke quest_stage = 0x8003
+key 1
+wait 3
+key 1
+wait 3
+key y
+wait 3
+shot joke0
+key space
+wait 3
+poke quest_stage = 0x8003
+key 1
+wait 3
+key 1
+wait 3
+key y
+wait 3
+shot joke1
+key space
+wait 3
+poke quest_stage = 0x8003
+key 1
+wait 3
+key 1
+wait 3
+key y
+wait 3
+shot joke2
+key space
+wait 3
+poke quest_stage = 0x8003
+key 1
+wait 3
+key 1
+wait 3
+key y
+wait 3
+shot joke3
+key space
+wait 3

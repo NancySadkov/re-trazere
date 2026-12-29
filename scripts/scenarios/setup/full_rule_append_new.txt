@@ -1,0 +1,10 @@
+# every rule appends, nothing is there yet
+full
+disk a 720 dist1
+disk a 720 dist2
+poke file_rules+22 ffff
+poke file_rules+46 ffff
+poke file_rules+70 ffff
+poke file_rules+94 ffff
+poke file_rules+118 ffff
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 enter

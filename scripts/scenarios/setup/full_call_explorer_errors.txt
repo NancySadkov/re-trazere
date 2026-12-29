@@ -1,0 +1,8 @@
+# update_explorer_database: errors when files are closed and renamed
+full
+disk a 720 dist1
+disk a 720 dist2
+file EXPLORER/EXPFILES.DAT "Other"
+fail 56 skip 0 times 1 code 5
+fail 56 skip 0 times 0 code 5
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 call:update_explorer_database(2,"Legend","C:\LEGEND","one","two","three","four") call:update_explorer_database(2,"Legend","C:\LEGEND","one","two","three","four") call:update_explorer_database(2,"Legend","C:\LEGEND","one","two","three","four") altx y

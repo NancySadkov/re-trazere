@@ -1,0 +1,137 @@
+{
+"funcs": {
+"0000": {
+"name": "lboot_main",
+"ret": [],
+"args": []
+},
+"019c": {
+"name": "exec_program",
+"ret": [],
+"args": []
+},
+"01c3": {
+"name": "load_file",
+"ret": [],
+"args": []
+},
+"01e6": {
+"name": "timer_isr",
+"ret": [],
+"args": []
+},
+"0216": {
+"name": "timer_tick",
+"ret": [],
+"args": []
+}
+},
+"symbols": {
+"int8_vector": [
+0,
+32,
+"FarVector",
+4
+],
+"bios_comm": [
+0,
+1264,
+"BiosCommArea",
+8
+],
+"save_block_segment": [
+4096,
+410,
+"w",
+2
+],
+"old_int8_vector": [
+4096,
+481,
+"FarVector",
+4
+],
+"bios_tick_divider": [
+4096,
+485,
+"b",
+1
+],
+"saved_sp": [
+4096,
+557,
+"w",
+2
+],
+"saved_ss": [
+4096,
+559,
+"w",
+2
+],
+"sound_driver_entry": [
+4096,
+561,
+"FarVector",
+4
+],
+"sound_driver_segment": [
+4096,
+563,
+"w",
+2
+],
+"music_bank_segment": [
+4096,
+565,
+"w",
+2
+],
+"sound_type": [
+4096,
+567,
+"SoundType",
+1
+],
+"exec_param_block": [
+4132,
+0,
+"b[8]",
+8
+],
+"fname_legpic": [
+4132,
+8,
+"c[11]",
+11
+],
+"fname_select": [
+4132,
+19,
+"c[11]",
+11
+],
+"fname_leggo": [
+4132,
+30,
+"c[10]",
+10
+],
+"fname_sound_driver": [
+4132,
+40,
+"c[13]",
+13
+],
+"fname_music_bank": [
+4132,
+53,
+"c[13]",
+13
+]
+},
+"segs": {
+"1000": 576,
+"1024": 66
+}
+}

@@ -1,0 +1,6 @@
+# a critical error when a file is written: the vector of int 24h points to the video BIOS (see route.c)
+full
+disk a 720 dist1
+disk a 720 dist2
+fail 40 skip 10 critical 29
+keys enter y down*3 enter y y up*2 enter enter enter y enter enter

@@ -1,0 +1,6 @@
+/* SELECT data: icons of the elements.
+   The order and sizes give every variable its original offset. */
+#include "program.h"
+
+/* 0000 32x28 icon of each element, 16 frames */
+uint8_t far element_icon_images[4][16][448] = {GAME_DATA};

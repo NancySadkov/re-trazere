@@ -1,0 +1,18 @@
+# numbers in out/LBOOT.c without a constant in Ghidra; format: tools/constnames.py
+0000	0x1031	SEG_STACK + STACK_PARAS
+0000	0x3508	DOS_GET_VECTOR_FN << 8 | INT8_VECTOR
+0000	0x2508	DOS_SET_VECTOR_FN << 8 | INT8_VECTOR
+# AL still holds the divisor byte written to the timer
+0000	0x4855	DOS_ALLOC << 8 | PIT_TICK_DIVISOR_BYTE
+0000	0x49ff	DOS_FREE << 8 | PIT_BIOS_DIVISOR_BYTE
+0000	0xff00	KEEP_HIGH_BYTE
+0000	0xffff0000	KEEP_HIGH_WORD
+0000	fname_music_bank[6]	fname_music_bank[MUSIC_BANK_DIGIT]
+0000	*(int *)((byte *)exec_param_block + 2)	((int *)0x0)[1]
+# the decompiler follows SP: the start value, less 2 for each far call (it lets a RETF take only 2 bytes); 1000h is the CS that CALLF pushes
+0000	0x7e	(SP_AT_START - 2)
+0000	0x7c	(SP_AT_START - 4)
+0000	caller_Stack_0ce = 0x1000	caller_Stack_0ce = SEG_CODE
+0000	caller_Stack_0cc = 0x1000	caller_Stack_0cc = SEG_CODE
+0000	*(undefined2 *)(sp_after_driver + -2) = 0x1000	*(undefined2 *)(sp_after_driver + -2) = SEG_CODE
+019c	0x4b00	DOS_EXEC_AX

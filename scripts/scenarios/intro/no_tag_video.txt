@@ -1,0 +1,3 @@
+# a tag is missing (for all but ROUTE the byte at 64h of the buffer is used: bug of the original)
+set config SOUND=adlib LOCATOR=Mouse HASH=8 ROUTE=ok
+wait exit

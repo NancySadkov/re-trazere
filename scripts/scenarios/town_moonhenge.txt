@@ -1,0 +1,52 @@
+# MoonHenge: druid gets the portent (every weekday, over the end of a month), nonsense, cancel, zendites opens the dungeon
+wait 3
+town 20
+until current_scene != 0xff max 60
+wait 5
+shot stones
+key 1
+wait 3
+key esc
+wait 3
+key 1
+wait 3
+key d r u i d
+wait 3
+key enter
+wait 3
+shot portent
+key space
+wait 3
+poke weekday = 6
+poke day_of_month = 25
+click town_regions[11] 40 36
+wait 3
+key t h e space d r
+wait 3
+key u i d s
+wait 3
+key enter
+wait 3
+shot portent_next_month
+key 1
+wait 3
+poke weekday = 0
+key 1
+wait 3
+key x y z
+wait 3
+key enter
+wait 3
+shot nonsense
+key 1
+wait 3
+shot question
+key z e n d i t
+wait 3
+key e s
+wait 3
+key enter
+until screen_mode_flags & 0x80 max 60
+wait 12
+shot dungeon
+expect dungeon_index == DUNGEON_MOONHENGE

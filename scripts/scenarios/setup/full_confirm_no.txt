@@ -1,0 +1,6 @@
+# the drives are asked again
+full
+disk a 720 dist1
+disk a 720 dist2
+installed 15
+keys enter y down*3 enter y y up*2 enter enter enter n enter down*3 enter n "c:\b" enter y up*2 enter y enter swap:a2 enter

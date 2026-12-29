@@ -1,0 +1,22 @@
+# All armies and patrols on the way for three days, sites change hands; the party stands still
+set every 20
+wait 3
+poke site_garrison[0] = 0x8050
+poke site_garrison[4] = 0x8030
+poke site_garrison[17] = 0x8050
+poke site_garrison[13] = 0x8090
+poke site_garrison[5] = 0x8020
+poke site_garrison[1] = 0x8200
+poke site_garrison[8] = 0x8200
+repeat 5
+poke game_hour = 0
+poke frame_counter = 31
+wait 2
+end
+wait 500
+shot a
+wait 500
+shot b
+wait 700
+shot c
+print army_mobs[0].strength army_mobs[1].strength army_mobs[2].strength army_mobs[3].strength

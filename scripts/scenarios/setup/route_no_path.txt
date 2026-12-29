@@ -1,0 +1,3 @@
+dos set PATH=
+dos set COMSPEC=
+keys enter y enter enter y enter

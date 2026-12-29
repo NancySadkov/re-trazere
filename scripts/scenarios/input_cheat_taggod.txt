@@ -1,0 +1,25 @@
+# Cheat (1f74): home of the Runemaster is TAGGOD: also invulnerable, free teleport
+set party 3 smathost treihadwyl imazine TAGGOD
+wait 3
+dungeon 0
+wait 22
+expect heroes[2].misc_flags & MISC_INVULNERABLE
+expect steed_type == STEED_DESTRIER
+expect reagent_stock[7] == 999
+wait 10
+shot dungeon
+poke heroes[0].flags = 8
+wait 1
+click 160 80
+wait 6
+expect heroes[0].cell == 0x404
+expect heroes[0].flags !& 8
+poke heroes[0].flags = 8
+click 100 80
+wait 3
+click 0 160
+wait 6
+shot jumped
+call leave_dungeon
+wait 10
+shot town

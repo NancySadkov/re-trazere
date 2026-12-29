@@ -1,0 +1,183 @@
+# Cheat (1f74): names that differ from tagone, tagtwo and taggod in one letter do nothing, big letters count: the Runemaster is renamed in the Guild every time
+wait 3
+town 7
+until current_scene != 0xff max 60
+wait 5
+key 4
+wait 3
+click town_regions[2]
+wait 3
+expect selected_hero == 3
+# togone
+key 2
+wait 3
+key z o g
+wait 3
+key enter
+wait 3
+key x
+wait 3
+key enter
+wait 3
+key t o g o n e
+wait 3
+key enter
+wait 3
+call check_cheat_name
+wait 1
+expect heroes[0].hp < 999
+expect steed_type != STEED_DESTRIER
+# xagone
+key 2
+wait 3
+key z o g
+wait 3
+key enter
+wait 3
+key x
+wait 3
+key enter
+wait 3
+key x a g o n e
+wait 3
+key enter
+wait 3
+call check_cheat_name
+wait 1
+expect heroes[0].hp < 999
+expect steed_type != STEED_DESTRIER
+# taxone
+key 2
+wait 3
+key z o g
+wait 3
+key enter
+wait 3
+key x
+wait 3
+key enter
+wait 3
+key t a x o n e
+wait 3
+key enter
+wait 3
+call check_cheat_name
+wait 1
+expect heroes[0].hp < 999
+expect steed_type != STEED_DESTRIER
+# tagine
+key 2
+wait 3
+key z o g
+wait 3
+key enter
+wait 3
+key x
+wait 3
+key enter
+wait 3
+key t a g i n e
+wait 3
+key enter
+wait 3
+call check_cheat_name
+wait 1
+expect heroes[0].hp < 999
+expect steed_type != STEED_DESTRIER
+# tagona
+key 2
+wait 3
+key z o g
+wait 3
+key enter
+wait 3
+key x
+wait 3
+key enter
+wait 3
+key t a g o n a
+wait 3
+key enter
+wait 3
+call check_cheat_name
+wait 1
+expect heroes[0].hp < 999
+expect steed_type != STEED_DESTRIER
+# tagtwa
+key 2
+wait 3
+key z o g
+wait 3
+key enter
+wait 3
+key x
+wait 3
+key enter
+wait 3
+key t a g t w a
+wait 3
+key enter
+wait 3
+call check_cheat_name
+wait 1
+expect heroes[0].hp < 999
+expect steed_type != STEED_DESTRIER
+# taggox
+key 2
+wait 3
+key z o g
+wait 3
+key enter
+wait 3
+key x
+wait 3
+key enter
+wait 3
+key t a g g o x
+wait 3
+key enter
+wait 3
+call check_cheat_name
+wait 1
+expect heroes[0].hp < 999
+expect steed_type != STEED_DESTRIER
+# taggon
+key 2
+wait 3
+key z o g
+wait 3
+key enter
+wait 3
+key x
+wait 3
+key enter
+wait 3
+key t a g g o n
+wait 3
+key enter
+wait 3
+call check_cheat_name
+wait 1
+expect heroes[0].hp < 999
+expect steed_type != STEED_DESTRIER
+shot missed
+# tagone
+key 2
+wait 3
+key z o g
+wait 3
+key enter
+wait 3
+key x
+wait 3
+key enter
+wait 3
+key t a g o n e
+wait 3
+key enter
+wait 3
+call check_cheat_name
+wait 1
+expect heroes[0].hp == 999
+expect quest_stage < 13
+shot met

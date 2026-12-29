@@ -1,0 +1,82 @@
+/* LEGGO data: monsters: bosses, flags, spells, upgrades.
+   The order and sizes give every variable its original offset. */
+#include "leg.h"
+
+uint8_t boss_ranks[5] = {2, 2, 2, 1, 1};  /* 6e40 MonsterStats+06 per boss index */
+uint8_t boss_positions[5] = {0x64, 0x57, 4, 0x31, 0x38};  /* 6e45 (x<<4)+y */
+uint8_t boss_sprites[5] = {0xce, 0x26, 0x18, 0x23, 0x23};  /* 6e4a MonsterStats+07; index 1 = 26h needs a Mystic weapon */
+MonsterFlags boss_flags[5] = {0x32, 0x37, 0x33, 0x37, 0x37};  /* 6e4f by boss index */
+/* 6e54 by boss index: 3 keys, ff none */
+Item boss_drops[5] = {
+    ITEM_CRYSTAL_KEY, ITEM_UNKEY, ITEM_ORNATE_KEY, 0xff,
+    0xff};
+uint8_t boss_delays[5] = {1, 1, 1, 0x40, 0x40};  /* 6e59 Actor+0b */
+uint8_t monster_hp_per_level[16] = {0, 0x32, 0x37, 0x3e, 0x46, 0x4b, 0x50, 0x55, 0x5a, 0x64, 0x6e, 0x78, 0x82, 0x8c, 0xa0, 0xb4};  /* 6e5e hp multiplier by level */
+/* 6e6e random flags of reinforcements, cost 1 reserve point */
+MonsterFlags spawn_flags_minor[8] = {
+    MONSTER_CASTER, MONSTER_ERRATIC, MONSTER_PLAIN, MONSTER_ERRATIC,
+    MONSTER_PLAIN, MONSTER_PLAIN, MONSTER_PLAIN, MONSTER_PLAIN};
+/* 6e76 random flags of reinforcements */
+MonsterFlags spawn_flags_major[16] = {
+    MONSTER_HASTE, MONSTER_PLAIN, MONSTER_ANTIMAGE, MONSTER_PLAIN,
+    0x11, 0x14, 0x15, MONSTER_PLAIN,
+    MONSTER_PLAIN, MONSTER_PHANTOM, MONSTER_PLAIN, 5,
+    MONSTER_PLAIN, MONSTER_PLAIN, MONSTER_PLAIN, MONSTER_HASTE};
+/* 6e86 random flags of room monsters, cost 1 point */
+MonsterFlags monster_flags_first[8] = {
+    MONSTER_CASTER, MONSTER_ERRATIC, MONSTER_PLAIN, 0x22,
+    MONSTER_PLAIN, MONSTER_PLAIN, MONSTER_PLAIN, MONSTER_PLAIN};
+/* 6e8e random flags of room monsters, cost 1 point */
+MonsterFlags monster_flags_second[16] = {
+    MONSTER_HASTE, MONSTER_PHANTOM, MONSTER_ANTIMAGE, 5,
+    0x11, 0x14, 0x15, MONSTER_HASTE,
+    MONSTER_PLAIN, MONSTER_PLAIN, MONSTER_PLAIN, MONSTER_PLAIN,
+    MONSTER_PLAIN, MONSTER_PLAIN, MONSTER_PLAIN, MONSTER_PLAIN};
+uint8_t monster_upgrade_choice[16] = {0xff, 2, 0xff, 0xff, 2, 0, 0xff, 0, 0, 0xff, 4, 2, 0xff, 4, 0xff, 2};  /* 6e9e offset into monster_upgrade_handlers, ff nothing */
+handler monster_upgrade_handlers[3] = {0x5043, 0x504b, 0x5056};  /* 6eae hp, level, speed */
+Rune monster_buff_runes[4] = {RUNE_HEALING, RUNE_SPEED, RUNE_ANTIMAGE, RUNE_THRALL};  /* 6eb4  */
+/* 6eb8 first 16 of 32 random choices (continues in monster_effect_runes) */
+Rune monster_first_runes[16] = {
+    RUNE_DAMAGE, RUNE_MISSILE, RUNE_SURROUND, RUNE_MISSILE,
+    RUNE_CONTINUOUS, RUNE_DAMAGE, RUNE_MISSILE, RUNE_SURROUND,
+    RUNE_DAMAGE, RUNE_SPEED, RUNE_PARALYZE, RUNE_MISSILE,
+    RUNE_SPEED, RUNE_PARALYZE, RUNE_TELEPORT, RUNE_DISRUPT};
+/* 6ec8 random effect runes */
+Rune monster_effect_runes[16] = {
+    RUNE_DAMAGE, RUNE_DISPELL, RUNE_SPEED, RUNE_PARALYZE, RUNE_ANTIMAGE, RUNE_THRALL, RUNE_DISPELL, RUNE_TELEPORT,
+    RUNE_DISPELL, RUNE_DAMAGE, RUNE_DISPELL, RUNE_SPEED, RUNE_DAMAGE, RUNE_DISRUPT, RUNE_DISPELL, RUNE_DAMAGE};
+/* 6ed8 8 prepared rune sequences of 16 runes, ff-padded */
+Rune monster_combo_spells[128] = {
+    RUNE_SPEED, RUNE_ANTIMAGE, RUNE_TELEPORT, RUNE_SURROUND,
+    RUNE_DISPELL, RUNE_PARALYZE, RUNE_TELEPORT, RUNE_MISSILE,
+    RUNE_DISPELL, RUNE_PARALYZE, RUNE_TELEPORT, RUNE_END,
+    RUNE_END, RUNE_END, RUNE_END, RUNE_END,
+    RUNE_TELEPORT, RUNE_SPEED, RUNE_ANTIMAGE, RUNE_SURROUND,
+    RUNE_DISPELL, RUNE_DISRUPT, RUNE_PARALYZE, RUNE_END,
+    RUNE_END, RUNE_END, RUNE_END, RUNE_END,
+    RUNE_END, RUNE_END, RUNE_END, RUNE_END,
+    RUNE_TELEPORT, RUNE_ANTIMAGE, RUNE_SURROUND, RUNE_SPEED,
+    RUNE_ANTIMAGE, RUNE_TELEPORT, RUNE_MISSILE, RUNE_TELEPORT,
+    RUNE_ANTIMAGE, RUNE_SPEED, RUNE_SURROUND, RUNE_ANTIMAGE,
+    RUNE_TELEPORT, RUNE_SPEED, RUNE_SURROUND, RUNE_SPEED,
+    RUNE_TELEPORT, RUNE_ANTIMAGE, RUNE_SURROUND, RUNE_DISPELL,
+    RUNE_MISSILE, RUNE_DISPELL, RUNE_SURROUND, RUNE_DISPELL,
+    RUNE_MISSILE, RUNE_DISPELL, RUNE_END, RUNE_END,
+    RUNE_END, RUNE_END, RUNE_END, RUNE_END,
+    RUNE_SPEED, RUNE_TELEPORT, RUNE_ANTIMAGE, RUNE_CONTINUOUS,
+    RUNE_TELEPORT, RUNE_SPEED, RUNE_ANTIMAGE, RUNE_SURROUND,
+    RUNE_CONTINUOUS, RUNE_ANTIMAGE, RUNE_TELEPORT, RUNE_SPEED,
+    RUNE_MISSILE, RUNE_DISPELL, RUNE_DISRUPT, RUNE_SPEED,
+    RUNE_CONTINUOUS, RUNE_TELEPORT, RUNE_SURROUND, RUNE_TELEPORT,
+    RUNE_DISPELL, RUNE_DISRUPT, RUNE_ANTIMAGE, RUNE_REGENERATION,
+    RUNE_SURROUND, RUNE_SPEED, RUNE_END, RUNE_END,
+    RUNE_END, RUNE_END, RUNE_END, RUNE_END,
+    RUNE_SURROUND, RUNE_MISSILE, RUNE_DISRUPT, RUNE_DISPELL,
+    RUNE_DISRUPT, RUNE_SURROUND, RUNE_DISPELL, RUNE_DISRUPT,
+    RUNE_END, RUNE_END, RUNE_END, RUNE_END,
+    RUNE_END, RUNE_END, RUNE_END, RUNE_END,
+    RUNE_ANTIMAGE, RUNE_TELEPORT, RUNE_SPEED, RUNE_SURROUND,
+    RUNE_MAKE_WEAPON, RUNE_SPEED, RUNE_TELEPORT, RUNE_MISSILE,
+    RUNE_TELEPORT, RUNE_SPEED, RUNE_MAKE_WEAPON, RUNE_SURROUND,
+    RUNE_SPEED, RUNE_MAKE_WEAPON, RUNE_SURROUND, RUNE_MAKE_WEAPON};
+Rune spell_scratch[16] = {RUNE_END, RUNE_END, RUNE_END, RUNE_END, RUNE_END, RUNE_END, RUNE_END, RUNE_END, RUNE_END, RUNE_END, RUNE_END, RUNE_END, RUNE_END, RUNE_END, RUNE_END, RUNE_END};  /* 6f58 Rune sequence being built by monsters and triggers */

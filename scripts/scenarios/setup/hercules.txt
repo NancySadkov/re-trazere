@@ -1,0 +1,2 @@
+machine hercules
+keys enter y enter enter y enter

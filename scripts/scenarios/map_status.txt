@@ -1,0 +1,58 @@
+# Pointer over sites: every degree of defence, enemy, empty, a node without a site; the date with every weekday and suffix
+wait 3
+poke site_garrison[0] = 15
+poke site_garrison[1] = 31
+poke site_garrison[2] = 63
+poke site_garrison[3] = 0x8010
+poke site_garrison[4] = 0
+move 119 44
+wait 3
+shot barely
+move 153 49
+wait 3
+shot lightly
+move 201 51
+wait 3
+shot well
+move 245 60
+wait 3
+shot enemy
+move 125 71
+wait 3
+shot empty
+move 137 77
+wait 3
+shot king
+move 10 10
+wait 2
+move 10 190
+wait 2
+poke weekday = 0
+poke day_of_month = 0
+wait 2
+shot date1
+poke weekday = 1
+poke day_of_month = 1
+poke game_month = 3
+wait 2
+poke weekday = 2
+poke day_of_month = 2
+poke game_month = 5
+wait 2
+poke weekday = 3
+poke day_of_month = 20
+poke game_month = 7
+wait 2
+poke weekday = 4
+poke day_of_month = 21
+poke game_month = 8
+wait 2
+poke weekday = 5
+poke day_of_month = 22
+poke game_month = 10
+wait 2
+poke weekday = 6
+poke day_of_month = 30
+poke game_month = 11
+wait 2
+shot date31

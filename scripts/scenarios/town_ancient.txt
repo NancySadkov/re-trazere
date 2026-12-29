@@ -1,0 +1,118 @@
+# The Ancient: signs on items, rune shop with pages, prices, no credit, all runes known; the staff stories
+wait 3
+town 22
+until current_scene != 0xff max 60
+wait 5
+shot ask
+key 1
+wait 3
+shot present_item
+poke heroes[0].inventory[7] = 0x60
+poke heroes[0].inventory[8] = 0x81
+poke heroes[0].held_index = 7
+click town_regions[11] 40 20
+wait 3
+shot no_runes
+key 2
+wait 3
+poke heroes[0].held_index = 8
+key 1
+wait 3
+shot runes
+key esc
+wait 3
+poke runes_known = 0
+key 2
+wait 3
+shot runes_page1
+expect menu_state == 0x100
+key pgup
+wait 3
+key pgdn
+wait 3
+shot runes_page2
+click town_regions[10]
+wait 3
+shot runes_page3
+key pgdn
+wait 3
+click town_regions[10]
+wait 3
+shot runes_page4
+key pgdn
+wait 3
+key 5
+wait 3
+click town_regions[9]
+wait 3
+click town_regions[9]
+wait 3
+key 6
+wait 3
+key 7
+wait 3
+key 8
+wait 3
+key 3
+wait 3
+shot offer
+print menu_state
+key space
+wait 3
+key n
+wait 3
+key 2
+wait 3
+click town_regions[11] 40 28
+wait 3
+key y
+wait 3
+shot no_credit
+expect runes_known == 0
+poke heroes[0].gold_lo = 65000
+click town_regions[11] 40 44
+wait 3
+expect heroes[0].gold_lo != 65000
+print runes_known heroes[0].gold_lo
+poke runes_known = 0x7fff
+key 2
+wait 3
+shot last_rune
+key 2
+wait 3
+key 1
+wait 3
+shot last_offer
+key y
+wait 3
+expect runes_known == 0xffff
+key 2
+wait 3
+shot all_known
+poke quest_stage = QUEST_SEE_ANCIENT
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+town 22
+until current_scene != 0xff max 60
+wait 5
+shot wants_staff
+expect quest_stage == QUEST_DARK_TOWER
+key space
+wait 3
+shot ask_again
+poke heroes[3].inventory[2] = ITEM_ANCIENT_STAFF
+poke heroes[3].held_index = 2
+poke heroes[0].gold_lo = 65000
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+town 22
+until current_scene != 0xff max 60
+wait 5
+shot thanks
+expect heroes[3].inventory[2] == 0
+expect heroes[0].gold_hi == 1
+key enter
+wait 3
+shot ask_last

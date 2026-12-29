@@ -1,0 +1,36 @@
+# numbers in out/R42.c without a constant in Ghidra; format: tools/constnames.py
+# the switch value is the opcode shifted left in a byte
+0145,02f6,045c	case 0:	case (byte)(OP_NEXT_PATTERN << 1):
+0145,02f6,045c	case 2:	case (byte)(OP_SLIDE_UP << 1):
+0145,02f6,045c	case 4:	case (byte)(OP_SLIDE_DOWN << 1):
+0145,02f6,045c	case 6:	case (byte)(OP_SET_RELEASE << 1):
+0145,02f6,045c	case 8:	case (byte)(OP_ARPEGGIO_OFF << 1):
+0145,02f6,045c	case 10:	case (byte)(OP_PITCH_SLIDE << 1):
+0145,02f6,045c	case 0xc:	case (byte)(OP_DETUNE << 1):
+0145,02f6,045c	case 0xe:	case (byte)(OP_DETUNE_OFF << 1):
+0145,02f6,045c	case 0x10:	case (byte)(OP_VIBRATO << 1):
+0145,02f6,045c	case 0x12:	case (byte)(OP_VIBRATO_OFF << 1):
+0145,02f6,045c	case 0x14:	case (byte)(OP_NOISE_OFF << 1):
+0145,02f6,045c	case 0x1a:	case (byte)(OP_TIE << 1):
+0145,02f6,045c	case 0x1c:	case (byte)(OP_REST << 1):
+0145,02f6,045c	case 0x1e:	case (byte)(OP_TRANSPOSE << 1):
+0145,02f6,045c	case 0x20:	case (byte)(OP_STOP_ALL << 1):
+0145,02f6,045c	case 0x22:	case (byte)(OP_JUMP_ORDER << 1):
+0145,02f6,045c	case 0x24:	case (byte)(OP_END_SFX << 1):
+0145,02f6,045c	case 0x26:	case (byte)(OP_NOP_93 << 1):
+0145,02f6,045c	case 0x28:	case (byte)(OP_NOP_94 << 1):
+0145,02f6,045c	case 0x2a:	case (byte)(OP_NOP_95 << 1):
+0145,02f6,045c	case 0x2c:	case (byte)(OP_SET_MARKER << 1):
+0145,02f6,045c	case 0x2e:	case (byte)(OP_SET_TEMPO << 1):
+0145,02f6,045c	case 0x30:	case (byte)(OP_JUMP << 1):
+0145,02f6,045c	case 0x32:	case (byte)(OP_REQUEST_SONG << 1):
+# SUB AL,n of a byte
+0145	music_opcode + 0x21	music_opcode + (byte)-NOTE_LENGTH_BIAS
+045c	opcode + 0x21	opcode + (byte)-NOTE_LENGTH_BIAS
+0145	music_opcode + 0x50	music_opcode + (byte)-OP_VOLUME
+045c	opcode + 0x50	opcode + (byte)-OP_VOLUME
+0145	music_opcode + 0x60	music_opcode + (byte)-OP_ARPEGGIO
+02f6	opcode + 0x60	opcode + (byte)-OP_ARPEGGIO
+0145,02f6,045c	*(undefined2 *)(opcode_ptr + 3)	*(undefined2 *)&opcode_ptr[3]
+0209	*(undefined2 *)((byte)(output_voice_index << 1) + 0x806)	*(undefined2 *)((byte)(output_voice_index << 1) + ADDR_MUSIC_VOICE_PTRS)
+04b6	'\x16'	MUSIC_NOTE_OFFSET

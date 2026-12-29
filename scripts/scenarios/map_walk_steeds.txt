@@ -1,0 +1,20 @@
+# The party walks the same road with each kind of horse; click on the own cell enters the town; new order on the way
+set every 4
+wait 3
+poke steed_type = 1
+click 199 90
+wait 60
+shot nags
+poke steed_type = 2
+click 150 118
+wait 60
+shot chargers
+poke steed_type = 3
+click 245 60
+wait 120
+shot destriers
+poke steed_type = 0
+click 137 77
+wait 150
+shot on_foot
+print party_mob.grid party_mob.x party_mob.y

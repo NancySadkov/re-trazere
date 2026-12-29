@@ -1,0 +1,5 @@
+# C prototypes (addr proto PROTOTYPE) and the structs they return (struct DECLARATION)
+0000 proto void lboot_main(word psp_segment)
+019c proto word exec_program(char *program_name)
+01c3 proto void load_file(char *file_name, word dest_segment)
+01e6 proto void interrupt far timer_isr(void)

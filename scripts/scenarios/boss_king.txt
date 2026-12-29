@@ -1,0 +1,247 @@
+# The last fight: the King and his two guards are fought to their death; his Ornate Key opens the last door; victory; then the game goes on with a saved one
+set every 9
+# written by gen_play.py
+set load story_13
+file LEGEND03.SAV story_03.sav
+wait idle
+click inventory_hot_areas[4]
+wait 16
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+poke heroes[0].level = 4
+poke heroes[0].hp = 25000
+poke heroes[0].hp_max = 25000
+poke heroes[0].luck = 12
+poke heroes[0].luck_max = 12
+poke heroes[0].strength = 200
+poke heroes[0].strength_base = 200
+poke heroes[0].dexterity = 200
+poke heroes[0].dexterity_base = 200
+poke heroes[0].speed = 200
+poke heroes[0].speed_base = 200
+poke heroes[0].constitution = 200
+poke heroes[0].constitution_base = 200
+poke heroes[0].intelligence = 200
+poke heroes[0].intelligence_base = 200
+poke heroes[0].armour = 200
+poke heroes[0].armour_base = 200
+poke heroes[0].inventory[12] = 0x59
+poke heroes[0].equipment[6] = 12
+poke heroes[1].level = 4
+poke heroes[1].hp = 25000
+poke heroes[1].hp_max = 25000
+poke heroes[1].luck = 12
+poke heroes[1].luck_max = 12
+poke heroes[1].strength = 200
+poke heroes[1].strength_base = 200
+poke heroes[1].dexterity = 200
+poke heroes[1].dexterity_base = 200
+poke heroes[1].speed = 200
+poke heroes[1].speed_base = 200
+poke heroes[1].constitution = 200
+poke heroes[1].constitution_base = 200
+poke heroes[1].intelligence = 200
+poke heroes[1].intelligence_base = 200
+poke heroes[1].armour = 200
+poke heroes[1].armour_base = 200
+poke heroes[1].inventory[12] = 0x5a
+poke heroes[1].equipment[6] = 12
+poke heroes[2].level = 4
+poke heroes[2].hp = 25000
+poke heroes[2].hp_max = 25000
+poke heroes[2].luck = 12
+poke heroes[2].luck_max = 12
+poke heroes[2].strength = 200
+poke heroes[2].strength_base = 200
+poke heroes[2].dexterity = 200
+poke heroes[2].dexterity_base = 200
+poke heroes[2].speed = 200
+poke heroes[2].speed_base = 200
+poke heroes[2].constitution = 200
+poke heroes[2].constitution_base = 200
+poke heroes[2].intelligence = 200
+poke heroes[2].intelligence_base = 200
+poke heroes[2].armour = 200
+poke heroes[2].armour_base = 200
+poke heroes[2].inventory[12] = 0x5b
+poke heroes[2].equipment[6] = 12
+poke heroes[3].level = 4
+poke heroes[3].hp = 25000
+poke heroes[3].hp_max = 25000
+poke heroes[3].luck = 12
+poke heroes[3].luck_max = 12
+poke heroes[3].strength = 200
+poke heroes[3].strength_base = 200
+poke heroes[3].dexterity = 200
+poke heroes[3].dexterity_base = 200
+poke heroes[3].speed = 200
+poke heroes[3].speed_base = 200
+poke heroes[3].constitution = 200
+poke heroes[3].constitution_base = 200
+poke heroes[3].intelligence = 200
+poke heroes[3].intelligence_base = 200
+poke heroes[3].armour = 200
+poke heroes[3].armour_base = 200
+poke heroes[3].inventory[12] = 0x5c
+poke heroes[3].equipment[6] = 12
+town 18
+until current_scene != 0xff max 60
+wait 5
+poke dungeon_entry_table+24 = 0x2
+poke dungeon_entry_table+25 = 0x88
+poke dungeon_entry_table+26 = 0x15
+key 1
+wait 3
+key 1
+wait 3
+key space
+until screen_mode_flags & 0x80 max 60
+wait 2
+expect dungeon_index == 6
+wait 18
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 3
+key f6
+wait 1
+click 80 87
+wait 10
+expect last_item_taken == 0x8b
+wait 3
+key f1
+wait 2
+click dungeon_hot_areas[2]
+wait idle
+click inventory_hot_areas[0] 156 36
+wait idle
+click inventory_hot_areas[0] 156 36
+wait idle
+click inventory_hot_areas[1]
+wait idle
+shot equipped
+click inventory_hot_areas[4]
+wait 6
+expect heroes[0].equipment[7] == 14
+key f8
+wait 1
+click 80 55
+wait 21
+wait 30
+click 80 55
+wait 5
+shot left
+expect room_map_x == 7
+wait 8
+shot king
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 40
+key enter
+wait 31
+shot dead
+expect monster_actors[0] == 0xffff
+expect monster_actors[1] == 0xffff
+expect monster_actors[2] == 0xffff
+key f6
+wait 1
+click 160 63
+wait 17
+expect last_item_taken == 0x90
+wait 3
+key f1
+wait 2
+click dungeon_hot_areas[2]
+wait idle
+click inventory_hot_areas[0] 156 36
+wait idle
+click inventory_hot_areas[0] 156 36
+wait idle
+click inventory_hot_areas[1]
+wait idle
+shot equipped
+click inventory_hot_areas[4]
+wait 6
+expect heroes[0].equipment[7] == 14
+key f8
+wait 1
+click 240 55
+wait 22
+wait 30
+click 240 55
+wait 5
+expect room_map_y == 7
+wait 4
+shot last_room
+click 176 71
+wait 23
+wait idle
+shot victory
+key space
+wait idle
+shot picture
+key space
+wait idle
+shot menu
+key f1
+wait idle
+key 3
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+shot loaded
+expect quest_stage == QUEST_FAGRANC_LEVEL_2

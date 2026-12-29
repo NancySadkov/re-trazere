@@ -1,0 +1,6 @@
+/* SELECT data: packed background picture, later the grabbed portrait windows.
+   The order and sizes give every variable its original offset. */
+#include "program.h"
+
+/* 0000 packed background picture; when it is unpacked the two grabbed portrait windows, 2000h bytes each */
+uint8_t far packed_background[16912] = {GAME_DATA};

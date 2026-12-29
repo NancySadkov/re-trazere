@@ -1,0 +1,259 @@
+# LEGGO.EXE 1000:0000-1fff
+f	0000	entry		Program start: shrink memory block, alloc 0x7d0-para work buffer (cs:068d), read BIOS comm block (4f0 video,4f1 locator,4f2 sound,4f4 save seg), alloc/load sound driver (degrades type 0/1 ->2 ->4 on lack of memory), hook INT 9/24h, install 54.6Hz timer; if comm segment starts with dword 4C3D2E1F copies 0x67c4 bytes to DS:0 and resumes the saved game, else imports SELECT characters and starts the overworld
+f	0179	wait_three_ticks_and_seed		Sets countdown cs:067f=3 (3/54.6 s) then falls into wait_ticks_and_seed_shop_rng
+f	017f	wait_ticks_and_seed_shop_rng		Spins rng_step until timer countdown is 0, then iterates the RNG a random number of times and stores AL as the per-session seed cs:24f4 (added later into cs:24f3 generator seeds). OUT: AL=seed
+f	01a1	import_select_characters		Converts SELECT.EXE block (seg cs:068b): 4 bytes &1f -> char+4c; if 4th has bit 0x10 its palette is copied from slot 1; then per char 7 stat bytes (AC,str,int,spd,dex,con,luck -> current+base) and HP byte (max+current); then the FC-delimited name text: first name / rest of name / home place into string slots 18h+2i,19h+2i,20h+i and the "<name>'s" corpse string 5fh+i
+f	02a9	play_music		IN: AL=tune (ff stops; for type>=2 any value >=8 also stops). Sound type>=2: stop all, then driver word[+8]=tune+1; type 0/1: stop then driver AH=1 AL=tune|80h BL=1; type 4: nothing
+f	02f2	play_sound_effect		IN: AL=effect id 0..10h (bit7 ignored; others ignored); translated by DS:8166 to driver number; type>=2 writes n+1 to driver byte[+0ah], type 0/1 calls AH=1 AL=n BL=7. All registers preserved
+f	033e	shutdown_sound_driver		Stops tick servicing (cs:066d=0) and closes the driver: far call driver:0004 for type>=2, AH=0ah for type 0/1
+f	036f	stop_all_sound		Silences music and effects: driver byte[+0bh]=ff, word[+8]=00ff (type>=2) or AH=3 (type 0/1)
+f	0395	load_dungeon_music		Loads music bank 1 (PACS\R?1.PAC); BH='1' then shared loader
+f	0399	load_overworld_music		Loads music bank 2 (PACS\R?2.PAC): first digit '8' for sound type 0, '0' for type 1, '4' for type>=2 (that file is driver+music); loads into cs:066b (type 0/1) or cs:0669, reinitialises driver (AH=0, AL=1 for type 0 / 4 for type 1, DX=music seg; or far call driver:0004), then enables ticks cs:066d=ff
+f	0419	check_quit_key		If last scancode is 45h (NumLock/Pause) shows the "Quit to DOS" box; scancode 15h (Y) exits via quit_to_dos, anything else returns with registers preserved
+f	0443	quit_to_dos		Closes sound, restores INT 9, INT 24h, INT 8 vectors and PIT divisor ffff, sets the original video mode from 0:04f3 and terminates (INT 21h AH=4C). Does not return
+f	04c5	int8_timer_handler		IRQ0 at 54.6 Hz (PIT divisor 5555h): chains to the BIOS handler every 3rd tick, else sends EOI; calls sound driver AH=2 when cs:066d is set; then calls timer_frame_service (1000:255e: countdown, input poll, pointer/page flip)
+f	0504	int24_critical_error_handler		DOS critical error handler: AL=0 (ignore), IRET
+f	0507	poll_pointer_input		Reads the mouse (INT 33h fn 3, x/2) or, with locator 0, moves the pointer from key bits cs:0673 with acceleration (2..5 px, +1 every 12 ticks; x wraps at 310, y clamps to 0..183); limits 310,184; sets cs:0672 bit6=button down, bit7=new click latched until consumer clears it
+f	0611	int9_keyboard_handler		Reads port 60h; ignores 2Ah and >=E0h; stores make codes in cs:0670; keys listed at cs:0694 (keypad5, Ctrl, right, left, down, up) set/clear bits 20h..01h of cs:0673 and zero cs:0670; acks keyboard and PIC
+f	069a	draw_mouse_pointer		Dispatches pointer draw (with save-under) by video type: 0 CGA, <4 Tandy, >=4 EGA planar
+f	06b0	draw_pointer_tandy		Tandy 16 colour (B800, 4 banks): saves 5x16 bytes under pointer to DS:7ff8 (word address first) and draws sprite SS:02b2, odd x uses the copy +a0h; records drawn position in cs:067b/067d
+f	073b	erase_mouse_pointer		Dispatches pointer erase (restore save-under) by video type
+f	0751	erase_pointer_tandy		Tandy: restores 5x16 bytes from DS:7ff8 to B800
+f	077b	draw_pointer_cga		CGA 4 colour (B800, 2 banks): saves 3x16 bytes to DS:7ff8 and draws one of 4 pre-shifted masks/images at SS:02b2 (stride 60h); records drawn position
+f	07f3	erase_pointer_cga		CGA: restores 3x16 bytes from DS:7ff8 to B800
+f	081e	erase_pointer_ega		EGA: restores 4 planes x 16 words from DS:7ff8 to the visible page (segment cs:0687 xor 0800h) through sequencer map mask
+f	0852	draw_pointer_ega		EGA: saves 4 planes x 16 words of the visible page to DS:7ff8, ANDs mask SS:0392 and ORs plane images SS:0312 rotated by x&7; restores map mask from shadow cs:0685
+f	092d	draw_ornate_window		Draws a filled window with random carved border, default palette DS:bf36. IN: CX=x BX=y DX=width AX=height
+f	0930	draw_ornate_window_with_palette		As draw_ornate_window with SI=6-byte palette record; fills the interior with colour [SI+3], then random horizontal and vertical edge tiles and the four mirrored corners
+f	09c2	draw_vertical_window_edge		Tiles a 16x16 random piece (DS:b396 + 60h*rnd(8), never repeating the previous one) downwards. IN: AL=height BL=y CX=x DI=blitter (71d3 normal, 72ec mirrored)
+f	0a01	draw_horizontal_window_edge		Tiles a 16x7 random piece (DS:b246 + 2ah*rnd(8), never repeating) rightwards. IN: DX=width BL=y CX=x DI=blitter (71d3 normal, 71c0 flipped)
+f	0a34	draw_inventory_screen		Paints the whole inventory screen: frame, portraits, 8x2 item grid, equip/drop/disk/exit icons (disk icon crossed out when game_mode_flags bit0), stat panel, borders; then header and contents
+f	0bbd	refresh_inventory_contents		Redraws item icons and the statistics block of the selected character: calls effective stats and the combat resolver to get Af (attack) and Df (defence), formats 9 numbers via DS:6f86 into the text at DS:7ed6, prints Ac as signed 10-AC and hit points cur/max
+f	0c85	draw_inventory_header		Draws the 4 portraits (selected one in own colours) and the header text: full name "X Y of Z", "A Level n <class>", Steed name (0b5h + steed type), Experience (dword+46h / 8) and Gold (dword+42h)
+f	0d39	compute_selected_character_stats		DI=selected character, then falls into compute_effective_stats
+f	0d3c	compute_effective_stats		IN: DI=character. Copies 7 base stats (odd bytes +11h..+1dh) to current (even bytes), clears attack/defence bonuses +20h/+1eh; adds each equipped item with type bits==10h: stat index=b5&7, amount=b5>>3; adds active song bonus: song&7 selects the stat via DS:6d68, amount=song>>3 (doubled for class 2 Troubadour); defence song adds amount*25/2
+f	0dc7	draw_item_slot_grid		Draws 2 rows of DI framed 24x24 slots. IN: SI=corner tile, CX=x BL=y, AX/BH=mirror offsets, DX=size
+f	0de2	draw_inventory_items		Draws the 16 carried item icons (90-byte sprites at 1d47:84ae) with outline colour 6 when equipped, 0bh when picked up (char+3fh), 9 when both; then prints the held item name, or "<name> can't use that" when DS:7f8f was set to ff
+f	0eec	draw_icon_with_outline		IN: SI=sprite in 1d47, CX=x BL=y, DX=outline colour (1=no outline). Draws the 16x15 silhouette at the 8 neighbours (offsets SS:0010) then the sprite itself
+f	0f3a	draw_portrait_frames		Draws the 4 portrait frames, clears their ovals and places the joining ornaments
+f	0fb2	clear_portrait_oval		Fills an oval with colour 0 using the inset table cs:0fa0. IN: CX,BX=top-left. Preserves BX
+f	0feb	draw_floor_items		Draws every item lying in the current room into the background buffer (seg cs:068d): walks the room record at the end of DS:12f6 (cell byte x<<4|y, count-1, item/quantity pairs); iso x=98h+16*(cx-cy), y=6+8*(cx+cy)
+f	109a	draw_actor_sprite		IN: BL=f0h+actor (0-3 party, 4-11 monsters). Chooses sprite segment (4a56 party, cs:068b monsters), sprite set, palette and frame*180h, applies per-size offsets from SS:002a, uses shadow palette DS:4606 when flag bit2 (hidden) and flashing outline colours when hidden or teleport-armed; draws 32x32
+f	1182	advance_burst_effects		Once per frame: increments the frame nibble of each burst effect at DS:4644 and removes those reaching frame 8 or 0ch, updating the count-1 word DS:022e
+f	11b3	draw_burst_effect		IN: BL=10h+index into DS:4644. Draws the explosion/impact frame at its cell, colours DS:bb76 by high nibble, frame offset DS:7674 and height DS:768c from 1d47:08d0
+f	1215	draw_stationary_spell		IN: BL=40h+index into the stationary spell table DS:4764; DI=screen offset. Colour from the spell's effect rune (byte1-4) in DS:bbd6, 4-frame animation at 1d47:156c by frame counter
+f	125c	draw_spell_missile		IN: BL=50h+index into missile list DS:4704. Draws the flying spell at its cell plus half-step offsets DS:76a0/76c0 by direction and phase; colour DS:bc36 from effect rune; sprite 1d47:0030 + 45h*n. Off-board cells are skipped
+f	12ed	load_party_sprites		Loads SPIT\M1A..M1D.PAC (or M1E..M21 when char+4c bit 0x10) for the four heroes into 4a56:0000 + 3c00h*i, then clears the back buffer and redraws the song/status icon bar
+f	1316	load_monster_sprites		Asks for the dungeon disk, then loads the 4 monster sprite sets SPIT\Mnn.PAC listed at DS:0272 into seg cs:068b + 3c00h*i
+f	1350	animate_retreat_icon		While room_flags bit 0x10 (retreat ordered) is set: 1 in 4 frames plays effect 0fh and flickers the two overlay pictures on the retreat icon
+f	13a0	run_dungeon		Enters the dungeon/battle: loads graphics and music, resets state, draws the room, then loops frames of 6 ticks (~9.1 fps): door animation, render, party AI, monsters, effects; polls clicks (18 hot areas DS:753c -> DS:75cc) and keys until the countdown ends. Leaves only by SP reset jumps
+f	1466	handle_dungeon_key		Dispatches cs:0670: Esc retreat, Enter rally, F1-F4 select hero, F5-F9 behaviour toggles, F10/Space special ability, digits 1-0 make the Runemaster cast mixed spell slot 0-9, keypad '-' pauses until keypad '+'
+f	14bd	unused_key_command		Empty handler for entries 2 and 3 of the key command table
+f	150b	party_defeated		Shows "Sadly, your attempts proved pitiful..." then forces the disk menu (load or quit only) until a game is loaded; then opens the inventory screen
+f	152a	click_room_view		Left click in the room: converts pointer to iso cell (0-9,0-9). If the hero has a targeted spell pending (flag 0x40) launches it there; if teleport is armed (flag 8) and the cell is empty and reachable, jumps there with burst 0ch; otherwise sets the walk target (stepping beside walls/objects). Clicking an exit cell (tile 1-4) sends all four heroes unless objects/behaviour bits 0x18 forbid it. IN: DI=hero
+f	16d8	require_world_disk		Repeats "insert LEGEND WORLD disk" until PACS\A00.PAC can be opened. Preserves DS,ES
+f	1700	require_dungeon_disk		Repeats "insert LEGEND DUNGEON disk" until SPIT\M00.PAC can be opened. Preserves DS,ES
+f	1721	require_game_disk		Repeats "insert LEGEND GAME disk" until PACS\F0.PAC can be opened. Preserves DS,ES
+f	1742	leave_dungeon		Ends a dungeon or battle: frees monsters/spells, stops the song, heals living heroes to max HP, returns any uncarried corpse of a dead hero (mask DS:0245) to a free or non-essential inventory slot, reloads overworld data and jumps to the after-battle (battle_flag bit7) or the dungeon-exit path. Resets SP, does not return
+f	1806	show_dungeon_map		In a battle leaves it via leave_dungeon; in a dungeon opens the automap window with town name and "- Level n+1", animates until click or key
+f	18ae	draw_dungeon_map_rooms		Draws the 16x16 room map and marks the party position with character 7Dh at x=60h+8*room_x, y=18h+8*room_y
+f	18fd	draw_dungeon_map_row		IN: BP=row 0-15. For each explored bit (DS:4596) draws an 8x8 map glyph chosen from the room word DS:4376: special room types 0/1 by exits, solid cells by neighbours
+f	197b	run_inventory_screen		Opens the inventory of the selected hero (sets game_mode_flags bit5, remembers the selection in DS:0248) and loops: clicks on 9 hot areas DS:74e2 -> DS:752a, scancode 45h opens the disk menu
+f	19da	click_inventory_slot		IN: DI=hero. Picks up the item under the pointer (char+3fh=slot 0-15), drops it back, or swaps it with the held slot and fixes the equipment indices
+f	1a38	get_item_category		IN: AL=item id. OUT: BP=category 0-8 = equipment slot, by thresholds SS:0020 (01 helm,11 amulet,17 boots,1d shield,28 body,35 gloves/ring,42 weapon,5d usable,a9 instrument/bowl)
+f	1a47	click_equip_icon		IN: DI=hero with held item. Refuses if item flag matches class bit; reagent bags (5e-65) are emptied into the party pouch: +16+rnd(16)+(story_stage&7f), max 999; Craven Image/Holy Relic raise luck (9 or 17 tries, +1 when rnd/8>=luck); usable items go to weapon or off-hand slot; otherwise toggles the item in its category slot and maintains the "usable item" slot +40h
+f	1b54	open_disk_menu_from_town		Key 45h in town screens: disk menu mode ff (no save) when game_mode_flags bit0, then disk menu and inventory screen
+f	1b6c	click_disk_icon		Inventory disk icon: ignored when game_mode_flags bit0 (saving forbidden), else falls into the disk menu
+f	1b76	disk_menu_then_inventory		Runs the disk menu then redraws the inventory screen and re-enters its loop
+f	1b7f	run_disk_menu		F1 load, F5 quit (confirm with Y), F10 save; mode DS:0246=ff offers only load/quit. Asks slot 0-9 -> LEGEND0n.SAV. Save writes DS:0000 length 67c4h; short write with <26KB free deletes the file and shows "Disk Full"; load reads 7d00h bytes to 4176:0, checks dword 4C3D2E1F, copies 67c4h bytes to DS:0 and resumes
+f	1c56	disk_menu_finish		Resets disk_operation to ff and shows "Press any key to return to LEGEND"
+f	1ce7	resume_loaded_game		After loading: overworld saves reload world disk data, dungeon saves (game_mode_flags bit7) reload monster/party sprites, music, current song and tile sets
+f	1d34	click_drop_icon		IN: DI=hero with held, unequipped item. In towns/overworld keys, permit, crystals and corpses (85-9c) cannot be dropped; in battles 85-98 cannot, corpses set their bit in DS:0245. Conjured Mystic weapons (59-5c) simply vanish; in a dungeon the item is added to the floor list at the hero's cell
+f	1dca	click_exit_inventory		Leaves the inventory: restores selection, cancels the song when the Troubadour has no slot-8 instrument, recomputes stats, resets SP and returns to the dungeon loop (bit7) or the town screen
+f	1df9	recompute_party_stats		compute_effective_stats for all 4 heroes; in a dungeon restarts the song music when active_song changed
+f	1e28	play_song_music		IN: AL=active song (ff=stop). Stores cs:0681 and plays tune DS:8176[song&7]
+f	1e41	click_portrait_hero0		Portrait 0: select_or_give_to_hero with AL=0
+f	1e45	click_portrait_hero1		Portrait 1: select_or_give_to_hero with AL=1
+f	1e49	click_portrait_hero2		Portrait 2: select_or_give_to_hero with AL=2
+f	1e4d	click_portrait_hero3		Portrait 3: AL=3, falls into select_or_give_to_hero
+f	1e4f	select_or_give_to_hero		IN: AL=hero, DI=current hero. Without a held item selects that hero; with one moves it to the first (highest) free slot of the target and unequips it from the giver; Mystic weapons 59-5c vanish instead
+f	1eac	order_party_retreat		Unless the hero stands on an exit tile (<5), sets every living hero's target to the room entry cell DS:0218 and room_flags bit 0x10
+f	1ede	use_offhand_item		Uses the item in equipment slot 7 (status bit 6). IN: DI=hero
+f	1ee7	use_weapon_item		Uses the magic of the item in equipment slot 6; if no targeting is pending stops the hero and toggles status bit 7 (weapon mode)
+f	1f0b	use_equipped_magic_item		Uses the item in the slot named by char+40h (status bit 8); for the Runemaster (class 1) slot 8 = Mixing Bowl opens the spell mixing screen and then rebuilds the dungeon view
+f	1f74	check_cheat_name		Cheat: reads the home place name of hero 3 (Runemaster, string 23h), case-insensitive. "tagone": steed Destrier, all runes and songs, 999 of each reagent, HP 999. "tagtwo": also story_stage=0dh and 0x14 in the high word of hero 0 gold (+1.3M). "taggod": also char+4c bit7 (invulnerable, free teleport). The level+n (max 16h) computed here is never stored [checked in emulator]
+l	049d	install_timer_interrupt		Saves INT 8 vector to cs:0498, installs int8_timer_handler, programs PIT ch0 mode 3 divisor 5555h = 54.6 Hz (3x the BIOS rate).
+l	0024	init_sound_allocate		Retry point: allocates driver/music memory for the sound type
+l	0098	install_interrupts		Hooks INT 9 and INT 24h, writes vector 80h, resets SP
+l	014f	start_new_game		Fresh start from SELECT data
+l	039b	load_music_bank		Shared loader. IN: BH=bank digit '1' dungeon / '2' overworld
+l	13c7	dungeon_frame_loop		Start of one dungeon frame
+l	1422	dungeon_input_loop		Polls clicks and keys until countdown cs:067f reaches 0
+l	14be	cast_mixed_spell_key		Digit key: switches to hero 3 if needed and casts spell slot BL-2
+l	14f3	pause_game_loop		Paused until keypad '+' (4Eh)
+l	1610	set_walk_target		Stores CX as the hero target and handles exit cells
+l	1675	teleport_to_cell		Armed teleport: jump to clicked cell CX
+l	1b79	enter_inventory_screen		Draw inventory and join its loop (resume point after load)
+l	19d2	inventory_refresh_and_poll		Redraw contents and return to the inventory poll loop
+l	1c66	load_game_from_slot		Confirms, then loads LEGEND0n.SAV; validates magic, silences sound, copies state, falls into resume_loaded_game. Ghidra left this range outside any function
+l	1c53	show_disk_error		SI=message; shows it then finishes
+l	1f3c	resume_dungeon_view		Rebuilds the room picture and joins dungeon_frame_loop
+d	1000:0490	saved_int9_segment	w	Original keyboard vector segment
+d	1000:0492	saved_int9_offset	w	Original keyboard vector offset
+d	1000:0494	saved_int24_segment	w	Original critical error vector segment
+d	1000:0496	saved_int24_offset	w	Original critical error vector offset
+d	1000:0498	saved_int8_vector	fp	Original timer vector, chained every third tick
+d	1000:049c	bios_tick_divider	b	Counts 3..1; BIOS timer is chained on 0
+d	1000:0667	sound_driver_offset	w	Offset half of the far pointer to the sound driver: 0 = API/mailbox, temporarily 4 for init/shutdown (types >=2). Mailbox: +8 w music number, +0a b effect number, +0b b stop effect
+d	1000:0669	sound_driver_segment	w	Segment of loaded S00.BIN (type 0/1) or R4x.PAC (type 2/3)
+d	1000:066b	music_data_segment	w	Segment of R8x/R0x.PAC music bank (sound type 0/1)
+d	1000:066d	sound_tick_enabled	b	ff = timer handler calls driver function 2
+d	1000:066e	sound_type	b	Copy of 0:04f2: 0 AdLib, 1 Roland (INTRO init test), 2/3 self-contained R4x driver, 4 none
+d	1000:0670	last_scancode	b	Last make code, 0 = consumed
+d	1000:0671	locator_type	b	Copy of 0:04f1: 0 keyboard pointer, 1 mouse
+d	1000:0672	pointer_button_state	b	bit7 new click (cleared by consumer), bit6 button held
+d	1000:0673	pointer_key_bits	b	Keys down: 20h keypad5, 10h Ctrl (fire), 8 right, 4 left, 2 down, 1 up
+d	1000:0674	pointer_key_bits_previous	b	Key bits of the previous tick
+d	1000:0675	pointer_key_speed	b	Keyboard pointer speed in pixels per tick 2..5
+d	1000:0676	pointer_key_accel_count	b	Ticks held; every 12 the speed rises
+d	1000:0677	pointer_x	w	Pointer x 0..310
+d	1000:0679	pointer_y	w	Pointer y 0..184
+d	1000:067b	drawn_pointer_x	w	Position at which the pointer is currently drawn
+d	1000:067d	drawn_pointer_y	w	Position at which the pointer is currently drawn
+d	1000:067f	tick_countdown	b	Decremented to 0 at 54.6 Hz; frame loops load 6
+d	1000:0680	video_type	b	Copy of 0:04f0: 0 CGA, 2 Tandy, 6 EGA, 7 VGA planar, 8 MCGA mode 13h
+d	1000:0681	playing_song	b	Song code whose music is playing, ff none, f8 forces refresh
+d	1000:0682	frame_counter	b	Incremented every game frame
+d	1000:0683	text_background_opaque	b	ff text drawn with background colour, 0 transparent
+d	1000:0684	page_flip_pending	b	ff = finished frame waits for the timer handler to flip/copy it
+d	1000:0685	sequencer_mask_shadow	w	EGA sequencer index/map mask to restore after pointer drawing
+d	1000:0687	ega_draw_page_segment	w	A000/A800, hidden page; toggled by 0800h on flip
+d	1000:0689	blit_target_segment	w	Destination buffer for blitters: 4176 back buffer or cs:068d background
+d	1000:068b	save_block_segment	w	Block from LBOOT (0:04f4): SELECT/save data at start, later monster sprites or overworld picture
+d	1000:068d	work_buffer_segment	w	32000-byte work/background buffer
+d	1000:0694	pointer_key_scancodes	b[6]	4C keypad5, 1D Ctrl, 4D right, 4B left, 50 down, 48 up
+d	1000:0fa0	portrait_oval_insets	b[18]	Per-line inset used by clear_portrait_oval
+d	1000:2473	rng_state	b	8-bit shift register state: bit(s^(s>>3)) shifted in from the top
+d	1000:24f4	session_random_seed	b	Set once per run at new game start (ff after loading), added to generator seeds
+d	1ca3:0000	combat_scratch	w[8]	Shared combat record: +2 attack value, +4 defence value, +0e attacker index, +0f defender index
+d	1ca3:0010	outline_offsets	sb[16]	8 dx,dy pairs for icon outlines
+d	1ca3:0020	item_category_thresholds	b[9]	First item id of categories 0-8: 01 11 17 1d 28 35 42 5d a9
+d	1ca3:002a	actor_offset_tables	w[4]	SS pointers to dx,dy sprite offset tables by actor size class (3=heroes)
+d	1ca3:02b2	pointer_sprite_tandy_cga		Tandy: 50h image + 50h mask, second copy for odd x; CGA: 4 pre-shifted sets of 60h (built at startup)
+d	1ca3:0312	pointer_planes_ega	w[64]	4 planes x 16 rows of the EGA pointer
+d	1ca3:0392	pointer_mask_ega	w[16]	EGA pointer mask
+d	1d47:0030	missile_sprites		45h bytes each, 23 rows
+d	1d47:08d0	burst_sprites		Explosion/impact frames, offsets DS:7674
+d	1d47:156c	stationary_spell_sprites		4 frames of 0aeh bytes
+d	1d47:7b9c	floor_item_sprites		16 px wide, 6 bytes per row, offsets DS:730e
+d	1d47:84ae	item_icon_sprites		90 bytes each (16x15, 3 planes), index = item record byte 0
+d	1d47:a586	retreat_icon_overlay_a		Flicker picture of the retreat icon
+d	1d47:a5e6	retreat_icon_overlay_b		Second flicker picture of the retreat icon
+d	0000	save_magic	w[2]	1F 2E 3D 4C; start of the 67c4h-byte game state written to LEGEND0n.SAV
+d	0004	characters		stride 80h, struct Character: Berserker, Troubadour, Assassin, Runemaster records, stride 80h
+d	0204	reagent_counts	w[8]	Party reagents, max 999; index = (bag item id-5eh)^7 (0 fiery claws .. 7 bat wings)
+d	0214	selected_character	b	0-3
+d	0215	room_flags	b	bit4 retreat ordered, bit7 cleared by any player action (UNSURE: room clear/party resting), bits 3,5,6 set by room code
+d	0216	current_actor_index	w	Actor being processed: 0-3 heroes, 4+ monsters
+d	0218	room_entry_cell	w	x low, y high: cell where the party entered; retreat target
+d	021a	disk_operation	b	0 saving, 2 loading, ff none; only written in LEGGO
+d	021b	ambient_animation_step	b	UNSURE: step within the ambient animation script (1000:63b2)
+d	021c	ambient_animation_id	w	UNSURE: running ambient animation script, ffff none
+d	021e	room_x	w	Current room column 0-15
+d	0220	room_y	w	Current room row 0-15
+d	0222	dungeon_level	w	0-based, shown +1
+d	0224	dungeon_number	w	Dungeon index; 0fh for overworld battles
+d	0226	battle_flag	b	bit7 set = open battle (ff), clear = dungeon with room map
+d	022a	spell_block_free_list	w	Head of free 16-byte block list, ffff empty
+d	022c	spell_block_top	w	Next never-used block (starts 483eh)
+d	022e	burst_effect_count	w	Number of burst effects minus 1
+d	0230	missile_count	w	Number of spell missiles minus 1 (ffff none)
+d	0232	stationary_spell_count	w	Number of stationary spells minus 1 (ffff none)
+d	023a	known_runes	w	Bit mask of runes learned
+d	023c	known_songs	b	Bit mask of 8 songs learned
+d	023d	active_song	b	song number (bits 0-2) | singer level<<3, ff none
+d	0240	attack_single_flag	b	UNSURE: 0 doubles the attack value in the combat resolver; ff for the inventory display
+d	0241	defence_single_flag	b	UNSURE: 0 doubles the defence value in the combat resolver
+d	0244	steed_type	b	0 none, 1 Nag, 2 Charger, 3 Destrier
+d	0245	dead_hero_corpse_mask	b	Bit n = hero n is dead and his corpse item exists; cleared on revival
+d	0246	defeat_countdown	b	Set to 14h frames when all heroes die; 1 triggers defeat; ff = disk menu without save/return
+d	0247	game_mode_flags	b	bit7 in dungeon, bit6 town after leaving dungeon/encounter, bit5 inventory open, bit4 spell mixing open, bit0 saving forbidden
+d	0248	selected_character_saved	b	Selection to restore when the inventory closes
+d	0249	current_town	w	Town index; name string 46h+n
+d	024b	current_town_place	w	UNSURE: building/screen index inside the town
+d	024d	story_stage	w	Quest progress in low 7 bits; also adds to reagent bag contents
+d	025e	damage_display	w[8]	Per hero: damage shown, display timer (0fh)
+d	026e	party_sprite_files	b[4]	SPIT\Mnn numbers of the heroes, 1a-1d or 1e-21
+d	0272	monster_sprite_files	b[4]	SPIT\Mnn numbers of the loaded monsters
+d	12f4	current_room_items_offset	w	Offset from 12f6 of the current room's floor item record (kept last)
+d	12f6	floor_item_records		Room records: w key (x<<4|y, dungeon<<4|level), w length, then cells: b x<<4|y, b stacks-1, {b item, b quantity}*
+d	4376	dungeon_room_map	w[256]	Big-endian room words, index y*16+x; bit7 of first byte = no room
+d	4596	explored_rooms	w[16]	Per row, bit15 = column 0
+d	45f6	monster_actors	w[8]	Pointers to active monster actor blocks, ffff free
+d	4606	shadow_palette	b[6]	Palette for hidden actors
+d	460c	character_palettes	b[24]	6-byte colour records of the 4 heroes
+d	4644	burst_effects	w[48]	Low byte cell x<<4|y; high byte colour nibble | frame nibble
+d	46e4	missile_spells	w[16]	Pointers to missile spell strings, ffff free
+d	4704	missile_list	w[48]	Low byte cell x<<4|y; high byte half-step bit7 | direction bits4-6 | missile_spells index
+d	4764	stationary_spells	w[16]	Pointers to stationary spell blocks (cell byte first), ffff free
+d	4e3e	room_floor_tiles	b[100]	10x10 tile types, y*10+x; <5 are doors/exits
+d	4f6a	room_occupancy	b[100]	10x10 map: 0 free, 80-8f wall object, b0+ blocked, f0+n actor n
+d	5844	word_strings		Length-prefixed strings: 00 runes, 10 reagents, 18+2n/19+2n hero names, 20+n home places, 46 towns, 8f songs, 9f stats, a7 classes, b5 steeds
+d	5e98	item_word_strings		Length-prefixed words used by item names; 5f+n "<hero>'s"
+d	61c0	item_types		182 records, struct ItemType: Item id -> 8-byte record
+d	68a4	msg_party_defeated		"Sadly, your attempts proved pitiful..."
+d	68ed	save_file_name	b[13]	"LEGEND00.SAV", digits patched at +6
+d	68fa	msg_disk_menu		Menu with load, quit, save
+d	694b	msg_disk_menu_no_save		Menu with load, quit
+d	6988	msg_confirm_quit		Press Y to quit
+d	6a25	msg_choose_load_slot		Slot 0-9 to load
+d	6a6c	msg_choose_save_slot		Slot 0-9 to save
+d	6ab1	msg_confirm_save		Digits patched at +1bh
+d	6afd	msg_confirm_load		Digits patched at +1bh
+d	6b49	msg_return_to_game		Press any key to return
+d	6b73	msg_disk_write_error		Error writing to disk
+d	6c06	msg_disk_full		Disk Full
+d	6cbf	txt_character_name_line		String indices patched at +7,+8,+0ah
+d	6ccb	txt_level_line		Level patched at +10h
+d	6d08	txt_experience_gold_line		Experience at +14h, gold at +26h
+d	6d68	song_stat_offsets	b[8]	Song -> offset from char+10h: dex,str,defence,con,AC,none(ff),int,speed
+d	6d70	song_icon_colours	b[8]	Colour index of the song icon
+d	6d78	teleport_outline_cycle	b[8]	Outline colours while teleport is armed
+d	6d80	hidden_outline_cycle	b[8]	Outline colours while hidden
+d	6e18	bit_masks	b[8]	1 shl n (bytes)
+d	6e20	bit_masks_word	w[16]	1 shl n (words)
+d	6f86	stat_display_layout	b[18]	9 pairs: character field offset, text offset in 7ed6
+d	7674	burst_frame_offsets	w[12]	Offset of each frame from 1d47:08d0
+d	768c	burst_frame_heights	b[12]	Rows of each frame
+d	74e2	inventory_hot_areas	w[36]	9 rectangles x0,x1,y0,y1
+d	752a	inventory_click_handlers	cp[9]	slots, equip, drop, disk, exit, hero 0-3
+d	753c	dungeon_hot_areas	w[72]	18 rectangles x0,x1,y0,y1
+d	75cc	dungeon_click_handlers	cp[18]	walk, map, inventory, retreat, off-hand, weapon, magic item, rally, hero 0-3, 5 behaviour toggles, special ability
+d	75f0	dungeon_key_handlers	cp[10]	rally, retreat, 2 unused, F5-F9 toggles, F10 special
+d	7e06	sprite_file_name	b[13]	"SPIT\M00.PAC", hex digits patched at +6
+d	7e62	text_colour	b	Foreground colour of the character printer
+d	7e63	text_background_colour	b	Background colour of the character printer
+d	7ed6	txt_statistics		Af Df Ac Str Int Spd Dex Con Lck and hits template
+d	7f7f	txt_cannot_use		" can't use that"
+d	7f8f	txt_held_item_line	b[16]	Held item name template; byte 0 set to ff requests the "can't use that" message
+d	7fb2	txt_map_town_name		Column at +1, string index at +7
+d	7fbc	txt_map_level		" - Level 0", digit at +9
+d	7ff8	pointer_save_under	b[130]	Screen address word then pixels under the pointer
+d	807a	world_disk_probe_name	b[13]	PACS\A00.PAC
+d	8087	msg_insert_world_disk		Please insert LEGEND WORLD disk
+d	80c0	dungeon_disk_probe_name	b[13]	SPIT\M00.PAC
+d	80cd	msg_insert_dungeon_disk		Please insert LEGEND DUNGEON disk
+d	8108	game_disk_probe_name	b[12]	PACS\F0.PAC
+d	8114	msg_insert_game_disk		Please insert LEGEND GAME disk
+d	814c	sound_driver_file_name	b[13]	PACS\S00.BIN
+d	8159	music_file_name	b[13]	PACS\R42.PAC, digits patched at +6
+d	8166	sound_effect_map	b[16]	Effect id -> driver sound number; id 10h reads the first byte of song_tune_map
+d	8176	song_tune_map	b[8]	Song number -> music tune
+d	817e	palette_dac	b[48]	16 RGB entries for INT 10h AX=1012 (video type 7/8)
+d	81ae	palette_ega	b[17]	EGA palette registers for INT 10h AX=1002
+d	b21c	window_corner_tile		16x7 corner, mirrored for the other three
+d	b246	window_horizontal_edges		8 tiles of 2ah bytes
+d	b396	window_vertical_edges		8 tiles of 60h bytes
+d	bf36	window_palette	b[6]	Default colours of draw_ornate_window
+s	0x80	Character		Hero record | +00 b x cell column 0-9, bit7 = not on board | +01 b y cell row 0-9, bit7 = dead/not on board | +02 b target_x walk target column | +03 b target_y walk target row | +04 b anim_phase ff none | +05 b sprite_frame | +08 b spell_power power rolled for the pending spell | +09 b pending_spell spell slot, bit7 = item spell list index | +0a b path_step cached step, ff = search path again | +0b b action_delay frames until next action, ff = busy | +0c b facing 0-3 | +0d b flags bit0 with bit5 set by the Berserker ability (rage), bit1 and bit4 show status icons, bit2 hidden, bit3 teleport armed, bit5 rage, bit6 spell waiting for target | +0e w status_bits bits0-4 behaviour toggles, bit5 special ability/casting, bit6 off-hand item, bit7 weapon mode, bit8 magic item, bit9 rally | +10 b armour_class shown as 10-AC | +11 b armour_class_base | +12 b strength | +13 b strength_base | +14 b intelligence | +15 b intelligence_base | +16 b speed | +17 b speed_base | +18 b dexterity | +19 b dexterity_base | +1a b constitution | +1b b constitution_base | +1c b luck | +1d b luck_base | +1e w defence_bonus | +20 w attack_bonus | +22 w hit_points | +24 w hit_points_max | +26 b[16] inventory item ids, 0 empty | +36 b[9] equipment inventory index or ff: helm, amulet, boots, shield, body, gloves/ring, weapon, off-hand, instrument/bowl | +3f b held_slot inventory index being moved, ff none | +40 b usable_slot equipment slot with usable magic, ff none | +41 b level | +42 d gold | +46 d experience in eighths | +4a b class 0 Berserker 1 Runemaster 2 Troubadour 3 Assassin | +4c b creation_flags bit4 alternate sprite set, bit7 invulnerable (cheat)
+s	0x8	ItemType		Item description | +00 b icon icon index | +01 b icon_colour palette record index | +02 b name_word1 index into 5e98 | +03 b name_word2 index into 5e98, ff none | +04 b flags bits0-3 classes that cannot use it, bits4-5 type 0 plain 1 stat bonus 2 casts spell list 3 special effect, bits6-7 power (adds 10h each) | +05 b effect type1: stat index bits0-2 (AC,str,int,spd,dex,con,luck,defence) amount bits3-7; types 2/3: effect index bits0-4; bits5-7 charges (shared by all items of the type): 0 unlimited, 1 destroyed on use, 2+ each use has a 51/256 chance to lose one, at 2 that roll destroys the item and resets the field to 7 | +06 b use_icon panel icon or ff | +07 b use_icon_colour or ff

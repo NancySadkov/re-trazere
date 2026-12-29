@@ -1,0 +1,6 @@
+# copy_file: write errors (a message, then it goes on). Not a read error: then the copy begins with 5 bytes of old memory (original bug)
+full
+disk a 720 dist1
+disk a 720 dist2
+fail 40 skip 34 times 2 code 5
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 call:copy_file("C:\LEGEND\ENGINE.BIN","C:\COPY.BIN") enter enter enter

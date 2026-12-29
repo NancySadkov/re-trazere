@@ -1,0 +1,3 @@
+# no memory for the animations: the program ends at once
+set fail alloc
+wait exit

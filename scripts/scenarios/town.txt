@@ -1,0 +1,55 @@
+# pages of a town by keys and by clicks, buying, inventory and back
+wait 3
+town 0
+until screen_mode_flags & 0x40 max 60
+wait 8
+shot town
+expect current_site == 0
+key 1
+wait 6
+key 2
+wait 6
+shot buy
+key 2
+wait 8
+shot bought
+print heroes[0].gold_lo
+expect heroes[0].gold_lo == 90
+key esc
+wait 6
+click town_regions[6]
+wait 8
+key 2
+wait 8
+shot tavern
+key 1
+wait 10
+shot tavern1
+key esc
+wait 6
+click town_regions[6]
+wait 8
+key 3
+wait 8
+shot temple
+key 1
+wait 8
+shot temple1
+key esc
+wait 6
+click town_regions[6]
+wait 8
+click town_regions[1]
+wait 4
+click town_regions[3]
+wait 6
+shot gold
+click town_regions[5]
+wait 6
+shot pooled
+click town_regions[4]
+wait idle
+shot inventory
+click inventory_hot_areas[4]
+wait 6
+shot back

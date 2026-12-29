@@ -1,0 +1,137 @@
+# picture A05.PAC, UnShrine: every animation that can start, to its end. Written by gen_scene.py
+wait 3
+town 23
+until current_scene != 0xff max 60
+wait 5
+call start_scene_anim animation=0
+wait 6
+call start_scene_anim animation=1
+wait 6
+call start_scene_anim animation=1
+wait 6
+call start_scene_anim animation=1
+wait 6
+call start_scene_anim animation=1
+wait 6
+call start_scene_anim animation=2
+wait 6
+call start_scene_anim animation=2
+wait 6
+call start_scene_anim animation=2
+wait 6
+call start_scene_anim animation=2
+wait 6
+call start_scene_anim animation=3
+wait 6
+call start_scene_anim animation=3
+wait 6
+call start_scene_anim animation=3
+wait 6
+call start_scene_anim animation=3
+wait 6
+call start_scene_anim animation=4
+wait 6
+call start_scene_anim animation=4
+wait 6
+call start_scene_anim animation=4
+wait 6
+call start_scene_anim animation=4
+wait 6
+call start_scene_anim animation=5
+wait 6
+call start_scene_anim animation=5
+wait 6
+call start_scene_anim animation=5
+wait 6
+call start_scene_anim animation=5
+wait 6
+call start_scene_anim animation=6
+wait 6
+call start_scene_anim animation=6
+wait 6
+call start_scene_anim animation=6
+wait 6
+call start_scene_anim animation=6
+wait 6
+call start_scene_anim animation=7
+wait 6
+call start_scene_anim animation=7
+wait 6
+call start_scene_anim animation=7
+wait 6
+call start_scene_anim animation=7
+wait 6
+call start_scene_anim animation=8
+wait 6
+call start_scene_anim animation=8
+wait 6
+call start_scene_anim animation=8
+wait 6
+call start_scene_anim animation=8
+wait 6
+call start_scene_anim animation=9
+wait 6
+call start_scene_anim animation=9
+wait 6
+call start_scene_anim animation=9
+wait 6
+call start_scene_anim animation=9
+wait 6
+call start_scene_anim animation=10
+wait 6
+call start_scene_anim animation=10
+wait 6
+call start_scene_anim animation=10
+wait 6
+call start_scene_anim animation=10
+wait 6
+call start_scene_anim animation=11
+wait 6
+call start_scene_anim animation=11
+wait 6
+call start_scene_anim animation=11
+wait 6
+call start_scene_anim animation=11
+wait 6
+call start_scene_anim animation=12
+wait 6
+call start_scene_anim animation=12
+wait 6
+call start_scene_anim animation=12
+wait 6
+call start_scene_anim animation=12
+wait 6
+call start_scene_anim animation=13
+wait 6
+call start_scene_anim animation=13
+wait 6
+call start_scene_anim animation=13
+wait 6
+call start_scene_anim animation=13
+wait 6
+call start_scene_anim animation=14
+wait 6
+call start_scene_anim animation=14
+wait 6
+call start_scene_anim animation=14
+wait 6
+call start_scene_anim animation=14
+wait 6
+call start_scene_anim animation=15
+wait 6
+call start_scene_anim animation=15
+wait 6
+call start_scene_anim animation=15
+wait 6
+call start_scene_anim animation=15
+wait 6
+call start_scene_anim animation=16
+wait 6
+call start_scene_anim animation=16
+wait 6
+call start_scene_anim animation=16
+wait 6
+call start_scene_anim animation=16
+wait 6
+wait 4
+shot end

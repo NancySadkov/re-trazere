@@ -1,0 +1,3 @@
+machine tandy
+memory 200
+keys enter y enter enter enter y enter enter enter enter

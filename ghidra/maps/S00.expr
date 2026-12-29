@@ -1,0 +1,75 @@
+# numbers in out/S00.c without a constant in Ghidra; format: tools/constnames.py
+# the entry: the flags that PUSHF saves and POPF loads, bit by bit; 1000h is CS; b98 = MOV [caller_sp],SP
+0000	0x4000	CPU_FLAG_NT
+0000	0x800	CPU_FLAG_OF
+0000	0x400	CPU_FLAG_DF
+0000	0x200	CPU_FLAG_IF
+0000	0x100	CPU_FLAG_TF
+0000	* 0x80	* CPU_FLAG_SF
+0000	* 0x40	* CPU_FLAG_ZF
+0000	* 0x10	* CPU_FLAG_AF
+0000	* 4	* CPU_FLAG_PF
+0000	| 0x40 |	| CPU_FLAG_ZF |
+0000	| 4;	| CPU_FLAG_PF;
+0000	(flags_word & 0x80)	(flags_word & CPU_FLAG_SF)
+0000	(flags_word & 0x40)	(flags_word & CPU_FLAG_ZF)
+0000	(flags_word & 0x10)	(flags_word & CPU_FLAG_AF)
+0000	(flags_word & 4)	(flags_word & CPU_FLAG_PF)
+0000	saved_ds = 0x1000	saved_ds = SEG_CODE
+0000	caller_ss = 0x1000	caller_ss = SEG_CODE
+0000	*(uint **)0xb98	*(uint **)&caller_sp
+# not checked: the table of near code pointers (00d8) is not known to tools/cexpr.py
+0000	~*(undefined2 *)((uint)function * 2 + 0xd8)	sound_function_table[function]
+0000	0x4b	RETURN_FROM_TICK
+0000	0x95	RETURN_FROM_FUNCTION
+# TEST BH,2 and OR AH,2
+0310,0342	0x200	SONG_VOICES_SAMPLE_BIT << 8
+0cb0	*(SongSlot **)(song_slot_ptrs + 8)	song_slot_ptrs[SONG_SLOT_COUNT - 1]
+0cb0	current_slot_index = 8	current_slot_index = SONG_SLOT_COUNT - 1
+# DX:AX
+10dc	500000	DEFAULT_TEMPO_HI << 16 | DEFAULT_TEMPO_LO
+# the first song offset of the bank, which is the end of the list
+1113,2a03	music_bank_offset + 2	music_bank_offset + BANK_LIST_OFFSET
+1113	*(int *)music_bank_offset * 4 + 2	*(int *)music_bank_offset * 4 + BANK_LIST_OFFSET
+19e1,1a59	*(byte *)(voice + 0x1413)	rhythm_key_bits[voice - VOICE_BASS_DRUM]
+# AH = register, AL = value in one MOV
+1f67	OPL_REG_TIMER_CONTROL,0x60	OPL_REG_TIMER_CONTROL,OPL_WRITE_TIMER_MASK & 0xff
+1f67	OPL_REG_TIMER_CONTROL,0x80	OPL_REG_TIMER_CONTROL,OPL_WRITE_IRQ_RESET & 0xff
+1f67	OPL_REG_TIMER_CONTROL,0x21	OPL_REG_TIMER_CONTROL,OPL_WRITE_TIMER1_START & 0xff
+# jump into the end of a row of ADD AX,CX of 2 bytes: bend range n executes n - 1 of them (12 = OPL_BEND_RANGE_MAX, the largest). The switch shows linear addresses
+220c	case 0x12248:	case (SEG_CODE << 4) + OPL_BEND_JUMP_BASE - 2 * OPL_BEND_RANGE_MAX:
+220c	case 0x1224a:	case (SEG_CODE << 4) + OPL_BEND_JUMP_BASE - 2 * (OPL_BEND_RANGE_MAX - 1):
+220c	case 0x1224c:	case (SEG_CODE << 4) + OPL_BEND_JUMP_BASE - 2 * (OPL_BEND_RANGE_MAX - 2):
+220c	case 0x1224e:	case (SEG_CODE << 4) + OPL_BEND_JUMP_BASE - 2 * 9:
+220c	case 0x12250:	case (SEG_CODE << 4) + OPL_BEND_JUMP_BASE - 2 * 8:
+220c	case 0x12252:	case (SEG_CODE << 4) + OPL_BEND_JUMP_BASE - 2 * 7:
+220c	case 0x12254:	case (SEG_CODE << 4) + OPL_BEND_JUMP_BASE - 2 * 6:
+220c	case 0x12256:	case (SEG_CODE << 4) + OPL_BEND_JUMP_BASE - 2 * 5:
+220c	case 0x12258:	case (SEG_CODE << 4) + OPL_BEND_JUMP_BASE - 2 * 4:
+220c	case 0x1225a:	case (SEG_CODE << 4) + OPL_BEND_JUMP_BASE - 2 * 3:
+220c	case 0x1225c:	case (SEG_CODE << 4) + OPL_BEND_JUMP_BASE - 2 * 2:
+231f	(ushort *)(effect_call_stack + 1)	&effect_call_stack[1]
+2384,240d,2429,251c	0x1f < command	SCRIPT_FIRST_NOTE - 1 < command
+2384,23e6,240d,2429,251c	case 0:	case SCRIPT_NOTE_LENGTH:
+2384,23e6,240d,2429,251c	case 1:	case SCRIPT_REST:
+2384,23e6,240d,2429,251c	case 2:	case SCRIPT_TEMPO:
+2384,23e6,240d,2429,251c	case 3:	case SCRIPT_LOOP:
+2384,23e6,240d,2429,251c	case 4:	case SCRIPT_CALL:
+2384,23e6,240d,2429,251c	case 5:	case SCRIPT_RETURN:
+2384,23e6,240d,2429,251c	case 6:	case SCRIPT_SLIDE:
+2384,23e6,240d,2429,251c	case 7:	case SCRIPT_SELECT_SAMPLE:
+2384,23e6,240d,2429,251c	case 8:	case SCRIPT_STOP_SAMPLE:
+# the bit that RCL shifts out of the high word
+2591	0x10000	RANDOM_CARRY
+268d	*(int *)(sample_bank_offset + 2)	*(int *)(sample_bank_offset + BANK_LIST_OFFSET)
+268d	(sample_number & SAMPLE_NUMBER_MASK) * 6	(sample_number & SAMPLE_NUMBER_MASK) * sizeof(SampleEntry)
+268d,27da	1000000	(USEC_PER_SEC_HI << 16 | USEC_PER_SEC_LO)
+# AH and AL in one MOV
+282c	0x350f	DOS_GET_VECTOR << 8 | SB_IRQ_VECTOR
+282c,292a	0x250f	DOS_SET_VECTOR << 8 | SB_IRQ_VECTOR
+# BX is 2 less than the end of the list, where the pointer to the setup data stands
+2a03	(count_or_offset - *(int *)(music_bank_offset + BANK_LIST_OFFSET)) + 4	(count_or_offset - *(int *)(music_bank_offset + BANK_LIST_OFFSET)) + BANK_SETUP_OFFSET
+2a03	*(uint *)(count_or_offset + 4)	*(uint *)(count_or_offset + BANK_SETUP_OFFSET)
+2a03	*(int *)(count_or_offset + 6)	*(int *)(count_or_offset + BANK_SETUP_SEGMENT)
+# DEC DX from the command port
+2eae,2ee2,2efc	0x330	PORT_MPU_COMMAND - 1

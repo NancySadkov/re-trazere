@@ -1,0 +1,14 @@
+# written by the INT 8 / INT 9 handlers and polled by the main program
+049c b
+0670 b
+0672 b
+0673 PointerKeyState
+0675 w
+0677 w
+0679 w
+067b w
+067d w
+067f b
+255d b
+0684 b
+0688 b

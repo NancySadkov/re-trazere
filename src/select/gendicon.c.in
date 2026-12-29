@@ -1,0 +1,6 @@
+/* SELECT data: icons for male and female.
+   The order and sizes give every variable its original offset. */
+#include "program.h"
+
+/* 0000 48x12, 4 planes: male chosen, female chosen */
+uint8_t far gender_icon_images[2][288] = {GAME_DATA};

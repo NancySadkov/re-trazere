@@ -1,0 +1,37 @@
+d	45ee	figure_pointers	Monster*[4]	indexed by actor index: 0-3 unused, 4-0bh = monster_actors, ffff none
+d	45f6	monster_actors	Monster*[8]	monsters in the room, ffff free slot
+d	0218	room_entry_cell	Cell	cell where the party entered (from dungeon_entry_table on dungeon start)
+d	0510	locked_door_table	LockedDoor[271]	ends with a byte >=80h; key id 7f no key opens it, ff unlocked, else item 84h+id
+d	4f6a	occupancy_map	OccupancyCode[100]	y*10+x
+d	4fd0	room_fixtures	RoomObject[14]	
+d	500a	room_doors	RoomObject[14]	
+d	5442	path_queue	Cell[128]	cells of the current wave, ends with a byte ff
+d	5542	path_queue_next	Cell[128]	cells of the next wave
+d	6f58	spell_scratch	Rune[16]	Rune sequence being built by monsters and triggers
+d	3b76	room_templates	RoomTemplate[16]	level file contents (2048 bytes, Rxy.PAC); before the first load: 4-byte initial object list {level code, room, cell, item}, ended by a byte >=80h
+d	0000:0463	bios_crtc_port	w	BIOS 40:63: CRT controller port 3d4 or 3b4
+d	1000:0688	visible_page_toggle	b	bit3 = EGA page 8000h is shown next
+d	4176:348f	pointer_none	b	address 34bf:ffff: the "no pointer" value ffff as shown by the decompiler
+d	025e	damage_popups	DamagePopup[4]	per hero
+d	6d48	damage_popup_positions	ScreenXY[4]	position of the damage number per hero
+d	6da6	msg_hits_for	HitMessage	<attacker> <verb> for <number>
+d	6dad	msg_luck_save	LuckMessage	<hero> does a luck-y dodge/ward/block/parry
+d	6db5	msg_out_of_luck	OutOfLuckMessage	<hero>'s luck just ran out
+d	5062	room_inscriptions	Inscription[16]	loaded with M80+n.PAC (1 to 15 entries), ended by a byte >=80h; the texts follow
+d	61c0	item_types	ItemType[179]	
+d	71ff	item_category_ranges	ItemCategoryRange[13]	
+d	6e4f	boss_flags	MonsterFlags[5]	by boss index
+d	6e54	boss_drops	Item[5]	by boss index: 3 keys, ff none
+d	6e6e	spawn_flags_minor	MonsterFlags[8]	random flags of reinforcements, cost 1 reserve point
+d	6e76	spawn_flags_major	MonsterFlags[16]	random flags of reinforcements
+d	6e86	monster_flags_first	MonsterFlags[8]	random flags of room monsters, cost 1 point
+d	6e8e	monster_flags_second	MonsterFlags[16]	random flags of room monsters, cost 1 point
+d	6eb4	monster_buff_runes	Rune[4]	
+d	6eb8	monster_first_runes	Rune[16]	first 16 of 32 random choices (continues in monster_effect_runes)
+d	6ec8	monster_effect_runes	Rune[16]	random effect runes
+d	6ed8	monster_combo_spells	Rune[128]	8 prepared rune sequences of 16 runes, ff-padded
+d	12b4	trigger_spell_table	Rune*[10]	rune sequences of trigger type 11h, ended by ff
+d	2376	level_room_bitmaps	b[6144]	16 big-endian row words per level: bit (15-x) = room exists
+d	760c	door_back_directions	b[4]	path_grid marks behind a door, by side 1 east and 2 south (8, 1)
+d	719c	loot_class_lists	byte*[12]	item category lists (ff ended) by ObjectFrame loot class - 1
+f	3937	append_item_name		IN: SI=message, BP=offset, CH=item id. Writes "a"/"an", or "some" for items with flag bit7, or no article for hero corpses 99-9c, then the 1-2 name words as f9 tokens and the ff terminator

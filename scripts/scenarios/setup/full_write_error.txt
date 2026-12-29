@@ -1,0 +1,6 @@
+# an error when a file is written
+full
+disk a 720 dist1
+disk a 720 dist2
+fail 40 skip 10 code 5
+keys enter y down*3 enter y y up*2 enter enter enter y enter enter

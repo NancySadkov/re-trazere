@@ -1,0 +1,41 @@
+# clicks that come while something else is still going on: man and woman during the change, the name while the picture scrolls; stats of zero and below zero
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[1]
+wait 1
+click hotspot_rects[0]
+wait 1
+click hotspot_rects[4]
+wait 1
+click hotspot_rects[1]
+until anim_state & ANIM_IDLE max 400
+wait 3
+poke ui_flags = 1
+click hotspot_rects[4]
+wait 3
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[0]
+until anim_state & ANIM_IDLE max 400
+poke class_base_stats = 0x80 0x80 0 0 0 0 0 0 0x80 0x80 0 0 0 0 0 0 0x80 0x80 0 0 0 0 0 0
+click hotspot_rects[3]
+wait 40
+until anim_state & ANIM_IDLE max 400
+shot stats
+wait 3
+# a first name of one letter
+click hotspot_rects[4]
+wait 5
+key a
+wait 3
+key enter
+wait 3
+key b
+wait 3
+key enter
+wait 3
+key c
+wait 3
+key enter
+wait 6
+shot name

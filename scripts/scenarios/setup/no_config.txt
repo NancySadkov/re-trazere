@@ -1,0 +1,3 @@
+# LEGEND.CFG does not exist
+remove LEGEND.CFG
+keys enter y enter enter y enter

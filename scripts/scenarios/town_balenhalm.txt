@@ -1,0 +1,44 @@
+# Balenhalm: sewer closed, Ratmen greeting, sewer in the list, its shops; key 5 in another town (original bug)
+wait 3
+town 13
+until current_scene != 0xff max 60
+wait 5
+shot before
+key 5
+wait 3
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+poke quest_stage = 0x8006
+town 13
+until current_scene != 0xff max 60
+wait 5
+shot greeting
+expect quest_stage == 0xc006
+key 1
+wait 3
+shot list
+key 1
+wait 3
+key esc
+wait 3
+click town_regions[6]
+wait 3
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+town 13
+until current_scene != 0xff max 60
+wait 5
+shot list_again
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+town 0
+until current_scene != 0xff max 60
+wait 5
+key 5
+until screen_mode_flags & 0x80 max 60
+wait 12
+shot sewer_from_leercote
+expect dungeon_index == DUNGEON_SEWER

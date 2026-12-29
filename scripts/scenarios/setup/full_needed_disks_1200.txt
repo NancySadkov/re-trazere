@@ -1,0 +1,5 @@
+# the same for 1.2 MB disks
+full
+disk a 720 dist1
+disk a 720 dist2
+keys enter y enter n enter

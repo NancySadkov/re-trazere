@@ -1,0 +1,77 @@
+# list of spells: buttons without a selected line, an empty line, the panel itself, a click outside with a selected line
+# written by gen_seldom.py
+wait 3
+town 1
+until current_scene != 0xff max 60
+wait 5
+click town_regions[2]
+wait 3
+click town_regions[12]
+wait 6
+poke runes_known = 0xffff
+poke reagent_stock = 0x63 0x63 0x63 0x63 0x63 0x63 0x63 0x63
+poke spell_node_heap_top = 0x497e
+poke node_pool[960] = 2 4 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke prepared_spells[0] = 0x4bfe
+poke prepared_spell_charges[0] = 5
+poke node_pool[1008] = 1 5 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke prepared_spells[3] = 0x4c2e
+poke prepared_spell_charges[3] = 2
+click mixing_regions[5] 8 8
+wait 3
+click 60 40
+wait 2
+click spell_list_regions[2] 8 8
+wait 2
+click spell_list_regions[2] 8 8
+wait 2
+click spell_list_regions[2] 8 8
+wait 2
+click spell_list_regions[2] 8 8
+wait 2
+click spell_list_regions[4] 8 8
+wait 2
+shot list
+click spell_list_regions[3] 8 8
+wait 2
+click mixing_regions[5] 8 8
+wait 3
+click 100 100
+wait 2
+expect spell_slot_rev == 0x4
+click spell_list_regions[4] 8 8
+wait 2
+click spell_list_regions[2] 8 8
+wait 2
+click spell_list_regions[3] 8 8
+wait 2
+click mixing_regions[5] 8 8
+wait 3
+click 100 60
+wait 2
+click 10 100
+wait 3
+shot chosen
+click mixing_regions[5] 8 8
+wait 3
+click 100 108
+wait 2
+click 10 100
+wait 3
+shot empty
+click mixing_regions[0] 8 40
+wait 1
+click mixing_regions[6] 44 8
+wait 1
+click mixing_regions[1] 8 8
+wait 1
+click mixing_regions[6] 44 8
+wait 1
+click mixing_regions[1] 8 24
+wait 1
+click mixing_regions[6] 44 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+click mixing_regions[3] 8 8
+wait 3

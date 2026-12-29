@@ -1,0 +1,17 @@
+# start with a save file of the original (written by save.txt)
+set load town1.sav
+wait idle
+shot inventory
+expect current_site == 1
+click inventory_hot_areas[4]
+wait 12
+shot town
+key 1
+wait 8
+shot page
+click town_regions[6]
+wait 8
+click town_regions[6]
+wait 12
+shot map
+expect screen_mode_flags == 0

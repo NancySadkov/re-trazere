@@ -1,0 +1,168 @@
+# Guild: experience missing, training with and without gold, limits, renaming with every step cancelled, clothes, cellar
+wait 3
+town 7
+until current_scene != 0xff max 60
+wait 5
+key 4
+wait 3
+shot guild
+expect quest_stage == QUEST_SEE_KING
+key 1
+wait 3
+shot not_yet
+key 1
+wait 3
+poke heroes[0].experience_lo = 0x4000
+poke heroes[0].gold_lo = 10
+key 1
+wait 3
+shot offer
+key space
+wait 3
+key y
+wait 3
+shot no_credit
+poke heroes[0].gold_lo = 60000
+key n
+wait 3
+key 1
+wait 3
+click town_regions[11] 40 44
+wait 3
+shot gained
+expect heroes[0].level == 2
+print heroes[0].hp heroes[0].gold_lo
+poke heroes[0].experience_hi = 1
+key 1
+wait 3
+key 1
+wait 3
+poke heroes[0].hp_max = 990
+key y
+wait 3
+expect heroes[0].hp_max == 999
+shot limit
+key esc
+wait 3
+click town_regions[0]
+wait 3
+poke heroes[1].experience_hi = 0x100
+poke heroes[1].experience_lo = 0x100
+click town_regions[11] 40 4
+wait 3
+poke selected_hero = 0
+click town_regions[11] 40 44
+wait 3
+shot other_pays
+key esc
+wait 3
+poke selected_hero = 1
+click town_regions[0]
+wait 3
+key 2
+wait 3
+shot rename
+key enter
+wait 3
+key esc
+wait 3
+shot cancel1
+key 2
+wait 3
+key c o n a n
+wait 3
+key enter
+wait 3
+shot rename2
+key esc
+wait 3
+key 2
+wait 3
+key c o n a n
+wait 3
+key enter
+wait 3
+key t h e space g r
+wait 3
+key e a t
+wait 3
+key enter
+wait 3
+shot rename3
+key esc
+wait 3
+key 2
+wait 3
+key g w e n
+wait 3
+key enter
+wait 3
+key o f space t h e
+wait 3
+key space d a r k space
+wait 3
+key w o o d s space
+wait 3
+key x
+wait 3
+key enter
+wait 3
+key f a r space a w
+wait 3
+key a y
+wait 3
+poke last_scancode = KEY_CAPSLOCK
+wait 2
+key x
+wait 3
+key enter
+wait 3
+shot renamed
+click town_regions[1]
+wait 3
+click town_regions[3]
+wait 3
+key 3
+wait 3
+shot clothes
+key pgdn
+wait 3
+key pgdn
+wait 3
+key pgup
+wait 3
+key pgup
+wait 3
+key pgup
+wait 3
+key 1
+wait 3
+shot clothes2
+click town_regions[0]
+wait 3
+shot clothes_other
+click town_regions[10]
+wait 3
+click town_regions[9]
+wait 3
+key pgdn
+wait 3
+key enter
+wait 3
+poke heroes[2].misc_flags = 0x10
+poke selected_hero = 2
+key 3
+wait 3
+key pgdn
+wait 3
+shot clothes_alternate
+click town_regions[8]
+wait 3
+shot guild_end
+key 4
+until screen_mode_flags & 0x80 max 60
+wait 12
+shot cellar
+expect dungeon_index == DUNGEON_GUILD_CELLAR
+expect monster_level == 1
+expect heroes[0].level == 3

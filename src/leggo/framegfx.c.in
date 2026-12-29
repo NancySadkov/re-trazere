@@ -1,0 +1,36 @@
+/* LEGGO data: frames of portraits, windows and screen borders.
+   The order and sizes give every variable its original offset. */
+#include "leg.h"
+
+/* aaf0 21 rows of 1 word, 3 planes: upper left quarter of a portrait frame */
+uint8_t portrait_frame_corner[126] = {GAME_DATA};
+/* ab6e Ornament above and (flipped) below the row of portraits */
+uint8_t portrait_frame_end[30] = {GAME_DATA};
+/* ab8c Ornament between two portraits */
+uint8_t portrait_frame_joint[42] = {GAME_DATA};
+/* abb6 12 rows, upper left quarter of an item slot */
+uint8_t item_slot_corner[72] = {GAME_DATA};
+/* abfe Same for the four command icons */
+uint8_t button_slot_corner[72] = {GAME_DATA};
+/* ac46 4 images 16x16, 3 planes: button n uses colour map inventory_button_colours[n^3] */
+uint16_t inventory_button_images[192] = {GAME_DATA};
+/* adc6 Frame of the inventory screen */
+uint8_t border_top_left_image[180] = {GAME_DATA};
+/* ae7a  */
+uint8_t border_top_image[84] = {GAME_DATA};
+/* aece 3 words x 14 rows */
+uint8_t border_top_right_image[252] = {GAME_DATA};
+/* afca 2 words x 16 rows; drawn with SI left by the piece before it */
+uint8_t border_bottom_left_image[192] = {GAME_DATA};
+/* b08a  */
+uint8_t border_bottom_image[84] = {GAME_DATA};
+/* b0de  */
+uint8_t border_bottom_right_image[252] = {GAME_DATA};
+/* b1da 11 rows */
+uint8_t border_left_image[66] = {GAME_DATA};
+/* b21c 7 rows of 1 word, 3 planes */
+uint8_t window_corner_image[42] = {GAME_DATA};
+/* b246 8 pieces of 2ah bytes, 16x7 */
+uint8_t window_edge_h_images[336] = {GAME_DATA};
+/* b396 8 pieces of 60h bytes, 16x16 */
+uint8_t window_edge_v_images[768] = {GAME_DATA};

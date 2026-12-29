@@ -1,0 +1,2 @@
+machine cga
+keys enter n down enter enter y enter enter y enter

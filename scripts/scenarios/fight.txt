@@ -1,0 +1,35 @@
+# an Evil army meets the walking party on the overland map: banner, battle, blows, rage, rally, flight
+wait 3
+click 201 87
+wait 4
+poke army_mobs[0].strength = 6
+poke army_mobs[0].x = @party_mob.x
+poke army_mobs[0].y = @party_mob.y
+until screen_mode_flags & 0x41 max 30
+wait 10
+shot banner
+key 2
+wait 40
+shot start
+print heroes[0].cell heroes[1].cell heroes[2].cell heroes[3].cell monster_level monster_reserve
+expect field_battle_flag != 0
+click 170 90
+wait 20
+shot walk
+key f10
+wait 30
+shot rage
+click dungeon_hot_areas[5]
+wait 30
+shot blows
+print heroes[0].hp heroes[1].hp heroes[2].hp heroes[3].hp monster_reserve
+key f3
+wait 5
+key enter
+wait 60
+shot rally
+print heroes[0].hp heroes[1].hp heroes[2].hp heroes[3].hp monster_reserve
+key esc
+wait 80
+shot flight
+print heroes[0].hp heroes[1].hp heroes[2].hp heroes[3].hp screen_mode_flags

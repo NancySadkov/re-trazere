@@ -1,0 +1,5 @@
+# update_explorer_database: a new file, another program, the same one again
+full
+disk a 720 dist1
+disk a 720 dist2
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 call:update_explorer_database(2,"Legend","C:\LEGEND","one","two","three","four") call:update_explorer_database(2,"Other","b","c","d","e","f") call:update_explorer_database(2,"legend","C:\NEW","1","2","3","4") call:update_explorer_database(24,"legend","C:\NEW","1","2","3","4") altx y

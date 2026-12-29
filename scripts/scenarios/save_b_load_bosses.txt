@@ -1,0 +1,63 @@
+# Load the saves before the bosses, play on
+# written by gen_save.py
+file LEGEND00.SAV before_boss_2.sav
+file LEGEND01.SAV before_boss_5.sav
+file LEGEND02.SAV before_boss_6.sav
+wait 3
+town 1
+until screen_mode_flags & 0x40 max 60
+wait 6
+click town_regions[4]
+wait idle
+key numlock
+wait idle
+key f1
+wait idle
+key 0
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+expect dungeon_level == 4
+click inventory_hot_areas[4]
+wait 6
+shot b2
+key enter
+wait 15
+click dungeon_hot_areas[2]
+wait idle
+key numlock
+wait idle
+key f1
+wait idle
+key 1
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+expect dungeon_level == 0
+click inventory_hot_areas[4]
+wait 6
+shot b5
+key enter
+wait 15
+click dungeon_hot_areas[2]
+wait idle
+key numlock
+wait idle
+key f1
+wait idle
+key 2
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+expect dungeon_level == 2
+click inventory_hot_areas[4]
+wait 6
+shot b6
+key enter
+wait 15

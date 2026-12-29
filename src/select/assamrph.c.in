@@ -1,0 +1,6 @@
+/* SELECT data: Assassin portrait, male to female.
+   The order and sizes give every variable its original offset. */
+#include "program.h"
+
+/* 0000 XOR frames, male to female */
+uint8_t far assassin_morph_animation[15920] = {GAME_DATA};

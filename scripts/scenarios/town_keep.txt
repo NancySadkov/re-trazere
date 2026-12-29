@@ -1,0 +1,51 @@
+# Keep: donations, horses, every crystal; limits and no credit
+wait 3
+town 2
+until current_scene != 0xff max 60
+wait 5
+shot menu
+key 3
+wait 3
+key 4
+wait 3
+key 1
+wait 3
+shot donate
+key 1
+wait 3
+key 1
+wait 3
+key 5
+wait 3
+key esc
+wait 3
+click town_regions[11] 40 20
+wait 3
+click town_regions[11] 40 20
+wait 3
+expect site_garrison[2] == 1006
+expect heroes[0].gold_lo == 0
+key 1
+wait 3
+key 3
+wait 3
+shot no_credit
+expect site_garrison[2] == 1006
+poke heroes[0].gold_lo = 30000
+click town_regions[11] 40 28
+wait 3
+expect site_garrison[2] == 1056
+key 1
+wait 3
+click town_regions[11] 40 36
+wait 3
+expect site_garrison[2] == 1556
+expect heroes[0].gold_lo == 19000
+# above the limit nothing is sold
+poke site_garrison[2] = 0x7efe
+key 1
+wait 3
+key 2
+wait 3
+expect site_garrison[2] == 0x7efe
+shot end

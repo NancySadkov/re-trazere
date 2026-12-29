@@ -1,0 +1,15 @@
+# The party cannot enter an enemy town and goes round it; armies and patrols go round friendly sites
+set every 4
+wait 3
+poke site_garrison[7] = 0x8020
+poke steed_type = 3
+click 151 94
+wait 60
+shot before_treihadwyl
+expect screen_mode_flags == 0
+click 87 92
+wait 150
+shot round_it
+town 7
+until current_scene != 0xff max 60
+wait 5

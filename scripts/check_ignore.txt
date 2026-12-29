@@ -1,0 +1,24 @@
+* 648a8 stack pointer saved by the sound driver S00 in its own memory; the test machine calls it with another SP
+aim_fixture_at_cell =program without a fixture the original leaves the caller's SI there; C returns 0 and the callers put the trigger in
+install_timer_interrupt 0000:0020 address of the timer handler, which is at another place in the C program
+install_timer_interrupt 0000:0021 address of the timer handler, which is at another place in the C program
+install_timer_interrupt 0000:0022 address of the timer handler, which is at another place in the C program
+install_timer_interrupt 0000:0023 address of the timer handler, which is at another place in the C program
+* 648a6 stack pointer and stack segment saved by the sound driver S00 in its own memory; the C program has another stack
+* 648a7 stack pointer and stack segment saved by the sound driver S00 in its own memory; the C program has another stack
+* 648a9 stack pointer and stack segment saved by the sound driver S00 in its own memory; the C program has another stack
+alloc_program_slot =slot table full: the original leaves the caller's AX there; the callers only test SF (full)
+alloc_program_slot =node table full: the original leaves the caller's DI there; the callers only test SF (full)
+alloc_persistent_slot =slot table full: the original leaves the caller's AX there; the callers only test SF (full)
+alloc_persistent_slot =node table full: the original leaves the caller's DI there; the callers only test SF (full)
+get_door_key_item =template_door in a fixed room the original leaves the caller's BP there; open_locked_door uses it in generated rooms only
+find_actor_at_cell =occupancy if an actor is found the original leaves an offset in BL; the callers use the field only if none is set
+find_nearby_army =army without an army nearby the original leaves the caller's SI there; not used then
+find_nearby_army =slots_left the same with CX when the party stands still (recorded calls); random states with an army nearby were equal
+find_actor_at_cell =actor without an actor the original leaves the caller's SI there; the callers test none first
+find_nearest_uncharmed_monster =monster without a monster the original leaves the caller's BP there; the callers test none first
+input_text_field =length after Escape or a click the original leaves another BP there; the callers use the length only after Enter (equal there)
+ask_riddle =typed after a wrong answer the original leaves SI behind the printed text; the only user (answer_moonhenge) never gets there
+mix_click_exit ! the original drops its own return address and leaves run_spell_mixing_screen, so it cannot run alone; compared there and in lockstep (mixing)
+draw_text_window !SI=500a a call made by the recorder: SI pointed to the doors of the room, not to a window
+store_persistent_program !ES=5c00 the original copies from the segment left in ES by the sound driver; the C caller handles this with store_continuous_segment, the prototype has no segment

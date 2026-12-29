@@ -1,0 +1,19 @@
+# Garrisons, patrols and armies grow when the frame counter is 0; aid is asked for; keeps send patrols
+set every 2
+wait 3
+poke site_garrison[2] = 0x8100
+poke site_garrison[5] = 20
+poke site_garrison[0] = 5
+poke site_garrison[8] = 0x8020
+poke patrol_mobs[2].strength = 0x7c
+poke army_mobs[1].strength = 0x7d
+poke army_mobs[2].strength = 5
+poke site_aid_requested[10] = 1
+poke site_aid_requested[12] = 1
+poke frame_counter = 250
+wait 90
+shot patrols
+print patrol_mobs[0].strength patrol_mobs[2].strength patrol_mobs[4].strength patrol_mobs[6].strength army_mobs[1].strength
+expect army_mobs[1].strength > 0x7d
+wait 200
+shot later

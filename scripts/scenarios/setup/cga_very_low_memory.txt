@@ -1,0 +1,3 @@
+memory 440
+machine cga
+keys enter y enter enter enter enter y enter enter

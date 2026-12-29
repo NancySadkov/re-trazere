@@ -1,0 +1,4 @@
+# video type 0, all programs rebuilt
+set video 0
+set rebuilt LEGPIC SELECT LEGGO
+include new_game

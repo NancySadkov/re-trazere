@@ -1,0 +1,5 @@
+# keys while the directory is typed
+full
+disk a 720 dist1
+disk a 720 dist2
+keys enter y down*3 enter n "c:\abc" back back back back back back back back f1 left "c:\new" space space enter y up*2 enter enter enter y altx y

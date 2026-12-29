@@ -1,0 +1,12 @@
+# link order: module, place (A = code in front of the data, B = code behind it, otherwise the data segment)
+codevars S1000
+pactable S109B
+legpdata DATA
+tapdata  S204A
+legpic B
+tap B
+screen B
+pac B
+picture B
+vga B
+dos B

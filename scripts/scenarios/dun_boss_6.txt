@@ -1,0 +1,33 @@
+# the boss of dungeon 6: the trigger in the exit of the room before, fight, death of the boss. Written by gen_dun.py
+wait 3
+dungeon 6 2 0x88 0x15
+wait 1
+poke heroes[0].hp = 900
+poke heroes[0].hp_max = 900
+poke heroes[1].hp = 900
+poke heroes[1].hp_max = 900
+poke heroes[2].hp = 900
+poke heroes[2].hp_max = 900
+poke heroes[3].hp = 900
+poke heroes[3].hp_max = 900
+call dismiss_all_monsters
+wait 1
+# the last door: Crystal Key
+poke heroes[0].inventory[15] = 0x8b
+poke heroes[0].equipment[7] = 15
+key f8
+wait 1
+click 80 55
+wait 9
+poke heroes[0].order.action_mode = 0
+click 80 55
+wait 14
+expect room_state_flags !& 8
+expect monster_actors[0] != 0xffff
+expect monster_actors[1] != 0xffff
+expect monster_actors[3] == 0xffff
+wait 20
+shot boss
+key enter
+wait 60
+shot fight

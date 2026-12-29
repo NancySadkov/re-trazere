@@ -1,0 +1,41 @@
+# numbers in out/LEGPIC.c without a constant in Ghidra; format: tools/constnames.py
+*	0x3c5	PORT_VGA_SEQ_DATA
+*	out(PORT_VGA_SEQ,2)	out(PORT_VGA_SEQ,SEQ_REG_MAP_MASK)
+091e	out(PORT_VGA_GC,5)	out(PORT_VGA_GC,GC_REG_MODE)
+091e	out(0x3cf,2)	out(PORT_VGA_GC_DATA,GC_MODE_VALUE_WRITE2)
+091e	out(PORT_VGA_GC,8)	out(PORT_VGA_GC,GC_REG_BIT_MASK)
+091e	out(0x3cf,0xff)	out(PORT_VGA_GC_DATA,GC_BIT_MASK_ALL >> 8)
+091e	out(PORT_VGA_GC,0)	out(PORT_VGA_GC,GC_REG_SET_RESET)
+091e	out(PORT_VGA_GC,1)	out(PORT_VGA_GC,GC_REG_ENABLE_SET_RESET)
+091e	out(PORT_VGA_GC,3)	out(PORT_VGA_GC,GC_REG_FUNCTION)
+091e	0x3cf	PORT_VGA_GC_DATA
+077b	out(crtc_port,0xd)	out(crtc_port,CRTC_REG_START_LOW)
+077b	draw_page_segment & 0x800	draw_page_segment & EGA_PAGE_TOGGLE << 8
+077b	draw_page_segment ^ 0x800	draw_page_segment ^ EGA_PAGE_TOGGLE << 8
+077b	(uint *)(CGA_BANK_BYTES - 0x1)	CGA_BANK_BYTES - 1
+077b	~TANDY_BANKS_BYTES <	TANDY_BANKS_BYTES - 1 <
+077b	*(undefined2 *)(tandy_ptr + 2)	((word *)tandy_ptr)[1]
+077b	tandy_ptr + 4	tandy_ptr + TANDY_GROUP_BYTES
+077b	tandy_ptr + 0x1f64	tandy_ptr + TANDY_GROUP_BYTES + TANDY_BANK_STEP
+077b	tandy_ptr + 0xa004	tandy_ptr + TANDY_GROUP_BYTES + TANDY_BANK_STEP - TANDY_BANKS_REWIND
+*	0x1002	VIDEO_PALETTE_FN << 8 | VIDEO_PALETTE_ALL_REGS
+08c9	,0x100)	,VIDEO_CGA_PALETTE_0)
+# AL is left over from the segment 10fbh loaded before
+02bb	(0x3ffb,	(CONCAT11(DOS_READ,(char)SEG_DATA),
+# AL is 0: the last read returned no byte
+032e	0x3e00	DOS_CLOSE << 8
+0000	fname_save[7]	fname_save[SAVE_NAME_DIGIT]
+0000	dos_result & 0xff	dos_result & KEEP_LOW_BYTE
+0368	anim_frame_step = 0xff	anim_frame_step = TAP_STEP_BACKWARD
+0368	*(byte *)(anim_delta_offset + 1)	((byte *)anim_delta_offset)[1]
+05ff	0x10fb	SEG_DATA
+05ff	0xffff000f	(KEEP_HIGH_WORD | PARAGRAPH_OFFSET_MASK)
+06cb,0713,0736	CONCAT22(0x10fb,	CONCAT22(SEG_DATA,
+0713,0736	lookup_code + -0x80	lookup_code - PAC_LOOKUP_PAIR
+0748	(code_value + PAC_LOOKUP_OFF) = 0xff	(code_value + PAC_LOOKUP_OFF) = PAC_LOOKUP_SEARCH
+0628	* 0x140	* TEXT_ROW_BYTES
+0665	(uint)ch * 8	(uint)ch * GLYPH_ROWS
+0665	plane_bit = 8	plane_bit = PLANE3_BIT
+0665	text_opaque ^ 0xff	text_opaque ^ TEXT_OPAQUE
+0665	text_opaque != 0xff	text_opaque != TEXT_OPAQUE
+0665	_text_color & 0xff	_text_color & KEEP_LOW_BYTE

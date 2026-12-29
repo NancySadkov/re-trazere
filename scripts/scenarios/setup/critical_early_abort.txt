@@ -1,0 +1,3 @@
+# before that, the program answers itself: message, disk error
+fail 0e critical 21
+keys a a a enter y enter enter y enter enter enter

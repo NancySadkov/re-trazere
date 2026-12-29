@@ -1,0 +1,440 @@
+c	DS_VISIBLE_SLOTS	0x276	offset of visible_inventory_slots
+c	DS_SITE_SHOPS	0x2ab	offset of site_shops
+c	DS_SITE_SHOPS_3	0x2ad	offset of site_shops, shops 3 and 4
+c	DS_SITE_SHOPS_MINUS_1	0x2aa	offset of site_shops minus 1: options count from 1
+c	DS_SITE_AID_REQUESTED	0x30b	offset of site_aid_requested
+c	DS_SITE_REAGENTS	0x31e	offset of site_reagent_stock
+c	DS_SITE_NODE	0x330	offset of site_node
+c	DS_SITE_GARRISON	0x348	offset of site_garrison
+c	DS_PARTY_MOB	0x378	offset of party_mob
+c	DS_PARTY_MOB_Y	0x37a	offset of party_mob.y
+c	DS_PATROL_MOBS	0x390	offset of patrol_mobs
+c	DS_ARMY_MOBS	0x450	offset of army_mobs
+c	DS_ITEM_COLOUR_MAP	0x61c1	offset of item_types[0].colour_map
+c	DS_ITEM_WORD1	0x61c2	offset of item_types[0].name_word1
+c	DS_ITEM_WORD2	0x61c3	offset of item_types[0].name_word2
+c	DS_ITEM_FLAGS	0x61c4	offset of item_types[0].flags
+c	DS_ITEM_PARAM	0x61c5	offset of item_types[0].param
+c	DS_LEVEL_VISITED	0x2396	offset of level_room_bitmaps + 20h: the visited rooms of a level
+c	MOB_STRENGTH_FIELD	0xd	offset of MapMob.strength
+c	QUEST_STAGE_BYTE_LAST	0xe	shop_price_caps has 15 entries
+c	MENU_TOP	0xffff	menu_state: first page of the scene
+c	MENU_MESSAGE	0x10	menu_state: a message is shown, any command returns to the first page
+c	MENU_TAVERN_DRINK	0x100	menu_state: a drink is offered
+c	MENU_TAVERN_SONGS	0x200	menu_state: page 0 of the songs
+c	MENU_TAVERN_DONE	0x300	menu_state: the tavern only waits for a command
+c	MENU_SHOP_LIST	0x200	menu_state: page 0 of the goods
+c	MENU_GUILD_RECLOTHE	0x200	menu_state: clothes page
+c	MENU_PAGE_HAS_NO_NEXT	0x80	low byte of menu_state on the last page of runes
+c	MENU_LINES	0x5	lines per page
+c	RUNES_X2	0x20	16 runes, word offsets
+c	ALL_KNOWN	0xffff	runes_known
+c	ALL_SONGS	0xff	songs_known
+c	MENU_TITLE_COLOUR	0xc	
+c	MENU_TEXT_COLOUR	0xa	
+c	MENU_WARNING_COLOUR	0x6	
+c	MENU_PANEL_COLUMN	0x17	first text column of the menu panel
+c	MENU_PANEL_COLUMNS	0xe	text columns of the menu panel
+c	MENU_WINDOW_X	0xb0	
+c	MENU_WINDOW_Y	0x11	
+c	MENU_WINDOW_WIDTH	0x70	
+c	MENU_WINDOW_HEIGHT	0x57	
+c	MENU_TEXT_X	0xb8	
+c	MENU_TEXT_Y	0x20	
+c	MENU_TEXT_WIDTH	0x70	
+c	MENU_TEXT_HEIGHT	0x48	
+c	MENU_FIRST_ROW	0x6	row before the first numbered line
+c	ASCII_A	0x41	
+c	ASCII_Z_PLUS_1	0x5b	
+c	CHAR_RETURN	0xd	scancode_to_char value of Enter
+c	TEXT_TWO_ROWS	0x280	
+c	ITEM_WORDS_WIDTH	0xc	columns for an item name
+c	ITEM_WORDS_FIT	0xd	
+c	OFFERED_HORSE_WORD	0xb1	word 0b1h + SteedType
+c	SONG_STAT_WORD	0x9f	
+c	SHOP_NAME_WORD	0x55	word 55h + SceneByte
+c	RUNE_ITEM_WORD	0x63	item word 63h + rune: the glyph pairs of a scroll
+c	WORD_DASH	0x66	the dash between site and state; not in word_list order of the enum
+c	KING_REWARD	0x3e8	
+c	ANCIENT_REWARD	0x7d0	
+c	HEALING_POTION_PRICE	0x4b	
+c	SONG_PRICE	0x1f4	
+c	BARKEEP_PRICE	0xa	
+c	TRAINING_PRICE_PER_LEVEL	0x1f4	
+c	TRAINING_HP_BASE	0x20	constitution + 20h + 0..15 hit points per level
+c	REAGENT_LIMIT_PLUS_1	0x3e8	
+c	HP_LIMIT_PLUS_1	0x3e8	
+c	HP_LIMIT	0x3e7	
+c	LUCK_LIMIT	0x10	
+c	GARRISON_LIMIT	0x7f00	
+c	KEEP_GARRISON_RECLAIMED	0x64	men of a keep after a crystal was given
+c	RESERVE_ARMY_AVOIDED	0x8000	monster_reserve: the party hid from the army
+c	STOCK_TRIES	0x33	draws for the stock of a shop
+c	ITEM_MIXING_BOWL_NO	0xb2	last item for sale
+c	COMMON_NAME_MAX	0xb	
+c	REST_NAME_MAX	0xe	
+c	HOME_NAME_MAX	0xc	
+c	NAMES_TOTAL_MAX	0x16	all three names together
+c	ANSWER_MAX	0xe	
+c	RECLOTHE_Y	0x46	
+c	RECLOTHE_FRAME_LEFT_X	0xc0	
+c	RECLOTHE_FRAME_RIGHT_X	0x100	
+c	RECLOTHE_FRAME_IMAGE	0x9448	
+c	RECLOTHE_HERO_X	0xe0	
+c	RECLOTHE_HERO_SIZE	0x1f	
+c	RECLOTHE_POSE	0x300	sprite frame 8
+c	HERO_CLOTHES_MAPS	0x95f0	8 colour maps per hero and picture set
+c	KING_GUARDS_FRAME	0x2440	offset in the pictures of the scene
+c	SCENE_PICTURE_OFFSET	0x282	row 16, byte 2 of the back buffer
+c	MELODY_LINE_2	0x5646	
+c	TOWN_ITEMS_Y	0xb0	
+c	TOWN_ITEMS_WIDTH	0x101	
+c	TOWN_BAR_HEIGHT	0x11	
+c	TOWN_ITEMS_FRAME_Y	0xaf	
+c	TOWN_ITEMS_FRAME_WIDTH	0x103	
+c	TOWN_BAR_FRAME_HEIGHT	0x13	
+c	TOWN_NAME_X	0x20	
+c	TOWN_NAME_Y	0x98	
+c	TOWN_NAME_WIDTH	0xa0	
+c	TOWN_NAME_FRAME_X	0x1f	
+c	TOWN_NAME_FRAME_Y	0x97	
+c	TOWN_NAME_FRAME_WIDTH	0xa3	
+c	TOWN_ITEMS_SHOWN	0x8	
+c	TOWN_ITEM_ICONS_Y	0xb1	
+c	TOWN_ITEM_SPACING	0x10	
+c	TOWN_PORTRAITS_X	0xc8	
+c	TOWN_PORTRAIT_Y	0x98	
+c	TOWN_PORTRAIT_BYTES	0x110	
+c	TOWN_PORTRAIT_IMAGES	0x9ad8	
+c	TOWN_PORTRAIT_SPACING	0x18	
+c	TOWN_SLOT_ROW2_Y	0xad	
+c	TOWN_SLOTS_LAST	0x15	
+c	TOWN_BUTTONS_X	0x109	
+c	COMMAND_ICON_COLOURS	0x19	
+c	TOWN_COMMANDS_X	0x110	
+c	TOWN_COMMANDS_Y	0x98	
+c	HERO_NAME_WIDTH_LAST	0x10	
+c	EQUIPPED_NAME_WIDTH_LAST	0x14	
+c	EQUIPPED_NAME_TEXT	0x15b8	row 139, byte 0: text position
+c	SCENE_BORDER_COLOURS	0x9598	colour maps, 6 bytes each; the bytes at +36h/+37h select one per scene
+c	SCENE_COLOUR_OUTER	0x36	
+c	SCENE_COLOUR_INNER	0x37	
+c	SCENE_BORDER_OUTER	0x9088	
+c	SCENE_BORDER_INNER	0x9268	
+c	SCENE_RIGHT_X	0x130	
+c	SCENE_BOTTOM_Y	0x70	
+c	SCENE_BORDER_STEP	0x20	
+c	SCENE_BORDER_EDGE_H	0x60	
+c	SCENE_BORDER_EDGE_V_STEP	0xc0	
+c	SCENE_RIGHT_IMAGE	0x99d8	16x32 picture at the right border, row 30h
+c	SCENE_RIGHT_IMAGE_Y	0x30	
+c	ANIMATION_MASK	0x1f	
+c	ANIMATION_END	0xff	script byte: the animation is over
+c	SCENE_MASK	0xf	
+c	SCENE_SLOT_BYTES	0x2ee0	each scene has 12000 bytes in save_block_segment
+c	SCENE_SLOTS_AFTER_SITE	0x4	
+c	PARTY_START_X	0x99	
+c	PARTY_START_Y	0x55	
+c	MOB_COUNT	0x11	party, 8 patrols, 8 armies
+c	MOBS_WITHOUT_PARTY	0x10	
+c	MOB_BYTES	0x18	
+c	ARMY_COUNT	0x8	
+c	MOB_ROUTE_MAX	0xf	steps
+c	MOB_STRENGTH_MAX	0x7f	
+c	SITE_LAST_GARRISON	0x12	The King
+c	SITE_LAST_SPAWN	0x11	armies start from sites 0-11h
+c	SITE_LAST	0x17	
+c	SITES_WITH_GARRISON	0x12	sites 0-11h
+c	SITE_ROLL_MASK	0x1f	
+c	SITES_ORDINARY	0x12	sites 0-11h
+c	SITE_ROLL_LIMIT	0x13	
+c	SITE_LAST_SPAWN_X2	0x22	
+c	SITE_TYPE_KEEP	0x6	
+c	SITE_TYPE_KEEP_X2	0xc	
+c	SITE_TYPE_MASK	0xf	
+c	SITE_TYPE_BALENHALM	0x47	
+c	SITE_TYPE_TREIHADWYL	0x27	
+c	SCENES_BLACKSMITH_TAVERN	0xa0d	
+c	SCENES_GUILD_ARTIFICER	0xe09	
+c	SCENES_TAVERN_APOTHECARY	0xb0d	
+c	GARRISON_ENEMY	0x8000	
+c	GARRISON_MEN_MASK	0x7fff	
+c	GARRISON_TARGET_LIMIT	0x80	
+c	GARRISON_TARGET_KEEP	0x32	a keep is filled up to 50 men only
+c	PATROL_EXTRA_MEN	0xa	
+c	DISPATCH_FRAME_MASK	0x3f	
+c	SPAWN_FRAME_MASK	0x1f	
+c	SIEGE_ROUND_FRAMES	0x3f	
+c	TAKEOVER_FRAMES	0x28	
+c	PATROL_ARRIVAL_FRAMES	0x19	
+c	PARTY_ARRIVAL_FRAMES	0x30	minus 8 per steed level
+c	MOB_ACCUMULATOR_MASK	0x1f	
+c	ENCOUNTER_DISTANCE	0x3	
+c	BATTLE_ROOM_FIRST	0x3	
+c	BATTLE_ENTRY_CELL	0x4	
+c	MAP_LEVEL_CELLS	0x100	
+c	LEVEL_BITMAP_WORDS	0x10	
+c	TEMPLATE_EXIT_WORDS	0x20	
+c	PLACED_ROOMS_MAX	0x40	
+c	MAP_NODE_NOT_ON_MAP	0x3	map y below 3: no node here
+c	OVERLAND_MAP_WORDS	0xaf0	140 rows of one plane
+c	OVERLAND_PLANE_REST	0x960	60 rows of one plane
+c	OVERLAND_WINDOW_Y	0x90	
+c	OVERLAND_WINDOW_WIDTH	0x130	
+c	OVERLAND_WINDOW_HEIGHT	0x31	
+c	OVERLAND_FRAME_TICKS	0x6	
+c	OVERLAND_MSG_TEXT	0x1cc1	row 184, byte 1
+c	OVERLAND_MSG_WORDS	0x13	
+c	OVERLAND_MSG_WIDTH_LAST	0x25	
+c	OVERLAND_MSG_LINES	0x3	
+c	OVERLAND_MSG_BOTTOM_Y	0xb8	
+c	OVERLAND_MSG_WIDTH	0x130	
+c	OVERLAND_MSG_COLOUR	0xc	
+c	OVERLAND_MSG_PAPER	0xe	
+c	MSG_FIRST_FRAMES	0xfa	
+c	MSG_NEXT_FRAMES	0x7d	
+c	DEFEAT_COUNTDOWN	0x32	frames until the kingdom is lost
+c	GRID_CELLS	0x100	
+c	GRID_WORDS	0x80	
+c	WORK_ROADS	0x4880	work buffer: 8 road direction bits per cell
+c	WORK_NODE_X	0x4980	work buffer: big-endian map position per cell
+c	WORK_NODE_Y	0x4982	work buffer: y + 3; below 3 = no node
+c	WORK_SUN	0x4d80	work buffer: sun frames
+c	WORK_MOON	0x6480	work buffer: moon frames
+c	WORK_PARTY_PICTURES	0x6a40	
+c	WORK_PATROL_PICTURES	0x6ab8	
+c	WORK_ARMY_PICTURES	0x6c98	
+c	WORK_SITE_MARKERS	0x7058	
+c	WORK_UNSHRINE_PICTURES	0x70b8	
+c	WORK_NO_ROAD	0x7498	work buffer: ff = no road in the cell
+c	WORK_VISITED	0x7598	work buffer: copy of the mask, then the direction back to the goal
+c	WORK_QUEUE_A	0x7698	
+c	WORK_QUEUE_B	0x7798	
+c	ROUTE_VISITED_BACK	0x84	XOR: opposite direction + visited flag
+c	GRID_SIZE	0x10	
+c	PACKED_HITMAP	0x2f24	PACS\WORLD.PAC part: cell number per pixel
+c	PACKED_ROADS	0x1adc	PACS\WORLD.PAC part: roads and node positions
+c	PACKED_OVERLAND_GFX	0x1e5c	PACS\WORLD.PAC part: sky, units, markers
+c	PACKED_MAP_PICTURE	0x446c	PACS\WORLD.PAC part: map picture
+c	WORLD_COMMON_WORDS	0x14c8	
+c	WORLD_PICTURE_BYTES	0x2c74	map picture for EGA, VGA, Tandy
+c	WORLD_PICTURE_BYTES_CGA	0x157e	
+c	OVERLAND_PALETTE_DAC	0x87ea	
+c	OVERLAND_PALETTE_DAC_HIGH	0x8802	
+c	MOB_PICTURE_BYTES	0x78	
+c	MOB_PICTURE_DY	0xe	
+c	SKY_FRAME_BYTES	0x170	
+c	SKY_BAR_OFFSET	0x2e	
+c	SKY_LEFT_COLUMNS	0x18	
+c	SUNRISE_HOUR	0x6	
+c	SUNSET_HOUR	0x12	
+c	UNSHRINE_PICTURE_BYTES	0x68	
+c	MARKER_BYTES	0x18	
+c	YEAR_BASE	0x4b0	1200
+c	WEEKDAY_NAME_WORD	0x67	
+c	GARRISON_LIGHTLY	0x10	
+c	GARRISON_WELL	0x20	
+c	GARRISON_HEAVILY	0x40	
+c	HITMAP_TOP	0x19	
+c	HITMAP_BOTTOM	0x8d	
+c	HITMAP_ROW_BYTES	0xa0	4 planes of 40 bytes, interleaved by word
+c	HITMAP_BLOCK_MASK	0xf8	
+c	MINUTES_PER_HOUR	0x3c	
+c	HOURS_PER_DAY	0x18	
+c	MONTHS_PER_YEAR	0xc	
+c	EVIL_LEVEL_MAX	0xc	
+c	EVIL_BASE_LIMIT	0x27	
+c	EVIL_BASE_STEP	0x5	
+c	UNSHRINE_FADING	0xff07	unshrine_phase: picture 7, counting down
+c	UNSHRINE_HOUR	0x7	
+c	OPEN_DELAY_LOOPS	0x1000	
+c	PAC_CODES	0x432	pair number -> code byte; tables in segment 1ca3
+c	PAC_SECONDS	0x532	pair number -> second byte
+c	PAC_FIRSTS	0x632	pair number -> first byte
+c	PAC_LOOKUP	0x732	byte -> 0 plain, 80h+n pair n, ff search
+c	PARTY_START_CELL_X	0x7	
+c	PARTY_START_CELL_Y	0xa	
+c	HERO_HP_FIELD	0x22	offset of HeroRecord.hp
+c	HERO_HP_MAX_FIELD	0x24	offset of HeroRecord.hp_max
+c	MAP_PALETTE_TABLE	0xb84f	offset in the code segment of the 17 EGA palette registers for INT 10h AX=1002h
+c	DS_SCENE_COLOUR_MAP	0xaa30	offset of scene_colour_map in 34bf
+c	DS_OVERLAND_WINDOW_COLOURS	0xaa2c	offset of the colours of the overland window in 34bf
+c	SCENE_PICTURE_DIMS	0x600a	rows, words: 160x96 animated picture of a scene
+c	SCENE_RIGHT_IMAGE_DIMS	0x2001	rows, words
+c	FRAME_CORNER_DIMS	0x1001	rows, words: corner of the scene frame
+c	FRAME_EDGE_H_DIMS	0x1002	rows, words: piece of the upper and lower edge
+c	FRAME_EDGE_V_DIMS	0x2001	rows, words: piece of the left and right edge
+c	SKY_PART_DIMS	0x1702	rows, words of a sun, moon or sky picture
+c	TOWN_PORTRAIT_DIMS	0x1102	rows, words
+c	RECLOTHE_FRAME_DIMS	0x1c02	rows, words: one half of the frame around the hero
+c	MOB_PICTURE_DIMS	0xf01	rows, words
+c	SCENE_HDR_PICTURES	0x2	offset of SceneHeader.pictures in work_buffer_segment
+c	SCENE_HDR_START_CHANCE	0x4	offset of SceneHeader.start_chance
+c	SCENE_HDR_SCRIPTS	0x6	offset of SceneHeader.script_offsets
+c	SCENE_HDR_FRAME_RECTS	0x8	offset of SceneHeader.frame_rects
+c	SCENE_HDR_EXCLUSIONS	0xa	offset of SceneHeader.exclusion_masks
+c	SCENE_HDR_INITIAL	0xc	offset of SceneHeader.initial_animations
+c	ENEMY_MARKER_STEP	0x30	the two markers of enemy-held sites follow the two friendly ones
+c	ANSWER_LAST	0xd	last index of the typed answer
+c	SITES_TOTAL	0x18	sites 0-17h
+c	SHOP_NAME_SCENE_OFFSET	0xf	name of a shop scene: word 46h + 0fh + scene
+c	TEMPLATE_OBJECTS	0xe	RoomTemplate.objects
+c	NO_CREDIT_ROW	0xa	text row of the No Credit line in the confirm pages
+c	ARMY_MOBS_FROM_PARTY	0xd8	army_mobs - party_mob
+c	TOWN_COMMAND_SPACING	0x18	distance of the four command icons
+c	HERO_ATTRIBUTE_BASE_FIELD	0x11	offset of HeroTrainingView.attributes[0].base
+enum	SiteId	2		site number; name = word 46h+n
+c	SITE_LEERCOTE	0x0	
+c	SITE_ZORENDORF	0x1	
+c	SITE_DELMORTIS	0x2	
+c	SITE_CREYNDOR	0x3	
+c	SITE_MARTINDALE	0x4	
+c	SITE_HIGHTOWER	0x5	
+c	SITE_SMATHOST	0x6	
+c	SITE_TREIHADWYL	0x7	
+c	SITE_GORIAH	0x8	
+c	SITE_PONGBARN	0x9	
+c	SITE_HILLS_END	0xa	
+c	SITE_EBS_PASS	0xb	
+c	SITE_GROGHURST	0xc	
+c	SITE_BALENHALM	0xd	
+c	SITE_TITANSHAL	0xe	
+c	SITE_BOOT_HILL	0xf	
+c	SITE_DAKS_POND	0x10	
+c	SITE_BRODFIRD	0x11	
+c	SITE_THE_KING	0x12	
+c	SITE_FAGRANC	0x13	
+c	SITE_MOONHENGE	0x14	
+c	SITE_DARK_TOWER	0x15	
+c	SITE_ANCIENT	0x16	
+c	SITE_UNSHRINE	0x17	
+c	SITE_LIST_END	0xff	end of keep_aid_priority
+enum	SiteByte	1		site number; name = word 46h+n
+c	SITE_LEERCOTE	0x0	
+c	SITE_ZORENDORF	0x1	
+c	SITE_DELMORTIS	0x2	
+c	SITE_CREYNDOR	0x3	
+c	SITE_MARTINDALE	0x4	
+c	SITE_HIGHTOWER	0x5	
+c	SITE_SMATHOST	0x6	
+c	SITE_TREIHADWYL	0x7	
+c	SITE_GORIAH	0x8	
+c	SITE_PONGBARN	0x9	
+c	SITE_HILLS_END	0xa	
+c	SITE_EBS_PASS	0xb	
+c	SITE_GROGHURST	0xc	
+c	SITE_BALENHALM	0xd	
+c	SITE_TITANSHAL	0xe	
+c	SITE_BOOT_HILL	0xf	
+c	SITE_DAKS_POND	0x10	
+c	SITE_BRODFIRD	0x11	
+c	SITE_THE_KING	0x12	
+c	SITE_FAGRANC	0x13	
+c	SITE_MOONHENGE	0x14	
+c	SITE_DARK_TOWER	0x15	
+c	SITE_ANCIENT	0x16	
+c	SITE_UNSHRINE	0x17	
+c	SITE_LIST_END	0xff	end of keep_aid_priority
+enum	SceneId	2		scene picture and menu; file PACS\A0n.PAC
+c	SCENE_KING	0x0	
+c	SCENE_ANCIENT	0x1	
+c	SCENE_FAGRANC	0x2	
+c	SCENE_DARK_TOWER	0x3	
+c	SCENE_MOONHENGE	0x4	
+c	SCENE_UNSHRINE	0x5	
+c	SCENE_KEEP	0x6	
+c	SCENE_TOWN	0x7	
+c	SCENE_VILLAGE	0x8	
+c	SCENE_GUILD	0x9	
+c	SCENE_BLACKSMITH	0xa	
+c	SCENE_APOTHECARY	0xb	
+c	SCENE_TEMPLE	0xc	
+c	SCENE_TAVERN	0xd	
+c	SCENE_ARTIFICER	0xe	
+c	SCENE_ENEMY_BANNER	0xf	
+c	SCENE_KING_AUDIENCE	0x10	second picture of The King; becomes SCENE_KING after AND 0fh
+enum	SceneByte	1		scene picture and menu; file PACS\A0n.PAC
+c	SCENE_KING	0x0	
+c	SCENE_ANCIENT	0x1	
+c	SCENE_FAGRANC	0x2	
+c	SCENE_DARK_TOWER	0x3	
+c	SCENE_MOONHENGE	0x4	
+c	SCENE_UNSHRINE	0x5	
+c	SCENE_KEEP	0x6	
+c	SCENE_TOWN	0x7	
+c	SCENE_VILLAGE	0x8	
+c	SCENE_GUILD	0x9	
+c	SCENE_BLACKSMITH	0xa	
+c	SCENE_APOTHECARY	0xb	
+c	SCENE_TEMPLE	0xc	
+c	SCENE_TAVERN	0xd	
+c	SCENE_ARTIFICER	0xe	
+c	SCENE_ENEMY_BANNER	0xf	
+c	SCENE_KING_AUDIENCE	0x10	second picture of The King; becomes SCENE_KING after AND 0fh
+c	SCENE_NOT_LOADED	0xff	
+enum	DungeonId	2		dungeon_index
+c	DUNGEON_GUILD_CELLAR	0x0	
+c	DUNGEON_FAGRANC	0x1	
+c	DUNGEON_DARK_TOWER	0x2	
+c	DUNGEON_SEWER	0x3	Ratmen sewer below Balenhalm
+c	DUNGEON_MOONHENGE	0x4	
+c	DUNGEON_UNSHRINE	0x5	
+c	DUNGEON_KINGS_CASTLE	0x6	
+c	DUNGEON_FIELD_BATTLE	0xf	wilderness battle, no level file
+enum	QuestStage	2		quest_stage: bits 0-6 the task of the moment, set by the code or by a type 10h trigger
+c	QUEST_START	0x0	
+c	QUEST_SEE_KING	0x1	Guild visited; the Permit admits the party to The King
+c	QUEST_FAGRANC_LEVEL_2	0x2	Ornate Key received; ends at the trigger in Fagranc level 2
+c	QUEST_SEE_ANCIENT	0x3	ends when the Ancient asks for his staff
+c	QUEST_DARK_TOWER	0x4	ends at the trigger in Dark Tower level 4
+c	QUEST_FAGRANC_LEVEL_4	0x5	ends at the trigger in Fagranc level 4
+c	QUEST_SEWER	0x6	ends at the trigger in the Ratmen sewer
+c	QUEST_DELIVER_CRYSTAL	0x7	ends when a crystal is given to a keep
+c	QUEST_MOONHENGE	0x8	ends at the trigger in MoonHenge
+c	QUEST_FAGRANC_LEVEL_6	0x9	ends at the trigger in Fagranc level 6
+c	QUEST_UNSHRINE	0xa	ends at the trigger in the UnShrine
+c	QUEST_FAGRANC_LEVEL_7	0xb	ends at the trigger in Fagranc level 7
+c	QUEST_DELIVER_CHAOS_CRYSTAL	0xc	giving the Chaos Crystal to a keep ends every stage
+c	QUEST_KILL_KING	0xd	
+c	QUEST_FLAG_AUDIENCE	0x80	selects the second text of The King while his scene is drawn
+c	QUEST_FLAG_SEWER_OFFERED	0x4000	the Ratmen greeting of Balenhalm was shown
+c	QUEST_FLAG_RUMOUR_HEARD	0x8000	the barkeep already told the rumour of this stage
+enum	TownCommand	1		command of the town screens; keys and mouse lines are translated to it
+c	CMD_NONE	0x0	
+c	CMD_1	0x1	
+c	CMD_2	0x2	
+c	CMD_3	0x3	
+c	CMD_4	0x4	
+c	CMD_5	0x5	
+c	CMD_6	0x6	
+c	CMD_7	0x7	
+c	CMD_8	0x8	
+c	CMD_YES	0x9	
+c	CMD_NO	0xa	
+c	CMD_PAGE_UP	0xb	
+c	CMD_PAGE_DOWN	0xc	
+c	CMD_ENTER	0xd	
+c	CMD_MIX	0xe	open spell mixing
+c	CMD_ESCAPE	0xf	
+c	CMD_OTHER_KEY	0x10	Space; also text lines without a function
+c	CMD_IGNORE	0xff	
+enum	Weekday	1		weekday; name = word 67h+n
+c	DAY_MOONDY	0x0	
+c	DAY_CHEWSDAY	0x1	
+c	DAY_HISDAY	0x2	
+c	DAY_HERSDAY	0x3	
+c	DAY_FARSDY	0x4	
+c	DAY_SADSDY	0x5	
+c	DAY_BEAMDAY	0x6	the UnShrine appears
+s	0x2	GridXY		cell of the 16x16 overland grid | +0 b x | +1 b y
+u	GridCell		uint xy | GridXY each
+s	0x4	SiteShops		shop scenes of a site; option n of its menu loads slot n | +0 SceneByte[4] shop SCENE_NOT_LOADED ends
+s	0x4	TextField		input_text_field: cursor code followed by the edited text | +0 TextCode code TXT_CURSOR | +1 b column | +2 b row | +3 c[1] text max_length characters, then TXT_END
+s	0x4	DungeonEntry		dungeon_entry_table entry | +0 b start_level | +1 b room x<<4 OR y | +2 b party_cell x<<4 OR y | +3 b level_xor level direction XOR
+s	0x18	MapMob		overland moving unit; 17 records at DS:0378 (party, 8 patrols, 8 armies) | +00 w x | +02 w y | +04 w target_x | +06 w target_y | +08 GridCell grid | +0a GridCell dest x = ff none | +0c b unused_0c never accessed here | +0d sb strength 0..7f, negative = inactive | +0e w[3] route 16 three-bit directions, next in top bits of +0e | +14 sb steps_left (negative none) | +15 b speed in 1/32 pixel per frame | +16 b move_accumulator 0..1f | +17 sb wait_timer frames to arrival or battle round, negative none
+s	0xe	SceneHeader		unpacked A0x.PAC scene at [068d]:0, big-endian words | +00 w frame_offsets (relative to pictures) | +02 w pictures (background first, 96 rows x 20 bytes x 4 planes) | +04 w start_chance (32 bytes, starts when below rand byte) | +06 w script_offsets | +08 w frame_rects | +0a w exclusion_masks (4 bytes per animation) | +0c w initial_animations
+s	0x8	SceneFrameRect		placement of animation frame n at frame_rects+8*(n-1); big-endian words | +00 b width_high always 0 when used: only the low byte is read | +01 b width_words_minus_1 | +02 b height_high | +03 b height_minus_1 | +04 w x big-endian, relative to the picture at 16,16 | +06 w y big-endian
+s	0x4	ActiveAnim		active_anims entry; list ended by anim_id ffff | +00 w anim_id | +02 w script_pos
+s	0x2	AttributePair		one hero attribute | +0 b current | +1 b base
+s	0x80	HeroTrainingView		HeroRecord with its attributes +10..+1d as an array, for code that picks an attribute by number (0 armour, 1 strength, 2 intelligence, 3 speed, 4 dexterity, 5 constitution, 6 luck) | +10 AttributePair[7] attributes | +22 w hp | +24 w hp_max | +41 b level | +42 w gold_lo | +44 w gold_hi | +4c b misc_flags
+s	0x2	SceneBorderColours		colour maps of the picture frame of a scene | +0 b outer index in border_colour_maps | +1 b inner

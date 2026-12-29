@@ -1,0 +1,7 @@
+# little memory: the archives do not fit into the buffer
+full
+disk a 720 dist1
+disk a 720 dist2
+limit 48
+installed 15
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 enter

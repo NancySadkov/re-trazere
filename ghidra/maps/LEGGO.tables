@@ -1,0 +1,14 @@
+# site kind(call|jump) table(DS offset) count
+19d0 call 752a 9
+144a call 75cc 18
+14af call 75f0 10
+345c call 6d88 6
+503f call 6eae 3
+845e call 81d8 9
+8daf call 82d5 12
+915f call 8315 4
+9582 call 8744 13
+3b2c jump 721a 26
+7e8e jump 81c0 12
+976c jump 875e 16
+b1cb jump 890f 7

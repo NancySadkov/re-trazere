@@ -1,0 +1,2 @@
+# Alt-X at the first prompt: no, then yes
+keys enter altx n altx y enter enter

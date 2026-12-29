@@ -1,0 +1,4 @@
+# load_missing.txt with video type 2
+set video 2
+set machine tandy
+include load_missing

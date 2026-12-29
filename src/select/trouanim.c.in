@@ -1,0 +1,6 @@
+/* SELECT data: first animation of the Troubadour portrait.
+   The order and sizes give every variable its original offset. */
+#include "program.h"
+
+/* 0000 XOR frames */
+uint8_t far troubadour_first_animation[13392] = {GAME_DATA};

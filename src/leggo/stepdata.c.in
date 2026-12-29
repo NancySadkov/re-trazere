@@ -1,0 +1,25 @@
+/* LEGGO data: steps by direction, animations of actions, bursts and missiles, saved background.
+   The order and sizes give every variable its original offset. */
+#include "leg.h"
+
+uint8_t entry_x_after_exit[4] = {0xff, 0, 0xff, 9};  /* 7604 New x for exit side 0-3 (ff = keep) */
+uint8_t entry_y_after_exit[4] = {9, 0xff, 0, 0xff};  /* 7608 New y for exit side 0-3 (ff = keep) */
+uint8_t door_back_directions[4] = {0, 8, 1, 0};  /* 760c path_grid marks behind a door, by side 1 east and 2 south (8, 1) */
+uint8_t door_other_side_xor[4] = {8, 0x80, 8, 0x80};  /* 7610 per side N,E,S,W: XOR that turns the packed cell of a door into the cell seen from the neighbouring room (y 0<->8, x 0<->8) */
+int8_t dir_cell_delta[4] = {-10, 1, 0xa, -1};  /* 7614 N,E,S,W: -10,+1,+10,-1 */
+int8_t dir_packed_delta[8] = {-1, 0x10, 1, -16, 0xf, 0x11, -15, -17};  /* 7618 Packed position step for 8 directions (0-3 straight, 4-7 diagonal) */
+int8_t dir_dx[8] = {0, 1, 0, -1, 1, 1, -1, -1};  /* 7620 0 N,1 E,2 S,3 W,4 NE,5 SE,6 SW,7 NW: 0,1,0,-1,1,1,-1,-1 */
+int8_t dir_dy[8] = {-1, 0, 1, 0, -1, 1, 1, -1};  /* 7628 pixel step y per 86c8 direction */
+uint8_t screen_colour_table[16] = {0, 4, 1, 5, 3, 7, 8, 2, 6, 9, 0xd, 0xb, 0xc, 0xa, 0xe, 0xf};  /* 7630 colours of the three lines under the statistics at 0ch-0eh; first entries logical to palette colour */
+uint8_t action_anim_offsets[12] = {0xc, 0xf, 0x12, 0x15, 0x18, 0x1c, 0x1f, 0x23, 0x28, 0x2a, 0x2e, 0x31};  /* 7640 Offsets from 7640 of ff-terminated frame lists for combat actions (0-7 attacks bash..slice, 8-11 dodge, ward, block, parry) */
+/* 764c Frame deltas added to 14h+facing*5 */
+uint8_t action_anim_frames[39] = {GAME_DATA};
+uint8_t gap_34bf_7673[1] = {0x90};  /* 7673  */
+Offset burst_frame_offsets[12] = {0, 0x144, 0x2a0, 0x3d8, 0x504, 0x624, 0x738, 0x834, 0, 0x918, 0xa38, 0xb88};  /* 7674 Offset of each frame from 1d47:08d0 */
+uint8_t burst_frame_heights[12] = {0x1b, 0x1d, 0x1a, 0x19, 0x18, 0x17, 0x15, 0x13, 0x1b, 0x18, 0x1c, 0x17};  /* 768c Rows of each frame */
+uint16_t stationary_spell_heights[4] = {0x320, 0x2d0, 0x320, 0x2f8};  /* 7698 offset above the cell, per frame */
+uint16_t missile_half_step_x[16] = {8, 0x10, 8, 0x10, 8, 0, 8, 0, 8, 0x18, 8, 8, 8, 0xfff8, 8, 8};  /* 76a0 x offset by direction*2 + half step */
+uint16_t missile_half_step_y[16] = {4, 0, 4, 8, 4, 8, 4, 0, 5, 5, 3, 0xb, 5, 5, 5, 0xfffc};  /* 76c0 y offset by direction*2 + half step */
+uint16_t health_column_steps[3] = {0x500, 0xfd7c, 0xfd7c};  /* 76e0 offset steps between the 4 saved columns; code uses base 76de with index 6,4,2 (the read with index 0 is not used) */
+uint8_t health_column_save[864] = {0};  /* 76e6 4 columns, 27 rows x 8 bytes (planes 3,2,1,0) */
+uint8_t quick_tile_save[960] = {0};  /* 7a46 Background under the 3 quick item icons: 20 rows x 16 bytes each (two words of planes 3,2,1,0). In animated scenes (b47f): {animation id, script position} pairs of the active animations, ffff ends */

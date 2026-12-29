@@ -1,0 +1,7 @@
+# variables of the texts: the disks and the program
+full
+disk a 720 dist1
+disk a 720 dist2
+poke text_sound '[$$][$cmd$][$d3d1$][$d5d1$][$d5d2$][$s3d1$][$s5d1$][$s5d2$]'
+poke text_controller '[$ProductName$][$s$][$MachineName$][$nothing$][$StartupDrv$][$VidName$][$DstDir$]'
+keys enter y down*3 enter y y up*2 enter enter enter y altx y

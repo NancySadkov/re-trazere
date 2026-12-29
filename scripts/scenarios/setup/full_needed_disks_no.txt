@@ -1,0 +1,5 @@
+# no blank disks at hand
+full
+disk a 720 dist1
+disk a 720 dist2
+keys enter y down enter n enter

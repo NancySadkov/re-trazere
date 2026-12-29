@@ -1,0 +1,6 @@
+# Sun and moon over a whole day
+set every 10
+wait 3
+shot morning
+wait 720
+shot next_day

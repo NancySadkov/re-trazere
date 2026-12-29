@@ -1,0 +1,346 @@
+# cell triggers of level 50 (dungeon and level): every record fired in its room. Written by gen_trig.py
+set at fire_cell_trigger
+wait 3
+poke level_room_bitmaps+0xf20 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # all rooms visited before: no monsters
+
+# record 227: room b cell 58 type 07 args 63 00 02 63: push
+dungeon 5 0 0x87 0x68
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke occupancy_map[87] = 0x0
+poke heroes[0].cell = 0x806
+poke heroes[0].target = 0x806
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 3
+poke heroes[0].sprite_frame = 3
+poke occupancy_map[86] = 0xf0
+poke heroes[0].order.action_mode = 0x1
+wait 1
+expect room_triggers[227].args[0] == 0x64
+expect room_templates[11].tiles[46] == 0xcb
+expect room_templates[11].tiles[36] == 0xc0
+expect occupancy_map[46] == 0
+wait 3
+poke room_triggers+1820 = 0x63
+poke room_triggers+1821 = 0x0
+poke direction_variables = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+# record 228: room b cell 51 type 07 args 48 01 00 48: push
+dungeon 5 0 0x87 0x52
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke occupancy_map[26] = 0x0
+poke heroes[0].cell = 0x205
+poke heroes[0].target = 0x205
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[25] = 0xf0
+poke heroes[0].order.action_mode = 0x1
+wait 1
+expect room_triggers[228].args[0] == 0x47
+expect room_templates[11].tiles[74] == 0xcb
+expect room_templates[11].tiles[84] == 0xc0
+expect occupancy_map[74] == 0
+wait 3
+poke room_triggers+1828 = 0x48
+poke room_triggers+1829 = 0x1
+
+# record 229: room b cell 41 type 08 args 01 00 00 00: push
+dungeon 5 0 0x87 0x42
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke occupancy_map[25] = 0x0
+poke heroes[0].cell = 0x204
+poke heroes[0].target = 0x204
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[24] = 0xf0
+poke heroes[0].order.action_mode = 0x1
+wait 1
+expect direction_variables[1] == 1
+wait 3
+poke direction_variables = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+# record 230: room c cell 37 type 09 args 66 32 00 00: spell
+call click_exit_inventory        # empties the stack: every entry by a call leaves something there
+wait 1
+dungeon 5 0 0x47 0x37
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke heroes[1].cell = 0x606
+poke heroes[1].target = 0x606
+poke heroes[1].action = 0xff
+poke heroes[1].path_steps_left = 0xff
+poke heroes[1].delay = 240
+poke heroes[1].facing = 0
+poke heroes[1].sprite_frame = 0
+poke occupancy_map[66] = 0xf1
+poke heroes[0].cell = 0x8080
+poke heroes[0].delay = 0xff
+poke occupancy_map[73] = 0
+poke heroes[3].cell = 0x703
+poke heroes[3].target = 0x703
+poke heroes[3].action = 0xff
+poke heroes[3].path_steps_left = 0xff
+poke heroes[3].delay = 0
+poke heroes[3].facing = 0
+poke heroes[3].sprite_frame = 0
+poke occupancy_map[73] = 0xf3
+poke selected_hero = 3
+poke figure_pointers = 0xff0c
+poke prepared_spells[0] = 0x45ee
+poke prepared_spell_charges[0] = 9
+key 1
+wait 1
+expect heroes[1].cell == 0x203
+wait 3
+
+# record 231: room c cell 52 type 0a args 11 12 13 00: stand
+poke selected_hero = 0
+dungeon 5 0 0x47 0x52
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke heroes[0].cell = 0x205
+poke heroes[0].target = 0x205
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 1
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[25] = 0xf0
+wait 1
+expect heroes[0].cell == 0x101
+wait 3
+
+# record 232: room c cell 81 type 05 args 0c 52 ac 00: spell
+dungeon 5 0 0x47 0x81
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke heroes[0].cell = 0x8080
+poke heroes[0].delay = 0xff
+poke occupancy_map[28] = 0
+poke heroes[3].cell = 0x108
+poke heroes[3].target = 0x108
+poke heroes[3].action = 0xff
+poke heroes[3].path_steps_left = 0xff
+poke heroes[3].delay = 0
+poke heroes[3].facing = 0
+poke heroes[3].sprite_frame = 0
+poke occupancy_map[18] = 0xf3
+poke selected_hero = 3
+poke figure_pointers = 0xff0b
+poke prepared_spells[0] = 0x45ee
+poke prepared_spell_charges[0] = 9
+key 1
+wait 1
+expect room_templates[12].tiles[25] == 0xac
+expect room_tiles[25] == 0xac
+wait 3
+
+# record 233: room c cell 83 type 09 args 32 66 00 00: spell
+poke selected_hero = 0
+dungeon 5 0 0x47 0x83
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke heroes[1].cell = 0x203
+poke heroes[1].target = 0x203
+poke heroes[1].action = 0xff
+poke heroes[1].path_steps_left = 0xff
+poke heroes[1].delay = 240
+poke heroes[1].facing = 0
+poke heroes[1].sprite_frame = 0
+poke occupancy_map[23] = 0xf1
+poke heroes[0].cell = 0x8080
+poke heroes[0].delay = 0xff
+poke occupancy_map[1280] = 0
+poke heroes[3].cell = 0x308
+poke heroes[3].target = 0x308
+poke heroes[3].action = 0xff
+poke heroes[3].path_steps_left = 0xff
+poke heroes[3].delay = 0
+poke heroes[3].facing = 0
+poke heroes[3].sprite_frame = 0
+poke occupancy_map[38] = 0xf3
+poke selected_hero = 3
+poke figure_pointers = 0xff0c
+poke prepared_spells[0] = 0x45ee
+poke prepared_spell_charges[0] = 9
+key 1
+wait 1
+expect heroes[1].cell == 0x606
+wait 3
+
+# record 234: room d cell 17 type 15 args 48 68 86 85: push
+call click_exit_inventory        # empties the stack: every entry by a call leaves something there
+wait 1
+dungeon 5 0 0xa8 0x27
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke heroes[0].cell = 0x702
+poke heroes[0].target = 0x702
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 3
+poke heroes[0].sprite_frame = 3
+poke occupancy_map[72] = 0xf0
+poke heroes[0].order.action_mode = 0x1
+wait 1
+expect room_templates[13].tiles[84] == 0xcb
+expect room_templates[13].tiles[86] == 0xcb
+expect room_templates[13].tiles[68] == 0xcb
+expect room_templates[13].tiles[58] == 0xcb
+expect occupancy_map[84] == 0x0
+expect occupancy_map[86] == 0x0
+expect occupancy_map[68] == 0x0
+expect occupancy_map[58] == 0x0
+wait 3
+
+# record 235: room d cell 15 type 15 args 58 68 85 84: push
+dungeon 5 0 0xa8 0x25
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke occupancy_map[62] = 0x0
+poke heroes[0].cell = 0x502
+poke heroes[0].target = 0x502
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 3
+poke heroes[0].sprite_frame = 3
+poke occupancy_map[52] = 0xf0
+poke heroes[0].order.action_mode = 0x1
+wait 1
+expect room_templates[13].tiles[85] == 0xcb
+expect room_templates[13].tiles[86] == 0xcb
+expect room_templates[13].tiles[58] == 0xcb
+expect room_templates[13].tiles[48] == 0xcb
+expect occupancy_map[85] == 0x0
+expect occupancy_map[86] == 0x0
+expect occupancy_map[58] == 0x0
+expect occupancy_map[48] == 0x0
+wait 3
+
+# record 236: room d cell 56 type 15 args 58 85 82 00: push
+dungeon 5 0 0xa8 0x57
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke heroes[0].cell = 0x705
+poke heroes[0].target = 0x705
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[75] = 0xf0
+poke heroes[0].order.action_mode = 0x1
+wait 1
+expect room_templates[13].tiles[85] == 0xcb
+expect room_templates[13].tiles[58] == 0xcb
+expect room_templates[13].tiles[28] == 0xc0
+expect occupancy_map[85] == 0x0
+expect occupancy_map[58] == 0x0
+expect occupancy_map[28] == 0xc0
+wait 3
+
+# record 237: room d cell 11 type 0a args 54 14 00 00: walk
+dungeon 5 0 0xa8 0x21
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+click 160 31
+wait 11
+expect heroes[0].cell == 0x405
+wait 3
+
+# record 238: room d cell 13 type 02 args 0d 24 00 00: push
+call click_exit_inventory        # empties the stack: every entry by a call leaves something there
+wait 1
+dungeon 5 0 0xa8 0x14
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke heroes[0].cell = 0x401
+poke heroes[0].target = 0x401
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[41] = 0xf0
+poke heroes[0].order.action_mode = 0x1
+wait 1
+expect room_templates[13].objects[1].gfx == 0
+wait 3
+
+# record 239: room e cell 54 type 11 args 04 54 54 40: walk
+dungeon 5 0 0x92 0x64
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+click 176 87
+wait 2
+expect spell_caster == 0xff
+expect missile_count != 0xffff
+wait 3
+
+# record 240: room f cell 44 type 11 args 05 44 44 80: walk
+dungeon 5 0 0x72 0x34
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+click 160 79
+wait 2
+expect spell_caster == 0xff
+expect missile_count != 0xffff
+wait 3
+
+# record 241: room a cell 59 type 54 args 00 00 00 00: stand
+dungeon 5 0 0x85 0x59
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke heroes[0].cell = 0x905
+poke heroes[0].target = 0x905
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 1
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[95] = 0xf0
+wait 1
+expect room_state_flags & 8
+wait 3

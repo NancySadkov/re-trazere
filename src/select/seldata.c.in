@@ -1,0 +1,79 @@
+/* SELECT data: main data segment: classes and their statistics, names, hot areas, texts, font.
+   The order and sizes give every variable its original offset. */
+#include "program.h"
+
+UiFlags ui_flags = 0;  /* 0000 Bit 0 portrait scrolling, bit 1 stats panel changed, bit 3 upper-case typing. */
+SelectClass current_class = SLOT_BERSERKER;  /* 0001 Class on screen, also its record number. Because of the enum type the C shows +1, -1 and AND 3 as +/- SLOT_TROUBADOUR and & SLOT_RUNEMASTER (= CLASS_MASK); current_class + 2 is DS_CLASS_FLAGS + class. */
+HeroChoice class_flags[4] = {CHOICE_FIRST_ANIMATION, CHOICE_FIRST_ANIMATION, CHOICE_FIRST_ANIMATION, CHOICE_FIRST_ANIMATION};  /* 0002 Per class: elements, sex and first-animation flag. Initially 80h. LEGGO keeps AND 1Fh. */
+uint8_t element_icon_frame[4] = {0};  /* 0006 0 closed, 1-15 animation frame. */
+uint8_t text_color = 0;  /* 000a Foreground colour. */
+uint8_t text_background_color = 0;  /* 000b Background colour. */
+uint32_t powers_of_ten[8] = {1L, 0xaL, 0x64L, 0x3e8L, 0x2710L, 0x186a0L, 0xf4240L, 0x989680L};  /* 000c 1 .. 10000000, used by print_number from the top. */
+uint8_t element_bit_masks[8] = {1, 2, 4, 8, 0x10, 0x20, 0x40, 0x80};  /* 002c 01 02 04 08 10 20 40 80. */
+ClassStats work_stats = {0, 0, 0, 0, 0, 0, 0, 0};  /* 0034 Stats being displayed or written; draw_stats_panel turns the armour field into 10 - x. */
+/* 003c Berserker 2,15,9,13,14,14,6,82; Troubadour 1,14,12,14,15,12,6,73; Assassin 0,13,13,16,16,12,6,56; Runemaster 0,10,16,10,12,8,6,38. Overwritten with the final stats at the end. */
+ClassStats class_base_stats[4] = {
+    {2, 0xf, 9, 0xd, 0xe, 0xe, 6, 0x52},
+    {1, 0xe, 0xc, 0xe, 0xf, 0xc, 6, 0x49},
+    {0, 0xd, 0xd, 0x10, 0x10, 0xc, 6, 0x38},
+    {0, 0xa, 0x10, 0xa, 0xc, 8, 6, 0x26}};
+/* 005c Earth +2,+2,-2,-1,-1,+1,0,+20; fire -2,-1,+1,+2,+2,-1,0,-10; air -2,-2,+3,+1,+1,-3,0,-10; water +2,+1,-1,-2,+1,+2,0,+10. */
+StatModifiers element_stat_modifiers[4] = {
+    {2, 2, -2, -1, -1, 1, 0, 0x14},
+    {-2, -1, 1, 2, 2, -1, 0, -10},
+    {-2, -2, 3, 1, 1, -3, 0, -10},
+    {2, 1, -1, -2, 1, 2, 0, 0xa}};
+CursorBackground cursor_save_buffer_a = {0, {0}};  /* 007c Screen content under the pointer. */
+CursorBackground cursor_save_buffer_b = {0, {0}};  /* 00fe Same for the other page. */
+Segment portrait_anim_segments[8] = {0x1cef, 0x2084, 0x23c9, 0x26ea, 0x2b23, 0x2f46, 0x32d4, 0x36b7};  /* 0180 0-3 first-time animations, 4-7 male-to-female morphs, per class (relocated; Ghidra 2cef 3084 33c9 36ea 3b23 3f46 42d4 46b7). */
+/* 0190 Male, female, previous, next, rename, done, earth, fire, air, water. */
+HotArea hotspot_rects[10] = {
+    {0x9f, 0xb2, 0xb5, 0xc0},
+    {0xb3, 0xc6, 0xb5, 0xc0},
+    {0x9f, 0xd0, 0xa4, 0xb2},
+    {0xd0, 0x131, 0xa4, 0xb2},
+    {0xc9, 0x107, 0xb5, 0xc0},
+    {0x110, 0x12a, 0xb5, 0xc0},
+    {0xf, 0x2c, 0xa4, 0xc0},
+    {0x2f, 0x4c, 0xa4, 0xc0},
+    {0x4f, 0x6c, 0xa4, 0xc0},
+    {0x6f, 0x8c, 0xa4, 0xc0}};
+handler hotspot_handlers[10] = {0x58f, 0x5bb, 0x5e7, 0x5ec, 0x759, 0x1f1, 0x900, 0x904, 0x908, 0x90c};  /* 01e0 Near routines for hotspot_rects. */
+uint8_t portrait_buffer[5904] = {0};  /* 01f4 96x123 portrait: 4 planes x 123 rows of 12 bytes */
+/* 1904 Defaults: Slyzaar Mantric Smathost, Tunarle Roscart Pongbarn, Thai-Chang Krayne Yinn, Zothen Runecaster Phrool. */
+CharacterName character_names[4] = {
+    {TXT_CURSOR, 0x16, 4, "Slyzaar\377Mantric\374\031\005Smathost\377"},
+    {TXT_CURSOR, 0x16, 4, "Tunarle\377Roscart\374\031\005Pongbarn\377"},
+    {TXT_CURSOR, 0x16, 4, "Thai-Chang\377Krayne\374\031\005Yinn\377\377\377"},
+    {TXT_CURSOR, 0x16, 4, "Zothen\377Runecaster\374\031\005Phrool\377"}};
+/* 197c "Rename Character", "Common name:". */
+uint8_t msg_rename_character[39] = {GAME_DATA};
+/* 19a3 "Rest of name:". */
+uint8_t msg_rest_of_name[19] = {GAME_DATA};
+uint8_t msg_from[11] = {0xfe, 0xc, 0xfc, 0x16, 0xc, 0x46, 0x72, 0x6f, 0x6d, 0x3a, 0xff};  /* 19b6 "From:". */
+EditField edit_common_name = {TXT_COLOUR, 8, TXT_CURSOR, 0x17, 7, "            \377"};  /* 19c1 Up to 11 characters. */
+EditField edit_rest_of_name = {TXT_COLOUR, 8, TXT_CURSOR, 0x17, 0xa, "             "};  /* 19d3 Up to 14 characters. */
+uint8_t gap_1afd_19e5[2] = {0x20, 0xff};  /* 19e5  */
+EditField edit_from_name = {TXT_COLOUR, 8, TXT_CURSOR, 0x17, 0xd, "            \377"};  /* 19e7 Up to 12 characters. */
+uint8_t gap_1afd_19f9[1] = {0x90};  /* 19f9  */
+/* 19fa Ac, Str, Int, Spd, Dex, Con, Lck, Af, Df, max hits, current hits; values are patched in; ends with FF. */
+StatNumberText stat_number_text[11] = {
+    {TXT_CURSOR, 0x24, 7, TXT_NUMBER, 0, 0},
+    {TXT_CURSOR, 0x1b, 9, TXT_NUMBER, 0, 0},
+    {TXT_CURSOR, 0x23, 9, TXT_NUMBER, 0, 0},
+    {TXT_CURSOR, 0x1b, 0xd, TXT_NUMBER, 0, 0},
+    {TXT_CURSOR, 0x1b, 0xb, TXT_NUMBER, 0, 0},
+    {TXT_CURSOR, 0x23, 0xb, TXT_NUMBER, 0, 0},
+    {TXT_CURSOR, 0x23, 0xd, TXT_NUMBER, 0, 0},
+    {TXT_CURSOR, 0x19, 7, TXT_NUMBER, 0, 0},
+    {TXT_CURSOR, 0x1f, 7, TXT_NUMBER, 0, 0},
+    {TXT_CURSOR, 0x21, 0x10, TXT_NUMBER, 0, 0},
+    {TXT_CURSOR, 0x1d, 0x10, TXT_NUMBER, 0, 0}};
+uint8_t gap_1afd_1a52[1] = {0xff};  /* 1a52  */
+/* 1a53 "of Af Df Ac Str Int Dex Con Spd Lck Hits /". */
+uint8_t msg_stat_labels[76] = {GAME_DATA};
+uint8_t gap_1afd_1a9f[1] = {0x90};  /* 1a9f  */
+/* 1aa0 FF ignored, 00 case toggle, 01 Backspace, 02 Esc, 0D Enter, else ASCII. */
+uint8_t scancode_to_ascii[128] = {GAME_DATA};
+/* 1b20 128 glyphs x 8 bytes. */
+uint8_t font_8x8[1024] = {GAME_DATA};

@@ -1,0 +1,17 @@
+# Speaker driver R42.BIN / R41: the order in memory. offset (hexadecimal, or - for "directly behind"), segment, module.
+# Data have the offsets of the original; the code lies in the space that its code and its two opcode tables (080f) had.
+0000 ENTRY    entry
+0008 MAILBOX  mailbox  data
+006a TICK     entry
+-    PLAYER   player
+-    EFFECTS  effects
+-    MUSIC    music
+07fd STATE    state    data
+080f SPEAKER  speaker
+-    INIT     entry
+0877 NOTES    notes    data
+097f VOICES   voices   data
+0ab7 INSTRUM  instrum  data
+0b47 SONGS    songs
+16b0 SOUNDS   sounds
+18ce END

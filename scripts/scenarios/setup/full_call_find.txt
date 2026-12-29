@@ -1,0 +1,9 @@
+# find_dir_with_files, get_files_disk_usage
+full
+disk a 720 dist1
+disk a 720 dist2
+dir DEEP/DEEPER
+file DEEP/DEEPER/F1.TXT "1"
+file DEEP/F1.TXT "1"
+file DEEP/DEEPER/F2.TXT "2"
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 call:find_dir_with_files("F1.TXT,F2.TXT",2) call:find_dir_with_files("F1.TXT,F3.TXT",2) call:find_dir_with_files("SETUP.EXE",2) call:get_files_disk_usage("C:\LEGEND\PACS\*.*",2) call:get_files_disk_usage("C:\LEGEND\*.*",25) altx y

@@ -1,0 +1,43 @@
+/* LEGGO data: windows of the disk menu, victory and defeat.
+   The order and sizes give every variable its original offset. */
+#include "leg.h"
+
+/* 67c4 Ending text window */
+uint8_t text_victory_window[224] = {GAME_DATA};
+/* 68a4 "Sadly, your attempts proved pitiful..." */
+uint8_t msg_party_defeated[73] = {GAME_DATA};
+uint8_t save_file_name[13] = {0x4c, 0x45, 0x47, 0x45, 0x4e, 0x44, 0x30, 0x30, 0x2e, 0x53, 0x41, 0x56, 0};  /* 68ed "LEGEND00.SAV", digits patched at +6 */
+/* 68fa Menu with load, quit, save */
+uint8_t msg_disk_menu[81] = {GAME_DATA};
+/* 694b Menu with load, quit */
+uint8_t msg_disk_menu_no_save[61] = {GAME_DATA};
+/* 6988 Press Y to quit */
+uint8_t msg_confirm_quit[157] = {GAME_DATA};
+/* 6a25 Slot 0-9 to load */
+uint8_t msg_choose_load_slot[71] = {GAME_DATA};
+/* 6a6c Slot 0-9 to save */
+uint8_t msg_choose_save_slot[69] = {GAME_DATA};
+/* 6ab1 Digits patched at +1bh */
+uint8_t msg_confirm_save[27] = {GAME_DATA};
+uint16_t confirm_save_slot_digits = 0x5858;  /* 6acc Slot digits inside msg_confirm_save */
+/* 6ace  */
+uint8_t gap_34bf_6ace[47] = {GAME_DATA};
+/* 6afd Digits patched at +1bh */
+uint8_t msg_confirm_load[27] = {GAME_DATA};
+uint16_t confirm_load_slot_digits = 0x5858;  /* 6b18 Slot digits inside msg_confirm_load */
+/* 6b1a  */
+uint8_t gap_34bf_6b1a[47] = {GAME_DATA};
+/* 6b49 Press any key to return */
+uint8_t msg_return_to_game[42] = {GAME_DATA};
+/* 6b73 Error writing to disk */
+uint8_t msg_disk_write_error[147] = {GAME_DATA};
+/* 6c06 Disk Full */
+uint8_t msg_disk_full[185] = {GAME_DATA};
+CharacterNameLine txt_character_name_line = {{0xfc, 5, 3, 0xfd, 0xf, 0xfe, 1}, 0, 0, {0x24}, 0, {0xff}};  /* 6cbf String indices patched at +7,+8,+0ah */
+LevelLine txt_level_line = {{0xfc, 6, 4, 0xfe, 0, 0x41, 0x20, 0x4c, 0x65, 0x76, 0x65, 0x6c, 0x20, 0xf7, 0, 0}, 0, {0, 0x20, 0xff}};  /* 6ccb Level patched at +10h */
+/* 6cdf Text before the steed name */
+uint8_t txt_steed_line[41] = {GAME_DATA};
+/* 6d08 Experience and gold numbers patched */
+ExperienceGoldLine txt_experience_gold_line = {{
+    0xfc, 6, 0xb, 0xfe, 0, 0x45, 0x78, 0x70, 0x65, 0x72, 0x69, 0x65, 0x6e, 0x63, 0x65, 0x3a,
+    0x20, 0xfe, 1, 0xf7}, 0, 0, {0xfc, 0x12, 0xc, 0xfe, 0, 0x47, 0x6f, 0x6c, 0x64, 0x3a, 0x20, 0xfe, 1, 0xf7}, 0, 0, {0xff, 0xf7}};

@@ -1,0 +1,27 @@
+/* LEGGO data: the stack segment: record of the current attack, pictures of the mouse pointer, tables of the PAC decompressor.
+   The order and sizes give every variable its original offset. */
+#include "leg.h"
+
+CombatScratch far combat = {0, 0, 0, 0, {0}, 0, 0, 0, 0, 0, 0, 0, 0};  /* 0000 Shared combat record of the attack being resolved */
+int8_t far outline_offsets[16] = {0, -1, 0, 1, 1, 0, -1, 0, -1, -1, 1, -1, 1, 1, -1, 1};  /* 0010 8 dx,dy pairs for icon outlines */
+uint8_t far item_category_thresholds[9] = {1, 0x11, 0x17, 0x1d, 0x28, 0x35, 0x42, 0x5d, 0xa9};  /* 0020 Lowest item id of each category (01 helm,11 amulet,17 boots,1d shield,28 body armour,35 gloves/rings,42 weapons,5d misc,a9 instruments), used by 1a38 */
+uint8_t far gap_1ca3_0029[1] = {0x90};  /* 0029  */
+Offset far actor_offset_tables[4] = {0xd2, 0x172, 0x212, 0x32};  /* 002a SS pointers to dx,dy sprite offset tables by actor size class (3=heroes) */
+/* 0032  */
+uint8_t far gap_1ca3_0032[640] = {GAME_DATA};
+/* 02b2 Tandy: 50h image + 50h mask, second copy for odd x; CGA: 4 pre-shifted sets of 60h (built at startup) */
+uint8_t far pointer_sprite_tandy_cga[96] = {GAME_DATA};
+/* 0312 4 planes x 16 rows of the EGA pointer */
+uint16_t far pointer_planes_ega[64] = {GAME_DATA};
+uint16_t far pointer_mask_ega[16] = {0xc0, 0xe0, 0xf0, 0xf8, 0xfc, 0xfe, 0xff, 0x80ff, 0x80ff, 0xff, 0xfe, 0x6f, 0xf, 0x8007, 0x8007, 3};  /* 0392 EGA pointer mask */
+uint16_t far pointer_sprite_tandy_src = 0;  /* 03b2 Tandy pointer pictures (140h bytes), copied to 02b2 at startup */
+/* 03b4  */
+uint8_t far gap_1ca3_03b4[126] = {GAME_DATA};
+/* 0432 unpacker: substituted byte values */
+uint8_t far unpac_key[256] = {GAME_DATA};
+uint8_t far unpac_second[256] = {0};  /* 0532 unpacker: second byte of each pair */
+uint8_t far unpac_first[256] = {0};  /* 0632 unpacker: first byte of each pair */
+uint8_t far unpac_lookup[256] = {0};  /* 0732 unpacker: byte -> 0 literal, 80 or index, ff search */
+uint8_t far gap_1ca3_0832[510] = {0};  /* 0832  */
+uint16_t far main_stack_top_word = 0;  /* 0a30 top word of the program stack: return address of calls made after SP was reset to 0a32 */
+uint8_t far gap_1ca3_0a32[14] = {0};  /* 0a32  */

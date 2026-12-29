@@ -1,0 +1,16 @@
+# Enemy banner: the exit button starts the battle
+# written by gen_seldom.py
+wait 3
+poke current_scene = 0xff
+click 199 90
+wait 5
+poke army_mobs[4].strength = 0x28
+poke army_mobs[4].x = @party_mob.x
+poke army_mobs[4].y = @party_mob.y
+until current_scene == 15 max 30
+wait 5
+click town_regions[6]
+until field_battle_flag != 0 max 40
+wait 20
+expect screen_mode_flags & 0x80
+shot battle

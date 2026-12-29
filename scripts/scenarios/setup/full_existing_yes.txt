@@ -1,0 +1,11 @@
+# the directory exists, with other files of the same names: they are overwritten
+full
+disk a 720 dist1
+disk a 720 dist2
+installed 15   # all but NOEXT: a name without a point does not fit "*.*"
+file LEGEND/README.TXT "old text"
+file LEGEND/LEGEND.CFG "VIDEO=EGA and a longer text than the new one, so that the end would be seen, if it were not cut off: 1234567890"
+file LEGEND/PACS/ONE.PAC "0123456789"
+file LEGEND/OTHER.TXT "stays"
+keys enter y down*3 enter y y y up*2 enter enter enter y enter swap:a2 enter
+screen The subdirectory you specified already exists

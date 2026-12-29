@@ -1,0 +1,2 @@
+fail 40 skip 2 critical 19
+keys enter y enter enter y enter enter enter enter

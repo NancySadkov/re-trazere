@@ -1,0 +1,353 @@
+# SETUP.EXE - Mindscape's Legend Install Program 1.0.0 (work tag SU). Only the configuration part is reachable from main; the full install path is dead code.
+# HASH: write_config_file always writes 8 (= CRC fingerprint method). ROUTE: CRC-16 (poly A001h reflected, init 0) of hw_fingerprint, see compute_route_fingerprint.
+f	0165	rtl_save_vectors		RTL c0: saves INT 0/4/5/6 vectors to DS:74.. and hooks divide-by-zero
+f	01d5	rtl_run_priority_table		RTL c0: runs #pragma startup/exit table SI..DI (6-byte entries, lowest priority byte first), marks each entry FFh
+f	0218	rtl_error_display		RTL c0 ErrorDisplay: writes a runtime error message to stderr (int21h/40h)
+f	0239	scan_dos_drives		Fills drive_class_table[26]: 0=absent, 01=hard disk, 1xx=floppy (xx01 with high byte = CMOS drive type from int13h/08), FF01=network drive (4409h), FE01=MSCDEX CD drive (int2Fh/150Bh sig ADADh), FD01=other non-removable. OUT: AX=number of drives. Uses int21h 440Fh/440Eh/0Eh/19h
+f	041a	get_drive_count_45f4		Returns word DS:45f4. No callers
+f	0423	is_hard_drive		IN: drive 0..25. OUT: AX=1 if its class is 0001 (hard disk), FF01 (network) or FD01, else 0
+f	0457	find_drive_by_media		IN: media 0..5 (0=360K,1=720K,2=1.2M,3=1.44M,4=hard disk,5=CD FE01). OUT: AX=first drive with that class word (0101,0301,0201,0401,0001,FE01) or -1
+f	04b4	no_other_floppy_drive		OUT: AX=0 if a floppy drive (class 0101h..0401h) other than source_drive exists, else 1
+f	04ea	find_second_floppy_drive		OUT: AX=drive other than dest_drive able to take dest_media, or -1
+f	0551	install_all_archives		Full-install copy loop: for each source disk of product/media finds *.TZF on the source drive, matches archive_names and calls unpack_archive. Aborts via exit_with_message if copy-protection state 00ae!=FF. DEAD: no callers in this build
+f	06e9	check_dest_disk_label		IN: disk number. Compares volume label of dest floppy with "<LEGEND><n>" (6 chars). OUT: AX=1 mismatch, 0 ok or hard-disk target
+f	0741	product_changed		OUT: AX=1 if product_index differs from last_product_index (and that was not -1); then updates it
+f	0769	test_drive_ready		IN: drive. Silences BIOS video/keyboard and critical-error popup, findfirst "\*.*". OUT: AX=1 if no critical error happened
+f	07f7	mute_bios_vectors		IN: 1=save INT 10h/16h vectors and point them at null IRET stubs (hides DOS prompts), 0=restore
+f	07c3	null_int10_handler		Interrupt stub: pushes/pops all registers, IRET; installed on INT 10h while probing drives
+f	07dd	null_int16_handler		Interrupt stub: empty IRET handler installed on INT 16h while probing drives
+f	0864	log_to_drive		IN: drive. Builds "X:" string and runs it through system()
+f	088f	expand_wildcard_name		IN: out, source name, dest pattern, actual name. Expands * and ? of the dest pattern with the characters matched in the source name
+f	09ac	flush_keyboard_buffer		int21h AH=0Ch AL=06h DL=FFh: flushes the keyboard buffer without waiting
+f	09cd	prompt_insert_disk		IN: 1=distribution disk/2=play disk, disk number, drive letter, media. Beeps and asks for the disk, loops until the marker file X:\DI?.QPZ (source) or the volume label (dest) matches; labels fresh destination disks. No prompt if disk is already current
+f	0ec3	file_exists_quiet		IN: path. int21h AX=4300h with BIOS vectors muted. OUT: AX=1 if file present and no critical error
+f	0f2c	main		C main(argc,argv), called from startup 0108. init_setup(argc,argv), points INT 3 and INT 1 at null_int1_int3_handler (anti-debug), run_configuration, exit_with_message(final_message)
+f	0f6b	classify_cpu_speed		OUT: AX=1..6 from count_loops_per_tick: <=6000,<=7000,<=8000,<=10000,<14000,>=14000
+f	0fb1	get_free_memory_kb		OUT: AX=(PSP:[2] top segment - PSP)/64 = KB available to the program (int12h result is ignored)
+f	1008	detect_video_adapter		Calls detect_video_system and converts adapter code to video_card: 1 MDA->0, 2 CGA/4 MCGA->2, 3 EGA->3, 5 VGA->4, 80h/81h Hercules->1, 82h->2; video_display=display code-1
+f	10a0	detect_machine_and_tga		machine_class from identify_machine; a Tandy 1000 with CGA and more than 512 KB gets video_card CARD_TGA
+f	10e3	init_setup		IN: argc, argv. Free memory, source_drive=argv[0] drive letter, "-mono" switch sets force_mono, startup_drive, init_screen, video and machine detection
+f	116a	configure_options_full		Active config flow: loops video, sound, controller menus, then confirmation; a "Modify which item?" menu (2398) re-opens single items. Also computes ROM checksums and route_code (select_route_by_rom then select_route_fingerprint)
+f	12ff	configure_options_brief		Same as configure_options_full with the 5-item modify menu 23aa and the short summary. DEAD: no callers
+f	144d	has_free_disk_space		IN: dword bytes needed. Compares with free space of dest_drive (getdfree). DEAD: no callers
+f	1493	run_configuration		Main body: WELCOME screen, CPU speed test, drive scan, (disabled) original-disk check, ROM checksums, route_fingerprint, option menus, writes legend.cfg in current dir (install_path is empty), prints "configuration file updated". leftover_ah = 0x15 is AH after the last _setvect (compiler stored AX for a byte result).
+f	15a9	choose_source_media		Reads media digit from X:\DI1.QPZ (first char - '0') into source_media, else asks with the SOURCE DISKS menu. Only called by the dead full-install path
+f	1653	choose_install_drives		Full-install dialogs: destination media, 360K two-drive checks, source and destination drive menus, install_path. DEAD: no callers in this build
+f	1810	choose_video_card		VIDEO CARD screen: confirms the detected adapter or shows menu 21f3; refuses adapters above the detected one; checks memory needs table 081f. OUT: AX=1 ok, -1 retry; result in video_card
+f	191e	choose_sound_card		SOUND CARD screen, menu 2729; result index in sound_card
+f	1940	choose_controller		POINTER screen, menu 27ea; result 1=Keyboard 2=Mouse in controller
+f	1961	run_encrypted_checksum		IN: ptr to encrypted routine, length, tail bytes to write back. CLI, saves 1000 bytes at 0000:0000, decrypts the routine over the interrupt vector table (first byte plain, others XOR (first byte+6)=5Bh), CALLF 0:0, restores the IVT, STI. OUT: AX=checksum. Routines: enc_vga_rom_checksum, enc_bios_rom_checksum, enc_bios_only_checksum. The routine is called far at 0000:0000; 0x1000 is the pushed CS.
+f	1a3f	is_qemm_loaded		OUT: AX=1 if DOS device QEMM386$ exists (findfirst)
+f	1a65	select_route_by_rom		Old ROUTE method: QEMM forces method 3. Method 1 = C000-FFFF ROM XOR checksum if two/three samples agree, 2 = BIOS ROM + option ROM XOR, 3 = F000:C000-DFFF only, 4 = none stable. Sets route_code/hash_method; result is overwritten by select_route_fingerprint
+f	1ba8	select_route_fingerprint		route_code=route_fingerprint, hash_method=8. This is the value actually written to LEGEND.CFG
+f	1bb9	check_original_disk		Copy-protection entry. First byte is RET (patched out); the dead body installs null INT 3/1 handlers and calls verify_protected_track for startup drive, then drive A, result to disk_check_result
+f	1c11	announce_needed_disks		Tells how many formatted floppies and labels are needed, aborts if the user answers N. Full-install path only
+f	1db7	choose_install_directory		Asks for or confirms the hard-disk directory (default C:\LEGEND), validates drive, test-creates it; result in install_path and dest_drive
+f	1f12	confirm_options_full		Shows VIDEO/SOUND/LOCATOR summary. OUT: AX=1 if the Y/N box was answered Y
+f	1fe9	confirm_options_brief		Short summary box, same result convention as confirm_options_full
+f	207f	chdir_to_dest_root		If dest_media is hard disk: chdir to "X:\" of dest_drive. DEAD: no callers
+f	20a9	save_dest_dir		Copies install_path without drive to dest_dir and selects dest_drive. DEAD: no callers
+f	20c5	build_final_message		IN: 1=configuration only. Allocates final_message (950 bytes) with the "configuration file has been updated" text (086f) or how-to-run text (10c9 table), shows it
+f	214f	exit_with_message		IN: message or 0. restore_screen(message), frees final_message, exit(1)
+f	2175	find_dir_with_files		IN: comma separated file list, drive. Walks the directory tree of the drive until a directory contains all the files. OUT: AX=malloc'ed path or 0. DEAD: no callers
+f	24e3	make_directory_path		IN: path, keep flag. Recursively creates each component; keep=0 removes it again (test only). OUT: AX=0 failed, 1 created, 2 already existed
+f	2608	find_ff_terminator		IN: string. Scans for byte FFh and returns it (AX=-1). No callers
+f	2620	trim_spaces		IN: string. Removes leading and trailing blanks in place, returns it
+f	268f	copy_file		IN: source, dest. Copies with a far buffer up to 32 KB, adds to bytes_written; fatal boxes on read/write errors. DEAD: no callers
+f	2994	append_and_delete_file		IN: target, source. Appends source to target in 10000-byte blocks then deletes source. DEAD: no callers
+f	2aeb	replace_file		IN: old name, new name. Deletes new name and renames old to it on the dest drive. DEAD: no callers
+f	2b68	delete_dest_file		IN: name. Deletes the file on the dest drive. DEAD: no callers
+f	2ba0	verify_protected_track		Original key-disk check. IN: BIOS drive. Copies the INT 1Eh diskette parameter table with sector size code 3 (1024 bytes) and int13h-verifies track 39 head 0: sectors 15,3,5,7 must verify and 10 must fail; then with normal table sectors 2,4,6,8 must verify. OUT: AX=1 original, 0 copy, FFFF drive timeout. DEAD (caller patched). 0x1bb0 = SEG_DGROUP (DS or SS).
+f	2dd2	expand_text_variables		IN: out, template. Replaces $Name$ tokens (token table 3192: $$, $s$, $DstDrv$, $VidName$, $StartupDrv$ ...) with current settings
+f	3004	identify_machine		OUT: AX=MachineId from the model byte F000:FFFE and ROM texts; find_rom_string returns ZF=1 when the text is not there.
+f	30ce	find_rom_string		IN: ES=ROM segment, CS:SI=ASCIIZ string. OUT: ZF=0 if found within first 256 bytes of ES:0, ZF=1 if not. Bug: after a partial match the current character is not compared with the first letter again ("TTandy" is not found).
+f	3111	merge_product_record		IN: in FILE, out FILE, 6 strings. Copies ';'-terminated records except the one of this product, then appends the new record. Used by update_explorer_database
+f	320f	update_explorer_database		IN: drive, 6 strings. Rewrites X:\EXPLORER\EXPFILES.DAT through .TMP/.OLD. OUT: AX=0 or -2..-7 error. DEAD: no callers
+f	339e	count_loops_per_tick		OUT: AX=number of poll iterations of 0040:006C during one full timer tick (CPU speed measure)
+f	33da	read_port_delayed		IN: port. CLI, dummy read of port 2E8h, reads the port. OUT: AL
+f	33f5	read_port_25d_status		OUT: AX=table 32c6[(port 25Dh >> 2) & 3] = 0,1,2,0. Which device this is cannot be told from the program: no text names it, and is_port_25d_absent, the only user, has no callers.
+f	341f	is_port_25d_absent		OUT: AX=0 if read_port_25d_status()==1, else 1. No callers seen
+f	342f	write_config_file		IN: path, name. Writes text file "VIDEO=%s SOUND=%s LOCATOR=%s HASH=%d ROUTE=%u" (one per line): names from tables 0841/273f/27ea, HASH constant 8, ROUTE=route_code unsigned decimal
+f	354c	empty_stub_config		Empty function. No callers
+f	3551	write_run_batch		IN: name. Creates a file in install_path containing "wa30 -w:<path> %1 %2 %3" (program launcher left from another product). DEAD: no callers
+f	35ca	empty_stub_batch		Empty function. No callers
+f	35cf	open_archive		IN: TZF name. Asks for the disk, opens archive_handle, allocates explode_workspace and the largest archive_buffer. OUT: AX=1 on allocation failure
+f	3699	reopen_archive_at		IN: dword offset, name. Prompts for disk, opens archive and seeks. OUT: AX=1 if the open failed
+f	3727	close_archive		Closes archive_handle, frees explode_workspace and archive_buffer
+f	378f	read_archive_string		IN: dest, length. Reads bytes from the archive and appends NUL
+f	37b5	read_archive_entry_header		IN: slot. Reads a local header: "TWRX" + 26 bytes in PKZIP local-header layout, name and extra field; fills archive_entries[slot]. OUT: AX=1, or 0 and archive_end=1 when the signature is missing
+f	3880	read_archive_data		IN: name, dword size (+dest, handle). Reads in 16 KB pieces into the far buffer and updates the READING progress bar. 0x1bb0 = SEG_DGROUP (SS of the local buffer).
+f	3998	fill_archive_buffer		Loads as many wanted members as fit into archive_buffer, continues split members on the next disk. OUT: AX=members started. output_path + 0x23 + n * ARCHIVE_ENTRY_SIZE = &archive_entries[n - 1], the entry carried over to the next buffer.
+f	3cc2	unpack_archive		IN: TZF name. Extracts every wanted member: builds the destination path from file_rules, creates the file and stores/explodes it, runs the rule action
+f	403f	match_file_rule		IN: member name. Finds the file_rules row for product, archive, dest disk and wildcard; stores row in entry_rule. OUT: AX=1 if wanted
+f	41c7	create_output_file		IN: path. Prompts for the dest disk, creates (or appends when rule action=-1) output_handle, creating directories if needed
+f	42be	suspend_output_file		Closes output and marks output_suspended=1 so the source disk can be swapped
+f	42d7	close_output_file		Closes output_handle if open
+f	42f2	explode_write_callback		PKWARE write callback. IN: far ptr length, far ptr buffer. Reopens a suspended output, writes, updates bytes_written and WRITING progress. 0x1bb0 = SEG_DGROUP (SS of the local buffer).
+f	4471	explode_read_callback		PKWARE read callback. IN: far ptr size, far ptr buffer. OUT: AX=bytes supplied from archive_buffer; refills when the member spans buffers
+f	44fb	copy_stored_member		Method 0: copies the member through explode_workspace in 8 KB blocks
+f	4549	extract_member		Method 0 stored -> copy_stored_member, method 6 -> pkware_explode; error box if explode fails
+f	4599	get_volume_label		IN: drive (1=A), out[12]. Extended-FCB findfirst (int21h/11h, attr 8). OUT: label padded to 11, AX=1 on error/no label
+f	4679	create_volume_label		IN: drive (1=A), label. Extended-FCB create (16h) and close (10h). OUT: AL=0 ok
+f	472f	delete_volume_label		IN: drive, label. Extended-FCB delete (13h). OUT: AX=1 error. No callers
+f	47da	rename_volume_label		IN: drive, old, new. Extended-FCB rename (17h). OUT: AX=1 error
+f	48bd	get_dta		OUT: DX:AX=current DTA (int21h/2Fh)
+f	48e0	set_dta		IN: far pointer (int21h/1Ah)
+f	4909	run_rule_action		IN: rule ptr or 0, rule index. Action 1 rewrites the config file, -2 rejects. OUT: AX=0 for -2 else 1
+f	494a	delete_rule_files		IN: file_rules row. Deletes the matching files in install_path\subdir (cleanup of a previous install). DEAD: no callers
+f	49f4	compute_route_fingerprint		ROUTE value. Builds hw_fingerprint[12] (BIOS date, int15h/C0h model/submodel/revision/features, geometry of the first fixed disk) and returns AX=CRC-16 reflected poly A001h init 0 over the 12 bytes. Entry doubles as the INT 24h handler while running (route_busy=1: AL=0, IRET). Same routine with same strings (YG1.0.2) exists in INTRO.EXE
+f	4d54	detect_video_system		IN: ptr to 4-byte result {adapter0,display0,adapter1,display1}. Runs the four probes of video_probe_table and then orders the active one first (Wilton VIDEOID routine)
+f	4d97	probe_ps2_video		int10h/1A00h display combination code; result via table 34c6; disables probes already answered. Bug: the jump at 4ddb is the wrong way round (JZ, Wilton has JNZ): an MDA in second place is not examined again for a Hercules card, and every other second adapter is forgotten
+f	4de7	probe_ega_video		int10h/12h BL=10h; adapter 3 (EGA) with display from switch table 34c0
+f	4e15	probe_cga_video		Looks for a 6845 at port 3D4h; adds adapter 2, display 2
+f	4e25	probe_mono_video		6845 at 3B4h: MDA (1) or, if the 3BAh vsync bit toggles, Hercules 80h/81h/82h
+f	4e64	probe_6845		IN: DX=CRTC index port. Writes 66h to register 0Fh and reads it back. OUT: CF=1 if absent
+f	4e7e	order_active_video		Swaps the two result entries so the adapter matching the current int10h mode is first
+f	4eaf	add_found_video		IN: AL=adapter AH=display DI=result. Stores in first free entry
+f	5234	rtl_null_cleanup		RTL: empty default cleanup function
+f	5258	rtl_far_brk_resize		RTL helper of __brk/__sbrk: grows/shrinks the DOS block (setblock) in 1 KB steps
+f	55d8	rtl_fnsplit_copy		RTL fnsplit helper: copies a path component with length limit
+f	5611	rtl_fnsplit_dot_found		RTL fnsplit helper: tests for . and .. directory parts
+f	57e2	rtl_parse_open_mode		RTL fopen helper: parses the mode string into flags
+f	58a2	rtl_open_stream		RTL __openfp: opens the file for a FILE
+f	5932	rtl_get_free_stream		RTL __getfp: finds a free FILE in the _streams table
+f	59ff	rtl_fread_bytes		RTL __fgetn: reads n bytes for fread
+f	5b2f	rtl_stream_displacement		RTL Displacement: buffered offset of a stream, counting newlines in text mode
+f	6160	rtl_screen_offset_to_xy		RTL screenio: offset in cells to row/column
+f	6199	rtl_screen_advance_cursor		RTL screenio: moves the BIOS cursor to the next cell
+f	61c7	rtl_screen_copy_cells		RTL screenio: copies character cells using BIOS when direct video is off
+f	630e	rtl_scroll_blank_line		RTL scroll helper: fills a line buffer with blanks in the current attribute
+f	6519	rtl_sprintf_put		RTL sprintf output callback for the printf engine
+f	6b84	rtl_creat_common		RTL creat helper: int21h create (AH=3Ch/5Ah/5Bh), records _openfd flags
+f	6bf4	rtl_compare_rom_string		RTL crtinit helper: compares a string with far ROM text (COMPAQ test)
+f	6c1e	rtl_is_ega_present		RTL crtinit helper: int10h/12h EGA test
+f	6eb0	rtl_flush_terminals		RTL: flushes all output streams connected to a terminal
+f	6ed7	rtl_fill_stream		RTL __ffill: refills a FILE buffer
+f	7386	rtl_kbhit		RTL kbhit (int21h/0Bh)
+f	759e	rtl_open_create		RTL open helper: int21h/3Ch create
+f	75b7	rtl_open_truncate		RTL open helper: truncates by writing 0 bytes
+f	7a4c	rtl_printf_hex_word		RTL vprinter helper: AX as 4 hex digits
+f	7a53	rtl_printf_hex_byte		RTL vprinter helper: byte as 2 hex digits
+f	7a5c	rtl_printf_hex_digit		RTL vprinter helper: nibble to hex digit
+f	7a7e	rtl_printf_strlen		RTL vprinter helper: string length in CX
+f	7a8b	rtl_printf_put_char		RTL vprinter helper: stores AL and flushes a full buffer
+f	7a94	rtl_printf_flush		RTL vprinter helper: sends the 80-byte buffer to the output callback
+l	7ac4	rtl_printf_engine		RTL __VPRINTER body: format interpreter
+f	8015	rtl_far_free_last		RTL far heap: releases the last block to DOS (brk)
+f	8077	rtl_far_free_middle		RTL far heap: frees an inner block and joins neighbours
+f	80e8	rtl_far_unlink_free		RTL far heap: removes a block from the free ring
+f	8111	rtl_far_link_free		RTL far heap: inserts a block in the free ring
+f	8170	rtl_far_create_heap		RTL far heap: first allocation
+f	81d1	rtl_far_extend_heap		RTL far heap: allocates by extending with sbrk
+f	820a	rtl_far_split_block		RTL far heap: cuts the request from a free block
+f	82aa	rtl_far_realloc_grow		RTL far heap: allocates, copies, frees the old block
+f	8322	rtl_far_realloc_shrink		RTL far heap: returns the block tail
+l	84dc	rtl_pointer_add_near_tail		RTL shared tail of N_PADA@/N_PSBA@ (huge pointer +=)
+l	8520	rtl_pointer_sub_near_tail		RTL shared tail of N_PADA@/N_PSBA@ (huge pointer -=)
+l	8559	rtl_pointer_plus_tail		RTL shared tail of N_PADD@/N_PSUB@ (huge pointer +)
+l	8588	rtl_pointer_minus_tail		RTL shared tail of N_PADD@/N_PSUB@ (huge pointer -)
+f	860a	rtl_near_free_last		RTL near heap: gives the last block back with __brk
+f	8644	rtl_near_free_middle		RTL near heap: frees and joins neighbours
+f	867d	rtl_near_unlink_free		RTL near heap: removes a block from the free ring
+f	8699	rtl_near_link_free		RTL near heap: inserts a block in the free ring
+f	871c	rtl_near_create_heap		RTL near heap: first allocation
+f	875c	rtl_near_extend_heap		RTL near heap: allocates through sbrk
+f	8785	rtl_near_split_block		RTL near heap: cuts the request from a free block
+f	879e	rtl_near_realloc_grow		RTL near heap: malloc, copy, free
+f	87d1	rtl_near_realloc_shrink		RTL near heap: cuts the tail off
+f	889c	rtl_printf_float_hook		RTL: JMP [45d2], floating point formatting hook (__REALCVT vector)
+f	8ab9	shorten_path_for_display		IN: path, out. Paths of 40+ chars become "X:..." plus the tail starting at a backslash
+f	8b17	show_copy_progress		IN: total percent, file percent, file name, phase 0=READING 1=WRITING 2=SEARCHING 3=close. Draws the progress window (15,11)-(65,22) with two 34-cell bars
+f	8f67	critical_error_handler		harderr() callback. IN (C args): DOS error code, INT 24h AX (bit15 device, bit8 write, AL drive). Shows the message box and returns retry/abort; if critical_error_popup=0 only sets critical_error_seen=2 and ignores
+f	90b9	save_cursor_state		int10h/03h: stores cursor position and shape
+f	90fa	restore_cursor_shape		int10h/01h with the saved shape
+f	9123	show_cursor		int10h/01h: normal cursor (lines 12-13 mono, 6-7 color)
+f	9159	hide_cursor		int10h/01h CH=20h
+f	917e	set_text_box_width		IN: width, 0=default 38. Sets text_box_width for draw_text_box
+f	9198	draw_text_box		IN: row (-1 centre, -2 use given window, -3 fit to text), text, window ptr. Expands and wraps the text, sizes and opens the window, prints it
+f	92ac	draw_box_border		IN: style bits for double lines: 1 left, 2 top, 4 right, 8 bottom, window ptr. Draws the frame with single/double line characters from tables 440e..4420
+f	9470	init_screen		Saves INT 1/3 vectors and Ctrl-Break state, installs ctrlbrk and harderr handlers, requires text mode 2/3/7, picks color scheme, draws the background and the title/version/Alt-X lines
+f	9609	restore_screen		IN: message or 0. Restores cursor, clears screen, shows the message, restores INT 1/3 vectors and break flag
+f	96d5	show_screen_text		IN: body text, title. Redraws the main text panel at (3,3)-(77,n) with the title and wrapped body. 4Fh, 18h = right and bottom edge of the panel with its shadow; ED0h = 79 columns x 24 rows x 2 bytes of saved text.
+f	993a	count_menu_items		IN: 0-terminated string pointer list. OUT: AX=count. No callers
+f	9956	max_menu_item_length		IN: string pointer list. OUT: AX=longest strlen. No callers
+f	9986	num_lock_off		Clears bit 5 (NumLock) of 0040:0017. No callers
+f	99a1	uppercase_string		IN: string. Uppercases in place, returns it
+f	99c5	ctrl_break_handler		ctrlbrk() callback: returns 1 (ignore break and continue)
+f	99cd	file_exists		IN: name. OUT: AX=1 if access(name,0)==0. No callers
+f	99eb	benchmark_cpu_class		Counts to 20000h and measures BIOS ticks. OUT: AX=1 (>50 ticks),2 (>30),3 (>19),4 (>13),5 (>8),6. No callers. Counter limit 20000h.
+f	9aae	input_install_path		IN: row, out path, prompt. Edits a path, checks the drive, rejects invalid characters (44dc list), completes relative paths with the current dir
+f	9c01	show_file_error		IN: fatal flag, message, file name. "File error" box; fatal flag exits
+f	9c56	show_error		IN: fatal flag, message. Message box; fatal flag exits. No callers
+f	9ca8	get_space_with_existing		IN: drive, pattern. Free space plus space of already present files, minus a reserve of 5+ clusters. OUT: DX:AX bytes, -1 on error. No callers
+f	9d6b	run_menu		IN: default item, row (-1 centre), string list (0=title). Empty strings are hidden, '>' prefix adds a spacer line. OUT: AX=index of the chosen string (1..)
+f	9fa2	toggle_menu_item		IN: visible item number. Redraws it highlighted or normal, alternating with menu_highlight_on
+f	a04f	menu_select_loop		IN: start item. Up/Left, Down/Right/Space, Home, End, Enter. OUT: AX=original list index
+f	a116	get_key		IN: string of allowed chars or 0. Uppercased getch; Alt-X (scan 2Dh) opens the exit question. OUT: AL=key, 0 = extended key (next call gives the scan code)
+f	a192	show_copyright_or_press_key		IN: 0="Please press a key..." box, else copyright year (7C8h=1992) with "Press a key to begin"
+f	a26e	message_box		IN: 0=OK box/other=Y/N, row (-1 centre), text. Waits for a key. OUT: AX=1 for Y
+f	a310	input_text_box		IN: max length, buffer, row, prompt. Simple line editor with backspace, Enter ends
+f	a40a	show_wait_box		IN: message, 1=open "Please Wait!" box /0=close it. No callers. x2 = left column + width, folded.
+f	a4de	confirm_exit		Asks "Exit the installation program now?"; Y restores the screen and exits with code 1
+f	a504	poll_exit_key		Non-blocking check for Alt-X during copying. OUT: AX=0
+f	a544	empty_stub_flush		Empty function called before key input
+f	a549	open_window		IN: window ptr. Saves the screen below if save_buffer=-1, clears, draws shadow and border, makes it the text window. OUT: AX=1, 0 no memory
+f	a624	open_plain_window		Like open_window without border and shadow. No callers
+f	a6c4	draw_window_shadow		IN: x1,y1,x2,y2. Shadow on the right two columns and bottom row
+f	a727	shade_cell		IN: x,y. Rewrites the character there with attribute 7
+f	a782	close_window		IN: window ptr. Restores the saved screen, frees the buffer, restores text window, attribute and cursor
+f	a7f5	wrap_next_line		IN: width, text or 0 to continue. Text is first expanded with expand_text_variables; breaks at blank, '-', '\', soft hyphen F9h and newline. OUT: AX=line buffer or 0 at the end
+f	2675	null_int1_int3_handler		Empty IRET handler set on INT 1 and INT 3 to disturb debuggers
+f	1a97:059a	pkware_implode_main		PKWARE DCL 1.02: compression main loop. Lazy matching: a repetition is dropped when the next position has a longer one. 1 KB to 4 KB dictionary, 4 KB input blocks; the last 516 bytes of a block wait for the next one.
+f	1a97:007a	pkware_set_stack_flag		PKWARE DCL: stores the PUSH SP cpu test result (0 on 286+) in DS:3882
+f	1a97:0452	pkware_implode		PKWARE DCL implode(read,write,workbuf,type,dsize): checks dictionary size 1024/2048/4096 and mode, builds code tables. Linked but no callers.
+f	1a97:0858	pkware_find_repetition		PKWARE DCL implode: longest match search (AX=length)
+f	1a97:0ac6	pkware_output_bits		PKWARE DCL implode: AX=bit count, DX=bits, appends to the output buffer.
+f	1a97:0b3d	pkware_sort_buffer		PKWARE DCL implode: builds the two-byte hash index
+f	1a97:0bca	pkware_memcpy		PKWARE DCL: far memory copy, AX=count
+f	1a97:0bf2	pkware_memset		PKWARE DCL: far memory fill, AL=value DX=count
+f	1a97:0c15	pkware_flush_output		PKWARE DCL implode: writes a 2 KB output block through the callback.
+f	1a97:0ca2	pkware_explode_worker		PKWARE DCL explode body: reads the 2-byte header, builds tables. OUT: AX=0 ok,1 bad dictionary,2 bad mode,3 bad data,4 abort. The code tables passed to pkware_gen_decode_table are near offsets in this code segment, not DGROUP variables: install_path + 0x26 = 0142h = pkware_len_codes, free_memory_kb = 00C2h = pkware_dist_codes.
+f	1a97:0cfb	pkware_explode		PKWARE DCL explode(read,write,workbuf) far entry used by extract_member; pushes the worker address and falls into it through pkware_set_stack_flag
+f	1a97:0df5	pkware_expand		PKWARE DCL explode: main decode loop, writes 4 KB blocks. OUT: AX=0306h on data error.
+f	1a97:0ec0	pkware_decode_literal		PKWARE DCL explode: next symbol; <100h literal, 100h+ length code, 305h end, 306h error.
+f	1a97:0ffe	pkware_decode_distance		PKWARE DCL explode: IN AX=length. OUT: AX=distance or 0 on error.
+f	1a97:1066	pkware_waste_bits		PKWARE DCL explode: AL=bits to drop, refills the bit buffer. OUT: AX=1 out of input.
+f	1a97:10e9	pkware_gen_decode_table		PKWARE DCL explode: builds a 256-entry decode table
+f	1a97:111f	pkware_gen_ascii_table		PKWARE DCL explode: builds the coded-literal tables.
+d	0094	rtl_errno	w	RTL errno (5 = access denied tested by make_directory_path)
+d	00aa	disk_check_result	w	Result of the original-disk check; low byte forced to 1 because the check is patched out
+d	00ac	disk_check_copy	w	Copy of disk_check_result tested by prompt_insert_disk (must be 1)
+d	00ae	protected_track_checked	w	Set to FFh by verify_protected_track; install_all_archives aborts otherwise
+d	00b0	source_drive	w	0=A, drive of argv[0]
+d	00b2	dest_drive	w	0=A, install destination drive
+d	00b4	source_media	w	0=360K 1=720K 2=1.2M 3=1.44M
+d	00b6	dest_media	w	0=360K 1=720K 2=1.2M 3=1.44M 4=hard disk; -1 in config-only run
+d	00ba	second_floppy_drive	w	Second drive for a two-disk 360K setup, -1 none
+d	00bc	video_card	w	0 MDA 1 HGA 2 CGA 3 EGA 4 VGA 5 TGA; index of video_card_table
+d	00be	video_display	w	Display code from detect_video_system minus 1
+d	00c0	machine_class	w	1..3 from identify_machine
+d	00c2	free_memory_kb	w	KB available, compared with video_memory_needs
+d	00c4	is_fast_cpu	b	1 if classify_cpu_speed>=4
+d	00c5	route_code	w	Value written as ROUTE= in LEGEND.CFG (unsigned decimal)
+d	00c7	hash_method	w	Method behind route_code: 1 video ROM, 2 BIOS+option ROMs, 3 BIOS only, 4 unstable, 8 CRC fingerprint. The file writes constant 8
+d	00c9	sound_card	b	1 pcspkr 2 adlib 4 roland 6 asbfm 9 none (others hidden)
+d	00ca	controller	w	1 Keyboard 2 Mouse (3 Joystick hidden)
+d	011c	install_path	c[80]	Install directory with drive; empty in the config-only flow, so legend.cfg goes to the current directory
+d	016c	bytes_written	w[2]	Dword total of bytes written, for the progress bar
+d	0178	last_product_index	w	Used by product_changed
+d	017d	current_source_disk	w	Number of the inserted distribution disk
+d	017f	current_source_letter	b	Drive letter of the inserted distribution disk, FF none
+d	0180	current_dest_disk	w	Number of the inserted play disk
+d	0182	current_dest_letter	b	Drive letter of the inserted play disk, FF none
+d	0252	enc_vga_rom_checksum	b[39]	Encrypted routine: XOR of all words C000:0000-FFFF:FFFE (segments C000,D000,E000,F000)
+d	0279	enc_bios_rom_checksum	b[98]	Encrypted routine: XOR of words F000:C000-DFFF and of each option ROM (55AA) found C800-EFFF
+d	02db	enc_bios_only_checksum	b[33]	Encrypted routine: XOR of words F000:C000-DFFF
+d	02fe	detected_video_card	w	First detected video_card, upper limit for the choice; -1 = not set
+d	0695	product_dirs	w[2]	Default directory per product: \LEGEND
+d	0699	dest_dir	c[80]	Destination directory without drive
+d	067f	disk1_marker_name	c[11]	X:\DI1.QPZ, first char gives source media
+d	068a	disk_marker_name	c[11]	X:\DI?.QPZ distribution disk marker
+d	06e9	subdir_table	w[8]	4 rows {name ptr, highest disk used}: "", PACS, ROOMS, SPIT
+d	07ab	disk_label_prefixes	w[2]	Volume label prefix per product: LEGEND
+d	0817	product_count	w	1
+d	0819	product_index	w	0
+d	081d	current_archive_index	w	Index in archive_names, -1 none
+d	081f	video_memory_needs	w[16]	KB needed per video_card, 44 for all, per product row of 8
+d	083f	video_card_table	w[18]	6 rows {letter ptr, cfg name ptr MDA/HGA/CGA/EGA/VGA/TGA, description ptr}
+d	0863	media_names	w[5]	Names of the media types
+d	086d	final_message	w	malloc'ed text shown on exit
+d	08bb	automagic_mode	w	1 would skip the questions ("AutoMagic"); set to 0 at start
+d	08bd	archive_names	w[6]	LEGEND01.TZF..LEGEND05.TZF, last points to an empty string
+d	08c9	file_rules	b[144]	FileRule rows of 18h bytes, ended by source pattern 0
+d	10af	menu_source_media	w[6]	Menu: preferred source disks
+d	10bb	menu_dest_media	w[7]	Menu: preferred destination disks
+d	10c9	howto_run_messages	w[2]	0 floppy, 1 hard disk instructions
+d	18a8	menu_drives	w[8]	Menu: title and disk drives A..F
+d	21f3	menu_video	w[10]	Menu: video adapters; MDA, HGA, XGA and LCD entries are hidden
+d	2398	menu_modify_full	w[9]	Menu: modify which item
+d	23aa	menu_modify_brief	w[7]	Menu: modify which item (short)
+d	2729	menu_sound	w[11]	Menu: sound devices; empty strings hide unsupported ones
+d	273f	sound_cfg_names	w[10]	SOUND= values: pcspkr adlib source roland pasfm asbfm sbpfm tandy none
+d	27ea	menu_controller	w[5]	Menu: Keyboard, Mouse; strings are also the LOCATOR= values
+d	27f4	menu_install_type	w[4]	Menu: complete install / change configuration only (unused here)
+d	3192	text_variable_names	w[24]	Sorted $token$ names used by expand_text_variables
+d	3346	member_bytes_left	w[2]	Dword unread bytes of the current member in archive_buffer
+d	334a	archive_buffer	fp	Far buffer with loaded archive members
+d	334e	loaded_entry_count	w	Number of members in archive_entries
+d	3350	current_entry	w	Member being extracted
+d	3352	output_suspended	b	1 = output closed for a disk swap
+d	3353	member_bytes_to_load	w[2]	Dword still to load for a member split over buffers or disks
+d	3357	archive_disk_count	w	Number of play disks for dest_media
+d	3488	config_file_name	c[11]	legend.cfg
+d	349c	fingerprint_version	c[7]	YG1.0.2, same tag as in INTRO.EXE
+d	34a3	route_busy	b	1 while compute_route_fingerprint is its own INT 24h handler
+d	34a4	env_shell_comspec_path	c[19]	SHELL= COMSPEC= PATH= names searched in the environment
+d	34c0	ega_switch_displays	b[6]	Display type by EGA switch setting
+d	34c6	ps2_dcc_table	w[13]	Adapter/display words by display combination code
+d	34e0	video_probe_table	b[12]	4 rows {enabled b, routine w}: PS2, EGA, CGA, mono
+d	40f6	progress_window_open	b	1 while the copy progress window is shown
+d	40f8	progress_labels	w[3]	READING, WRITING, SEARCHING
+d	4198	critical_error_popup	w	1 = show critical errors, 0 = only record them
+d	419a	critical_error_seen	w	Set to 2 by critical_error_handler when popups are off
+d	419c	critical_error_texts	w[16]	DOS critical error messages
+d	41bc	disk_area_names	w[4]	DOS area, FAT, directory, data area
+d	440c	text_box_width	w	Wrap width of draw_text_box
+d	4422	saved_cbrk	w	Ctrl-Break checking state at start
+d	4548	menu_highlight_on	b	Toggle used by toggle_menu_item
+d	4558	exit_prompt_active	b	1 while the exit question is open
+d	45d0	wrap_buffer	w	malloc'ed expanded text of wrap_next_line
+d	45ec	forced_hash_method	w	0 = automatic, 3 when QEMM is loaded
+d	45f0	startup_drive	w	0=A, drive SETUP was started from
+d	45f6	drive_class_table	w[26]	Per drive class, see scan_dos_drives
+d	462a	saved_int10	fp	INT 10h vector while muted
+d	462e	saved_int16	fp	INT 16h vector while muted
+d	4632	current_dest_disk_number	w	Play disk number being filled
+d	4634	entry_rule	w[80]	file_rules row per loaded member, -7 = not wanted
+d	46d4	source_disk_number	w	Distribution disk loop counter
+d	46d6	video_id_result	b[4]	{adapter, display} x2 from detect_video_system
+d	46da	route_fingerprint	w	CRC from compute_route_fingerprint, copied to route_code
+d	46dc	rom_checksum_a	w[3]	Three samples of enc_vga_rom_checksum
+d	46e2	rom_checksum_b	w[3]	Three samples of enc_bios_rom_checksum
+d	4ad0	message_buffer	c[200]	sprintf buffer of the directory dialogs
+d	4cc4	cfg_video	c[4]	VIDEO= string
+d	4cc8	cfg_sound	c[20]	SOUND= string
+d	4cdc	cfg_locator	c[20]	LOCATOR= string
+d	4cf0	cfg_route	w	ROUTE= number
+d	4cf2	cfg_hash	w	HASH= number, always 8
+d	4cf4	archive_resume_offset	w[2]	Dword file position to continue at
+d	4cf8	progress_file_name	c[80]	Name shown in the progress window
+d	4d4a	member_total_left	w[2]	Dword compressed bytes left of the current member
+d	4d4e	archive_buffer_size	w[2]	Dword size of archive_buffer (free far memory - 16 KB)
+d	4d52	archive_handle	w	Open TZF file
+d	4d54	archive_name	w	Pointer to the current TZF name
+d	4d56	archive_end	b	1 = no further entry header
+d	4d5c	member_method	w	0 stored, 6 PKWARE DCL
+d	4d66	member_packed_size	w[2]	Dword
+d	4d6a	member_size	w[2]	Dword unpacked size
+d	4d72	output_path	c[60]	Path of the file being written
+d	4dae	explode_workspace	fp	Work buffer for pkware_explode
+d	4db2	archive_entries	b[3190]	Up to 110 ArchiveEntry rows of 1Dh bytes
+d	5a28	member_data_ptr	fp	Next packed byte in archive_buffer
+d	5a2c	output_handle	w	Open output file, 0 none
+d	5a4c	hw_fingerprint	b[12]	CRC input: model, submodel, BIOS revision, feature byte 1 & FEh, BIOS month, day, year, sectors per cluster, cluster count w, bytes per sector w
+d	5a58	route_crc	w	CRC result
+d	5a5a	saved_int24	fp	INT 24h vector during the fingerprint
+d	5a5e	candidate_drives	w[2]	Bit mask of drives A..P, Q.. named in SHELL, COMSPEC, PATH and the program path
+d	5a62	candidate_drive_number	w	Drive number (1=A) while testing candidates
+d	5aea	progress_window	b[26]	Window record of show_copy_progress
+d	5b04	critical_error_text	c[250]	Message built by critical_error_handler
+d	5c2c	saved_cursor	w[4]	Cursor row, column, start line, end line
+d	5c34	color_scheme	w	0 color, 1 mono; row of color_schemes
+d	5c36	force_mono	w	1 if started with -mono
+d	5c38	saved_int1	fp	INT 1 vector at start
+d	5c3c	saved_int3	fp	INT 3 vector at start
+d	5c40	video_mode	w	BIOS text mode at start (2, 3 or 7)
+d	5c42	panel_background	w	malloc'ed screen copy below the text panel
+d	5c44	menu_strings	w	String list of the open menu
+d	5c46	menu_item_index	w[25]	List index per visible menu line
+d	5c78	menu_item_row	w[25]	Row per visible menu line
+d	5caa	menu_width	w	Longest item
+d	5cac	menu_item_count	w	Visible lines including the title
+d	5cc8	wrap_line_buffer	c[80]	Line returned by wrap_next_line
+d	5d18	wrap_position	w	Read position in wrap_buffer

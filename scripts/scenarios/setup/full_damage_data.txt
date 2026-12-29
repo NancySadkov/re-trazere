@@ -1,0 +1,6 @@
+# damaged packed data: no check sum is looked at, the file is wrong
+full
+disk a 720 dist1
+disk a 720 dist2
+damage LEGEND01.TZF 400 ffffffffffffffffffffffff
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 enter

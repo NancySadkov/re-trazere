@@ -1,0 +1,258 @@
+{
+"funcs": {
+"0000": {
+"name": "intro_main",
+"ret": [],
+"args": []
+},
+"0196": {
+"name": "find_config_tag",
+"ret": [],
+"args": []
+},
+"01cd": {
+"name": "load_file",
+"ret": [],
+"args": []
+},
+"01ef": {
+"name": "print_message",
+"ret": [],
+"args": [
+[
+"SI",
+"text",
+2,
+"byte *text"
+]
+]
+},
+"01f9": {
+"name": "print_message_char",
+"ret": [],
+"args": []
+},
+"104a:0000": {
+"name": "machine_fingerprint_crc",
+"ret": [],
+"args": []
+}
+},
+"symbols": {
+"bios_comm": [
+0,
+1264,
+"BiosCommArea",
+8
+],
+"sound_driver_entry": [
+4096,
+554,
+"FarVector",
+4
+],
+"sound_driver_segment": [
+4096,
+556,
+"w",
+2
+],
+"timbre_bank_segment": [
+4096,
+558,
+"w",
+2
+],
+"config_buffer_segment": [
+4096,
+560,
+"w",
+2
+],
+"text_cursor_col": [
+4132,
+0,
+"b",
+1
+],
+"text_cursor_row": [
+4132,
+1,
+"b",
+1
+],
+"msg_loading": [
+4132,
+2,
+"b[15]",
+15
+],
+"msg_init_roland": [
+4132,
+17,
+"b[46]",
+46
+],
+"msg_hardware_changed": [
+4132,
+63,
+"b[59]",
+59
+],
+"route_digits": [
+4132,
+122,
+"b[5]",
+5
+],
+"tag_video": [
+4132,
+127,
+"c[7]",
+7
+],
+"tag_sound": [
+4132,
+134,
+"c[7]",
+7
+],
+"tag_locator": [
+4132,
+141,
+"c[9]",
+9
+],
+"tag_route": [
+4132,
+150,
+"c[7]",
+7
+],
+"fname_sound_driver": [
+4132,
+157,
+"c[13]",
+13
+],
+"fname_timbre_bank": [
+4132,
+170,
+"c[13]",
+13
+],
+"fname_config": [
+4132,
+183,
+"c[11]",
+11
+],
+"fingerprint_version_string": [
+4223,
+4,
+"c[7]",
+7
+],
+"fingerprint_busy": [
+4223,
+11,
+"b",
+1
+],
+"env_name_shell": [
+4223,
+12,
+"c[6]",
+6
+],
+"env_name_comspec": [
+4223,
+18,
+"c[8]",
+8
+],
+"env_name_path": [
+4223,
+26,
+"c[5]",
+5
+],
+"dos_version_marker": [
+4223,
+31,
+"c[8]",
+8
+],
+"machine_fingerprint": [
+4223,
+40,
+"MachineFingerprint",
+12
+],
+"fingerprint_crc": [
+4223,
+52,
+"w",
+2
+],
+"saved_int10_offset": [
+4223,
+54,
+"w",
+2
+],
+"saved_int10_segment": [
+4223,
+56,
+"w",
+2
+],
+"drive_mask_lo": [
+4223,
+58,
+"w",
+2
+],
+"drive_mask_hi": [
+4223,
+60,
+"w",
+2
+],
+"scan_drive_number": [
+4223,
+62,
+"w",
+2
+],
+"shell_match_index": [
+4223,
+64,
+"w",
+2
+],
+"comspec_match_index": [
+4223,
+66,
+"w",
+2
+],
+"path_match_index": [
+4223,
+68,
+"w",
+2
+],
+"rom_bios_date": [
+61440,
+65525,
+"c[8]",
+8
+]
+},
+"segs": {
+"1000": 576,
+"1024": 608,
+"107f": 70
+}
+}

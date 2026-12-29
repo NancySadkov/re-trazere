@@ -1,0 +1,12 @@
+# corrections of ghidra/maps for the C source: real sizes, and without the names that exist only for the display in Ghidra
+x	0000:018e
+x	1024:022a
+x	1024:0258
+x	1024:025a
+x	1024:025c
+x	1024:025e
+x	f000:fff6
+x	f000:fff8
+x	f000:fff9
+x	f000:fffb
+x	f000:fffc

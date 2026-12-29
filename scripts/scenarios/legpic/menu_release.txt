@@ -1,0 +1,9 @@
+# released keys do not count in the menu
+wait 1
+key space
+until bios_comm.tick_countdown == 0x96
+hold lshift 5
+wait 1
+hold up 40
+key space
+wait exit

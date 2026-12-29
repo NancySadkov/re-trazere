@@ -1,0 +1,22 @@
+# from four 360 KB disks to two (hidden in this version)
+full
+disk a 360 DI1.QPZ=0 LEGEND01.TZF
+disk a 360 DI2.QPZ=0 LEGEND02.TZF
+disk a 360 DI3.QPZ=0 LEGEND03.TZF
+disk a 360 DI4.QPZ=0 LEGEND04.TZF LEGEND05.TZF
+disk b 360
+disk b 360
+poke text_automagic_done 'Copy_to_two_360K_disks'
+poke menu_dest_media+2 @text_automagic_done
+fail 44 skip 30 code 1      # drive C is no usual hard disk: else it is taken for the second floppy drive
+fail 44 skip 31 code 1
+fail 44 skip 31 code 1      # drive Z of the emulator likewise
+fail 44 skip 32 code 1
+poke play_disk_count_360k 0200
+poke file_rules+4 0100
+poke file_rules+28 0100
+poke file_rules+52 0200
+poke file_rules+76 0200
+poke file_rules+100 0200
+installed 15
+keys enter y enter enter y up*2 enter up enter enter enter y enter enter swap:a2 enter swap:a3 enter swap:b2 enter swap:a4 enter

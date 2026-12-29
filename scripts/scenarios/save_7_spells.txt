@@ -1,0 +1,50 @@
+# Save with a prepared spell
+# written by gen_save.py
+wait 3
+town 1
+until screen_mode_flags & 0x40 max 60
+wait 8
+click town_regions[2]
+wait 3
+click town_regions[12]
+wait 6
+shot screen
+click mixing_regions[0] 0x28 8
+wait 3
+click mixing_regions[6] 0x10 8
+wait 3
+click mixing_regions[6] 0x50 8
+wait 3
+click mixing_regions[9]
+wait 3
+shot rune
+click mixing_regions[10]
+wait 12
+expect mix_spell_length == 1
+click mixing_regions[1] 4 8
+wait 3
+click mixing_regions[6] 0x20 8
+wait 3
+click mixing_regions[10]
+wait 12
+expect mix_spell_length == 2
+click mixing_regions[3]
+wait 6
+expect prepared_spells[0] == 0x483e
+click mixing_regions[2]
+wait 10
+shot out
+click town_regions[4]
+wait idle
+key numlock
+wait idle
+key f10
+wait idle
+key 1
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+shot saved
+savefile LEGEND01.SAV spells

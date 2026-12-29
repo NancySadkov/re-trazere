@@ -1,0 +1,7 @@
+# 360 KB disks with two drives: the hard disk is taken for the second one, so it is refused as well
+full
+disk a 360 DI1.QPZ=0
+disk b 360
+poke text_automagic_done 'Copy_to_two_360K_disks'
+poke menu_dest_media+2 @text_automagic_done
+keys enter y enter enter enter altx y

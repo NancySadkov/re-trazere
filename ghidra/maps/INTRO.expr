@@ -1,0 +1,25 @@
+# numbers in out/INTRO.c without a constant in Ghidra; format: tools/constnames.py
+0000	0x1950	SCREEN_LAST_ROW << 8 | SCREEN_LAST_COL
+0000	caller_Stack_25e * 10	caller_Stack_25e * DECIMAL_BASE
+0000	0x24	DOS_STRING_END
+0000	option_char & 0xf	option_char & DIGIT_VALUE_MASK
+# the decompiler follows SP: the start value, less 2 for each far call (it lets a RETF take only 2 bytes); 1000h is the CS that CALLF pushes
+0000	0x190	SP_AT_START
+0000	0x18e	(SP_AT_START - 2)
+0000	0x18c	(SP_AT_START - 4)
+0000	0x18a	(SP_AT_START - 6)
+0000	caller_Stack_25c = 0x1000	caller_Stack_25c = SEG_CODE
+0000	caller_Stack_25a = 0x1000	caller_Stack_25a = SEG_CODE
+0196	(byte *)msg_hardware_changed + 0x24	(byte *)(CONFIG_SCAN_LIMIT - 1)
+# INT 24h handler: AL = 0 (ignore), AH still from the MOV AX,107fh
+104a:0000	return 0x1000	return SEG_FINGERPRINT_DATA & KEEP_HIGH_BYTE
+104a:0000	rom_config->length < 7	rom_config->length < BIOS_CONFIG_SHORT + 1
+104a:0000	rom_config->length != 6	rom_config->length != BIOS_CONFIG_SHORT
+104a:0000	0xfe	FEATURE_BITS_USED
+104a:0000	0x6200	DOS_GET_PSP << 8
+104a:0000	shell_match_index = 7	shell_match_index = ENV_SHELL_LEN + 1
+104a:0000	comspec_match_index = 9	comspec_match_index = ENV_COMSPEC_LEN + 1
+104a:0000	path_match_index = 6	path_match_index = ENV_PATH_LEN + 1
+104a:0000	env_char + 0xafU & 0x1f	env_char - (CHAR_UPPER_A + DRIVES_PER_MASK) & SHIFT_COUNT_MASK
+104a:0000	0x1f	SHIFT_COUNT_MASK
+104a:0000	* '\n'	* DECIMAL_BASE

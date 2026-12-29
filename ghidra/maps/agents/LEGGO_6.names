@@ -1,0 +1,261 @@
+# LEGGO.EXE a900-ca2f: location scenes, overland map, calendar, file loading, PAC unpacker (L6)
+f	a9ea	calc_reagent_price		Apothecary unit price. IN: [024f]=reagent index r (0..7). OUT: AX=3+(r?seeded_rand&3:0)+2*r gold; random part comes from seed_rng_by_place_day so it is fixed per site/day
+f	ae40	enter_scene_slot		Show a loaded location/shop scene. IN: BX=slot 0..4 in loaded_scene_ids. Scene data=[068b]:BX*0x2ee0, id=loaded_scene_ids[BX]; clears screen, open_scene, draws the menu panel frame (176,17,112x87) then falls into scene text (b09a) and the status panel
+f	ae73	draw_location_bottom_panel		Tile the bottom of the location screen (22 tiles 24px pitch in 2 rows from gfx DS:abb6, 4 tiles DS:abfe) and the four 16x16 command icons via far pointers aa36, then fall into draw_party_status_panel
+f	af14	draw_party_status_panel		Redraw the active character's strip: name word 0x18+2*char, gold (+42 dword), equipped item name, row of carried item icons (rebuilds inventory_icon_slots, equipped slot +3f drawn in colour 0b) and the four portraits (active first)
+f	b00d	draw_party_portrait		IN: AL=character 0..3, CX=x. Draws the 16x17 portrait at y=0x98 from 29f4:9ad8+(char+4 if char.+4c bit4)*0x110; box is only filled when char.+1 bit7 set (dead/absent). OUT: CX+=0x18, AX kept
+f	b05b	draw_equipped_item_name		Print the two name words of the active character's equipped item: slot=char.+3f, item=char.+26[slot], words=item_table 61c2/61c3; +3f negative gives an empty line
+f	b097	redraw_location_menu		Clear the text panel (b312) and redraw the current scene description (falls into draw_location_menu); used to cancel sub-menus
+f	b09a	draw_location_menu		Build heading and option text of current scene [024b]: copies the 6-byte row->option map 877e+6*scene to menu_row_options, resets [024f]=ffff, prints place name, then scene 0-6 through table 890f, 7/8 lists the shops of site_shops (+Enter Sewer at Balenhalm), 9..15 text from scene_menu_texts (Guild advances quest stage 0->1; Apothecary lists the stocked reagents)
+f	b2c5	find_any_power_crystal		Search the party for items 95,96,97,98 (Serpent, Moon, Dragon, Chaos Crystal) in that order. OUT: as find_party_item, SF set if none
+f	b2da	find_party_item		IN: AL=item id. Scan the 16 inventory slots (+26) of all 4 characters, slot 15 down. OUT: SF=0 found, CX=character index, BP=character record offset, BX=slot; SF=1 not found. SI preserved
+f	b2fa	set_panel_palette		IN: ES:DI=6-byte colour map. Copies it to scene_colour_map and calls 751d to patch the blitter colours
+f	b312	clear_menu_text_panel		Fill the location text box x=b8 y=20 w=70 h=48 with colour 0f. Preserves DS,DI,SI
+f	b329	seed_rng_by_place_day		Repeatable random for prices/stock: seed=((site_type[site]+scene)*2 low byte + day_of_month)>>1 written to cs:24f3, then stepped seed+1 times. IN: [0249],[024b],[0256]. OUT: AL=random. BX kept
+f	b352	print_no_credit		Print centred word 65 (No Credit!) in colour 6 at row 0c (entry b354 takes the row in CL)
+f	b358	print_centred_word		IN: AL=main dictionary word (5844), CL=row, CH=colour. Column=17+(0e-len)/2 in the location text panel
+f	b37e	print_centred_item_word		Same as print_centred_word but AL indexes the item-name dictionary at DS:5e98 (control code f9)
+f	b3a0	draw_scene_frame		IN: BX=scene type. Draw both layers of the picture border (29f4:9088 colour set 36+2*type, 29f4:9268 colour set 37+2*type)
+f	b3b3	draw_scene_frame_layer		IN: SI=border gfx in 29f4, DI=colour-set base, BX=type. Picks 6-byte colour map 29f4:9598+6*[9598+2*type+DI], draws top/bottom edges (9 tiles of 32px), sides (3 tiles, right side via 72ec) and the corner piece 29f4:99d8
+f	b455	open_scene		IN: BX=scene type (low nibble->[024b]), SI=packed scene in [068b]. Draw frame, unpack scene to [068d]:0, clear anim state, start every animation of the scene's initial list ([+0c], BE words, negative ends), draw first tick
+f	b4a0	start_scene_anim		IN: AX=animation id 0..31. Ignored if already active, if any animation in its 4-byte exclusion mask ([068d]:[+0a]+4*id) is active, or if its script starts with ff; otherwise appended to active_anims with position 0 and flagged in anim_active_bits. All registers kept
+f	b522	tick_scene_animation		One scene frame: blit the 96-row background ([+02]) to buffer offset 282, pick random id=rand&1f and start it when scene chance byte [+04][id] < rand byte, then step each active script: byte 0=blank, 1..7f=draw frame n, ff=end, 80|id=chain to another animation (own id = loop). Frames: BE offset table [+00], rects [+08] (8 bytes: w-1,h-1 words, x,y), drawn at +16,+16
+f	b63b	init_overland_new_game		New game: reset RNG and shops (b68c), party mob at grid (7,0a) pixel (99,55) strength 7f with no destination, all 16 other mobs inactive (+0d=ff); sets bit 7 of byte 2396+BE([22f6]) (room block of dungeon 0 level 0; meaning UNSURE)
+f	b68c	init_site_shops		Set RNG 2473=ff and fill site_shops for 24 sites from site_type: keeps/special=ff*4; villages (8)= Apothecary,Tavern + pair village_shop_pairs[inst]; towns (7)=town_shop_sets[inst] (byte-swapped pairs); Treihadwyl (27)= Blacksmith,Tavern,Artificer,Guild
+f	b6f7	load_overland_graphics		Load/unpack PACS WORLD.PAC to [068d]:0, keep its first 2990 bytes at 1d47:1adc and the packed EGA map (2c74 bytes) or, for video type 0 (CGA), the alternative map (157e) at 1d47:446c; then SPELBITS.PAC to 29f4:0, ABORDPC.PAC to 29f4:9088, UINV.PAC to 29f4:9858
+f	b765	setup_overland_screen		Unpack WORLD parts to [068d]: 0=cursor hit map(4880 bytes), 4880=road bits[256], 4980=node x,y BE words[256], 4d80=sun(16) 6480=moon(4) 6a40=party 6ab8=patrols(4) 6c98=armies(8) 7058=site markers(4) 70b8=UnShrine(8); unpack the map picture, draw frame, save 140 clean rows per plane to [068b]:0, draw everything once and set the overland palette (VGA DAC 87ea, EGA cs:b84f)
+f	b860	build_no_road_mask		Create [068d]:7498[256]: ff for grid cells with no road bits, 0 otherwise; template of the visited map for find_mob_route
+f	b882	overland_main_loop		Main overland loop, never returns (resets SP=0a32). Each frame (timer cs:067f=6 ticks): cs:0682++, restore map, hover label, clock +2 min, move mobs, encounter check, draw markers/UnShrine/mobs, AI, growth, battles, patrol dispatch, midnight spawn. Between frames handles keys/mouse: click on a road node sets the party destination; click on the node where the party already stands enters it (+17=1). Holding key 4a pauses
+f	b956	show_version_on_v		If last scancode is 2f (V) show the version box (Version 1.02 USA Mar. 18 1992)
+f	b969	check_kingdom_fallen		Defeat test: while site 12h (The King) is enemy-held ([036c] bit15) count 0246 down from 32h (50 frames); at the end show the King's Castle ruins text and force the disk menu. Counter resets to 0 if the castle is free
+f	b9b2	post_map_message_raw		Add a line to the overland message area. IN: SI=text (ff ended, control codes, no word tokens). Clears BL and shares the body of post_map_message
+f	b9b6	post_map_message		IN: SI=token text (word numbers, printed by 6d1a padded to 25 columns). Scrolls up to 3 existing lines by 8px, map_message_lines++ (max 3), first line sets message_timer=fa, then prints at buffer offset 1cc1. Entry b9b8 with BL=0 prints raw text
+f	ba54	expire_map_messages		If message lines are shown, decrement message_timer; on underflow drop the top line (fill 130x8 at y=b8-8*lines with colour 0e) and set the timer to 7d
+f	ba8b	resolve_site_arrivals		For each active mob with wait timer +17>=0: count down; when it passes 0 act on the site at its cell. Party: enter the site if not enemy-held. Patrol: free enemy site (battle round) or add its strength to a friendly garrison. Army at a friendly site: battle round; if garrison<0 the site falls with garrison 8000|army/2 (keep) or army/4 (others) and requests aid. Posts the result line
+f	bc04	fight_siege_round		One battle round. IN: DX=attacker (mob) strength A, BX=garrison G, DI=mob. G'=G-A-d6; A'=A-G/4-d6 (integer G>>2), A'<0 -> ffff. Stores A' in +0d and next round delay +17=3fh (64 frames). OUT: BX=G', DX=A', SF=mob destroyed
+f	bc2b	roll_unshrine_direction		bc2e with AL=current day of month. OUT: AX=0..3 (N,E,S,W)
+f	bc2e	roll_unshrine_for_day		IN: AL=day. seed=(day^(day<<3))+cs:24f4 (world seed), stepped seed+1 times. OUT: AX=random&3, index into unshrine_corner_nodes; same function feeds the MoonHenge prediction (9cc9)
+f	bc4f	update_unshrine		UnShrine manifestation: when phase [0251]=0 choose the corner node and announce the UnShrine manifests; phase 0..7 grows then holds frame 7; phase ffxx counts down by 1 per frame and at the end clears unshrine_node. Draws 16x13 frame [068d]:70b8+68*phase at the node
+f	bccb	grow_garrisons		Every 256 frames (cs:0682=0, ~8.5 game hours): for sites 12h..0, +3d6 men while below garrison_cap[type]; enemy-held sites and friendly keeps grow, friendly towns/villages do not (1/4 chance to set aid flag instead); enemy-held keeps set aid flag. Active mobs gain 1d6 (armies) or 2*1d6 (patrols), capped at 7f
+f	bd58	dispatch_keep_patrols		Every 64 frames: each non-occupied keep (Delmortis, Eb's Pass, Boot Hill, Hightower) with a free one of its 2 patrol slots serves the first aid-flagged site in keep_aid_priority. Men sent: friendly target cap-garrison (cap>=80 ->32h), min 1; enemy-held target garrison/2+0a. If the keep has too few it sends all and flags itself
+f	be8e	find_free_army_slot		OUT: SF=0 CX=index 0..7 and DI=mob of the first inactive Evil army slot (450+18*i); SF=1 none
+f	bea4	spawn_midnight_armies		During hour 0 when (cs:0682&1f)=0: call spawn_evil_armies 2 times (3 if army slot 0 is free) and post Midnight and new Evil walks the land if anything appeared. 30 frames per hour versus a test every 32, so a midnight can be skipped [checked in emulator: no spawn when frame_counter&1f is 1f or 00 at 23:56, i.e. 2 phases in 32]
+f	bee5	spawn_evil_armies		Site pass (11h..0): an enemy-held site whose garrison>=rand(0..255) sends its army out: strength=garrison/2+evil_level*slot+3d6 (max 7f), garrison:=0 but still held, aid flag set. Then one army at a random road cell (none if the cell has no node): strength=evil_level*slot+4d6+evil_base as an unclamped byte (>=80h would mean inactive). OUT: DH=0 if anything spawned
+f	bfea	choose_mob_orders		For each active, stationary, non-waiting mob: follow the stored route (step_mob_route) if steps remain; else route to dest +0a if set; else (not the party) choose a random site rand&1f<13h that is not enemy-held - The King (12h) only once all sites 0..11h are enemy-held
+f	c084	step_mob_route		IN: DI=mob. Take the top 3 bits of the 48-bit route as direction, compute the next cell; site rules: friendly site - patrol/party stop only at destination, armies besiege it unless they can route around; enemy site - armies absorb 1/4 of the garrison (garrison becomes 1/4 too) and wait 28h frames, patrol attacks, party is refused. Then sets target pixel, shifts route, +14--, speed=max-((min+2)>>2) of |dx|,|dy|; party speed by mount: foot (3s+2)/4, Nag s, Charger (3s+2)/2, Destrier 2s
+f	c26f	find_mob_route		find_mob_route_avoiding with BL=0 (no blocked cell)
+f	c271	find_mob_route_avoiding		Breadth-first search over the 16x16 road grid from destination +0a back to +08. IN: DI=mob, BL=cell (y<<4 or x) to avoid. OUT: CH=0 and route +0e..+13 (16 three-bit directions, first in top bits), +14=steps-1 (max 0f); CH=ff if unreachable. Party tries N,E,S,W before diagonals; others start from a random direction
+f	c359	expand_route_node		BFS step. IN: AL,AH=cell x,y, DL=first direction, CL=goal cell, ES:DI=queue tail. Marks unvisited neighbours in [068d]:7598 with 80 or (dir^4) and appends them. OUT: ZF=1 when the goal was reached
+f	c3dd	move_overland_mobs		Per frame for each active mob: +16=(+16 - speed +15)&1f; on borrow move one pixel toward target +04/+06 using 86c8 and the direction steps 7620/7628. A hop of s pixels at speed s takes 32 frames = 64 game minutes
+f	c43e	check_army_encounter		If the moving party is near an Evil army: load its strength into battle_strength [0234], monster level [0253]=(average party level)+army index, random start 3..0a, area 0f, monster graphics from army_monster_sets, load the Enemy Banner scene (0f) and run the location menu (hide/attack). On return army strength=min([0234],7f); [0234] negative: low byte>=f0 -> f0 (destroyed), else 7f (so a hidden-from army appears to come back at 7f; UNSURE if intended). Party destination cancelled, main loop restarted
+f	c4e7	find_nearby_army		OUT: SF=1 if the party (378) is moving and an active army is within |dx|+|dy|<3 pixels; SI=army, CX=8-index, DI=378; SF=0 otherwise
+f	c52c	draw_site_markers		Draw the 8x3 markers of sites 12h..0 at site_marker_xy: [068d]:7058, +18 for The King, +30 when enemy-held
+f	c5a8	draw_map_status_line		IN: DL,DH=hovered node from pick_map_node. No node: print day name, day with suffix, month and year(+4b0). On a site: name and Barely(<10h) Lightly(<20h) Well(<40h) Heavily Defended or Enemy Occupied; other nodes a blank name. Bottom line, 26h columns
+f	c618	pick_map_node		Decode the map cell under the pointer (y 19..8c) from the hidden 4-plane image [068d]:0 (a0 bytes/row): pixel at even x gives grid x, its right neighbour grid y. OUT: DL=x, DH=y, DX=0 for none
+f	c667	read_hitmap_pixel		IN: ES:SI=plane words, BX=bit mask. OUT: AL=4-bit pixel value. CX destroyed
+f	c68d	draw_overland_mobs		Sort active mobs by y (list 5642/5644, sorter 582c) and draw 16x15 sprites: party [068d]:6a40, patrols 6ab8+78*(slot/2), armies 6c98+78*index at x-7,y-0e
+f	c712	update_clock_and_sky		Advance time by 2 minutes, choose a random flicker frame and draw the sun (hours 6..17) or moon crossing the top bar: x=(hour+6)%12 words from 2e; at hours 6 and 18 both the rising and setting body are drawn
+f	c752	draw_sky_body		IN: AL=flicker frame, CL=byte column. Sun gfx [068d]:4d80 for hour 6..17, else moon 6480 with frame>>2; each 32x23 (170h bytes)
+f	c785	advance_clock		IN: AX=minutes. game_minute+=AX, calls advance_hour for each full 60 minutes [checked in emulator]
+f	c7a5	advance_hour		Hour++; on weekday 6 (Beamday) at hour 7 start the UnShrine fade ([0251]=ff07). At 24: day++, weekday++ (entering weekday 6 sets [0251]=0 = UnShrine appears), weekday mod 7. End of month (month_lengths): evil_level++ while <0c, evil_base+=5 while <27, day=0, month++; after 12 months year++
+f	c82b	dos_open_read		IN: DS:DX=name. int 21 3d00. OUT: AX=BX=handle, CF on error
+f	c833	dos_read_file		IN: BX=handle, CX=count, DS:DX=buffer. int 21 3f. OUT: AX, CF
+f	c838	dos_close_file		IN: BX=handle. int 21 3e
+f	c840	load_file_to_scene_buffer		IN: DS:DX=name (DS set to 34bf), BP=offset. Loads to [068b]:BP
+f	c84c	load_file_to_screen_buffer		load_file_to_segment with AX=4176 (back buffer used as scratch)
+f	c84f	load_file_to_segment		IN: AX=segment, DS:DX=name. Loads at offset 0
+f	c853	load_file		IN: DS:DX=name, ES:BP=destination. Reads up to 7d00 bytes in one call; on any error resets the drive (int 13), shows Error While Loading, waits for a key and retries forever. OUT: CF=0
+f	c8c6	load_enemy_banner_scene		Load scene A0F.PAC to slot 0; loaded_scene_ids=0f,ff,ff
+f	c8d7	load_scene_slot_zero		load_scene_file with BP=0
+f	c8da	load_scene_file		IN: BL=scene id (hex put in PACS A00.PAC), BP=offset in [068b]. OUT: BP+=2ee0 (slot stride), CF on error
+f	c8f8	load_site_scenes		Load the scene of the current site (site_type&0f) to slot 0 and its up to 4 shop scenes (site_shops) to slots 1..4; The King (type 0) instead loads scene 10 to slot 1. Fills loaded_scene_ids. OUT: CF on error
+f	c95e	load_packed_file		IN: DX=name in 34bf, ES:DI=destination. Reads the file to 4176:0 and unpacks it
+f	c96f	unpack_from_scene_buffer		IN: SI=offset in [068b], ES:DI=destination; unpacks
+f	c976	unpack_from_screen_buffer		Unpack 4176:0 to ES:DI
+f	c97d	unpack_pac		PAC decompressor (byte-pair substitution, verified on WORLD.PAC). IN: DS:SI=source, ES:DI=destination. Blocks: BE word n (bit15=more blocks follow), BE word len-1, codes[n+1], second[n+1], first[n+1], data. OUT: SI,DI advanced
+f	c9c5	expand_pac_byte		Expand one data byte AL using at most pairs 0..DX
+f	c9e8	expand_pac_symbol		Recursive expansion: IN AL=symbol, BP=highest usable pair index+1; a symbol equal to codes[k] (k<=limit) becomes first[k] then second[k], each limited to pairs below k; otherwise stored to ES:DI
+f	c9fa	build_pac_lookup		Build 256-byte table 1ca3:0732: 0=literal, 80 or index for a code defined once below 80h, ff=scan needed (duplicate or index>=80h). IN: BX=n, DS:SI=codes
+l	b1cb	dispatch_scene_text		jump through scene_text_handlers for scenes 0..6
+l	b1cd	scene_text_king		quest stage 0: no permit; stage 1 with item 94 Permit offers Visit King ([024f]=0100+slot*10+char); 81h after audience; stage 0d final confrontation text; otherwise dismissed
+l	b22b	scene_text_ancient		if the party holds item 58 (Ancient Staff) take it, active character +2000 gold; stage 3 asks for the staff and sets stage 4; otherwise Arcane Items / Buying Runes
+l	b275	scene_text_fagranc_gate		Enter City; at stage>=2 with no Ornate Key (90) left the open-gate animation 8 is started
+l	b292	scene_text_dark_tower		name riddle (answer checked in 9cf2)
+l	b298	scene_text_moonhenge		invoke stones
+l	b29e	scene_text_unshrine		riddles
+l	b2a4	scene_text_keep		prints garrison count (site_garrison) Men, donation, horses and Give Crystal if a power crystal is carried
+l	b178	scene_text_shops		scenes 9..15
+l	b252	ancient_no_staff		
+l	b354	print_no_credit_at_row		CL=row
+l	b521	start_scene_anim_done		
+l	b55e	scene_anim_step_loop		
+l	b88e	overland_frame_loop		
+l	b8e7	overland_input_loop		
+l	b98a	kingdom_fallen		
+l	b9b8	post_map_message_body		BL=0 raw text, ff token text
+l	bb20	resolve_patrol_or_army		
+l	bb52	patrol_repulsed		garrison survived this round; also shown every round while the patrol keeps fighting
+l	bb6e	site_liberated		garrison becomes the patrol's remaining strength, patrol removed
+l	bb85	site_reinforced		garrison += patrol strength, patrol removed
+l	bb96	army_attacks_site		
+l	bbf0	post_battle_message		
+l	c0b6	commit_route_step		AX=new cell; compute target pixel, shift route, speed
+l	c166	arrive_friendly_site		
+l	c205	arrive_enemy_site		
+l	c243	army_takes_garrison_men		army += garrison/4 (max 7f), garrison := garrison/4 still held
+l	c345	route_level_done		swap BFS queues, or fail with CH=ff when the new frontier is empty
+l	c4b2	after_army_encounter		write back army strength after hide or battle
+l	c572	draw_date_line		
+l	c88f	load_file_error_retry		
+l	c9db	expand_pac_pair		
+d	1000:b84f	ega_overland_palette	b[17]	16 EGA palette registers + overscan for the overland map (int10 ax=1002)
+d	1000:c26d	route_mob_offset	w	mob offset from 0378 during route search; 0 = party (orthogonal steps preferred)
+d	1000:c8be	load_name_segment	w	saved DS for load_file retry
+d	1000:c8c0	load_name_offset	w	saved DX for load_file retry
+d	1000:c8c2	load_dest_segment	w	saved ES for load_file retry
+d	1000:c8c4	load_dest_offset	w	saved BP for load_file retry
+d	1000:0682	frame_counter	b	+1 per game frame, wraps at 256; low bits schedule periodic events
+d	1000:0691	map_message_lines	b	visible overland message lines - 1 (ff none, max 3)
+d	1000:068f	message_timer	b	frames until the oldest message line is dropped (fa first, then 7d)
+d	1000:24f4	world_random_seed	b	per-game seed drawn at start; decides the UnShrine corner for each day
+d	1ca3:0432	pac_codes	b[256]	unpacker: substituted byte values
+d	1ca3:0532	pac_second	b[256]	unpacker: second byte of each pair
+d	1ca3:0632	pac_first	b[256]	unpacker: first byte of each pair
+d	1ca3:0732	pac_lookup	b[256]	unpacker: byte -> 0 literal, 80 or index, ff search
+d	1d47:1adc	packed_world_tables		packed: road bits + node coordinates (500h bytes unpacked)
+d	1d47:1e5c	packed_world_sprites		packed: sun, moon, party, patrols, armies, markers, UnShrine (2678h bytes)
+d	1d47:2f24	packed_world_hitmap		packed: hidden pointer-to-node image (4880h bytes)
+d	1d47:446c	packed_world_picture		packed: overland map picture for the current video type (7d00h bytes)
+d	29f4:9088	border_gfx		ABORDPC.PAC: location frame border tiles
+d	29f4:9268	border_gfx_overlay		second layer of the location frame border
+d	29f4:9598	border_colour_maps	b[54]	nine 6-byte colour maps
+d	29f4:95ce	border_colour_index	b[32]	colour map numbers: scene type t uses entries 2t (outer layer) and 2t+1 (overlay)
+d	29f4:9858	uinv_gfx		UINV.PAC: command icons, frame corner, portraits
+d	29f4:99d8	border_corner_gfx		32x32 piece at the lower right of the scene frame
+d	29f4:9ad8	portrait_gfx		8 portraits of 110h bytes (4 characters, +4 alternative when char.+4c bit4)
+d	0214	active_character	b	0..3
+d	021b	sky_flicker_frame	b	overland: random 0..15 sun frame (moon uses >>2); reused as another animation counter in dungeons
+d	021e	area_start_x	w	start square x (random 3..0a for ambushes); UNSURE axis naming
+d	0220	area_start_y	w	start square y; UNSURE axis naming
+d	0222	area_level	w	dungeon level; 0 for ambush
+d	0224	area_dungeon	w	dungeon number; 0f = wilderness ambush
+d	0218	area_start_facing	w	set to 4 for ambush; UNSURE: start facing/room part
+d	0234	battle_strength	w	monster budget of the current area; ambush: army strength in, remaining strength out; negative = exhausted/cleared
+d	0244	party_mount	b	0 on foot, 1 Nag, 2 Charger, 3 Destrier; map speed x0.75, 1, 1.5, 2
+d	0246	game_over_countdown	b	frames until defeat screen after the King's castle falls (starts 32h); ff = forced disk menu
+d	0247	location_mode_flags	b	0 overland, 40 in a location, 41 ambush scene (bit0), 80 dungeon
+d	0249	current_site	w	site index 0..17h
+d	024b	current_scene	w	0 King 1 Ancient 2 Fagranc 3 Dark Tower 4 MoonHenge 5 UnShrine 6 keep 7 town 8 village 9 Guild 0a Blacksmith 0b Apothecary 0c Temple 0d Tavern 0e Artificer 0f Enemy Banner
+d	024d	quest_stage	w	low 7 bits stage: 0 start, 1 Guild visited, 2 Ornate Key given, 3/4 Ancient's staff, 6 Balenhalm sewer (bit14 = sewer offered), 7..0c crystals, 0d King is the enemy; bit7 step finished
+d	024f	menu_state	w	sub-menu state of the current scene; ffff = top menu; meaning depends on scene
+d	0251	unshrine_phase	w	0..7 appearing/shown, ffff hidden, ff07 down to ff00 fading; started at weekday 6 hour 0, ended at hour 7
+d	0253	monster_level	b	encounter: average party level + army index
+d	0254	game_minute	b	0..59, +2 per overland frame
+d	0255	game_hour	b	0..23, starts at 7
+d	0256	day_of_month	b	0-based
+d	0257	game_month	b	0..11, name word 6e+month
+d	0258	game_year	w	displayed +1200
+d	025a	weekday	b	0 Moondy .. 6 Beamday, name word 67+n
+d	025b	evil_level	b	starts 7, +1 per month up to 0c; army strength per slot index
+d	025c	evil_base	b	starts 14h, +5 per month while below 27h; base strength of roaming armies
+d	0272	monster_gfx_sets	b[4]	monster graphic set numbers for the current area
+d	0276	inventory_icon_slots	b[16]	status panel icon position -> inventory slot, ff none
+d	02ab	site_shops	b[96]	4 shop scene ids per site (24 sites), ff none; option n loads scene slot n
+d	030b	site_aid_requested	b[19]	1 = a keep should send a patrol here
+d	031e	site_reagent_stock	b[18]	apothecary stock bit mask per site, bit n = reagent n (word 10+n)
+d	0330	site_node	b[24]	site grid position x<<4 or y; 0..11h settlements/keeps, 12h King, 13h Fagranc, 14h MoonHenge, 15h Dark Tower, 16h Ancient, 17h UnShrine
+d	0347	unshrine_node	b	site_node[17]: current UnShrine cell, 0 when absent
+d	0348	site_garrison	w[24]	men in site; bit15 = enemy-held. Initial village 10h, town 64h, keep 3e9h, King 3e8h (all friendly)
+d	036c	king_garrison	w	site_garrison[12]; bit15 set starts the defeat countdown
+d	0378	party_mob		MapMob 0: the player party
+d	0390	patrol_mobs		MapMob 1..8: friendly patrols, 2 per keep in keep_sites order
+d	0450	army_mobs		MapMob 9..16: Evil armies
+d	5642	draw_sort_count	w	entries-1 in draw_sort_list (shared with the dungeon renderer and shop lists)
+d	5644	draw_sort_list	w	low byte y key, high byte mob index
+d	61c0	item_table	b	8 bytes per item id: icon(&7f), palette, name word 1, name word 2 (item dictionary, ff none), +4 class bits 30, +5..7
+d	6e18	bit_masks	b[8]	1<<n
+d	6e20	word_bit_masks	w[16]	1<<n
+d	7620	direction_step_x	sb[8]	pixel step x per 86c8 direction
+d	7628	direction_step_y	sb[8]	pixel step y per 86c8 direction
+d	7a46	active_anims	w	{animation id, script position} pairs, ffff ends
+d	7e62	text_colour	b	foreground colour of raw text
+d	7e63	text_back_colour	b	background colour of raw text
+d	85b2	name_spelbits_pac	c[18]	PACS SPELBITS.PAC
+d	86ac	month_lengths	b[12]	1f 1c 1f 1e 1f 1e 1f 1f 1e 1f 1e 1f
+d	877e	scene_menu_rows	b[96]	6 bytes per scene: text row pair clicked -> option number (0f/10 = none)
+d	87e4	menu_row_options	b[6]	active copy of scene_menu_rows entry
+d	87ea	vga_overland_palette	b[48]	16 RGB DAC triples
+d	881a	grid_step_x	sb[8]	N NE E SE S SW W NW
+d	8822	grid_step_y	sb[8]	
+d	882a	grid_step_index	sb[8]	y*16+x delta per direction
+d	8832	keep_sites	b[4]	Delmortis(2) Eb's Pass(0b) Boot Hill(0f) Hightower(5)
+d	8836	keep_aid_priority	b[32]	8 site indices per keep in order of priority, ff ends; The King first
+d	8856	donation_amounts	w[3]	100, 1000, 10000 gold
+d	885c	donation_men	w[3]	5, 50, 500 men
+d	8862	horse_prices	b[4]	0, 10, 50, 100 gold
+d	8866	msg_under_siege	b[5]	<site> is under siege
+d	886b	msg_approaching	b[3]	You are approaching <site>
+d	886e	msg_men_reach	b[6]	The men of <keep> reach <site>
+d	8874	msg_site_status		hover line: site name - defence state
+d	8880	msg_date		weekday, the day suffix of month year
+d	8894	msg_repels_attack	b[6]	<site> smashes the Evil attack (word 26)
+d	889a	msg_site_falls	b[6]	<site> falls to Enemy attack
+d	88a0	msg_destroys_hordes	b[6]	<site> destroys the Evil hoardes
+d	88a6	msg_men_repulsed	b[6]	The men of <keep> are repulsed
+d	88ac	msg_liberated	b[4]	<site> is liberated
+d	88b0	msg_reinforced	b[4]	<site> is reinforced
+d	88b4	msg_midnight_evil		Midnight and new Evil walks the land
+d	88db	fmt_centred_word		template: position, colour, word (used by print_centred_word)
+d	88e4	fmt_centred_item_word		same with f9 prefix for item dictionary
+d	88ee	fmt_equipped_item		template patched with two item name words
+d	88f7	fmt_character_name		template patched with name words 18+2n, 19+2n
+d	8901	str_gold_label		Gold:
+d	890f	scene_text_handlers	cp[7]	draw_location_menu handlers of scenes 0..6
+d	891d	txt_king_no_permit		
+d	8971	txt_king_unbidden		
+d	89ba	txt_king_insane_visit		
+d	8a16	txt_king_fool		
+d	8a83	txt_king_permit_ok		
+d	8ac7	txt_king_gives_key		
+d	8bc0	txt_ancient_ask		
+d	8bf4	txt_ancient_wants_staff		
+d	8c73	txt_ancient_thanks		
+d	8cf6	txt_fagranc_gate		
+d	8dc6	txt_dark_tower_voice		
+d	8e24	txt_moonhenge_stones		
+d	8f33	txt_unshrine_riddles		
+d	909b	unshrine_corner_nodes	b[4]	70 (north) f8 (east) 7f (south) 06 (west), x<<4 or y
+d	909f	txt_unshrine_manifests		
+d	90c5	txt_keep_menu		+6 patched with the garrison word
+d	9107	txt_keep_give_crystal		
+d	9321	scene_menu_texts	w[7]	texts of scenes 9..0f (Guild..Enemy Banner)
+d	9630	txt_enter_sewer		
+d	963c	txt_ratmen_in_sewers		Balenhalm greeting at stage 6
+d	968a	txt_you_may_visit		
+d	969c	fmt_menu_number		position + digit; +2 row, +3 ASCII digit
+d	a7ee	txt_kingdom_fallen		box size bytes then text
+d	a8e4	day_suffix_index	b[31]	0 st 1 nd 2 rd 3 th per 0-based day
+d	a903	village_shop_pairs	b[16]	2 shop ids per village instance, stored swapped
+d	a913	town_shop_sets	b[16]	4 shop ids per town instance, each word swapped
+d	a923	site_type	b[24]	low nibble scene type (6 keep 7 town 8 village, 0..5 specials), high nibble instance number
+d	a93b	garrison_cap	w[9]	by type: King 3e8, 1..5 0, keep 7fe0, town 7f, village 1f
+d	a94d	site_marker_xy	w[38]	marker x,y for sites 0..12h
+d	a999	anim_active_bits	b[4]	32 scene animation flags, byte = (id^1f)>>3
+d	a99d	loaded_scene_ids	b[5]	scene id in each 2ee0-byte slot, ff empty
+d	a9a2	name_scene_pac	c[13]	PACS A00.PAC, digits patched at +6 (offset of 00)
+d	a9af	name_abordpc_pac	c[17]	
+d	a9c0	name_uinv_pac	c[14]	
+d	a9ce	army_monster_sets	b[32]	4 monster graphic set numbers per Evil army slot 0..7; monster level also rises with the slot
+d	a9ee	name_world_pac	c[15]	
+d	aa1d	name_room_pac	c[14]	ROOMS R00.PAC, digits patched at +7
+d	aa2c	overland_frame_colours	b[4]	colour map passed to the frame drawer
+d	aa30	scene_colour_map	b[6]	working copy of the current 6-byte colour map
+d	aa36	command_icon_ptrs	fp[4]	16x16 icons: 29f4:9858 9918 98b8 and 34bf:ad66
+d	aa46	txt_error_loading		box size bytes then text
+d	aaba	txt_version		Version 1.02 USA / Mar. 18 1992
+d	abb6	location_panel_tile_wide		UNSURE: 24px tile used for the lower panel left part
+d	abfe	location_panel_tile_right		UNSURE: 24px tile used for the lower panel right part
+s	0x18	MapMob		overland moving unit; 17 records at DS:0378 (party, 8 patrols, 8 armies) | +00 w x | +02 w y | +04 w target_x | +06 w target_y | +08 b grid_x | +09 b grid_y | +0a b dest_x (ff none) | +0b b dest_y | +0c b UNSURE never accessed here | +0d b strength 0..7f, bit7 = inactive | +0e w[3] route 16 three-bit directions, next in top bits of +0e | +14 sb steps_left (negative none) | +15 b speed in 1/32 pixel per frame | +16 b move_accumulator 0..1f | +17 sb wait_timer frames to arrival/battle round, negative none
+s	0xe	SceneHeader		unpacked A0x.PAC scene at [068d]:0, big-endian words | +00 w frame_offsets (relative to pictures) | +02 w pictures (background first, 96 rows x 20 bytes x 4 planes) | +04 w start_chance (32 bytes, starts when below rand byte) | +06 w script_offsets | +08 w frame_rects | +0a w exclusion_masks (4 bytes per animation) | +0c w initial_animations
+s	0x8	SceneFrameRect		placement of animation frame n at frame_rects+8*(n-1), big-endian words | +00 w width_words_minus_1 | +02 w height_minus_1 | +04 w x | +06 w y
+s	0x4	ActiveAnim		active_anims entry | +00 w anim_id | +02 w script_pos

@@ -1,0 +1,6 @@
+dos set A=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+dos set B=PATH:PATH:PATH:PATH:PATH:PATH:PATH:PATH:PATH:PATH:PATH:PATH:PATH:PATH:PATH:PATH:PATH:PATH:PATH:PATH:
+dos set PATHX=D:
+dos set XPATH=D:
+dos set PATH=c:\;z:\
+keys enter y enter enter y enter

@@ -1,0 +1,3 @@
+# no program can be started
+set missing LEGPIC.EXE SELECT.EXE LEGGO.EXE
+wait exit

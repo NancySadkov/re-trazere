@@ -1,0 +1,28 @@
+# LBOOT - functions, labels, data (tag SM)
+f	0000	lboot_main		Loader entry. Exits if 0000:04F0 is negative (INTRO failed). Allocates 0x2F8 para (sound driver) + 0x377 para (music bank), loads files for the sound type, starts song 0, hooks INT 8 with PIT divisor 5555h (54.6 Hz), allocates 0xF00 para for the save/character block (segment -> 04F4, first word ABCDh), EXECs LEGPIC.EXE; if the block then does not start with 1F 2E 3D 4C (loaded game) EXECs SELECT.EXE and LEGPIC.EXE again (picture only). Restores INT 8 and PIT (reload FFFFh), frees the sound blocks, EXECs LEGGO.EXE and exits (AL left over from EXEC).
+f	019c	exec_program		DOS EXEC AX=4B00h. IN: DX=ASCIIZ name in DS 1024; parameter block = exec_param_block (all zero: inherit environment). Saves/restores SS:SP in code-segment variables.
+f	01c3	load_file		Open, read up to FFFFh bytes to ES:0000, close; no error checking. IN: DX=name offset in DS 1024, ES=segment.
+f	01e6	timer_isr		INT 8 handler at 54.6 Hz: chains to the old BIOS vector every 3rd tick (18.2 Hz), otherwise sends EOI; then calls timer_tick.
+f	0216	timer_tick		Decrements 0000:04F6 if non-zero, then calls the sound driver with AH=2 (S00 tick; R42 has its tick at offset 0 and ignores AH).
+l	005f	patch_music_bank_name		Rewrites the digit in "PACS\R02.BIN": sound 0 -> R82.BIN (AdLib), 1 -> R02.BIN (Roland), >=2 -> R42.BIN (speaker player, code+data).
+l	0062	load_sound_files		Sound 0/1: S00.BIN to sound_driver_segment and the R?2 bank to music_bank_segment. Sound >=2: only R42.BIN into sound_driver_segment.
+l	0088	stub_out_sound_driver		Sound type >=4 (none): fills the first 20 driver bytes with CBh (RETF) so all driver calls do nothing.
+l	009d	start_speaker_music		Calls R42 entry 0004 (PIT channel 2 mode set), then sets R42 byte 8 = 1 (request song 1).
+l	00bb	start_card_music		S00 AH=0 (AL=1 AdLib or 4 Roland, DX:CX=bank), then AX=0180h BL=0: play song 0 looped from voice 0.
+l	013e	run_character_creation		No saved game loaded: SELECT.EXE then LEGPIC.EXE (which only shows its picture because the block no longer starts with ABCDh).
+l	0161	shutdown_card_sound		S00 AH=0Ah.
+d	1000:019a	save_block_segment	w	Segment of the 0xF00-paragraph block published at 0000:04F4.
+d	1000:01e1	old_int8_vector	fp	Previous INT 8 handler.
+d	1000:01e5	bios_tick_divider	b	3..1 counter; at 0 the BIOS tick is chained and it reloads to 3.
+d	1000:022d	saved_sp	w	SP across EXEC.
+d	1000:022f	saved_ss	w	SS across EXEC.
+d	1000:0231	sound_driver_entry_offset	w	Offset half of the far driver pointer; 0 normally, 4 for the R42 init/silence entry.
+d	1000:0233	sound_driver_segment	w	Segment half: S00.BIN or R42.BIN.
+d	1000:0235	music_bank_segment	w	R82.BIN / R02.BIN MIDI bank segment.
+d	1000:0237	sound_type	b	Copy of 0000:04F2.
+d	0000	exec_param_block	b[8]	EXEC parameter block, zero.
+d	0008	fname_legpic	c[11]	"LEGPIC.EXE"
+d	0013	fname_select	c[11]	"SELECT.EXE"
+d	001e	fname_leggo	c[10]	"LEGGO.EXE"
+d	0028	fname_sound_driver	c[13]	"PACS\S00.BIN"
+d	0035	fname_music_bank	c[13]	"PACS\R02.BIN" - char at 003B is patched to 0/4/8.

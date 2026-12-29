@@ -1,0 +1,65 @@
+d	29f4:0000	object_frames	ObjectFrame[124]	door and fixture pictures of the dungeon (F?.PAC)
+d	34bf:bc96	colour_maps	ColourMap[112]	6 logical colours each, for source colours 2-7; map 0 also marks the selected rune button
+d	34bf:bf36	window_palette	ColourMap	default colours of draw_ornate_window (= colour map 70h)
+d	34bf:bf3c	mixing_panel_colour_map	ColourMap	colours of the piece at the bottom right of the mixing screen
+d	34bf:bf42	large_rune_colour_map	ColourMap	colours of the large rune in the mixing screen
+d	34bf:4644	effect_flashes	EffectFlash[48]	running effect pictures, effect_flash_count + 1 entries
+d	34bf:46a4	missile_slot_params	MissilePayload[16]	target, power and caster per missile program slot
+d	34bf:46e4	missile_spell_nodes	SpellProgram*[16]	programs of flying missiles, ffff free
+d	34bf:4764	continuous_spell_nodes	SpellProgram*[16]	programs of continuous spells, ffff free
+d	34bf:4784	continuous_spell_params	SpellPower[16]	power and caster per continuous program slot
+d	34bf:47a4	continuous_spell_list	ContinuousSpell[48]	cells with a continuous spell, continuous_spell_count + 1 entries
+d	34bf:4814	prepared_spells	Rune*[10]	mixed spells: pointers to 16-byte rune lists, FFFF empty
+d	34bf:0227	mix_selected_rune	Rune	rune selected for mixing 0-15, >=10h none
+d	34bf:8320	mix_reagent_ids	Reagent[3]	reagents in the bowl
+d	34bf:8333	current_spell_runes	Rune[16]	rune list being mixed or executed, FF padded
+d	34bf:834d	idle_anim_scripts	b*[8]	idle frame scripts, 0 blank, FF end
+d	34bf:83be	mix_anim_scripts	b*[5]	pose scripts by mix_anim_id, FF end
+d	34bf:8439	mixing_body_parts	MixingPart[11]
+d	34bf:845a	mixing_arm_parts	MixingPart[21]
+d	34bf:84ba	item_spell_ptrs	Rune*[32]	built-in rune programs of items indexed by ItemSpell, FF ended
+d	34bf:826f	spell_list_button_icons	IconButton[3]	bottom to top: button 2, 1, 0 of the spell list
+d	34bf:8275	mixing_regions	HotArea[12]	mouse rectangles of the mixing screen
+d	34bf:82ed	spell_list_regions	HotArea[5]	whole panel, rows, 3 buttons
+d	34bf:86dc	town_regions	HotArea[13]	mouse rectangles of the town screen
+d	34bf:85a2	effect_start_frame	b[16]	first animation frame per effect kind (colour nibble, frame nibble)
+d	34bf:8246	txt_listing_runes_column	b	cursor column patched so that the rune glyphs are centred
+d	34bf:8266	txt_mixing_hero_name_word	b	first name word of the hero, patched (18h+2*hero)
+d	34bf:8269	txt_chart_rune_column	b	patched cursor column
+d	34bf:826a	txt_chart_rune_row	b	patched cursor row
+d	34bf:826d	txt_chart_rune_word	Rune	patched rune (= word number)
+d	34bf:832d	txt_mixing_spell_digits	b[2]	patched spell number 1-10
+d	34bf:9cb7	txt_item_price		template: price field with "Gold"
+d	34bf:9cc1	txt_item_price_value	w	patched price (low word of the 32-bit number)
+d	34bf:9ccb	txt_item_price_blank		blanks the price field
+d	34bf:4804	item_spell_runes	Rune[16]	copy of the built-in rune list of an item while it is cast
+l	1000:8496	item_effect_full_heal_entry	Special-item effect table entry 4: CALL 847f; RET
+f	1000:8499	item_effect_nothing		Special-item effect 3: plain RET
+l	1000:849a	item_effect_luck_plus_one	Special-item effect 5: ADD word [DI+1Ch],0101h = luck +1 (current and maximum); RET
+l	1000:84a2	item_effect_luck_plus_three	Special-item effect 8: ADD word [DI+1Ch],0303h = luck +3 (current and maximum); RET
+l	1000:7468	colour_2_call_operand	low byte of the CALL displacement, patched by set_colour_map: stub for source colour 2
+l	1000:7471	colour_3_call_operand	same, source colour 3
+l	1000:7486	colour_4_call_operand	same, source colour 4
+l	1000:7494	colour_5_call_operand	same, source colour 5
+l	1000:74a2	colour_6_call_operand	same, source colour 6
+l	1000:74ae	colour_7_call_operand	same, source colour 7
+d	34bf:8166	sound_effect_map	DriverSound[16]	indexed by SoundEffect; id 10h would read the first byte of song_tune_map
+d	34bf:8176	song_tune_map	DriverTune[8]	indexed by Song
+d	34bf:832f	txt_mixing_spell_runes	b[4]	colour codes fe 0f fd 00; the text runs on into current_spell_runes (font characters 0-0f are the rune signs), ended by its ff
+f	1000:8c4c	draw_mixing_status_line		Bottom line of the mixing screen. No rune selected and no reagent dropped: the runes of the spell so far as pictures (current_spell_runes, mix_spell_length). Otherwise the same runes as small font characters, then sign and name of the selected rune and the names of the dropped reagents separated by commas. The DX of the caller goes to print_word as width left; it is only counted down and never tested
+f	1000:768f	draw_object_image		IN BL=image number (ff=none) AL bit7=mirror, CL=width of previous half or ff, DI=cell offset. Uses 29f4: dims 0248+4n, up offset 024a+4n (BE), data 0542+BE[0444+2n]; mirrored or blit4_masked_aligned. OUT DL=words wide. With image ff nothing is drawn and the DL of the caller comes back; draw_display_object hands it to the second half as previous_width. No frame in F0.PAC or F1.PAC has a second image without a first, so that garbage is never used
+f	1000:7921	set_game_palette		cs:0680 >=8: DAC 0-15 from DS:817e; 7: DAC 0-7 and 10h-17h; 4-6: EGA registers + border from DS:81ae (int10 1002); <4: CGA int10 0b01 palette 0. The interrupt calls 1002 and 0b01 do not use the leftover registers (stale_*). 1002h = AH 10h, AL 2; 100h = BH 1, BL 0
+f	1000:880b	set_mixing_screen_palette		Loads the palette of the spell mixing screen: video 8 = INT10/1012 16 DAC colours from DS:85ea; 7 = two blocks of 8 (DAC 0-7 and 10h-17h); 4-6 = INT10/1002 EGA registers from DS:861a; below 4 nothing. BX and CX are not used by the call 1002 (leftovers of the caller). 1002h = AH 10h, AL 2
+f	1000:7d61	alloc_persistent_slot		alloc_program_slot on DS:4764. When all slots are used AX and DI keep the values of the caller; it only looks at SF
+f	1000:7d64	alloc_program_slot		IN SI=16 pointer table OUT AX=slot DI=new node, SF=1 if full. In that case AX and DI keep the values of the caller; it only looks at SF
+f	1000:7d80	apply_effects_at_cell		IN CL,CH=cell, effect runes in DS:8333. Rune floor tile b0h+rune: fires room event 3af1 (CH=rune, CL=how many matching runes). Shows a flash, finds the occupant (33b6), applies each rune, then applies the accumulated damage once (4562). DI is only the end of the runes copied by run_spell_program, but fire_cell_trigger gets it as acting actor: a type 0Ah trigger under a rune tile would read its cell from there (original bug)
+f	1000:8574	update_missile_spells		Per-tick missile spell mover: each entry's bit 80h is toggled so a missile moves one tile every 2nd tick; missiles with a target pos re-aim with direction_to_target. Stops on creature, room rim (x or y 0/9+), blocking object or missing floor; the hit entries are pushed and then cast: power/caster from missile_payload, remaining runes executed at impact tile through 7b14 with DS:0228 = dir^2 (excluded backward direction). cell_xy = c6, motion = 86 on hit_entry is no assignment: free_node16 is called with its return address 86c6 in the stack word of the entry popped before
+f	1000:886d	restore_cauldron_animation_background		Copies 32x11 pixels at x=0,y=82 (offset 0CD0h) for 4 planes from work buffer (cs:068d) to screen buffer 4176. room_triggers[0x6d].args+2 is MIX_CREATURE_OFFSET (0cd0h), an offset in both picture buffers and not in DS
+f	1000:91f5	spell_list_mix_another		Makes one more casting of the selected spell: needs count<99 ('Limit of 99 Mixed') and enough of all reagents (sum over runes, 'Ingredients Low'); subtracts them and count++. 'Limit of 99 Mixed' leaves the dialog open, but 'Ingredients Low' also drops the return address (ADD SP,4 at 9257): after the click the RET ends run_spell_list_dialog, which the C does not show. DI is a leftover: both texts set their own position
+f	1000:92a4	spell_list_show_recipe		Lists the runes of the selected spell and the total number of each reagent needed for one casting. DI is a leftover: the text sets its own position
+f	1000:93c0	draw_spell_list_panel		Draws the 'Spells In Use' window (saves/restores the random state), numbers, and 10 rows of rune glyphs with the count; body from 93e8 redraws rows only. DI is a leftover: the text sets its own position
+f	1000:9590	show_hovered_item_price		In Blacksmith/Artificer buy lists (DS:024f page state 2) prints the price of the line under the pointer (item = page*5+line), else blanks the field. DI is a leftover: both texts set their own position
+f	1000:8b03	draw_rune_panel		Draws all 16 rune buttons through draw_rune_button and the panel piece at x=130h,y=B9h. set_colour_map gets the offset bf3c of mixing_panel_colour_map in 34bf; DS is still 29f4 here, so the listing shows the address 29f4:bf3c = room_triggers[0x125].cell_xy
+f	1000:8b28	draw_rune_button		Draws one rune button, highlighted if it is the selected rune; glyph is drawn only when bit AL of runes_known is set. Position: rune 0-3 -> y=8,x=256+16*n; 4-15 -> y=32+16*(n&3), x=256+4*(n&0Ch). IN: AX=rune 0-15. The colour maps are window_palette (bf36) and, for the selected rune, colour_maps[0] (bc96), both offsets in 34bf; DS is 29f4 here, so the listing shows room_triggers[0x124].args and room_triggers[0xd0].args
+f	1000:8ae1	draw_reagent_icons		Draws the 8 reagent icons (24 px each, seg 29f4:2d90 stride 180h) at y=144, x=16+32*i. OUT: DX = 0, the finished counter (draw_mixing_screen uses it as text width)
+f	1000:8baf	draw_mixing_screen		Loads PACS\SPELBITS.PAC to seg 29f4 if in a dungeon (DS:0247 bit 7), unpacks background 29f4:5784, draws runes, reagents, caster name, selected rune, current spell, spell number; sets palette and presents. The hero name is printed with the DX = 0 that draw_reagent_icons leaves, so no blanks follow it

@@ -1,0 +1,40 @@
+# The King is attacked when all other sites are lost, the kingdom falls: window, disk menu with load and quit only, quit
+set every 5
+wait 3
+poke site_garrison[0] = 0x8010 0x8010 0x8010 0x8010 0x8010 0x8010 0x8010 0x8010 0x8010 0x8010 0x8010 0x8010 0x8010 0x8010 0x8010 0x8010 0x8010 0x8010
+poke king_garrison = 9
+poke army_mobs[0].strength = 0x7f
+poke army_mobs[0].grid = 0x0a06
+poke army_mobs[0].x = 136 85 136 85
+poke army_mobs[0].wait_timer = 0xff
+poke army_mobs[0].steps_left = 0xff
+poke army_mobs[0].dest = 0x0906
+until king_garrison >= 0x8000 max 400
+shot king_lost
+wait idle
+shot fallen
+key space
+wait idle
+shot disk_menu
+key esc
+wait idle
+key f10
+wait idle
+shot still_menu
+key f1
+wait idle
+key esc
+wait idle
+key space
+wait idle
+key f1
+wait idle
+key 3
+wait idle
+shot missing_file
+key enter
+wait idle
+key enter
+wait idle
+key f5
+wait exit

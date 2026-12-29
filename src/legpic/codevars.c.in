@@ -1,0 +1,25 @@
+/* LEGPIC data: variables that the original keeps between its routines, in the code segment.
+   The order and sizes give every variable its original offset. */
+#include "program.h"
+
+Segment far old_int9_segment = 0;  /* 02dd Saved keyboard vector segment. */
+Offset far old_int9_offset = 0;  /* 02df Saved keyboard vector offset. */
+POLLED(ScanCode) far last_scancode = KEY_NONE;  /* 02e1 Last make code, 0 = none. */
+Segment far save_block_segment = 0;  /* 030b Copy of 0000:04F4. */
+Segment far tap_segment = 0;  /* 0359 Segment of the loaded .TAP animation (0x2EE0 para). */
+Segment far draw_page_segment = 0xa800;  /* 035b Hidden EGA page A800h/A000h (bit 0800h toggled each present). */
+Offset far anim_delta_offset = 0;  /* 035d Offset of the next delta frame. */
+Segment far anim_delta_segment = 0;  /* 035f Segment of the next delta frame. */
+Offset far anim_script_start = 0;  /* 0361 Script offset of the running animation (005Ch = M.TAP, 006Bh = D.TAP). */
+uint8_t far anim_next_frame = 0;  /* 0363 Shown frame + 1. */
+uint8_t far anim_shown_frame = 0;  /* 0364 Frame currently decoded in the buffer. */
+uint8_t far anim_frame_delay = 0;  /* 0365 Ticks per frame of the current play command. */
+uint8_t far anim_frame_step = 0;  /* 0366 +1 or FFh (-1). */
+uint8_t far anim_last_frame = 0;  /* 0367 Last frame of the current play command. */
+VideoType far video_type = VIDEO_CGA;  /* 091d Copy of 0000:04F0. */
+/* 096d 16 VGA DAC RGB triplets (6-bit). */
+uint8_t far default_dac_palette[48] = {GAME_DATA};
+/* 099d EGA palette registers + overscan. */
+uint8_t far default_ega_palette[17] = {
+    0, 1, 7, 7, 0, 0x11, 0x15, 0x17, 0x10, 2, 6, 0x12, 4, 0x12, 0x14, 0x16,
+    0};

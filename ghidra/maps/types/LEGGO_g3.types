@@ -1,0 +1,315 @@
+# types and constants of LEGGO 5396-74f0 (rooms, doors, text, blitters)
+#c loose constants
+c	SCREEN_WIDTH_WORDS	0x14	40 bytes per row in every plane
+c	SCREEN_ROW_BYTES	0x28	bytes per row in one plane
+c	SCREEN_ROWS	0xc8	
+c	SCREEN_PLANES	0x4	
+c	PLANE_BYTES	0x1f40	200 rows x 40 bytes; distance between planes in the 32000 byte buffers
+c	PLANE_WORDS	0xfa0	
+c	PLANE1	0x1f40	offset of plane 1
+c	PLANE2	0x3e80	offset of plane 2
+c	PLANE3	0x5dc0	offset of plane 3
+c	PLANES_END	0x7d00	end of the four planes; table space follows in segment 4176
+c	SCREEN_WORDS	0x3e80	words in four planes
+c	SEG_BACK_BUFFER	0x4176	compose screen, 32000 bytes + conversion tables
+c	SEG_TILES	0x1d47	floor, icon and HUD graphics
+c	SEG_OBJECT_GFX	0x29f4	furniture and door graphics
+c	SEG_HERO_SPRITES	0x4a56	
+c	SEG_STACK_DATA	0x1ca3	
+c	SEG_DATA	0x34bf	
+c	SEG_VGA	0xa000	
+c	SEG_CGA_VIDEO	0xb800	
+c	MSG_PANEL_OFFSET	0x1b80	row 176, first row of the message panel
+c	MSG_PANEL_OFFSET_ROW2	0x1bd0	row 178
+c	MSG_PANEL_ROWS	0x18	
+c	MSG_PANEL_ROW	0xb0	screen row 176
+c	MSG_PANEL_WORDS	0x13	38 bytes; the last 16 px belong to the status icons
+c	MSG_RING_WRAP	0x19	ring position from which 18h is subtracted
+c	MSG_LINE_DELAY	0x1e	frames between two scrolled lines
+c	PLAY_AREA_WORDS	0xcf8	166 rows
+c	PLAY_AREA_BAR_WORDS	0xdc0	176 rows, action bar included
+c	PLAY_AREA_ROWS	0xa6	
+c	PLAY_AREA_BAR_ROWS	0xb0	
+c	MSG_POINTER_ROW	0x96	pointer above this row does not touch the unpainted message area
+c	CGA_BANK_SIZE	0x2000	
+c	CGA_ROW_BYTES	0x50	
+c	CGA_TABLE_PLANE1	0x7d00	word per byte, colour bit 1
+c	CGA_TABLE_PLANE0	0x7f00	word per byte, colour bit 0
+c	TANDY_REMAP	0x7d00	pixel pair -> Tandy colours
+c	TANDY_P3_LEFT	0x7e00	
+c	TANDY_P3_RIGHT	0x8000	
+c	TANDY_P2_LEFT	0x8200	
+c	TANDY_P2_RIGHT	0x8400	
+c	TANDY_P1_LEFT	0x8600	
+c	TANDY_P1_RIGHT	0x8800	
+c	TANDY_P0_LEFT	0x8a00	
+c	TANDY_P0_RIGHT	0x8c00	
+c	TANDY_BANK_ADVANCE	0x1f60	next bank minus the 160 bytes just written
+c	TANDY_BANK_WRAP	0x7f60	four banks minus one row
+c	TANDY_BANKS_END	0x8000	
+c	SEQ_MASK_PLANE0	0x102	sequencer index 2 (map mask), plane 0
+c	ROOM_SIZE	0xa	cells per side
+c	ROOM_LAST	0x9	last row or column
+c	ROOM_CELL_COUNT	0x64	
+c	ROOM_LAST_CELL	0x63	
+c	ROOM_CELL_WORDS	0x32	
+c	ROOM_INNER	0x8	cells per side inside the border
+c	ROOM_FIRST_INNER_CELL	0xb	x 1, y 1
+c	ROOM_FLIP_Y	0x80	room word: template upside down
+c	ROOM_FLIP_X	0x40	room word: template mirrored
+c	ROOM_TRANSPOSE	0x20	room word: rows and columns exchanged
+c	ROOM_RANDOM_FURNITURE	0x10	room word: replace furniture by random pieces
+c	ROOM_TRANSFORMED	0xf0	any of the four template bits
+c	ROOM_TEMPLATE_MASK	0xf	
+c	GFX_FLIPPED	0x80	object type bit: mirrored (doors: other axis)
+c	GFX_TYPE_MASK	0x7f	
+c	GFX_FIRST_FURNITURE	0x5	lower types are unlocked doors
+c	GFX_ONE_CELL	0x15	furniture 05-14 covers two cells
+c	GFX_LOCKED_DOOR	0x4c	
+c	GFX_LOCKED_DELTA	0x4a	locked door type minus unlocked door type
+c	GFX_NONE	0xff	table entry without furniture
+c	OBJ_LAST	0xd	index of the last object of a template
+c	OBJ_PER_TEMPLATE	0xe	
+c	DOOR_STATE_OPEN	0x8	
+c	DRAW_FURNITURE	0x80	draw list id: furniture 80+n, doors n
+c	DRAW_IDS_PER_KIND	0x10	
+c	TILE_BATTLE_EXIT	0x2	exit cell of the battlefield
+c	TILE_BATTLE_FLOOR	0xa	
+c	TILE_CORRIDOR_FLOOR	0xe	
+c	TILE_FIRST_SPELL	0xb0	b0-bf react to a spell rune
+c	TILE_VOID	0xc0	solid wall before shaping
+c	TILE_WALL_OPEN_ABOVE	0xc2	
+c	TILE_WALL_VOID_LEFT	0xc5	
+c	TILE_WALL_OPEN_LEFT	0xc8	
+c	TILE_COLOUR_TABLE	0x799d	tile_property_table+1
+c	TILE_UNDERLAY_TABLE	0x799d	old name of TILE_COLOUR_TABLE, still used at 7827
+c	TILE_COLOUR_RANDOM	0xff	TileProperty.colour_map: colour drawn from the room seed
+c	TILE_UNDERLAY_RANDOM	0xff	old name of TILE_COLOUR_RANDOM, still used at 782f
+c	OCC_BLOCKED	0xc0	occupancy_map: wall or furniture
+c	MAP_SIZE	0x10	squares per side of a level
+c	EXITS_CORRIDOR	0x78	exit mask of a neighbouring corridor: the four middle positions
+c	EXIT_POSITIONS	0x6	possible exits per side
+c	DOOR_KIND_MASK	0x3	low bits of an exit mask
+c	RESERVE_SPENT	0xf0	monster_reserve high byte from which the value counts as negative
+c	RESERVE_ROLL_MASK	0x3f	
+c	ITEM_GOLD	0x5d	
+c	ITEM_FIRST_QUEST	0x85	keys, crystals and corpses 85-9c are never deleted
+c	ITEM_LAST_QUEST_PLUS_1	0x9d	
+c	INVENTORY_LAST	0xf	
+c	FLOOR_STORE_LIMIT	0xff6	
+c	FLOOR_RECORD_HEADER	0x4	
+c	FLOOR_KEY_WILDERNESS	0xf0	high byte of the record key of the battlefield
+c	MASCOT_IDLE_CHANCE_MASK	0x1f	
+c	MASCOT_FIRST_IDLE	0x4	
+c	MASCOT_IMAGES	0xa7ac	
+c	MASCOT_FRAMES	0xa668	
+c	MASCOT_SEQUENCES	0xa704	
+c	MASCOT_PART_BASE_IMAGE	0xa646	
+c	MASCOT_IMAGE_OFFSETS	0xa64a	
+c	MASCOT_PART_DIMS	0xa63e	
+c	MASCOT_PART_OFFSETS	0xa636	
+c	MASCOT_ROWS	0x38	
+c	MASCOT_DIMS	0x3803	rows and words of the 48x56 figure
+c	HUD_QUICK_TILE	0xc	first of the four quick action tiles
+c	HUD_PORTRAIT_TILE	0x8	first portrait tile
+c	HUD_PART_COUNTS	0x985e	
+c	HUD_PART_LISTS	0x983e	
+c	HUD_IMAGES	0x9a2e	
+c	HUD_IMAGE_OFFSETS	0x9822	
+c	HUD_IMAGE_DIMS	0x9806	
+c	FIXED_ICON_X	0x97aa	
+c	FIXED_ICON_Y	0x97ac	
+c	QUICK_TILE_ROWS	0x14	
+c	ICON_RALLY	0x3	
+c	RALLY_ICON_COLOURS	0x37	
+c	RALLY_ICON_X	0x120	
+c	HEALTH_COLUMN_OFFSET	0x1522	first saved column
+c	HEALTH_COLUMN_ROWS	0x1b	
+c	HEALTH_COLUMN_BYTES	0xd8	27 rows x 8 bytes
+c	HEALTH_ROW_SKIP	0x26	to the next row after one word
+c	HEALTH_COLUMN_STEPS	0x76de	health_column_steps minus one word: index 6, 4, 2
+c	INVENTORY_FIELD	0x26	HeroRecord.inventory
+c	BIG_CHAR_IMAGE	0x7fc8	big_char_image
+c	HEALTH_LEVEL_FULL	0x9	
+c	HEALTH_HEADS	0xa3d6	
+c	HEAD_IMAGE_BYTES	0x48	
+c	HEAD_HALF_OFFSET	0xd8	image 3: half step
+c	HEAD_DIMS	0x901	
+c	HEAD_SPACING	0x6	
+c	HEAD_BOTTOM	0x12	
+c	LUCK_LOW	0x5	below this the heads change colour
+c	PORTRAIT_FRAME	0x180	sprite 1 of the hero
+c	SPRITE_SET_BYTES	0x3c00	
+c	EQUIPMENT_FIELD	0x36	HeroRecord.equipment
+c	ACTION_BAR_Y	0xa4	
+c	ACTION_TEXT_Y	0xa7	
+c	SLAB_COLOURS_NORMAL	0xbf56	slab_colours_normal, DS is set later by set_colour_map
+c	SLAB_COLOURS_LIT	0xbf5a	
+c	ACTION_TEXT_COLOURS_NORMAL	0xbf5e	CGA uses +2
+c	ACTION_TEXT_COLOURS_LIT	0xbf62	
+c	ACTION_WORDS	0x7e68	action_words, 5 bytes each
+c	ACTION_SLAB	0xa2b6	
+c	ACTION_SLAB_DIMS	0xc03	
+c	ACTION_JOINT	0xa38e	
+c	ACTION_JOINT_DIMS	0xc01	
+c	ACTION_JOINT_LAST_X	0x110	
+c	ACTION_SLOT_WIDTH	0x28	
+c	ACTION_BAR_MASKS	0x9a26	
+c	ACTION_TEXT_MASKS	0x9a29	
+c	STATUS_STRIP_X	0x130	
+c	STATUS_STRIP_Y	0xb0	
+c	STATUS_ICONS	0xa4f6	
+c	STATUS_ICON_BYTES	0x30	
+c	STATUS_ICON_DIMS	0x801	
+c	STATUS_ICON_COLOURS	0x29	
+c	SONG_NONE	0xff	
+c	SONG_MASK	0x7	
+c	BLANK	0x20	
+c	ASCII_ZERO	0x30	
+c	NUM_DIGIT_PRINTED	0x8000	width counter flag: a digit was printed
+c	NUM_WIDTH_FLAG	0x4000	
+c	NUM_WIDTH_MASK	0x7fff	
+c	NUM_VALUE_MASK	0x3f	high byte of the 30 bit number
+c	NUM_BLANK_1	0x80	high byte flag: one leading blank
+c	NUM_BLANK_2	0x40	high byte flag: one more leading blank
+c	POWERS_FIRST	0x6df8	powers_of_ten[0]
+c	BIT_REVERSE_TABLE	0x6bcd	offset in the code segment
+c	GLYPH_DIMS	0x801	
+c	GLYPH_ROWS	0x8	
+c	MSG_CODES_FIRST	0xf8	
+c	NODE_LISTS	0x10	
+c	MIXED_SPELL_SLOTS	0xa	
+c	EFFECT_RUNE_WORDS	0x6	
+c	PTR_FREE	0xffff	
+c	ROOM_ORIGIN_X	0x90	x of the top corner of the floor
+c	ROOM_ORIGIN_Y	0x6	
+c	CGA_POINTER_ROWS	0x60	
+c	CGA_TABLE_WORDS	0x200	
+c	TANDY_POINTER_WORDS	0xa0	
+c	TANDY_POINTER_ODD_OFFSET	0x100	
+c	CORNER_WALL_TOP	0xa0a6	
+c	CORNER_WALL_BOTTOM	0xa1ae	
+c	CORNER_BOTTOM_OFFSET	0x17e8	row 153
+c	WALL_TILE_ROWS	0x16	
+c	WALL_ROW_STEP	0x280	16 rows
+c	WALL_SCROLL_SOURCE	0x142	row 8, x 16
+c	MIRROR_LAST_ROW	0xa8	
+c	RIGHT_EDGE_WORD	0x26	
+c	WALLPAPER_TILE	0x9926	
+c	WALLPAPER_ROWS	0x6	
+c	WALLPAPER_COLUMNS	0xa	
+c	WALLPAPER_START	0xc8	row 5
+c	WALLPAPER_LAST_ROW_OFFSET	0x4d8	31 rows x 40 bytes
+c	WALLPAPER_ROW_STEP	0x500	32 rows
+c	WALLPAPER_TILE_ROWS	0x20	
+c	ITEM_ICON_IMAGES	0xb40c	
+c	ITEM_ICON_Y_ADJUST	0x97ec	
+c	ITEM_ICON_OFFSETS	0x97b6	
+c	ITEM_ICON_ENDS	0x97b8	item_icon_offsets+2
+c	ITEM_ICON_ROW_BYTES	0xc	
+c	SPRITE32_DIMS	0x2002	
+c	DRAW_UPWARD	0xff	
+c	OUTLINE_UNCHANGED	0x1	
+c	PRESENT_ROWS_CLEAR	0x3f	present_flags without the two row bits
+c	ROOM_SECOND_ROW_CELL	0x14	cell x=0, y=2: first exit position on the west edge
+c	ROOM_ROW9_OFFSET	0x5a	first cell of row 9
+c	RESERVE_WAITING_BYTE	0x80	high byte of monster_reserve while the reserve is not released
+c	TRIGGER_CELL_MARK	0xff	trigger_cell_map: a script trigger lies on this cell
+c	FURNITURE_KEEP_MASK	0x60	one quarter of the pieces is dropped
+c	FURNITURE_TYPE_MASK	0xf	16 random types per dungeon
+c	FRAME_TWO_CELLS	0x10	ObjectFrame.flags: the piece covers a second cell
+c	TRANSFORM_ROW_MASK	0x1c	three transform bits x 4 sides
+c	EXIT_INDEX_MASK	0x7f	
+c	SCENERY_TRIES_MASK	0x1f	
+c	SCENERY_TRIES_MIN	0x7	
+c	SCENERY_LAST	0xd	at most 14 pieces
+c	COUNT_NONE	0xffff	fixture_count and door_count hold the number-1
+c	CORRIDOR_FURNITURE_MASK	0x30	both bits 0: no furniture
+c	CORRIDOR_FURNITURE_CELL	0x33	packed cell 3,3
+c	CORRIDOR_CENTRE_LAST	0xf	16 centre cells
+c	CORRIDOR_ARM_CELLS	0x8	
+c	PACKED_COLUMN_STEP	0x10	next column in a packed cell
+c	EXIT_BIT_FIRST	0x80	exit mask: first of the six positions of a side
+c	EXIT_BIT_SECOND	0x40	
+c	EXIT_BIT_FIFTH	0x8	
+c	EXIT_BIT_LAST	0x4	
+c	TIMER_MASK	0x7f	
+c	PATH_STEPS_NONE	0xff	
+c	MASCOT_ROW_SKIP	0x22	row minus 6 bytes
+c	MASCOT_IDLE_COUNT_MASK	0xf	16 idle sequences
+c	MASCOT_NO_SEQUENCE	0xffff	
+c	MASCOT_LAST_PART	0x3	
+c	HUD_LAST_FRAME_TILE	0x7	tiles 0-7 form the frame
+c	QUICK_TILE_LAST	0x3	
+c	QUICK_TILE_LAST_INDEX	0x4	word index of the third tile
+c	RALLY_ICON_Y	0x80	
+c	HEALTH_COLUMN_LAST_INDEX	0x6	word index of the fourth column
+c	HERO_COUNT	0x4	
+c	HERO_INDEX_LAST	0x3	
+c	QUICK_FIELD_NONE	0xffff	
+c	ACTION_SLABS_LAST	0x7	
+c	ACTION_TEXTS_LAST	0x4	PUSH TAKE LOOK OPEN SHUT
+c	ACTION_TEXT_X	0x3	
+c	ACT_CLASS_BYTE	0x20	ACT_CLASS in the low byte of action_mode
+c	STATUS_STRIP_WIDTH	0x10	
+c	STATUS_ICON_ROWS	0x8	
+c	ASCII_BEFORE_ZERO	0x2f	
+c	ASCII_LETTER_GAP	0x7	from the character after 9 to A
+c	HEX_FIRST_LETTER	0xa	
+c	DIGIT_PRINTED	0xff	
+c	MSG_END	0xff	
+c	MSG_NUMBER	0xf8	print_message: 16 bit number follows
+c	MSG_ITEM_WORD	0xf9	print_message: item word follows
+c	MSG_GLUE_CHAR	0xfa	print_message: character joined to the word before
+c	MSG_BACK	0xfb	print_message: one position back
+c	MSG_WIDTH_MASK	0x3f	removes the flags of print_long_number
+c	PLANE3_BIT	0x8	bit of plane 3 in a colour
+c	BIG_CHAR_WIDTH	0x8	
+c	PIXELS3_BYTES	0x6	
+c	CORNER_TOP_LAST_TILE	0x4	
+c	CORNER_BOTTOM_LAST_TILE	0x3	
+c	HALF_ROW_WORDS	0xa	
+c	WALL_SCROLL_SKIP	0x3e6c	to the same row two planes on
+c	WALL_SCROLL_ROWS	0xa0	
+c	ADJOINING_TEMPLATE_TABLE	0x94e	offset of random_room_door_locks
+c	MSG_ROWS_BEFORE_SCROLL	0x1a	pending rows above this value still lie outside the panel
+c	PORTRAIT_X_TABLE	0xf000	portrait x per hero, 4 bytes in segment 4a56
+c	PORTRAIT_Y_TABLE	0xf004	portrait y per hero, 4 bytes in segment 4a56
+c	SCREEN_TWO_ROWS	0x50	
+enum	PresentFlags	1		present_flags
+c	PRESENT_NONE	0x0	
+c	PRESENT_MESSAGES_CLEARED	0x1	
+c	PRESENT_MESSAGE_AREA	0x40	200 rows
+c	PRESENT_ACTION_BAR	0x80	176 rows
+enum	PickupResult	1		result of pick_up_floor_item
+c	PICKUP_TAKEN	0x0	
+c	PICKUP_NO_PILE	0x1	
+c	PICKUP_INVENTORY_FULL	0xff	
+enum	Side	2		side of a room, index into the exit tables (same order as Facing)
+c	SIDE_NORTH	0x0	
+c	SIDE_EAST	0x1	
+c	SIDE_SOUTH	0x2	
+c	SIDE_WEST	0x3	
+c	SIDE_NONE	0xffff	
+enum	ActionIndex	2		bit number in HeroRecord.action_mode
+c	ACTION_PUSH	0x0	
+c	ACTION_TAKE	0x1	
+c	ACTION_LOOK	0x2	
+c	ACTION_OPEN	0x3	
+c	ACTION_SHUT	0x4	
+c	ACTION_CLASS	0x5	
+c	ACTION_USE_OFFHAND	0x6	
+c	ACTION_ATTACK	0x7	
+c	ACTION_USE_ITEM	0x8	
+c	ACTION_CALL_PARTY	0x9	
+s	0x6	Pixels3		16 pixels of a 3-plane picture; colour 0 transparent, 1 outline, 2-7 through the colour map | +0 w plane0 | +2 w plane1 | +4 w plane2
+s	0x4	FloorRecord		Items lying in one room; FloorPile records follow. The current room is the last record of floor_items_db | +00 b map_xy x<<4 OR y | +01 b dungeon_level dungeon<<4 OR level, f0 battlefield | +02 w size bytes, header included
+s	0x2	FloorItem		| +00 b item | +01 b count
+s	0x4	FloorPile		Items on one cell | +00 b cell_xy | +01 b last_entry number of entries-1 | +02 FloorItem first_item more entries follow
+s	0x2	TileProperty		tile_property_table entry | +00 b graphic bits 0-6 shape number in floor_shapes, bit7 = solid | +01 b colour_map bits 0-6 colour map, ff = random by room seed (788a); bit7 set but not ff = void walls beside it stay closed (5556)
+s	0x4	HudPart		part of a HUD object | +00 b image bit7 = mirrored | +01 w x | +03 b y
+s	0x4	InitialItem		item lying in a dungeon at the start of a game; list at DS:3b76, ended by a byte with bit7 | +0 b dungeon_level dungeon<<4 OR level | +1 b map_xy x<<4 OR y | +2 b cell_xy | +3 b item
+c	ROW_STEP_UP	0xffd8	-SCREEN_ROW_BYTES: the next row is the one above
+c	HUD_TILE_COLOURS_NORMAL	0xbf4a	hud_tile_colours_normal, DS is set later by set_colour_map
+u	SideOrObject		uint side | TemplateObject* object
+s	0x4	AdjoiningSearch		AdjoiningDoor while it is being built: BX holds first the side number, then the object | +0 SideOrObject at | +2 b template_no | +3 bool not_found

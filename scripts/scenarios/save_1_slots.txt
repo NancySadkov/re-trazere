@@ -1,0 +1,254 @@
+# All ten slots: save with different values, overwrite one, load all again
+# written by gen_save.py
+wait 3
+town 1
+until screen_mode_flags & 0x40 max 60
+wait 6
+click town_regions[4]
+wait idle
+poke heroes[0].hp = 20
+key numlock
+wait idle
+key f10
+wait idle
+key 0
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+poke heroes[0].hp = 21
+key numlock
+wait idle
+key f10
+wait idle
+key 1
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+poke heroes[0].hp = 22
+key numlock
+wait idle
+key f10
+wait idle
+key 2
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+poke heroes[0].hp = 23
+key numlock
+wait idle
+key f10
+wait idle
+key 3
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+poke heroes[0].hp = 24
+key numlock
+wait idle
+key f10
+wait idle
+key 4
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+poke heroes[0].hp = 25
+key numlock
+wait idle
+key f10
+wait idle
+key 5
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+poke heroes[0].hp = 26
+key numlock
+wait idle
+key f10
+wait idle
+key 6
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+poke heroes[0].hp = 27
+key numlock
+wait idle
+key f10
+wait idle
+key 7
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+poke heroes[0].hp = 28
+key numlock
+wait idle
+key f10
+wait idle
+key 8
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+poke heroes[0].hp = 29
+key numlock
+wait idle
+key f10
+wait idle
+key 9
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+poke heroes[0].hp = 40
+key numlock
+wait idle
+key f10
+wait idle
+key 3
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+shot saved
+key numlock
+wait idle
+key f1
+wait idle
+key 0
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+expect heroes[0].hp == 20
+key numlock
+wait idle
+key f1
+wait idle
+key 9
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+expect heroes[0].hp == 29
+key numlock
+wait idle
+key f1
+wait idle
+key 3
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+expect heroes[0].hp == 40
+key numlock
+wait idle
+key f1
+wait idle
+key 1
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+expect heroes[0].hp == 21
+key numlock
+wait idle
+key f1
+wait idle
+key 2
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+expect heroes[0].hp == 22
+key numlock
+wait idle
+key f1
+wait idle
+key 4
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+expect heroes[0].hp == 24
+key numlock
+wait idle
+key f1
+wait idle
+key 5
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+expect heroes[0].hp == 25
+key numlock
+wait idle
+key f1
+wait idle
+key 6
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+expect heroes[0].hp == 26
+key numlock
+wait idle
+key f1
+wait idle
+key 7
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+expect heroes[0].hp == 27
+key numlock
+wait idle
+key f1
+wait idle
+key 8
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+expect heroes[0].hp == 28
+shot loaded
+click inventory_hot_areas[4]
+wait 6
+shot town
+savefile LEGEND00.SAV
+savefile LEGEND01.SAV
+savefile LEGEND02.SAV
+savefile LEGEND03.SAV
+savefile LEGEND04.SAV
+savefile LEGEND05.SAV
+savefile LEGEND06.SAV
+savefile LEGEND07.SAV
+savefile LEGEND08.SAV
+savefile LEGEND09.SAV

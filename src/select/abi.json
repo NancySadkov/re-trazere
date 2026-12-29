@@ -1,0 +1,937 @@
+{
+"funcs": {
+"0000": {
+"name": "select_main",
+"ret": [],
+"args": []
+},
+"00e5": {
+"name": "character_select_loop",
+"ret": [],
+"args": []
+},
+"01f1": {
+"name": "exit_select",
+"ret": [],
+"args": []
+},
+"01f3": {
+"name": "draw_class_name_frame",
+"ret": [],
+"args": []
+},
+"0233": {
+"name": "draw_class_weapon_frame",
+"ret": [],
+"args": []
+},
+"0273": {
+"name": "draw_portrait_scroll",
+"ret": [],
+"args": []
+},
+"0376": {
+"name": "step_portrait_scroll",
+"ret": [],
+"args": []
+},
+"038d": {
+"name": "step_portrait_morph",
+"ret": [],
+"args": []
+},
+"03ab": {
+"name": "store_anim_state",
+"ret": [],
+"args": [
+[
+"AL",
+"state",
+1,
+"byte state"
+]
+]
+},
+"03df": {
+"name": "seek_and_draw_portrait",
+"ret": [],
+"args": []
+},
+"03f8": {
+"name": "step_portrait_delta",
+"ret": [],
+"args": []
+},
+"0442": {
+"name": "apply_portrait_delta",
+"ret": [],
+"args": []
+},
+"0473": {
+"name": "draw_portrait",
+"ret": [],
+"args": []
+},
+"0483": {
+"name": "blit_planar_rect",
+"ret": [],
+"args": []
+},
+"0554": {
+"name": "load_portrait_animation",
+"ret": [],
+"args": []
+},
+"058f": {
+"name": "select_male",
+"ret": [],
+"args": []
+},
+"05bb": {
+"name": "select_female",
+"ret": [],
+"args": []
+},
+"05e7": {
+"name": "select_previous_class",
+"ret": [],
+"args": []
+},
+"05ec": {
+"name": "select_next_class",
+"ret": [],
+"args": []
+},
+"06d5": {
+"name": "grab_portrait_window",
+"ret": [],
+"args": []
+},
+"0759": {
+"name": "rename_character",
+"ret": [],
+"args": []
+},
+"0803": {
+"name": "edit_text_field",
+"ret": [],
+"args": []
+},
+"08b8": {
+"name": "draw_rename_panel",
+"ret": [],
+"args": []
+},
+"0900": {
+"name": "toggle_element_earth",
+"ret": [],
+"args": []
+},
+"0904": {
+"name": "toggle_element_fire",
+"ret": [],
+"args": []
+},
+"0908": {
+"name": "toggle_element_air",
+"ret": [],
+"args": []
+},
+"090c": {
+"name": "toggle_element_water",
+"ret": [],
+"args": []
+},
+"0941": {
+"name": "refresh_stats_panel",
+"ret": [],
+"args": []
+},
+"094b": {
+"name": "draw_stats_panel",
+"ret": [],
+"args": []
+},
+"0a5d": {
+"name": "compute_final_stats",
+"ret": [],
+"args": []
+},
+"0aca": {
+"name": "stat_bonus",
+"ret": [],
+"args": []
+},
+"0ad8": {
+"name": "draw_stats_background",
+"ret": [],
+"args": []
+},
+"0ae8": {
+"name": "reset_element_icons",
+"ret": [],
+"args": []
+},
+"0b0e": {
+"name": "animate_element_icons",
+"ret": [],
+"args": []
+},
+"0b2d": {
+"name": "draw_element_icons",
+"ret": [],
+"args": []
+},
+"0b68": {
+"name": "draw_gender_icons",
+"ret": [],
+"args": []
+},
+"0bc8": {
+"name": "update_pointer",
+"ret": [],
+"args": []
+},
+"0cd2": {
+"name": "keyboard_isr",
+"ret": [],
+"args": []
+},
+"0d28": {
+"name": "save_and_draw_cursor",
+"ret": [],
+"args": []
+},
+"0d3e": {
+"name": "draw_cursor_tandy",
+"ret": [],
+"args": []
+},
+"0dc9": {
+"name": "restore_cursor_background",
+"ret": [],
+"args": []
+},
+"0ddf": {
+"name": "restore_cursor_tandy",
+"ret": [],
+"args": []
+},
+"0e09": {
+"name": "draw_cursor_cga",
+"ret": [],
+"args": []
+},
+"0e81": {
+"name": "restore_cursor_cga",
+"ret": [],
+"args": []
+},
+"0eac": {
+"name": "restore_cursor_ega",
+"ret": [],
+"args": []
+},
+"0eba": {
+"name": "write_cursor_background_ega",
+"ret": [],
+"args": []
+},
+"0ee2": {
+"name": "draw_cursor_ega",
+"ret": [],
+"args": []
+},
+"0fbf": {
+"name": "update_cursor_tandy",
+"ret": [],
+"args": []
+},
+"0fea": {
+"name": "update_screen_cga_tandy",
+"ret": [],
+"args": []
+},
+"1062": {
+"name": "flip_page",
+"ret": [],
+"args": []
+},
+"1068": {
+"name": "update_screen",
+"ret": [],
+"args": []
+},
+"1141": {
+"name": "find_hotspot",
+"ret": [],
+"args": []
+},
+"1171": {
+"name": "screen_offset",
+"ret": [
+[
+"AX",
+"offset",
+2
+],
+[
+"CX",
+"bit",
+2
+]
+],
+"args": [
+[
+"CX",
+"x",
+2,
+"word x"
+],
+[
+"BX",
+"y",
+2,
+"word y"
+]
+]
+},
+"118d": {
+"name": "prepare_cursor_images",
+"ret": [],
+"args": []
+},
+"11df": {
+"name": "depack_pac",
+"ret": [],
+"args": []
+},
+"1227": {
+"name": "depack_expand_byte",
+"ret": [],
+"args": []
+},
+"124a": {
+"name": "depack_expand_next",
+"ret": [],
+"args": []
+},
+"125c": {
+"name": "depack_build_lookup",
+"ret": [],
+"args": []
+},
+"128f": {
+"name": "copy_buffer_to_page",
+"ret": [],
+"args": []
+},
+"13a0": {
+"name": "print_text",
+"ret": [],
+"args": []
+},
+"13a5": {
+"name": "print_text_ds",
+"ret": [],
+"args": []
+},
+"13b5": {
+"name": "text_control_code",
+"ret": [],
+"args": []
+},
+"146c": {
+"name": "draw_text_char",
+"ret": [],
+"args": []
+},
+"150d": {
+"name": "print_number",
+"ret": [],
+"args": []
+}
+},
+"symbols": {
+"int9_vector": [
+0,
+36,
+"FarVector",
+4
+],
+"bios_crtc_port": [
+0,
+1123,
+"w",
+2
+],
+"bios_comm": [
+0,
+1264,
+"BiosCommArea",
+8
+],
+"old_int9_segment": [
+4096,
+2960,
+"w",
+2
+],
+"old_int9_offset": [
+4096,
+2962,
+"w",
+2
+],
+"last_scancode": [
+4096,
+2973,
+"ScanCode",
+1
+],
+"locator_type": [
+4096,
+2974,
+"LocatorType",
+1
+],
+"button_state": [
+4096,
+2975,
+"ButtonState",
+1
+],
+"held_direction_keys": [
+4096,
+2976,
+"HeldKeys",
+2
+],
+"pointer_speed": [
+4096,
+2978,
+"w",
+2
+],
+"pointer_x": [
+4096,
+2980,
+"w",
+2
+],
+"pointer_y": [
+4096,
+2982,
+"w",
+2
+],
+"drawn_pointer_x": [
+4096,
+2984,
+"w",
+2
+],
+"drawn_pointer_y": [
+4096,
+2986,
+"w",
+2
+],
+"frame_delay": [
+4096,
+2988,
+"b",
+1
+],
+"video_type": [
+4096,
+2989,
+"VideoType",
+1
+],
+"text_opaque": [
+4096,
+2990,
+"b",
+1
+],
+"page_flip_pending": [
+4096,
+2991,
+"b",
+1
+],
+"portrait_frame": [
+4096,
+2994,
+"b",
+1
+],
+"anim_state": [
+4096,
+2995,
+"b",
+1
+],
+"portrait_delta_offset": [
+4096,
+2996,
+"w",
+2
+],
+"portrait_delta_segment": [
+4096,
+2998,
+"w",
+2
+],
+"sequencer_map_mask_shadow": [
+4096,
+3000,
+"w",
+2
+],
+"read_map_select_shadow": [
+4096,
+3002,
+"w",
+2
+],
+"draw_page_segment": [
+4096,
+3004,
+"w",
+2
+],
+"back_buffer_segment": [
+4096,
+3006,
+"w",
+2
+],
+"cursor_save_ptr": [
+4096,
+3008,
+"CursorBackground*",
+2
+],
+"pointer_key_scancodes": [
+4096,
+3010,
+"ScanCode[6]",
+6
+],
+"picture_buffer": [
+4440,
+0,
+"b[32000]",
+32000
+],
+"cga_plane1_table": [
+4440,
+32000,
+"w[256]",
+512
+],
+"cga_plane0_table": [
+4440,
+32512,
+"w[256]",
+512
+],
+"tandy_color_remap": [
+4440,
+33024,
+"b[256]",
+256
+],
+"tandy_plane3_left": [
+4440,
+33280,
+"w[256]",
+512
+],
+"tandy_plane3_right": [
+4440,
+33792,
+"w[256]",
+512
+],
+"tandy_plane2_left": [
+4440,
+34304,
+"w[256]",
+512
+],
+"tandy_plane2_right": [
+4440,
+34816,
+"w[256]",
+512
+],
+"tandy_plane1_left": [
+4440,
+35328,
+"w[256]",
+512
+],
+"tandy_plane1_right": [
+4440,
+35840,
+"w[256]",
+512
+],
+"tandy_plane0_left": [
+4440,
+36352,
+"w[256]",
+512
+],
+"tandy_plane0_right": [
+4440,
+36864,
+"w[256]",
+512
+],
+"cursor_cga_images": [
+6776,
+0,
+"b[96]",
+96
+],
+"cursor_ega_planes": [
+6776,
+96,
+"w[64]",
+128
+],
+"cursor_ega_mask": [
+6776,
+224,
+"w[16]",
+32
+],
+"cursor_tandy_images": [
+6776,
+256,
+"b[320]",
+320
+],
+"pac_pair_codes": [
+6776,
+576,
+"b[256]",
+256
+],
+"pac_pair_second": [
+6776,
+832,
+"b[256]",
+256
+],
+"pac_pair_first": [
+6776,
+1088,
+"b[256]",
+256
+],
+"pac_code_lookup": [
+6776,
+1344,
+"b[256]",
+256
+],
+"ui_flags": [
+6909,
+0,
+"UiFlags",
+1
+],
+"current_class": [
+6909,
+1,
+"SelectClass",
+1
+],
+"class_flags": [
+6909,
+2,
+"HeroChoice[4]",
+4
+],
+"element_icon_frame": [
+6909,
+6,
+"b[4]",
+4
+],
+"text_color": [
+6909,
+10,
+"b",
+1
+],
+"text_background_color": [
+6909,
+11,
+"b",
+1
+],
+"powers_of_ten": [
+6909,
+12,
+"ulong[8]",
+32
+],
+"element_bit_masks": [
+6909,
+44,
+"b[8]",
+8
+],
+"work_stats": [
+6909,
+52,
+"ClassStats",
+8
+],
+"class_base_stats": [
+6909,
+60,
+"ClassStats[4]",
+32
+],
+"element_stat_modifiers": [
+6909,
+92,
+"StatModifiers[4]",
+32
+],
+"cursor_save_buffer_a": [
+6909,
+124,
+"CursorBackground",
+130
+],
+"cursor_save_buffer_b": [
+6909,
+254,
+"CursorBackground",
+130
+],
+"portrait_anim_segments": [
+6909,
+384,
+"w[8]",
+16
+],
+"hotspot_rects": [
+6909,
+400,
+"HotArea[10]",
+80
+],
+"hotspot_handlers": [
+6909,
+480,
+"cp[10]",
+20
+],
+"portrait_buffer": [
+6909,
+500,
+"b[5904]",
+5904
+],
+"character_names": [
+6909,
+6404,
+"CharacterName[4]",
+120
+],
+"msg_rename_character": [
+6909,
+6524,
+"b[39]",
+39
+],
+"msg_rest_of_name": [
+6909,
+6563,
+"b[19]",
+19
+],
+"msg_from": [
+6909,
+6582,
+"b[11]",
+11
+],
+"edit_common_name": [
+6909,
+6593,
+"EditField",
+18
+],
+"edit_rest_of_name": [
+6909,
+6611,
+"EditField",
+18
+],
+"edit_from_name": [
+6909,
+6631,
+"EditField",
+18
+],
+"stat_number_text": [
+6909,
+6650,
+"StatNumberText[11]",
+88
+],
+"msg_stat_labels": [
+6909,
+6739,
+"b[76]",
+76
+],
+"scancode_to_ascii": [
+6909,
+6816,
+"b[128]",
+128
+],
+"font_8x8": [
+6909,
+6944,
+"b[1024]",
+1024
+],
+"portrait_scroll_strips": [
+7407,
+0,
+"b[0x4000]",
+16384
+],
+"shifted_scroll_strips": [
+8431,
+0,
+"b[0xc000]",
+49152
+],
+"berserker_first_animation": [
+11503,
+0,
+"b[14672]",
+14672
+],
+"troubadour_first_animation": [
+12420,
+0,
+"b[13392]",
+13392
+],
+"assassin_first_animation": [
+13257,
+0,
+"b[12816]",
+12816
+],
+"runemaster_first_animation": [
+14058,
+0,
+"b[17296]",
+17296
+],
+"berserker_morph_animation": [
+15139,
+0,
+"b[16944]",
+16944
+],
+"troubadour_morph_animation": [
+16198,
+0,
+"b[14560]",
+14560
+],
+"assassin_morph_animation": [
+17108,
+0,
+"b[15920]",
+15920
+],
+"runemaster_morph_animation": [
+18103,
+0,
+"b[18144]",
+18144
+],
+"gender_icon_images": [
+19237,
+0,
+"b[2][288]",
+576
+],
+"class_name_images": [
+19273,
+0,
+"b[4][8][624]",
+19968
+],
+"class_weapon_images": [
+20521,
+0,
+"b[4][8][1536]",
+49152
+],
+"packed_background": [
+23593,
+0,
+"b[0x4210]",
+16912
+],
+"second_window_grab": [
+23593,
+8192,
+"b[0x2000]",
+8192
+],
+"element_icon_images": [
+24650,
+0,
+"b[4][16][448]",
+28672
+],
+"stats_panel_image": [
+26442,
+0,
+"b[7488]",
+7488
+]
+},
+"segs": {
+"1000": 5504,
+"1158": 37376,
+"1a78": 2128,
+"1afd": 7968,
+"1cef": 16384,
+"20ef": 49152,
+"2cef": 14672,
+"3084": 13392,
+"33c9": 12816,
+"36ea": 17296,
+"3b23": 16944,
+"3f46": 14560,
+"42d4": 15920,
+"46b7": 18144,
+"4b25": 576,
+"4b49": 19968,
+"5029": 49152,
+"5c29": 16912,
+"604a": 28672,
+"674a": 7488
+}
+}

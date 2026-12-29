@@ -1,0 +1,7 @@
+# a file of the same name is read-only: creating it fails
+full
+disk a 720 dist1
+disk a 720 dist2
+file LEGEND/README.TXT "old text"
+readonly LEGEND/README.TXT
+keys enter y down*3 enter y y y up*2 enter enter enter y enter enter

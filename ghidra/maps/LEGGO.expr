@@ -1,0 +1,601 @@
+# numbers in out/LEGGO.c without a constant in Ghidra; format: tools/constnames.py
+# ---- video ports and planes
+*	out(0x3c4,	out(PORT_VGA_SEQ,
+*	out(PORT_VGA_SEQ,2)	out(PORT_VGA_SEQ,SEQ_REG_MAP_MASK)
+*	out(0x3c5,0xf)	out(PORT_VGA_SEQ_DATA,ALL_PLANES)
+*	0x3c5	PORT_VGA_SEQ_DATA
+*	out(0x3cf,8)	out(PORT_VGA_GC_DATA,GC_FUNCTION_VALUE_AND)
+*	out(0x3cf,0x10)	out(PORT_VGA_GC_DATA,GC_FUNCTION_VALUE_OR)
+*	0x3cf	PORT_VGA_GC_DATA
+081e,0852	_ega_draw_page_segment ^ 0x800	_ega_draw_page_segment ^ EGA_PAGE_TOGGLE << 8
+*	0x1002	VIDEO_PALETTE_FN << 8 | VIDEO_PALETTE_ALL_REGS
+7921	,0x100)	,VIDEO_CGA_PALETTE_0)
+# ---- pointer in video memory
+*	(PointerRowTandy *)0x352	(PointerRowTandy *)(SS_POINTER_SPRITE + TANDY_POINTER_COPY_BYTES)
+*	0x7ffa	pointer_save_under.pixels
+*	*(uint *)(screen + 2)	((PointerRowTandy *)screen)->middle
+*	*(undefined2 *)(screen + 2)	((PointerRowTandy *)screen)->middle
+*	*(byte *)(screen + 4)	((PointerRowTandy *)screen)->right
+*	*(undefined1 *)(screen + 4)	((PointerRowTandy *)screen)->right
+*	image[0x10]	image[POINTER_ROWS]
+*	screen + 0x2000	screen + CGA_BANK_SIZE
+*	0x7fff < next	TANDY_BANKS_END - 1 < next
+*	screen + 0xa0a0	screen + CGA_BANK_SIZE - TANDY_BANK_WRAP
+077b	address.bit * 0x30	address.bit * (POINTER_ROWS * sizeof(PointerRowCga))
+077b	*(byte *)(uint *)(screen + 2)	((PointerRowCga *)screen)->right
+07f3	*(undefined1 *)(undefined2 *)(screen + 2)	((PointerRowCga *)screen)->right
+081e	screen + 0x28	screen + SCREEN_ROW_BYTES
+0852	+ -600	- (POINTER_ROWS - 1) * SCREEN_ROW_BYTES
+# ---- interrupts and timing
+*	0x3508	DOS_GET_VECTOR << 8 | INT8_VECTOR
+*	0x2508	DOS_SET_VECTOR << 8 | INT8_VECTOR
+0179,017f	& 0xff00	& KEEP_HIGH_BYTE
+0507	& 0xff00	& KEEP_HIGH_BYTE
+0507	& 0xff20	& (KEEP_HIGH_BYTE | PKEY_KP5)
+0395	0x34	MUSIC_DIGIT_SPEAKER
+# ---- program start; the stores at 0a30h and 0a32h (room_triggers[26]) are return addresses of CALLs, SP starts at 0a34h
+0000	~((RoomTrigger *)(room_triggers + 0x1a))->dungeon_level = 0x98;	
+0000	~((RoomTrigger *)(room_triggers + 0x1a))->room = 0;	
+0000	*(word *)(save_magic + 1)	save_magic[1]
+01a1	(byte *)hero_colour_maps + 6	(byte *)hero_colour_maps + sizeof(ColourMap)
+01a1	(byte *)hero_colour_maps + 0x12	(byte *)hero_colour_maps + HERO_RUNEMASTER * sizeof(ColourMap)
+01a1	count = 6	count = sizeof(ColourMap)
+# ---- inventory
+0a34	y = 0x6b	y = STATS_LINES_YX & KEEP_LOW_BYTE
+0a34	y = 0x11	y = BORDER_LEFT_YX & KEEP_LOW_BYTE
+0a34	rows_left = '\x0f'	rows_left = BORDER_LEFT_YX >> 8
+0a34	hero->inventory + CONCAT11(y,*layout) + -0x26	(byte *)hero + CONCAT11(y,*layout)
+0bbd	hero->inventory + CONCAT11(zero_high,*layout) + -0x26	(byte *)hero + CONCAT11(zero_high,*layout)
+0a34	y | 0x80	y | NUM_BLANK_1
+0a34	2 < index	STAT_BYTE_FIRST - 1 < index
+0a34,0bbd	| 0xc0	| (NUM_BLANK_1 | NUM_BLANK_2)
+0a34,0bbd	value = -0x8000	value = (word)(NUM_BLANK_1 << 8)
+0d39	hero->inventory[index - 0x16] = hero->inventory[index - 0x15]	((HeroStatView *)hero)->stat_bytes[index] = ((HeroStatView *)hero)->stat_bytes[index + 1]
+0d39	hero->inventory[item_offset + -0x16]	((HeroStatView *)hero)->stat_bytes[item_offset]
+0d39	hero->inventory[CONCAT11((char)(index >> 8),song_offset) + -0x16]	((HeroStatView *)hero)->stat_bytes[CONCAT11((char)(index >> 8),song_offset)]
+0d39,0d3c	& 0xff07	& (KEEP_HIGH_BYTE | SONG_MASK)
+0de2	column * 0x18	column * SLOT_SIZE
+0de2	0x2d	(ITEM_ICON_SPRITE_BYTES / 2)
+0de2	equip_slot = 10	equip_slot = HELD_LINE_END_2_WORDS
+0f3a	0x15	PORTRAIT_FRAME_DIMS >> 8
+# ---- room view
+0feb	*(int *)((int)(word *)(floor_item_image_offsets + 1) + icon_offset)	*(int *)((int)&floor_item_image_offsets[1] + icon_offset)
+109a	& 0x7bff	& (ACTOR_FLAGS_DRAWN << 8 | KEEP_LOW_BYTE)
+109a	| 0x8000	| ACTOR_TURNED_BACK << 8
+109a	& 0x400	& ACTOR_HIDDEN << 8
+109a	& 0x800	& ACTOR_TELEPORT << 8
+109a,11b3	* 0x10 + ROOM_ORIGIN_X	* CELL_HALF_WIDTH + ROOM_ORIGIN_X
+11b3	* 8 + ACTOR_ORIGIN_Y	* CELL_HALF_HEIGHT + ACTOR_ORIGIN_Y
+109a	* '\b' + ACTOR_ORIGIN_Y	* CELL_HALF_HEIGHT + ACTOR_ORIGIN_Y
+11b3	& 0xff0f	& (KEEP_HIGH_BYTE | CELL_LOW_NIBBLE)
+1215	& 0xff03	& (KEEP_HIGH_BYTE | SPELL_FRAME_MASK)
+1215	blit3_aligned(2,0x1d,	blit3_aligned(SPELL_IMAGE_DIMS & KEEP_LOW_BYTE,SPELL_IMAGE_DIMS >> 8,
+125c	& 0xff0f	& (KEEP_HIGH_BYTE | CELL_LOW_NIBBLE)
+125c	& 0xfff0	& (KEEP_HIGH_BYTE | MISSILE_HALF_STEP | MISSILE_DIRECTION_BITS)
+125c	* 0x10 + ROOM_ORIGIN_X	* CELL_HALF_WIDTH + ROOM_ORIGIN_X
+125c	* 8 + MISSILE_ORIGIN_Y	* CELL_HALF_HEIGHT + MISSILE_ORIGIN_Y
+125c	,1,0x17,	,MISSILE_IMAGE_DIMS & KEEP_LOW_BYTE,MISSILE_IMAGE_DIMS >> 8,
+125c	0x8a	(2 * MISSILE_IMAGE_BYTES)
+1350	10	RETREAT_ICON_B_DIMS >> 8
+13a0,13c7	0x11	DUNGEON_AREAS_BYTES / 2 - 1
+1466	(HeroRecord *)(heroes + 3)	&heroes[HERO_RUNEMASTER]
+152a	count - 0xa0	count - (ROOM_ORIGIN_X + ROOM_CLICK_X_HALF_TILE)
+152a	*(Cell *)(value + 2)	((HeroRecord *)value)->target
+152a	*(undefined1 *)(value + 10)	((HeroRecord *)value)->path_steps_left
+18ae	* 0x140	* TEXT_ROW_BYTES
+18fd	& 0xff0f	& (KEEP_HIGH_BYTE | ROOM_EXIT_SHAPE_MASK)
+# ---- disk menu; the low byte of AX is left over from the call before
+1b7f	bios_ax & 0xff,	bios_ax & KEEP_LOW_BYTE,
+1b7f	& 0xff00	& KEEP_HIGH_BYTE
+# AL is left over from SEG_DATA or SEG_BACK_BUFFER
+1b7f	0x3cbf	CONCAT11(DOS_CREATE,(char)SEG_DATA)
+1b7f	0x41bf	CONCAT11(DOS_DELETE,(char)SEG_DATA)
+1b7f	0x3f76	CONCAT11(DOS_READ,(char)SEG_BACK_BUFFER)
+# tables in the code segment; Ghidra shows them at the same offset of the data segment
+2016	(floor_items_db + 0xd95)	((byte *)CS_FIXTURE_FILE_DIGITS)
+2016	(floor_items_db + 0xd9d)	((byte *)CS_FIXTURE_VARIANT_A)
+2016	(floor_items_db + 0xda5)	((byte *)CS_FIXTURE_VARIANT_B)
+2016	0x7d4	(FIXTURE_BLOCK_A_WORDS + FIXTURE_BLOCK_B_WORDS)
+2016	kind = 7	kind = FIXTURE_SET_COUNT - 1
+2430	& 0xff07	& (KEEP_HIGH_BYTE | D8_MASK)
+2457	& 0x1ff	& (1 << 8 | KEEP_LOW_BYTE)
+2708	& 0x3000	& MISSILE_LOW_DIRECTION_BITS << 8
+2708	& 0x30ff	& (MISSILE_LOW_DIRECTION_BITS << 8 | KEEP_LOW_BYTE)
+2708	& 0xff07	& (KEEP_HIGH_BYTE | DIRECTION_MASK)
+# AH is the high byte of SEG_DATA until a song is loaded
+2a29	CONCAT11(0x34,	CONCAT11(SEG_DATA >> 8,
+2a29	& 0xff0f	& (KEEP_HIGH_BYTE | REGENERATION_FRAME_MASK)
+2a29	(frame_counter & 0xf)	(frame_counter & REGENERATION_FRAME_MASK)
+2a29	& 0x70f	& (SONG_MASK << 8 | REGENERATION_FRAME_MASK)
+2c0a	& 0x307	& (FACING_MASK << 8 | DIRECTION_MASK)
+2dec	& 0x7fff	& ~RESERVE_WAITING
+33b6	& 0xff0f	& (KEEP_HIGH_BYTE | ACTOR_INDEX_MASK)
+33b6	(Monster *)(figure_offset + 4)	(Monster *)(figure_offset + HEROES)
+3612	& 0xff7f	& (KEEP_HIGH_BYTE | GFX_TYPE_MASK)
+*	0x4b < 	DOOR_LOCKED_FIRST - 1 < 
+3742,9875,9890	+ 0xb6	+ (byte)-DOOR_LOCK_BIAS
+3a9d	& 0xfff	& (ROOM_TEMPLATE_MASK << 8 | KEEP_LOW_BYTE)
+# ---- triggers
+3af1	(live_obj + -0x13f4)	((uint)live_obj - (uint)room_fixtures)
+3af1	CONCAT11(trigger->args[0],value2) & 0xfff	CONCAT11(trigger->args[0],value2) & (ROOM_TEMPLATE_MASK << 8 | KEEP_LOW_BYTE)
+3d1c	CONCAT11(room,tile) & 0xfff	CONCAT11(room,tile) & (ROOM_TEMPLATE_MASK << 8 | KEEP_LOW_BYTE)
+3af1	0xbf < 	TILE_VOID - 1 < 
+3af1	= 0xc0	= TILE_VOID
+3af1	(value2 & 0xff0f)	(value2 & (KEEP_HIGH_BYTE | DIRECTION_VARIABLE_MASK))
+3af1	& 0xff03	& (KEEP_HIGH_BYTE | FACING_MASK)
+3af1	& 0xff1f	& (KEEP_HIGH_BYTE | ROOM_KEEP_BITS)
+3af1	>> 8) * 10	>> 8) * ROOM_SIZE
+4205,4208	& 0xffff0fff	& (KEEP_HIGH_WORD | CELL_LOW_NIBBLE << 8 | KEEP_LOW_BYTE)
+4205,4208	>> 0x18	>> 24
+# ---- combat
+444e	* 10	* ATTACK_PER_LEVEL
+444e	* 5	* ATTACK_PER_DEXTERITY_BONUS_X2
+444e	* 6	* ATTACK_PER_STRENGTH_BONUS
+4530	& 0x7fff	& ~(WEAPON_NO_BACKSTAB << 8)
+4562	& 0xff07	& (KEEP_HIGH_BYTE | LUCK_ROLL_MASK)
+487d	number < 100	number < TWO_DIGITS
+487d	number < 10	number < ONE_DIGIT
+# ---- path search
+49d6,49da	direction = side & 0xff03	direction = side & (KEEP_HIGH_BYTE | FACING_MASK)
+2f1e	* 10	* ROOM_SIZE
+4b98	- 10	- ROOM_SIZE
+4d15	scan_index & 0xff03	scan_index & (KEEP_HIGH_BYTE | FACING_MASK)
+50ce	(Monster **)(monster_actors + 1)	&monster_actors[1]
+50ce	0x505	RESERVE_PER_LOST_RANKED << 8 | RESERVE_PER_LOST_RANKED
+53e1	& 0x7fff	& ~RESERVE_WAITING
+# ---- rooms
+551f,5522	*(char *)(cell + 0x4e3d)	(char)room_tiles[cell - 1]
+551f,5522	*(undefined1 *)(cell + 0x4e3d)	room_tiles[cell - 1]
+551f,5522	*(char *)(cell + 0x4e33)	(char)room_tiles[cell - ROOM_SIZE - 1]
+551f,5522	*(undefined1 *)(cell + 0x4e33)	room_tiles[cell - ROOM_SIZE - 1]
+551f,5522	-0x40	(char)TILE_VOID
+551f,5522	shape = 0xc1	shape = TILE_VOID + 1
+551f	cell + -10	cell - ROOM_SIZE
+551f,5522	(health_column_save + 0x2b7)[	((byte *)TILE_COLOUR_TABLE)[
+55d3	* 10 +	* ROOM_SIZE +
+55d3	& 0x80ff	& (GFX_FLIPPED << 8 | KEEP_LOW_BYTE)
+55d3	& 0x7f00	& GFX_TYPE_MASK << 8
+56a4	& 0xff60	& (KEEP_HIGH_BYTE | FURNITURE_KEEP_MASK)
+56a4	& 0x80ff	& (GFX_FLIPPED << 8 | KEEP_LOW_BYTE)
+5765	& 0xff0f	& (KEEP_HIGH_BYTE | CELL_LOW_NIBBLE)
+5929	& 0x1f	& SHIFT_COUNT_MASK
+59aa	cell - 10	cell - ROOM_SIZE
+59aa	0x13 <	ROOM_SECOND_ROW_CELL - 1 <
+5adc	((RoomObject *)(room_doors + 1))->cell_xy	room_doors[1].cell_xy
+5dc4	0x34bf	SEG_DATA
+5e3b	floor_items_size + 0x12fa	floor_items_size + (uint)floor_items_db + FLOOR_RECORD_HEADER
+5f2f	(byte *)((int)room_templates[6].tiles + 10)	(byte *)PLANE2
+5f2f	(byte *)quick_tile_save + 0x2ba	(byte *)PLANES_END
+5f2f	(ushort)((byte *)floor_items_db + 0x88a)	MSG_PANEL_OFFSET
+5f2f	message_ring_top - 0x16	message_ring_top + 2 - MESSAGE_RING_ROWS
+603c	+ 0xa242	- PLANE3 + 2
+6276	*(undefined2 *)(dst_pos + 2)	((word *)dst_pos)[1]
+6276	0x1f64	TANDY_GROUP_BYTES + TANDY_BANK_ADVANCE
+6276	0xa004	TANDY_GROUP_BYTES + TANDY_BANK_ADVANCE - TANDY_BANK_WRAP
+# ---- dungeon panel
+6384	*(undefined2 *)(pos + 2)	((word *)pos)[1]
+6384	*(undefined2 *)(pos + 4)	((word *)pos)[2]
+6384	pos + 0x28	pos + SCREEN_ROW_BYTES
+63b2	*(byte *)(step + *(int *)((int)(ulong *)level_exp_table + ambient_anim_sequence * 2 + 10))	*(byte *)(step + *(int *)(ambient_anim_sequence * 2 + MASCOT_SEQUENCES))
+643a	(3,0x38,	(MASCOT_DIMS & KEEP_LOW_BYTE,MASCOT_DIMS >> 8,
+64a4,64e7,656b,65a3	->plane0 + 0x14	->plane0 + SCREEN_WIDTH_WORDS
+656b,65a3	(ushort)((byte *)floor_items_db + 0x22c)	HEALTH_COLUMN_OFFSET
+656b,65a3	(int)(word *)(missile_half_step_y + 0xf) + column_index	HEALTH_COLUMN_STEPS + column_index
+6625	+ 0x28	+ SCREEN_ROW_BYTES
+6625,66d4	0xa41e	HEALTH_HEADS + HEAD_IMAGE_BYTES
+6625,66d4	0xa466	HEALTH_HEADS + 2 * HEAD_IMAGE_BYTES
+6625,66d4	0xa4ae	HEALTH_HEADS + HEAD_HALF_OFFSET
+679e	0xc9 <	(byte)~EQUIPMENT_FIELD <
+6845	0xbf60	ACTION_TEXT_COLOURS_CGA
+6913	0xa526	STATUS_ICONS + STATUS_ICON_BYTES
+6913	0xa556	STATUS_ICONS + 2 * STATUS_ICON_BYTES
+# ---- numbers and text
+69bd	(number,1000)	(number,DECIMAL_BASE * DECIMAL_BASE * DECIMAL_BASE)
+69bd	(split.remainder,100)	(split.remainder,DECIMAL_BASE * DECIMAL_BASE)
+69bd	(hundreds_split.remainder,10)	(hundreds_split.remainder,DECIMAL_BASE)
+69bd	0x30000000	(ulong)ASCII_ZERO << 0x18
+69e8	& 0x3fff	& (NUM_VALUE_MASK << 8 | KEEP_LOW_BYTE)
+69e8	(ulong *)(powers_of_ten + 7)	(ulong *)&powers_of_ten[7]
+6a4f	+ 0x30	+ ASCII_ZERO
+6a6d	level_code & 0xff0f	level_code & (KEEP_HIGH_BYTE | MAP_LAST_ROW)
+6a6d	map_xy & 0xff0f	map_xy & (KEEP_HIGH_BYTE | MAP_LAST_ROW)
+6db6	* 0x140	* TEXT_ROW_BYTES
+6db6	*(ushort *)(args + 2)	((ushort *)args)[1]
+# registers returned as one value: only one byte or word of it is masked
+6d3a	& 0xffffff003fffff	& ~((ulonglong)(KEEP_LOW_WORD ^ MSG_WIDTH_MASK) << 0x10)
+49d6	& 0xff03ffffff	& (uint5)~((ulonglong)(KEEP_LOW_BYTE ^ FACING_MASK) << 0x18)
+49d6	0x761400	(ulong)(uint)dir_cell_delta << 8
+49da	& 0xff03ffff	& (ulong)~((ulonglong)(KEEP_LOW_BYTE ^ FACING_MASK) << 0x10)
+49da	grid_index = 0x8000	grid_index = (word)(PATH_CELL_TAKEN << 8)
+4d15	& 0xffff03ffff	& (uint5)~((ulonglong)(KEEP_LOW_BYTE ^ FACING_MASK) << 0x10)
+a61a	& 0xffff000fffff	& ~((ulonglong)(KEEP_LOW_WORD ^ INVENTORY_LAST) << 0x10)
+# ---- pictures
+6ebb	->plane0 + 0x13	->plane0 + SCREEN_WIDTH_WORDS - 1
+7048	*(word *)(image + 2)	((Pixels4 *)image)->plane1
+7048	(ushort *)(image + 6)	&((Pixels4 *)image)->plane3
+7048	*(word *)(image + 4)	((Pixels4 *)image)->plane2
+707c	*(uint *)(image + 2)	((Pixels4 *)image)->plane1
+707c	*(uint *)(image + 4)	((Pixels4 *)image)->plane2
+707c	*(uint *)(image + 6)	((Pixels4 *)image)->plane3
+*	& 0x1f)	& SHIFT_COUNT_MASK)
+707c	(shift & 0xf)	(shift & ROTATE_COUNT_MASK)
+718f	((word *)(item_icon_offsets + 1))[icon]	item_icon_offsets[icon + 1]
+71b2,71b7	blit3(y,x,2,0x20,image)	blit3(y,x,SPRITE32_DIMS & KEEP_LOW_BYTE,SPRITE32_DIMS >> 8,image)
+7569	& 0xff7f	& (KEEP_HIGH_BYTE | DOOR_GFX_MASK)
+7569	+ 0xb4	+ (byte)-(DOOR_FIRST_TYPE + DOOR_LOCK_BIAS)
+7569	& 0x80ff	& (GFX_FLIPPED << 8 | KEEP_LOW_BYTE)
+7569	& 0xff0f	& (KEEP_HIGH_BYTE | OBJECT_ANIM_MASK)
+7634	0x6bcd	BIT_REVERSE_TABLE
+7634,768f	(dst[-1].plane3 + 3999)	(dst[-1].plane3 + PLANE_WORDS - 1)
+7634,768f	+ words_left + 0x14	+ words_left + SCREEN_WIDTH_WORDS
+77ee	* 10 +	* ROOM_SIZE +
+77ee	(group_or_mask & 0x7f) * 0x40 + (group_or_mask & 0x7f) * 0x80	(group_or_mask & TILE_FIXED_COLOUR_MASK) * FLOOR_SHAPE_BYTES
+77ee	->plane0 + 0x14	->plane0 + SCREEN_WIDTH_WORDS
+79c8	y * 0x28	y * SCREEN_ROW_BYTES
+79c8	& 0x7ffff	& ((ulong)(PIXELS_PER_BYTE - 1) << 0x10 | KEEP_LOW_WORD)
+# ---- spells
+7b14,7b1c	current_spell_runes[10]	current_spell_runes[SPELL_RUNES_LAST - 5]
+7b14,7b1c	current_spell_runes[11]	current_spell_runes[SPELL_RUNES_LAST - 4]
+7b14,7b1c	current_spell_runes[12]	current_spell_runes[SPELL_RUNES_LAST - 3]
+7b14,7b1c	current_spell_runes[13]	current_spell_runes[SPELL_RUNES_LAST - 2]
+7b1c	current_spell_runes[14]	current_spell_runes[SPELL_RUNES_LAST - 1]
+7d80	& 0xfff	& (FLASH_KIND_MASK << 8 | KEEP_LOW_BYTE)
+7e65	case 0:	case EFFECT_DAMAGE:
+7e65	case 1:	case EFFECT_HEALING:
+7e65	case 2:	case EFFECT_DISPELL:
+7e65	case 3:	case EFFECT_SPEED:
+7e65	case 4:	case EFFECT_PARALYZE:
+7e65	case 5:	case EFFECT_ANTIMAGE:
+7e65	case 6:	case EFFECT_THRALL:
+7e65	case 7:	case EFFECT_MAKE_WEAPON:
+7e65	case 8:	case EFFECT_TELEPORT:
+7e65	case 9:	case EFFECT_REGENERATION:
+7e65	case 10:	case EFFECT_DISRUPT:
+7e65	case 0xb:	case EFFECT_VIVIFY:
+7e65	+ 0x57	+ OCC_ACTOR - CORPSE_FIRST
+8520	(MissileEntry *)(missile_list + 1)	&missile_list[1]
+8520,8574	0x8000	MISSILE_HALF_STEP << 8
+# hit_entry is SI here, not set by free_node16: 86c6h is the return address of its CALL
+8574	~hit_entry.cell_xy = 0xc6;	
+8574	~hit_entry.motion = 0x86;	
+86c8	next_mask = 0xff00	next_mask = KEEP_HIGH_BYTE
+8709	& 0xff0f	& (KEEP_HIGH_BYTE | FLASH_FRAME_MASK)
+8709	0x300	SFX_FLASH_8FRAME_3 << 8
+8765	(ContinuousSpell *)(continuous_spell_list + 1)	&continuous_spell_list[1]
+# ---- mixing screen
+886d	(PlanarWords *)((int)room_triggers[0x6d].args + 2)	(PlanarWords *)MIX_CREATURE_OFFSET
+886d	->plane0 + 0x14	->plane0 + SCREEN_WIDTH_WORDS
+8976	->plane0 + 0x11	->plane0 + 1 + MIX_FOREGROUND_ROW_SKIP / 2
+89dc	& 0xff0f	& (KEEP_HIGH_BYTE | POSE_ARM_MASK)
+8a72,8ae1,901a	,2,0x18,	,MIX_REAGENT_ICON_DIMS & KEEP_LOW_BYTE,MIX_REAGENT_ICON_DIMS >> 8,
+8a72	* 0x180	* MIX_REAGENT_ICON_BYTES
+# set_colour_map loads DS itself; Ghidra shows its argument with DS = 29f4h of the caller. The offsets are bf3ch, bf36h and bc96h
+8b03	~(ColourMap *)&room_triggers[0x125].cell_xy	(ColourMap *)&mixing_panel_colour_map
+8b28	~(ColourMap *)room_triggers[0x124].args	(ColourMap *)&window_palette
+8b28	~(ColourMap *)room_triggers[0xd0].args	(ColourMap *)colour_maps
+8c1b	,2,0x20,	,MIX_LARGE_RUNE_DIMS & KEEP_LOW_BYTE,MIX_LARGE_RUNE_DIMS >> 8,
+8c1b	* 0x180	* MIX_LARGE_RUNE_BYTES
+901a	& 0xff08	& (KEEP_HIGH_BYTE | CHART_COLUMN_RUNES)
+901a	(rune & 8)	(rune & CHART_COLUMN_RUNES)
+# ---- town
+9614,9618,961c,a36f,a3b9	(RECLOTHE_HERO_X,0x46,	(RECLOTHE_HERO_X,RECLOTHE_Y,
+9614,9618,961c,a36f	blit3(0x46,	blit3(RECLOTHE_Y,
+9614,9618,961c,a36f,a3b9	RECLOTHE_HERO_X,2,0x20,	RECLOTHE_HERO_X,SPRITE32_DIMS & KEEP_LOW_BYTE,SPRITE32_DIMS >> 8,
+9614,9618,961c,a36f,a3b9	RECLOTHE_HERO_SIZE,0xf)	RECLOTHE_HERO_SIZE,RECLOTHE_PAPER)
+a36f	,2,0x1c,	,RECLOTHE_FRAME_DIMS & KEEP_LOW_BYTE,RECLOTHE_FRAME_DIMS >> 8,
+# carry of an addition
+964f	0xfffe <	(word)~1 <
+964f	& 0x10000	& (ulong)1 << 0x10
+9758,975b	0xfc17 <	(word)~KING_REWARD <
+b097,b09a	0xf82f <	(word)~ANCIENT_REWARD <
+9742	(menu_line_command_sets + 0x5f)	(menu_line_commands - (MENU_FIRST_ROW + 1))
+# index and army count from the first hero: 4 = HEROES
+9758,975b	*(undefined1 *)(option + index + 0x2a)	*(undefined1 *)(option + index + HEROES + INVENTORY_FIELD)
+9758,975b	*(undefined1 *)(index + 0x43)	((HeroRecord *)(index + HEROES))->held_index
+9758,975b	*(byte *)(index + 1)	((HeroRecord *)index)->cell.y
+9758,975b,b522	*(word *)(save_magic + 1)	*(word *)SCENE_HDR_PICTURES
+9758,975b,b522	(10,0x60,	(SCENE_PICTURE_DIMS & KEEP_LOW_BYTE,SCENE_PICTURE_DIMS >> 8,
+9758,975b,b522	(PlanarWords *)((byte *)visible_inventory_slots + 0xc)	(PlanarWords *)SCENE_PICTURE_OFFSET
+9758,975b	0x73	ASCII_S
+9758,975b	option < 0x20	option < RUNES_X2
+9758	0x1f < (	ITEMF_TYPE_SPELL - 1 < (
+9758	& 0x30)	& ITEMF_TYPE_BITS)
+9758	- 0x4b	- HEALING_POTION_PRICE
+9758,975b,9e3b,a033,a3b9,b352	((byte)(0xeU - (char)found_word.length) >> 1) + 0x17	((byte)(MENU_PANEL_COLUMNS - (char)found_word.length) >> 1) + MENU_PANEL_COLUMN
+9758	- 0x12)	- SITES_ORDINARY)
+9758	- 500	- SONG_PRICE
+9758	gold_lo - 10	gold_lo - BARKEEP_PRICE
+9758	menu_state - 0x8f	menu_state - SONG_TITLE_WORD
+9758,975b	((word *)(shop_stock + 1))[option * 2]	shop_stock[option * 2 + 1]
+9758,975b,9a28,9a40	0xef <	RESERVE_SPENT - 1 <
+9770	& 0xff7f	& (KEEP_HIGH_BYTE | QUEST_STAGE_MASK)
+b097,b09a	& 0xff7f	& (KEEP_HIGH_BYTE | QUEST_STAGE_MASK)
+a3b9	- 0x3c0	- 3 * TEXT_ROW_BYTES
+a3b9	& 0xff07	& (KEEP_HIGH_BYTE | SONG_MASK)
+a844,a8d5	0x34bf	SEG_DATA
+a844	0x4242	ITEM_DAGGER << 8 | ITEM_DAGGER
+a844	0x4343	ITEM_SHORT_SWORD << 8 | ITEM_SHORT_SWORD
+a8d5	0xb2b2	ITEM_MIXING_BOWL << 8 | ITEM_MIXING_BOWL
+a844,a8d5	(word *)(shop_stock + 2)	&shop_stock[2]
+ae40,ae73	mirror_y = 0x95	mirror_y = TOWN_SLOT_ROW2_Y - SLOT_SIZE
+ae40	blit3_four_way_mirror(0xf,mirror_y,0xb,	blit3_four_way_mirror(SLOT_MIRROR_X,mirror_y,SLOT_MIRROR_Y,
+ae40	* 0x18 +	* SLOT_SIZE +
+ae40,ae73	,1,0xc,	,SLOT_CORNER_DIMS & KEEP_LOW_BYTE,SLOT_CORNER_DIMS >> 8,
+ae40,ae73	x = 0x128	x = TOWN_COMMANDS_X + TOWN_COMMAND_SPACING
+ae40	(TOWN_NAME_X,0x98,TOWN_NAME_WIDTH,0x11,0xc)	(TOWN_NAME_X,TOWN_ITEMS_Y - TOWN_COMMAND_SPACING,TOWN_NAME_WIDTH,TOWN_BAR_HEIGHT,TOWN_BAR_COLOUR)
+ae40,ae73	0x84ae	ITEM_ICON_SPRITES
+b00d	,2,0x11,	,TOWN_PORTRAIT_DIMS & KEEP_LOW_BYTE,TOWN_PORTRAIT_DIMS >> 8,
+b3a0	,2,0x10,0x92c8)	,FRAME_EDGE_H_DIMS & KEEP_LOW_BYTE,FRAME_EDGE_H_DIMS >> 8,SCENE_BORDER_INNER + SCENE_BORDER_EDGE_H)
+b3a0	0x9388	SCENE_BORDER_INNER + SCENE_BORDER_EDGE_H + SCENE_BORDER_EDGE_V_STEP
+b3b3	border_offset + 0x120	border_offset + SCENE_BORDER_EDGE_H + SCENE_BORDER_EDGE_V_STEP
+b3a0,b3b3	1,0x20,SCENE_RIGHT_IMAGE)	SCENE_RIGHT_IMAGE_DIMS & KEEP_LOW_BYTE,SCENE_RIGHT_IMAGE_DIMS >> 8,SCENE_RIGHT_IMAGE)
+b3a0,b3b3	,1,0x20,	,FRAME_EDGE_V_DIMS & KEEP_LOW_BYTE,FRAME_EDGE_V_DIMS >> 8,
+# ---- overland
+b63b	(level_room_bitmaps + 0x20)[	((byte *)DS_LEVEL_VISITED)[
+b68c	& 0xfc30	& ((word)(KEEP_HIGH_BYTE << 2) | SITE_TOWN_SHOPS_BITS)
+b68c	& 0xf870	& ((word)(KEEP_HIGH_BYTE << 3) | SITE_VILLAGE_SHOPS_BITS)
+b6f7	(ushort)((byte *)floor_items_db + 0x7e6)	PACKED_ROADS
+b9b2,b9b6	0x1b81	MSG_PANEL_OFFSET + 1
+b9b2,b9b6	plane_src + 4000	plane_src + PLANE_WORDS
+ba8b	site_type[site & 0x7fff]	site_type[site & KEEP_LOW_WORD >> 1]
+ba8b	& 0xfff	& (SITE_TYPE_MASK << 8 | KEEP_LOW_BYTE)
+ba8b	((site & 0x7fff) +	((site & KEEP_LOW_WORD >> 1) +
+ba8b	garrison & 0x7fff	garrison & GARRISON_MEN_MASK
+ba8b	0x8000	GARRISON_ENEMY
+ba8b,c084	(mob + -0x26)	((uint)mob - DS_PATROL_MOBS)
+c26f,c271	(word)(mob + -0x25)	(word)mob - DS_PARTY_MOB
+bccb,bd58	& 0x7fff	& GARRISON_MEN_MASK
+bd58	* 0x30	* (2 * MOB_BYTES)
+bd58	0x39d	DS_PATROL_MOBS + MOB_STRENGTH_FIELD
+bd58	0x3a8	DS_PATROL_MOBS + MOB_BYTES
+bd58	0x3b5	DS_PATROL_MOBS + MOB_BYTES + MOB_STRENGTH_FIELD
+bee5	& 0xff0f	& (KEEP_HIGH_BYTE | CELL_LOW_NIBBLE)
+c084	DS_SITE_GARRISON) & 0x7fff	DS_SITE_GARRISON) & GARRISON_MEN_MASK
+# 48 bit route shifted by 3: three times SHL, RCL, RCL
+c084	route_low & GARRISON_ENEMY	route_low & (ulong)1 << 0xf
+c084,c26f,c271	& 0x10000	& (ulong)1 << 0x10
+c26f,c271	& 0x8000	& (ulong)1 << 0xf
+c084,c26f,c271	& 0x4000	& (ulong)1 << 0xe
+c084,c26f,c271	& 0x7fff	& KEEP_LOW_WORD >> 1
+c271	*(undefined1 *)((int)&dungeon_hot_areas[0xb].y0 + route1)	*(undefined1 *)(WORK_VISITED + route1)
+c26f,c271	(ushort)stationary_spell_heights	WORK_QUEUE_A
+c26f,c271	*(GridCell *)stationary_spell_heights	*(GridCell *)WORK_QUEUE_A
+c26f,c271	(ushort *)((byte *)health_column_save + 0xb2)	(ushort *)WORK_QUEUE_B
+c26f,c271	*(undefined1 *)(word *)(stationary_spell_heights + 1)	*(undefined1 *)(WORK_QUEUE_A + sizeof(GridCell))
+c26f	*(undefined1 *)&dungeon_hot_areas[0xb].y0	*(undefined1 *)WORK_VISITED
+c26f,c271	*(byte *)((int)&dungeon_hot_areas[0xb].y0 + node)	*(byte *)(WORK_VISITED + node)
+c359	*(char *)((int)&dungeon_hot_areas[0xb].y0 + new_node)	*(char *)(WORK_VISITED + new_node)
+c359	*(byte *)((int)&dungeon_hot_areas[0xb].y0 + new_node)	*(byte *)(WORK_VISITED + new_node)
+c359	& 0xff07	& (KEEP_HIGH_BYTE | DIRECTION_MASK)
+c3dd	& 0xff1f	& (KEEP_HIGH_BYTE | MOB_ACCUMULATOR_MASK)
+c52c	0x7070	WORK_SITE_MARKERS + MARKER_BYTES
+c618	& 0xfff8	& (KEEP_HIGH_BYTE | HITMAP_BLOCK_MASK)
+c68d	*(undefined1 *)(mob_or_pictures + 2)	*(undefined1 *)&((MapMob *)mob_or_pictures)->y
+c68d	& 0xff00	& KEEP_HIGH_BYTE
+c68d	* 0x78	* MOB_PICTURE_BYTES
+c712,c752	(2,0x17,	(SKY_PART_DIMS & KEEP_LOW_BYTE,SKY_PART_DIMS >> 8,
+c8da	0xd11f <	(word)~SCENE_SLOT_BYTES <
+c97d	*(byte *)(packed + 1)	((byte *)packed)[1]
+c97d	(byte *)(packed + 2)	(byte *)packed + 2
+c97d	(byte *)(packed + 3)	(byte *)packed + 3
+# ---- small numbers and mixed enum values that are quantities of the game
+*	path_steps_left = 0xff	path_steps_left = PATH_NOT_PLANNED
+*	held_index = 0xff	held_index = NOT_HELD
+*	active_song != 0xff	active_song != SONG_NONE
+*	active_song = 0xff	active_song = SONG_NONE
+*	selected_slot = 0xff	selected_slot = SLOT_NONE
+*	page_flip_pending = 0xff	page_flip_pending = PAGE_FLIP_REQUESTED
+*	text_background_opaque = 0xff	text_background_opaque = TEXT_OPAQUE
+*	text_background_opaque != 0xff	text_background_opaque != TEXT_OPAQUE
+6d5b	digit_printed = 0xff	digit_printed = DIGIT_PRINTED
+93c0,b68c	rng_state = 0xff	rng_state = RNG_ZERO_SUBSTITUTE
+4303	not_guarding = 0xff	not_guarding = FLAG_OFF
+42e9	backstab_flag = 0xff	backstab_flag = FLAG_OFF
+47b9	delay = 0xff	delay = DELAY_FROZEN
+2f1e	actor->delay == 0xff	actor->delay == DELAY_FROZEN
+2f1e	actor->delay = 0xff	actor->delay = DELAY_FROZEN
+2c0a,4205,4208,3af1	spell_caster = 0xff	spell_caster = CASTER_MONSTER
+8e8d,8f4f	mix_reagent_count = 0xff	mix_reagent_count = COUNT_NONE & KEEP_LOW_BYTE
+92a4	slot = 0xff	slot = SPELL_SLOT_NONE
+*	draw_list_count = 0xffff	draw_list_count = COUNT_NONE
+*	fixture_count = 0xffff	fixture_count = COUNT_NONE
+*	door_count = 0xffff	door_count = COUNT_NONE
+*	effect_flash_count = 0xffff	effect_flash_count = COUNT_NONE
+*	missile_count = 0xffff	missile_count = COUNT_NONE
+*	continuous_spell_count = 0xffff	continuous_spell_count = COUNT_NONE
+*	(SpellProgram *)0xffff	(SpellProgram *)NODE_NONE
+90c9	(Rune *)0xffff	(Rune *)NODE_NONE
+50ce	(Monster *)0xffff	(Monster *)NO_MONSTER
+b4a0	anim_id != 0xffff	anim_id != ANIM_NONE
+b4a0,b522	anim_id = 0xffff	anim_id = ANIM_NONE
+49bd	(Cell)0xffff	(Cell)CELL_NONE
+49bd,49bf	,0x80,	,PATH_WAVES_UNLIMITED,
+7b14	0xff < dir_slot_power	POWER_MAX < dir_slot_power
+*	dir_slot_power = 0xff	dir_slot_power = POWER_MAX
+*	runes_left = 0x10	runes_left = SPELL_RUNES_MAX
+*	item != (ITEM_SCROLL_DISRUPT|ITEM_SCROLL_REGENERATION_AROUND)	item != ITEM_NO_ITEM
+*	item == (ITEM_SCROLL_DISRUPT|ITEM_SCROLL_REGENERATION_AROUND)	item == ITEM_NO_ITEM
+4dbf	item = ITEM_SCROLL_DISRUPT|ITEM_SCROLL_REGENERATION_AROUND	item = ITEM_NO_ITEM
+3742	key = 0xff	key = KEY_USED
+3af1	key = 0xff	key = KEY_USED
+3af1	reinforcements_enabled = 0xff	reinforcements_enabled = REINFORCEMENTS_ON
+4530	+ (ITEM_ARCANE_MANDOLIN|ITEM_DOOM_HELM)	+ (byte)-ITEM_DAGGER
+2016	(DUNGEON_KINGS_CASTLE|DUNGEON_FAGRANC) <	FIXTURE_SET_COUNT - 1 <
+9758,975b	& (SITE_DAKS_POND|SITE_BOOT_HILL)	& SITE_ROLL_MASK
+9758	if (MENU_WINDOW_Y < (byte)visited_site)	if (SITES_ORDINARY - 1 < (byte)visited_site)
+9758,975b	(char)menu_state + W_SURROUND	(char)menu_state + 1
+9758,975b	song_word + W_SURROUND	song_word + 1
+*	selected_hero & HERO_RUNEMASTER	selected_hero & ACTOR_HERO_MASK
+1215,125c	effect & RUNE_VIVIFY	effect & RUNE_LAST
+8b28	(rune & RUNE_CONTINUOUS)	(rune & RUNE_ROW_MASK)
+8b28	(rune_low & RUNE_TELEPORT)	(rune_low & RUNE_COLUMN_MASK)
+901a	txt_chart_rune_word & RUNE_SPEED	txt_chart_rune_word & CHART_COLUMN_RUNES - 1
+b455	& SCENE_ENEMY_BANNER	& SCENE_MASK
+c8f8	& SCENE_ENEMY_BANNER	& SITE_TYPE_MASK
+# ---- heroes, actors, doors
+2664	* 0x80 + 4	* HERO_RECORD_BYTES + HEROES
+2679	(hero_index & 3) * 0x80 + 4	(hero_index & ACTOR_HERO_MASK) * HERO_RECORD_BYTES + HEROES
+13a0,13c7	selected_hero & 3	selected_hero & ACTOR_HERO_MASK
+2ac4	(random & 3) * 0x80 + 4	(random & ACTOR_HERO_MASK) * HERO_RECORD_BYTES + HEROES
+2ac4,3332	random & 3	random & ACTOR_HERO_MASK
+33b6	actor_index * 0x80	actor_index * HERO_RECORD_BYTES
+4562,7e65	* 0x80)	* HERO_RECORD_BYTES)
+4562	* 0x80 + 4)	* HERO_RECORD_BYTES + HEROES)
+2ac4,2f1e,3332	*prey_ptr | 0x80	*prey_ptr | PREY_NONE
+2f1e	monster_stats->prey | 0x80	monster_stats->prey | PREY_NONE
+2f1e	monster->prey & 0x7f	monster->prey & (byte)~PREY_NONE
+2dec	exit.cell | 0x80	exit.cell | NOT_THERE
+2f1e	.y & 0x80	.y & NOT_THERE
+2f1e	.x | 0x80	.x | NOT_THERE
+2f1e	.x & 0x7f	.x & (byte)~NOT_THERE
+4ef6,4f2d	(uint)cell | 0x80	(uint)cell | NOT_THERE
+50ce,52ea	(uint)room_entry_cell | 0x80	(uint)room_entry_cell | NOT_THERE
+4c72	second_start_cell & 0x80	second_start_cell & NOT_THERE
+b00d	.y & 0x80	.y & NOT_THERE
+9758,975b	->cell.y & 0x7f	->cell.y & (byte)~NOT_THERE
+27cc	exit_side] & 0x80	exit_side] & NOT_THERE
+2f1e,3742,3746	gfx_other & 0x7f	gfx_other & DOOR_GFX_MASK
+3af1	gfx & 0x7f	gfx & DOOR_GFX_MASK
+3af1	gfx_other & 0x7f	gfx_other & DOOR_GFX_MASK
+3af1	gfx & 0x80	gfx & GFX_FLIPPED
+3af1	gfx_other & 0x80	gfx_other & GFX_FLIPPED
+3af1	*gfx_ptr ^ 0x80	*gfx_ptr ^ GFX_FLIPPED
+3af1	*gfx_other_ptr ^ 0x80	*gfx_other_ptr ^ GFX_FLIPPED
+3af1	*gfx_other_ptr2 ^ 0x80	*gfx_other_ptr2 ^ GFX_FLIPPED
+3492,49d6,49da	gfx & 0x7f	gfx & DOOR_GFX_MASK
+4b98	gfx_other & 0x7f	gfx_other & GFX_TYPE_MASK
+2f1e,3742,3746	door->state & 0xf	door->state & DOOR_PHASE_MASK
+2f1e,3742,3746	door->state ^ 0xf	door->state ^ DOOR_PHASE_MASK
+3742,3746	door->state & 0xf0	door->state & (byte)~DOOR_PHASE_MASK
+2f1e	7 < (door	DOOR_PHASE_OPEN - 1 < (door
+3742	(door_value != 8) && (7 < door_value)	(door_value != DOOR_PHASE_OPEN) && (DOOR_PHASE_OPEN - 1 < door_value)
+3746	door_value != 8	door_value != DOOR_PHASE_OPEN
+3746	door_value < 8	door_value < DOOR_PHASE_OPEN
+3746	door->state | 9	door->state | DOOR_CLOSING_FIRST
+3af1	live_obj->state = 9	live_obj->state = DOOR_CLOSING_FIRST
+3742	hero->delay = 6	hero->delay = UNLOCK_DELAY
+2f1e	->delay = 8	->delay = DOOR_TURN_BACK_DELAY
+4303	random & 3	random & FACING_MASK
+34ea	text_colour = 2	text_colour = COLOUR_HERO_TAKES
+4562	text_colour = 0xb	text_colour = COLOUR_MONSTER_HURT
+4562	text_colour = 6	text_colour = COLOUR_HERO_HURT
+4562	luck < 4	luck < LUCK_MIN_FOR_SAVE
+47b9	(7 < tile)	(TILE_STAINABLE - 1 < tile)
+47b9	4 < tile	TILE_FIRST_FLOOR - 1 < tile
+2f1e	4 < room_tiles	TILE_FIRST_FLOOR - 1 < room_tiles
+4c3f	slot_offset < 0x10	slot_offset < MONSTER_SLOTS * 2
+50ce	count = 8	count = MONSTER_SLOTS
+51c7,51d2	count = 0x10	count = PROGRAM_SLOTS
+27cc,53e1	room_map_x ^ 0xf	room_map_x ^ MAP_LAST_ROW
+27cc	room_map_x == 0xf	room_map_x == MAP_LAST_ROW
+27cc	room_map_y == 0xf	room_map_y == MAP_LAST_ROW
+53e1	room_map_y * 0x10	room_map_y * MAP_SIZE
+5929	map_y * 0x10	map_y * MAP_SIZE
+3742	(current_room_id & 0xf) * 0x80	(current_room_id & ROOM_TEMPLATE_MASK) * sizeof(RoomTemplate)
+426b	(room & 0xf) * 0x80	(room & ROOM_TEMPLATE_MASK) * sizeof(RoomTemplate)
+3af1	(trigger->room & 0xf)	(trigger->room & ROOM_TEMPLATE_MASK)
+55d3	template_no * 0x80	template_no * sizeof(RoomTemplate)
+5c87	door_template_no * 0x80	door_template_no * sizeof(RoomTemplate)
+9875,9890	door->room * 0x80	door->room * sizeof(RoomTemplate)
+3af1	args[1] & 0xf)	args[1] & DIRECTION_VARIABLE_MASK)
+3af1	args[0] != 0xff	args[0] != TRIGGER_NO_ACTOR
+3af1	trigger->args[1] | 0x80	trigger->args[1] | TRIG_SPENT
+551f,5522	== 0xff	== TILE_COLOUR_RANDOM
+56a4	dungeon_index * 0x10	dungeon_index * (FURNITURE_TYPE_MASK + 1)
+7510,7513,751d	& 0xf)	& INK_MASK)
+*	(image + 0x10)->left	(image + POINTER_ROWS)->left
+069a,06b0	(y & 3) *	(y & TANDY_BANK_MASK) *
+0d39,0d3c	== 0x10	== ITEMF_TYPE_STAT
+1df9	active_song & 7	active_song & SONG_MASK
+*	quest_stage & 0x7f	quest_stage & QUEST_STAGE_MASK
+2c0a	QUEST_STAGE_MASK) < 2	QUEST_STAGE_MASK) < QUEST_FAGRANC_LEVEL_2
+2c0a	5 < ((byte)quest_stage	QUEST_FAGRANC_LEVEL_4 < ((byte)quest_stage
+9758,975b	QUEST_STAGE_MASK) < 2	QUEST_STAGE_MASK) < QUEST_FAGRANC_LEVEL_2
+9758,975b	6 < ((byte)(quest_stage	QUEST_SEWER < ((byte)(quest_stage
+b097,b09a	5 < ((byte)(quest_stage	QUEST_FAGRANC_LEVEL_4 < ((byte)(quest_stage
+4e7e	4 < level_lead	RANK2_LEVEL_LEAD < level_lead
+43fb	* 5 +	* DEFENCE_PER_LEVEL +
+43fb	* 9 +	* DEFENCE_PER_DEXTERITY_BONUS +
+# ---- town and panels
+9758,975b,9a28,9a40,3a17	text_background_colour = 0xf	text_background_colour = TEXT_PAPER
+9758,975b	new_state = 0x7f	new_state = MOB_STRENGTH_MAX
+9a28,9a40	strength = 0x7f	strength = MOB_STRENGTH_MAX
+9a28,9a40	men_left = 0x7f	men_left = MOB_STRENGTH_MAX
+bee5	0x7f < slot_or_strength	MOB_STRENGTH_MAX < slot_or_strength
+9758,975b,9f8a	page_start & 0xff | 0x80	page_start & 0xff | MENU_PAGE_HAS_NO_NEXT
+9185,91cb,91f5	CONCAT11(6,slot)	CONCAT11(INK_TEXT,slot)
+91f5	stock_offset = 9	stock_offset = SPELL_SLOT_LAST
+92a4	slot == 9	slot == SPELL_SLOT_LAST
+8ed2,8f16,8f1b,8f20	^ 7)	^ REAGENT_INDEX_REVERSE)
+9590,a6aa	* 5 +	* SHOP_LINES_PER_PAGE +
+a6aa	* 5 ||	* SHOP_LINES_PER_PAGE ||
+a6aa	* 5;	* SHOP_LINES_PER_PAGE;
+ae40,ae73,af14	TOWN_BAR_HEIGHT,0xc)	TOWN_BAR_HEIGHT,TOWN_BAR_COLOUR)
+ae40,ae73,af14	TOWN_BAR_FRAME_HEIGHT,4)	TOWN_BAR_FRAME_HEIGHT,TOWN_BAR_FRAME_COLOUR)
+b312	MENU_TEXT_HEIGHT,0xf)	MENU_TEXT_HEIGHT,TEXT_PAPER)
+ba8b	CONCAT11(0x80,	CONCAT11(GARRISON_ENEMY >> 8,
+bccb	& 0x80;	& GARRISON_ENEMY >> 8;
+c68d	0xf,	MOB_PICTURE_ROWS,
+c26f,c271	0xf < distance	MOB_ROUTE_MAX < distance
+c26f,c271	steps_left ^ 0xf	steps_left ^ MOB_ROUTE_MAX
+c9fa	= 0xff;	= PAC_LOOKUP_SEARCH;
+c9fa	| 0x80	| PAC_LOOKUP_PAIR
+c9c5,c9e8	lookup + -0x80	lookup + -PAC_LOOKUP_PAIR
+0852	mask_or_shift = 8	mask_or_shift = PLANE3_BIT
+081e	plane_mask = 8	plane_mask = PLANE3_BIT
+0852	(PORT_VGA_GC,4)	(PORT_VGA_GC,GC_REG_READ_MAP)
+0852	(PORT_VGA_GC,3)	(PORT_VGA_GC,GC_REG_FUNCTION)
+7634	== 0xff	== IMAGE_NONE
+7634	== 2	== FULL_CELL_WORDS
+7634	!= 2	!= FULL_CELL_WORDS
+7a57	width & 7	width & PIXELS_PER_BYTE - 1
+7d80	tile_rune < 0x10	tile_rune < SPELL_RUNES_MAX
+7d61,7d64	^ 0xf)	^ PROGRAM_SLOT_LAST)
+7e65	dst->slot & 0xf	dst->slot & PROGRAM_SLOT_LAST
+# ---- numbers for which Ghidra took the member of an enum with the same value
+*	'\n'	ROOM_SIZE
+*	& FACE_EAST	& FACING_AXIS_BIT
+*	^ FACE_EAST	^ FACING_AXIS_BIT
+*	^ FACE_SOUTH	^ DIRECTION_OPPOSITE
+*	& FACE_WEST	& FACING_MASK
+2f1e	(step_facing + FACE_EAST)	(step_facing + 1)
+*	(item + ITEM_SCROLL_DAMAGE)	(item + (byte)-ITEM_CRAVEN_IMAGE)
+*	item + ITEM_SERPENT_POTION_A2	item + (byte)-REAGENT_BAG_FIRST
+*	key_minus_1 + ITEM_HELM	key_minus_1 + 1
+*	tier + QUEST_SEE_KING	tier + 1
+*	QUEST_STAGE_MASK) + QUEST_SEE_KING	QUEST_STAGE_MASK) + 1
+*	door->gfx + SFX_BURST	door->gfx + SFX_UNLOCK_BIAS
+*	hero_index + HERO_TROUBADOUR	hero_index + 1
+*	weekday + DAY_CHEWSDAY	weekday + 1
+*	scene + SCENE_ENEMY_BANNER	scene + SHOP_NAME_SCENE_OFFSET
+*	*shop_at + W_BOOT_HILL	*shop_at + SHOP_NAME_WORD
+*	target_index + ITEM_MYSTIC_AXE	target_index + MYSTIC_FIRST
+*	W_THE_THIEF_OF	SONG_TITLE_WORD
+*	W_DOLIK_PASS	SONG_TITLE_WORD + 1
+*	menu_state + W_DEXTERITY	menu_state + SONG_STAT_WORD
+*	+ W_REINFORCED	+ OFFERED_HORSE_WORD
+9758,975b	site + SITE_ZORENDORF	site + 1
+9758	site - SITE_THE_KING	site - SITES_ORDINARY
+9758	MENU_WINDOW_Y < site	SITES_ORDINARY - 1 < site
+9758,975b	'\x06' - weekday	DAY_BEAMDAY - weekday
+9758,975b	state_high = '\a'	state_high = DAYS_PER_WEEK
+9758,975b	(char)quest_stage == '\a'	(char)quest_stage == QUEST_DELIVER_CRYSTAL
+b097,b09a	stage != '\r'	stage != QUEST_KILL_KING
+b097,b09a	stage != '\x01'	stage != QUEST_SEE_KING
+bccb	growth == '\x06'	growth == SITE_TYPE_KEEP
+bccb	growth != '\x06'	growth != SITE_TYPE_KEEP
+12ed	'\x1e'	HERO_SPRITE_FILE_FIRST + HERO_SPRITE_FILE_ALTERNATE
+29d8	count = '\b'	count = MONSTER_SLOTS
+8709	(char)entry_count != '\b'	(char)entry_count != FLASH_BURST_FRAME
+997d	column = 0xf	column = MAP_LAST_ROW
+997d	row = '\x0f'	row = MAP_LAST_ROW
+# operand of the CALL to the stub of a colour: the letter is a number
+7510,7513	+ 'y'	+ STUB_CALL_COLOUR_2
+7510,7513	+ 'p'	+ STUB_CALL_COLOUR_3
+7510,7513	+ '['	+ STUB_CALL_COLOUR_4
+7510,7513	+ 'M'	+ STUB_CALL_COLOUR_5
+7510,7513	+ '?'	+ STUB_CALL_COLOUR_6
+7510,7513	+ '3'	+ STUB_CALL_COLOUR_7
+4562	luck_limit = 4	luck_limit = LUCK_MIN_FOR_SAVE
+# all cells: the row is the low half byte of the high byte
+*	& 0xfff	& (CELL_LOW_NIBBLE << 8 | KEEP_LOW_BYTE)

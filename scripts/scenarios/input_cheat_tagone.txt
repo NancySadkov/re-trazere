@@ -1,0 +1,14 @@
+# Cheat (1f74): home of the Runemaster is tagone: Destrier, runes, songs, reagents, 999 hits
+set party 3 smathost treihadwyl imazine tagone
+wait 3
+dungeon 0
+wait 22
+expect heroes[0].hp == 999
+expect quest_stage == 0
+expect steed_type == STEED_DESTRIER
+expect reagent_stock[7] == 999
+wait 10
+shot dungeon
+call leave_dungeon
+wait 10
+shot town

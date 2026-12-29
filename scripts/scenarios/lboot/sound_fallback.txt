@@ -1,0 +1,3 @@
+# sound type 2
+set sound 2
+include new_game

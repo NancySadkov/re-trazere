@@ -1,0 +1,3 @@
+# load_missing.txt with video type 6
+set video 6
+include load_missing

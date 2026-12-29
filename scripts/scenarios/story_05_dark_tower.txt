@@ -1,0 +1,95 @@
+# The Dark Tower: name of the wizard, Kilijan himself, the staff
+# written by gen_story.py
+set load story_05
+wait idle
+click inventory_hot_areas[4]
+wait 10
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+town 21
+until current_scene != 0xff max 60
+wait 5
+poke dungeon_entry_table+8 = 0x4
+poke dungeon_entry_table+9 = 0x36
+poke dungeon_entry_table+10 = 0x61
+key 1
+wait 3
+key k i l i j a
+wait 3
+key n
+wait 3
+key enter
+until screen_mode_flags & 0x80 max 60
+wait 2
+expect dungeon_index == 2
+poke heroes[0].misc_flags = MISC_INVULNERABLE
+poke heroes[1].misc_flags = MISC_INVULNERABLE
+poke heroes[2].misc_flags = MISC_INVULNERABLE
+poke heroes[3].misc_flags = MISC_INVULNERABLE
+click 256 63
+until room_map_y == 5 max 40
+wait 6
+shot kilijan
+wait 60
+shot fight
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke selected_hero = 0
+poke heroes[0].cell = 0x106
+poke heroes[0].target = 0x106
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[16] = 0xf0
+poke heroes[0].delay = 1
+wait 2
+key f6
+wait 2
+click 240 71
+until last_item_taken == ITEM_ANCIENT_STAFF max 40
+wait 4
+shot takes_ancient_staff
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke selected_hero = 0
+poke heroes[0].cell = 0x208
+poke heroes[0].target = 0x208
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[28] = 0xf0
+poke heroes[0].delay = 1
+wait 10
+expect quest_stage == QUEST_FAGRANC_LEVEL_4
+poke heroes[0].misc_flags = 0
+poke heroes[1].misc_flags = 0
+poke heroes[2].misc_flags = 0
+poke heroes[3].misc_flags = 0
+call leave_dungeon
+wait 10
+click town_regions[6]
+wait 8
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+town 7
+until current_scene != 0xff max 60
+wait 5
+click town_regions[4]
+wait idle
+key numlock
+wait idle
+key f10
+wait idle
+key 6
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+savefile LEGEND06.SAV story_06

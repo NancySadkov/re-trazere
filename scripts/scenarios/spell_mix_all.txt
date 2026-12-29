@@ -1,0 +1,225 @@
+# all 16 runes really mixed; the 17th rune of a spell; stored in three slots
+# written by gen_heroes.py
+wait 3
+town 1
+until screen_mode_flags & 0x40 max 60
+wait 8
+click town_regions[2]
+wait 3
+click town_regions[12]
+wait 6
+poke runes_known = 0xffff
+poke reagent_stock = 0x63 0x63 0x63 0x63 0x63 0x63 0x63 0x63
+every 2
+# surround
+click mixing_regions[0] 24 8
+wait 1
+click mixing_regions[6] 204 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# damage
+click mixing_regions[1] 8 8
+wait 1
+click mixing_regions[6] 44 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# healing
+click mixing_regions[1] 8 24
+wait 1
+click mixing_regions[6] 140 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# dispell
+click mixing_regions[1] 8 40
+wait 1
+click mixing_regions[6] 172 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# speed
+click mixing_regions[1] 8 56
+wait 1
+click mixing_regions[6] 44 8
+wait 1
+click mixing_regions[6] 76 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# paralyze
+click mixing_regions[1] 24 8
+wait 1
+click mixing_regions[6] 76 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# antimage
+click mixing_regions[1] 24 24
+wait 1
+click mixing_regions[6] 172 8
+wait 1
+click mixing_regions[6] 204 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# thrall
+click mixing_regions[1] 24 40
+wait 1
+click mixing_regions[6] 76 8
+wait 1
+click mixing_regions[6] 204 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# make_weapon
+click mixing_regions[1] 24 56
+wait 1
+click mixing_regions[6] 108 8
+wait 1
+click mixing_regions[6] 236 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# teleport
+click mixing_regions[1] 40 8
+wait 1
+click mixing_regions[6] 204 8
+wait 1
+click mixing_regions[6] 236 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# regeneration
+click mixing_regions[1] 40 24
+wait 1
+click mixing_regions[6] 108 8
+wait 1
+click mixing_regions[6] 140 8
+wait 1
+click mixing_regions[6] 172 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# disrupt
+click mixing_regions[1] 40 40
+wait 1
+click mixing_regions[6] 44 8
+wait 1
+click mixing_regions[6] 140 8
+wait 1
+click mixing_regions[6] 172 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# vivify
+click mixing_regions[1] 40 56
+wait 1
+click mixing_regions[6] 76 8
+wait 1
+click mixing_regions[6] 140 8
+wait 1
+click mixing_regions[6] 236 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+expect mix_spell_length == 0xd
+# damage
+click mixing_regions[1] 8 8
+wait 1
+click mixing_regions[6] 44 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# damage
+click mixing_regions[1] 8 8
+wait 1
+click mixing_regions[6] 44 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# damage
+click mixing_regions[1] 8 8
+wait 1
+click mixing_regions[6] 44 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+expect mix_spell_length == 0x10
+shot full
+click mixing_regions[1] 8 8
+wait 1
+# healing
+click mixing_regions[1] 8 24
+wait 1
+click mixing_regions[6] 140 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+expect mix_spell_length == 0x10
+click mixing_regions[3] 8 8
+wait 4
+expect mix_spell_length == 0x0
+# missile
+click mixing_regions[0] 40 8
+wait 1
+click mixing_regions[6] 12 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# damage
+click mixing_regions[1] 8 8
+wait 1
+click mixing_regions[6] 44 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# forward
+click mixing_regions[0] 8 8
+wait 1
+click mixing_regions[6] 236 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# surround
+click mixing_regions[0] 24 8
+wait 1
+click mixing_regions[6] 204 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# continuous
+click mixing_regions[0] 56 8
+wait 1
+click mixing_regions[6] 108 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# paralyze
+click mixing_regions[1] 24 8
+wait 1
+click mixing_regions[6] 76 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+click mixing_regions[3] 8 8
+wait 4
+# continuous
+click mixing_regions[0] 56 8
+wait 1
+click mixing_regions[6] 108 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# healing
+click mixing_regions[1] 8 24
+wait 1
+click mixing_regions[6] 140 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+click mixing_regions[3] 8 8
+wait 4
+expect prepared_spells[2] != 0xffff
+shot stored

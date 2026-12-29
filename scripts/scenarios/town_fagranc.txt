@@ -1,0 +1,34 @@
+# Fagranc: locked gate, key breaks in the lock and the gate opens, message back, the city
+wait 3
+town 19
+until current_scene != 0xff max 60
+wait 5
+key 1
+wait 3
+shot locked
+key 2
+wait 3
+poke quest_stage = 0x8002
+poke heroes[1].inventory[4] = ITEM_ORNATE_KEY
+poke heroes[1].held_index = 4
+click town_regions[11] 40 20
+wait 3
+wait 10
+shot key_used
+expect heroes[1].inventory[4] == 0
+expect heroes[1].held_index == 0xff
+key space
+wait 3
+shot menu
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+town 19
+until current_scene != 0xff max 60
+wait 5
+shot gate_open
+key 1
+until screen_mode_flags & 0x80 max 60
+wait 12
+shot city
+expect dungeon_index == DUNGEON_FAGRANC

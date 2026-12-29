@@ -1,0 +1,2 @@
+fail 0e skip 3 critical 23
+keys r enter enter y enter enter y enter enter enter

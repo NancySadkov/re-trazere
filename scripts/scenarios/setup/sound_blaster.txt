@@ -1,0 +1,2 @@
+keys enter y down*3 enter enter y enter
+screen SOUND: Sound Blaster

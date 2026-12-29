@@ -1,0 +1,95 @@
+enum	HeroClass	1		HeroRecord.class (not the hero slot order, see class_to_portrait)
+c	CLASS_BERSERKER	0x0	
+c	CLASS_RUNEMASTER	0x1	
+c	CLASS_TROUBADOUR	0x2	
+c	CLASS_ASSASSIN	0x3	
+enum	ActorFlags	1		Actor.flags of heroes; monsters use MonsterFlags
+c	ACTOR_NONE	0x0	
+c	ACTOR_HASTE	0x1	no action delay
+c	ACTOR_REGENERATION	0x2	monsters: see MonsterFlags
+c	ACTOR_HIDDEN	0x4	
+c	ACTOR_TELEPORT	0x8	next move is a teleport
+c	ACTOR_ANTIMAGE	0x10	
+c	ACTOR_BERSERK	0x20	
+c	ACTOR_AIMING_SPELL	0x40	
+c	ACTOR_TURNED_BACK	0x80	monsters only
+enum	MonsterFlags	1		Monster.flags
+c	MONSTER_PLAIN	0x0	
+c	MONSTER_HASTE	0x1	no action delay
+c	MONSTER_CASTER	0x2	casts spells
+c	MONSTER_PHANTOM	0x4	blinks: teleports along its path at random
+c	MONSTER_TELEPORT	0x8	next move is a teleport
+c	MONSTER_ANTIMAGE	0x10	
+c	MONSTER_ERRATIC	0x20	chases a random hero instead of the nearest
+c	MONSTER_ENTHRALLED	0x40	fights other monsters for MonsterStats.controller
+c	MONSTER_FOLLOWER	0x80	came along from the previous room (no loot, upgrades or new sprite) or already turned back once at a locked door
+enum	ActorAction	1		Actor.action; low nibble action, high nibble frame
+c	ACTION_WALKING	0x0	
+c	ACTION_IDLE	0xff	
+enum	ActionBits	2		HeroRecord.action_mode
+c	ACT_NONE	0x0	
+c	ACT_PUSH	0x1	
+c	ACT_TAKE	0x2	
+c	ACT_LOOK	0x4	
+c	ACT_OPEN	0x8	
+c	ACT_SHUT	0x10	
+c	ACT_CLASS	0x20	
+c	ACT_USE_OFFHAND	0x40	
+c	ACT_ATTACK	0x80	
+c	ACT_USE_ITEM	0x100	
+c	ACT_CALL_PARTY	0x200	
+u	ActorOrder		ActionBits action_mode | MonsterStats* monster
+enum	Facing	1		Actor.facing
+c	FACE_NORTH	0x0	
+c	FACE_EAST	0x1	
+c	FACE_SOUTH	0x2	
+c	FACE_WEST	0x3	
+enum	SpellEffect	1		rune minus 4, index into spell_effect_handlers
+c	EFFECT_DAMAGE	0x0	
+c	EFFECT_HEALING	0x1	
+c	EFFECT_DISPELL	0x2	
+c	EFFECT_SPEED	0x3	
+c	EFFECT_PARALYZE	0x4	
+c	EFFECT_ANTIMAGE	0x5	
+c	EFFECT_THRALL	0x6	
+c	EFFECT_MAKE_WEAPON	0x7	
+c	EFFECT_TELEPORT	0x8	
+c	EFFECT_REGENERATION	0x9	
+c	EFFECT_DISRUPT	0xa	
+c	EFFECT_VIVIFY	0xb	
+enum	Reagent	1		index into the reagent counters
+c	REAGENT_WING_OF_BAT	0x0	
+c	REAGENT_BRIMSTONE	0x1	
+c	REAGENT_MANDRAKE	0x2	
+c	REAGENT_CRYSTAL	0x3	
+c	REAGENT_HEDJOG_VENOM	0x4	
+c	REAGENT_DRAGON_TOOTH	0x5	
+c	REAGENT_NIGHTSHADE	0x6	
+c	REAGENT_PHOENIX_CLAW	0x7	
+enum	ItemFlags	1		ItemType.flags
+c	ITEMF_NONE	0x0	
+c	ITEMF_NOT_BERSERKER	0x1	
+c	ITEMF_NOT_RUNEMASTER	0x2	
+c	ITEMF_NOT_TROUBADOUR	0x4	
+c	ITEMF_NOT_ASSASSIN	0x8	
+c	ITEMF_TYPE_STAT	0x10	stat bonus
+c	ITEMF_TYPE_SPELL	0x20	casts a spell
+c	ITEMF_TYPE_SPECIAL	0x30	special power
+enum	SteedType	1		party horses
+c	STEED_NONE	0x0	
+c	STEED_NAG	0x1	
+c	STEED_CHARGER	0x2	
+c	STEED_DESTRIER	0x3	
+s	0x2	Cell		cell of the 10x10 room, handled as one word | +0 b x column 0-9; bit7 = not on the map yet | +1 b y row 0-9; bit7 = dead or absent
+s	0x10	Actor		First 10h bytes of hero records and whole monster record (see Monster) | +00 Cell cell x bit7 = still entering, not on map; y bit7 = dead/removed | +02 Cell target destination, x ff none | +04 ActorAction action ff idle, 0 walking, low nibble 1-12 combat action, high nibble frame | +05 b sprite_frame (0-3 idle dir, 4-13h walk (dir+1)*4+phase, 14h+dir*5+n action) | +06 w path_hi 16 2-bit directions in path_hi:path_lo, next step in the top bits | +08 w path_lo while a hero aims a spell: low byte power, high byte spell slot (bit7 item spell) | +0a b path_steps_left (ff no path) | +0b b delay (frames until next action, ff frozen/not present) | +0c Facing facing 0-3 | +0d ActorFlags flags 01 haste, 02 regeneration (monster: spell caster), 04 hidden (monster: phantom, blinks), 08 may teleport, 10 antimage, 20 berserk (monster: erratic targets), 40 hero aiming spell / monster charmed, 80 monster turned back at a locked exit | +0e ActorOrder order pending command bits 0 push,1 take,2 look,3 open,4 shut,5 class ability,7 attack,6/8/9 other buttons; monsters: near pointer to MonsterStats
+s	0x10	Monster		Actor record of a monster (monster_actors) | +00 Cell cell x bit7 = still entering, y bit7 = dead/removed | +02 Cell target destination, x ff none | +04 ActorAction action | +05 b sprite_frame | +06 w path_hi | +08 w path_lo | +0a b path_steps_left ff no path | +0b b delay frames until next action, ff frozen | +0c Facing facing | +0d MonsterFlags flags | +0e MonsterStats* stats
+s	0x4	LockedDoor		Locked door | +00 b dungeon_level dungeon<<4 OR level | +01 b room | +02 b cell_xy | +03 b key id (item-85h), 7f unopenable, ff unlocked
+s	0x10	CombatScratch		at SS:0000 (1ca3:0000), addressed with BP=0 | +00 w damage final damage, 0 = miss | +02 sw attack attack score | +04 sw defence defence score | +06 b damage_die attacker weapon die | +08 b level_term attacker | +09 b strength attacker | +0a b flat_damage attacker weapon | +0b b attacker_parry attacker weapon parry, written only | +0c b parry defender weapon parry | +0d b armour defender | +0e b attacker_index 0-3 hero, 4-0b monster, >=0c other | +0f b target_index same coding, ff none
+s	0x4	WeaponStats		weapon items 42h-5ch | +00 b damage_die | +01 b flat_damage bit7 = can backstab (daggers, Stealth/Death/Crystal Blade) | +02 b to_hit | +03 b parry
+s	0x80	HeroRecord		Hero (monster figures share +00..+0f) | +00 Cell cell x bit7 just entered/not placed, y bit7 dead or absent | +02 Cell target destination, x ff none | +04 ActorAction action ff idle, 0 walking, low nibble 1-12 combat action, high nibble frame | +05 b sprite_frame 14h+5*facing = casting pose | +06 w path_hi see Actor | +08 b queued_power power of an aimed item spell | +09 b queued_spell prepared slot, or 80h OR ItemSpell | +0a b path_steps_left ff no path | +0b b delay frames until next action, 0 ready, ff waiting for cast or not in the room | +0c Facing facing 0 N 1 E 2 S 3 W | +0d ActorFlags flags bit0 haste, bit1 regeneration, bit2 hidden, bit3 teleport, bit4 antimage, bit5 rage, bit6 aiming a spell (monster: thrall) | +0e ActorOrder order bits 0 push,1 take,2 look,3 open,4 shut,5 class action,6 use off-hand,7 weapon,8 use selected item,9 call party (monster figure: pointer to MonsterStats) | +10 b armour | +11 b armour_base | +12 b strength | +13 b strength_base | +14 b intelligence | +15 b intelligence_base | +16 b speed | +17 b speed_base | +18 b dexterity | +19 b dexterity_base | +1a b constitution above 12 weakens spells on the hero | +1b b constitution_base | +1c b luck | +1d b luck_max | +1e w defence_bonus | +20 w attack_bonus | +22 w hp | +24 w hp_max | +26 Item[16] inventory item numbers, 0 empty | +36 b[9] equipment inventory index per slot, ff none; slot 6 weapon (+3c), 7 off-hand (+3d), 8 instrument (+3e) | +3f b held_index inventory index picked up in the inventory screen | +40 b selected_slot equipment slot shown as quick item | +41 b level | +42 w gold_lo | +44 w gold_hi | +46 w experience_lo shown divided by 8 | +48 w experience_hi | +4a HeroClass hero_class 0 Berserker 1 Runemaster 2 Troubadour 3 Assassin | +4b b health_level cached heads 0-9 | +4c b misc_flags bit7 invulnerable cheat, bit4 alternate portrait set
+s	0x10	MonsterStats		Node pointed to by monster figure +0e | +00 w hp | +02 b level | +03 b prey hero number, bit7 none | +04 b controller hero that thralled it, ff none | +05 b speed | +06 b sprite_bank index into DS:0272 | +07 b colour_map | +08 Item carried_item ff none, dropped on death | +09 b entered_room ff after the step into the room, 0 = turned back in the doorway | +0a b type_flags bit7 set: can be paralysed/disrupted and takes full lethal spell damage; 0 = boss | +0b b paralysing_hero hero that gets half of the experience while the monster is paralysed, ff none | +0c w hp_max
+s	0x8	ItemType		Item definition, DS:61c0+8*n | +00 b icon | +01 b colour_map | +02 b name_word1 item_word_list index | +03 b name_word2 | +04 ItemFlags flags bits0-3 class may not use it, bits4-5 type 10h stat bonus/20h casts spell/30h special power, bits6-7 spell power +16 each | +05 b param type 10h: bits0-2 stat, bits3-7 bonus; type 20h: bits0-4 ItemSpell; type 30h: bits0-4 index of item_power_handlers; bits5-7 charges (0 = unlimited, 1 = single use, else 20 percent wear per use) | +06 b quick_icon | +07 b quick_colour_map bit7 none
+s	0x4	MissilePayload		missile_payload entry | +0 w target_cell FFFF none | +2 b power | +3 b caster
+s	0x4	RoomObject		Door or fixture in the room | +0 b cell_xy packed (x<<4)+y | +1 b gfx displayed type, bit7 = flipped/other axis | +2 b gfx_other real/next type; doors 1 open, 2-4 plain, >=4c locked = type+4a; fixtures 36/37 plaque, 38-4b lever | +3 b state doors: low nibble 0 shut, 1-7 opening, 8 open, 9-15 closing
+s	0x2	TemplateObject		object of a room template; a zero word ends the list | +00 b cell_xy packed (x<<4)+y | +01 b gfx type, bit7 = flipped
+s	0x80	RoomTemplate		Fixed room of the current level | +00 b[100] tiles y*10+x | +64 TemplateObject[14] objects a zero word ends the list

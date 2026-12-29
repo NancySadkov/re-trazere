@@ -1,0 +1,4 @@
+# Differences that lockstep.py does not count for LBOOT.EXE (format: lockstep_ignore.txt)
+range 1029 0000 0080          stack of the original; the rebuild has its own stack segment
+var saved_sp                  stack pointer of the caller of EXEC; the rebuild has its own stack segment
+var saved_ss                  the same

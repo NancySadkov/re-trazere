@@ -1,0 +1,6 @@
+# an error when the mark of a file is read: the end of the archive
+full
+disk a 720 dist1
+disk a 720 dist2
+fail 3f skip 6 code 23
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 enter

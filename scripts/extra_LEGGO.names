@@ -1,0 +1,8 @@
+# variables inside instructions of the original code (patched operands and opcodes); same columns as ghidra/maps/*.names
+d	1000:7468	colour_2_call_operand	b	low byte of the address of the routine that draws colour 2, set by set_colour_map
+d	1000:7471	colour_3_call_operand	b	low byte of the address of the routine that draws colour 3, set by set_colour_map
+d	1000:7486	colour_4_call_operand	b	low byte of the address of the routine that draws colour 4, set by set_colour_map
+d	1000:7494	colour_5_call_operand	b	low byte of the address of the routine that draws colour 5, set by set_colour_map
+d	1000:74a2	colour_6_call_operand	b	low byte of the address of the routine that draws colour 6, set by set_colour_map
+d	1000:74ae	colour_7_call_operand	b	low byte of the address of the routine that draws colour 7, set by set_colour_map
+d	1000:74b0	expand_end_or_outline_hook	b	OPCODE_RET: plain expansion, OPCODE_NOP: recolour_outline follows

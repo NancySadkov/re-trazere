@@ -1,0 +1,3 @@
+# elements.txt with video type 0
+set video 0
+include elements

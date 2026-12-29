@@ -1,0 +1,30 @@
+# Sound driver S00.BIN: the order in memory. offset (hexadecimal, or - for "directly behind"), segment, module.
+# Data have the offsets of the original; the code fills the gaps between them, not always the
+# gap where the original has it.
+0000 ENTRY    entry
+-    ARITH    entry
+00d8 APIDATA  apidata  data
+00fc API      api
+-    MPU      mpu
+0604 SONGDATA songdata data
+0cb0 SONGS    songs
+-    ADLIB    adlib
+-    ROLAND   roland
+1419 OPLDATA  opldata  data
+14c2 TIMBRES  timbres  data
+1532 OPLSTATE oplstate data
+1666 MIDI     midi
+-    OPL      opl
+-    OPLVOICE oplvoice
+1fb6 SCALES   scales   data
+1fcc NOTES    notes    data
+220c OPLSLOT  oplslot
+-    OPLINIT  oplinit
+-    OPLPORT  oplport
+-    EFFECTS  effects
+2964 SBDATA   sbdata   data
+29b8 RATES    rates    data
+29fa BANKDATA bankdata data
+2a03 SB       sb
+-    UNUSED   unused
+2f80 END

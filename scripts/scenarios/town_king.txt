@@ -1,0 +1,77 @@
+# The King: every text by quest stage, permit -> Ornate Key and money, second audience, guards and the castle
+wait 3
+town 18
+until current_scene != 0xff max 60
+wait 5
+shot no_permit_start
+poke quest_stage = 1
+poke heroes[2].inventory[15] = ITEM_PERMIT
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+town 18
+until current_scene != 0xff max 60
+wait 5
+shot has_permit
+expect menu_state == 0x1f2
+key 2
+wait 3
+key esc
+wait 3
+click town_regions[8]
+wait 3
+click town_regions[11] 40 4
+wait 3
+expect menu_state == 0x1f2
+click town_regions[11] 40 28
+wait 3
+shot gives_key
+expect quest_stage == QUEST_FAGRANC_LEVEL_2
+expect heroes[2].inventory[15] == ITEM_ORNATE_KEY
+print heroes[0].gold_lo
+key 1
+wait 3
+key space
+wait 3
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+town 18
+until current_scene != 0xff max 60
+wait 5
+shot unbidden
+key 1
+wait 3
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+poke quest_stage = QUEST_SEE_KING
+town 18
+until current_scene != 0xff max 60
+wait 5
+shot no_permit_stage1
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+poke quest_stage = 0x800d
+town 18
+until current_scene != 0xff max 60
+wait 5
+shot insane
+key 3
+wait 3
+click town_regions[11] 40 44
+wait 3
+shot fool
+expect quest_stage == QUEST_KILL_KING
+expect menu_state == 2
+key 2
+wait 3
+key 1
+wait 3
+shot guards
+key space
+until screen_mode_flags & 0x80 max 60
+wait 12
+shot castle
+expect dungeon_index == DUNGEON_KINGS_CASTLE

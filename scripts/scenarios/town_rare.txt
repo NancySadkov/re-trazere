@@ -1,0 +1,75 @@
+# a page of the guild that no menu opens; the UnShrine on corners of the map that are not in use
+# written by gen_seldom.py
+set sound 4
+wait 5
+town 7
+until current_scene != 0xff max 60
+wait 5
+key 4
+wait 3
+poke menu_state = 0x402
+key 1
+wait 3
+poke menu_state = 0x502
+key 1
+wait 3
+poke menu_state = 0x302
+key 1
+wait 3
+poke menu_state = 0x401
+key 1
+wait 3
+shot page
+click town_regions[6]
+wait 5
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+poke unshrine_node = 0
+poke unshrine_phase = 3
+wait 2
+poke unshrine_node = 1
+poke unshrine_phase = 3
+wait 2
+poke unshrine_node = 2
+poke unshrine_phase = 3
+wait 2
+poke unshrine_node = 3
+poke unshrine_phase = 3
+wait 2
+poke unshrine_node = 4
+poke unshrine_phase = 3
+wait 2
+poke unshrine_node = 5
+poke unshrine_phase = 3
+wait 2
+poke unshrine_node = 6
+poke unshrine_phase = 3
+wait 2
+poke unshrine_node = 7
+poke unshrine_phase = 3
+wait 2
+poke unshrine_node = 8
+poke unshrine_phase = 3
+wait 2
+poke unshrine_node = 9
+poke unshrine_phase = 3
+wait 2
+poke unshrine_node = 0xa
+poke unshrine_phase = 3
+wait 2
+poke unshrine_node = 0xb
+poke unshrine_phase = 3
+wait 2
+poke unshrine_node = 0xc
+poke unshrine_phase = 3
+wait 2
+poke unshrine_node = 0xd
+poke unshrine_phase = 3
+wait 2
+poke unshrine_node = 0xe
+poke unshrine_phase = 3
+wait 2
+poke unshrine_node = 0xf
+poke unshrine_phase = 3
+wait 2

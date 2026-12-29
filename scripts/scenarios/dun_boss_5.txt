@@ -1,0 +1,25 @@
+# the boss of dungeon 5: the trigger in the exit of the room before, fight, death of the boss. Written by gen_dun.py
+wait 3
+dungeon 5 0 0x85 0x57
+wait 1
+poke heroes[0].hp = 900
+poke heroes[0].hp_max = 900
+poke heroes[1].hp = 900
+poke heroes[1].hp_max = 900
+poke heroes[2].hp = 900
+poke heroes[2].hp_max = 900
+poke heroes[3].hp = 900
+poke heroes[3].hp_max = 900
+call dismiss_all_monsters
+wait 1
+click 96 127
+wait 10
+expect room_state_flags !& 8
+expect monster_actors[0] != 0xffff
+expect monster_actors[1] == 0xffff
+expect monster_actors[3] == 0xffff
+wait 20
+shot boss
+key enter
+wait 60
+shot fight

@@ -1,0 +1,4 @@
+# CGA, keys
+set config VIDEO=CGA SOUND=speaker LOCATOR=keys HASH=8 ROUTE=ok
+wait exit
+expect bios_comm.video_type != 0xff

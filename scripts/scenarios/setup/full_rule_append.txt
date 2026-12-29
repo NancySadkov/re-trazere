@@ -1,0 +1,9 @@
+# rule 1 gets the action "append": two of its files exist, the others are created
+full
+disk a 720 dist1
+disk a 720 dist2
+poke file_rules+46 ffff
+file LEGEND/PACS/A8191.PAC "begin"
+file LEGEND/PACS/P4096.PAC "0123456789"
+installed 13
+keys enter y down*3 enter y y y up*2 enter enter enter y enter swap:a2 enter

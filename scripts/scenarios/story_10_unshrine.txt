@@ -1,0 +1,126 @@
+# The UnShrine appears on Beamday: three riddles, its lord, the Dragon Crystal
+# written by gen_story.py
+set load story_10
+wait idle
+click inventory_hot_areas[4]
+wait 10
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+poke weekday = 5
+poke game_hour = 23
+poke game_minute = 56
+wait 12
+expect unshrine_node != 0
+shot appears
+town 23
+until current_scene != 0xff max 60
+wait 5
+key 1
+wait 3
+key t e t r a h
+wait 3
+key a g a e l
+wait 3
+key enter
+wait 3
+key s k a l e t
+wait 3
+key space r h a
+wait 3
+key enter
+wait 3
+poke dungeon_entry_table+20 = 0x0
+poke dungeon_entry_table+21 = 0x85
+poke dungeon_entry_table+22 = 0x58
+key a space m y s t
+wait 3
+key i c space o n e
+wait 3
+key enter
+until screen_mode_flags & 0x80 max 60
+wait 2
+expect dungeon_index == 5
+poke heroes[0].misc_flags = MISC_INVULNERABLE
+poke heroes[1].misc_flags = MISC_INVULNERABLE
+poke heroes[2].misc_flags = MISC_INVULNERABLE
+poke heroes[3].misc_flags = MISC_INVULNERABLE
+click 96 127
+until dungeon_level == 1 max 40
+wait 6
+shot lord
+wait 60
+shot fight
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke selected_hero = 0
+poke heroes[0].cell = 0x905
+poke heroes[0].target = 0x905
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[95] = 0xf0
+poke heroes[0].delay = 1
+wait 4
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke selected_hero = 0
+poke heroes[0].cell = 0x905
+poke heroes[0].target = 0x905
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[95] = 0xf0
+poke heroes[0].delay = 1
+wait 2
+key f6
+wait 2
+click 96 127
+until last_item_taken == ITEM_DRAGON_CRYSTAL max 40
+wait 4
+shot takes_dragon_crystal
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke selected_hero = 0
+poke heroes[0].cell = 0x5
+poke heroes[0].target = 0x5
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[5] = 0xf0
+poke heroes[0].delay = 1
+wait 10
+expect quest_stage == QUEST_FAGRANC_LEVEL_7
+poke heroes[0].misc_flags = 0
+poke heroes[1].misc_flags = 0
+poke heroes[2].misc_flags = 0
+poke heroes[3].misc_flags = 0
+call leave_dungeon
+wait 10
+click town_regions[6]
+wait 8
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+town 7
+until current_scene != 0xff max 60
+wait 5
+click town_regions[4]
+wait idle
+key numlock
+wait idle
+key f10
+wait idle
+key 1
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+savefile LEGEND01.SAV story_11

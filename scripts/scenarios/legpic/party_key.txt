@@ -1,0 +1,5 @@
+# the same with keys, which do not count here
+set load saves/new_game.sav
+wait 1
+key space
+wait exit

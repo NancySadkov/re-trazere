@@ -1,0 +1,10 @@
+# an empty new name: the pattern or the name of the archive
+full
+disk a 720 dist1
+disk a 720 dist2
+poke text_automagic_done '','ONE.PAC','A81*.*'
+poke file_rules+24 @text_automagic_done+9
+poke file_rules+26 @text_automagic_done
+poke file_rules+48 @text_automagic_done+1
+poke file_rules+50 @text_automagic_done
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 enter

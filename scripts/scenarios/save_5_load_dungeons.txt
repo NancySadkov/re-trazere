@@ -1,0 +1,139 @@
+# Load the saves of all dungeons through the disk menu, play on in each
+# written by gen_save.py
+file LEGEND00.SAV dungeon_0.sav
+file LEGEND01.SAV dungeon_1.sav
+file LEGEND02.SAV dungeon_2.sav
+file LEGEND03.SAV dungeon_3.sav
+file LEGEND04.SAV dungeon_4.sav
+file LEGEND05.SAV dungeon_5.sav
+file LEGEND06.SAV dungeon_6.sav
+wait 3
+town 1
+until screen_mode_flags & 0x40 max 60
+wait 6
+click town_regions[4]
+wait idle
+key numlock
+wait idle
+key f1
+wait idle
+key 0
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+expect dungeon_index == 0
+click inventory_hot_areas[4]
+wait 6
+shot d0
+key enter
+wait 15
+click dungeon_hot_areas[2]
+wait idle
+key numlock
+wait idle
+key f1
+wait idle
+key 1
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+expect dungeon_index == 1
+click inventory_hot_areas[4]
+wait 6
+shot d1
+key enter
+wait 15
+click dungeon_hot_areas[2]
+wait idle
+key numlock
+wait idle
+key f1
+wait idle
+key 2
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+expect dungeon_index == 2
+click inventory_hot_areas[4]
+wait 6
+shot d2
+key enter
+wait 15
+click dungeon_hot_areas[2]
+wait idle
+key numlock
+wait idle
+key f1
+wait idle
+key 3
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+expect dungeon_index == 3
+click inventory_hot_areas[4]
+wait 6
+shot d3
+key enter
+wait 15
+click dungeon_hot_areas[2]
+wait idle
+key numlock
+wait idle
+key f1
+wait idle
+key 4
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+expect dungeon_index == 4
+click inventory_hot_areas[4]
+wait 6
+shot d4
+key enter
+wait 15
+click dungeon_hot_areas[2]
+wait idle
+key numlock
+wait idle
+key f1
+wait idle
+key 5
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+expect dungeon_index == 5
+click inventory_hot_areas[4]
+wait 6
+shot d5
+key enter
+wait 15
+click dungeon_hot_areas[2]
+wait idle
+key numlock
+wait idle
+key f1
+wait idle
+key 6
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+expect dungeon_index == 6
+click inventory_hot_areas[4]
+wait 6
+shot d6
+key enter
+wait 15

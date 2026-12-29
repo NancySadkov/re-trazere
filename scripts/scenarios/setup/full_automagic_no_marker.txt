@@ -1,0 +1,7 @@
+# automagic_mode 1, and the first distribution disk has no DI1.QPZ
+full
+disk a 720 LEGEND01.TZF
+disk a 720 dist1
+disk a 720 dist2
+poke automagic_mode 0100
+keys enter y down*3 enter y y up*2 enter enter enter y swap:a2 enter altx y

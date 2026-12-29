@@ -1,0 +1,5 @@
+# expand_wildcard_name, trim_spaces, uppercase_string
+full
+disk a 720 dist1
+disk a 720 dist2
+keys enter call:expand_wildcard_name(@text_automagic_done,"A:\*.*","*.*","NAME.EXT") call:message_box(@text_automagic_done,10,0) enter call:expand_wildcard_name(@text_automagic_done,"*.*","X*.Y*","NAME.EXT") call:message_box(@text_automagic_done,10,0) enter call:expand_wildcard_name(@text_automagic_done,"??A*.D?","?-?*.?D","12ABCD.DE") call:message_box(@text_automagic_done,10,0) enter call:expand_wildcard_name(@text_automagic_done,"*.TXT","*.*","A.TXT") call:message_box(@text_automagic_done,10,0) enter call:expand_wildcard_name(@text_automagic_done,"A:\D\?.?","?Q?","X.Y") call:message_box(@text_automagic_done,10,0) enter poke:text_automagic_done='___a_b___' call:trim_spaces(@text_automagic_done) call:uppercase_string(@text_automagic_done) call:message_box(@text_automagic_done,10,0) enter altx y

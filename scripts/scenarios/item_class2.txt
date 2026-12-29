@@ -1,0 +1,921 @@
+# every item that a class may equip, equipped by a hero of that class (the ones item_equip gives to another class), and one that he may not
+# written by gen_items.py
+wait 3
+dungeon 0
+wait 22
+poke heroes[0].inventory = 0x35 0x36 0x37 0x39 0x3a 0x3b 0x3c 0x3e 0x3f 0x40 0x41 0x42 0x43 0x44 0x45 0x47
+poke heroes[0].equipment = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke heroes[0].selected_slot = 0xff
+poke heroes[0].held_index = 0xff
+poke heroes[0].strength = 0xc
+poke heroes[0].strength_base = 0xc
+poke heroes[0].intelligence = 0xc
+poke heroes[0].intelligence_base = 0xc
+poke heroes[0].speed = 0xc
+poke heroes[0].speed_base = 0xc
+poke heroes[0].dexterity = 0xc
+poke heroes[0].dexterity_base = 0xc
+poke heroes[0].constitution = 0xc
+poke heroes[0].constitution_base = 0xc
+poke heroes[1].inventory = 0x39 0x3a 0x3b 0x3c 0x3e 0x3f 0x40 0x41 0x42 0x43 0x44 0x45 0x47 0x49 0x4a 0x4d
+poke heroes[1].equipment = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke heroes[1].selected_slot = 0xff
+poke heroes[1].held_index = 0xff
+poke heroes[1].strength = 0xc
+poke heroes[1].strength_base = 0xc
+poke heroes[1].intelligence = 0xc
+poke heroes[1].intelligence_base = 0xc
+poke heroes[1].speed = 0xc
+poke heroes[1].speed_base = 0xc
+poke heroes[1].dexterity = 0xc
+poke heroes[1].dexterity_base = 0xc
+poke heroes[1].constitution = 0xc
+poke heroes[1].constitution_base = 0xc
+poke heroes[2].inventory = 0x3f 0x42 0x44 0x46 0x47 0x4d 0x50 0x51 0x57 0x5b 0x73 0x74 0x75 0x76 0x77 0x78
+poke heroes[2].equipment = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke heroes[2].selected_slot = 0xff
+poke heroes[2].held_index = 0xff
+poke heroes[2].strength = 0xc
+poke heroes[2].strength_base = 0xc
+poke heroes[2].intelligence = 0xc
+poke heroes[2].intelligence_base = 0xc
+poke heroes[2].speed = 0xc
+poke heroes[2].speed_base = 0xc
+poke heroes[2].dexterity = 0xc
+poke heroes[2].dexterity_base = 0xc
+poke heroes[2].constitution = 0xc
+poke heroes[2].constitution_base = 0xc
+poke heroes[3].inventory = 0x5c 0x66 0x67 0x68 0x69 0x6a 0x6b 0x6c 0x6d 0x6e 0x6f 0x70 0x71 0x72 0x73 0x74
+poke heroes[3].equipment = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke heroes[3].selected_slot = 0xff
+poke heroes[3].held_index = 0xff
+poke heroes[3].strength = 0xc
+poke heroes[3].strength_base = 0xc
+poke heroes[3].intelligence = 0xc
+poke heroes[3].intelligence_base = 0xc
+poke heroes[3].speed = 0xc
+poke heroes[3].speed_base = 0xc
+poke heroes[3].dexterity = 0xc
+poke heroes[3].dexterity_base = 0xc
+poke heroes[3].constitution = 0xc
+poke heroes[3].constitution_base = 0xc
+click dungeon_hot_areas[2]
+wait idle
+click inventory_hot_areas[5]
+wait idle
+# Berserker: 35 Leather Gloves
+click inventory_hot_areas[0] 10 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[5] == 0x0
+# Berserker: 36 Amber Ring
+click inventory_hot_areas[0] 34 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[5] == 0x1
+# Berserker: 37 Gauntlets
+click inventory_hot_areas[0] 58 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[5] == 0x2
+# Berserker: 39 Serpent Ring
+click inventory_hot_areas[0] 82 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[5] == 0x3
+# Berserker: 3a Cloud Ring
+click inventory_hot_areas[0] 106 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[5] == 0x4
+# Berserker: 3b Dragon Ring
+click inventory_hot_areas[0] 130 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[5] == 0x5
+# Berserker: 3c Blood Ring
+click inventory_hot_areas[0] 154 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[5] == 0x6
+# Berserker: 3e Sun Ring
+click inventory_hot_areas[0] 178 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[5] == 0x7
+# Berserker: 3f Moon Ring
+click inventory_hot_areas[0] 10 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[5] == 0x8
+# Berserker: 40 Mithril Gloves
+click inventory_hot_areas[0] 34 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[5] == 0x9
+# Berserker: 41 Battle Gloves
+click inventory_hot_areas[0] 58 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[5] == 0xa
+# Berserker: 42 Dagger
+click inventory_hot_areas[0] 82 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0xb
+# Berserker: 43 Short Sword
+click inventory_hot_areas[0] 106 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0xc
+# Berserker: 44 Staff
+click inventory_hot_areas[0] 130 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0xd
+# Berserker: 45 Broad Sword
+click inventory_hot_areas[0] 154 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0xe
+# Berserker: 47 Battle Staff
+click inventory_hot_areas[0] 178 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0xf
+shot r0_hero0
+click inventory_hot_areas[6]
+wait idle
+# Troubadour: 39 Serpent Ring
+click inventory_hot_areas[0] 10 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[5] == 0x0
+# Troubadour: 3a Cloud Ring
+click inventory_hot_areas[0] 34 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[5] == 0x1
+# Troubadour: 3b Dragon Ring
+click inventory_hot_areas[0] 58 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[5] == 0x2
+# Troubadour: 3c Blood Ring
+click inventory_hot_areas[0] 82 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[5] == 0x3
+# Troubadour: 3e Sun Ring
+click inventory_hot_areas[0] 106 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[5] == 0x4
+# Troubadour: 3f Moon Ring
+click inventory_hot_areas[0] 130 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[5] == 0x5
+# Troubadour: 40 Mithril Gloves
+click inventory_hot_areas[0] 154 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[5] == 0x6
+# Troubadour: 41 Battle Gloves
+click inventory_hot_areas[0] 178 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[5] == 0x7
+# Troubadour: 42 Dagger
+click inventory_hot_areas[0] 10 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[6] == 0x8
+# Troubadour: 43 Short Sword
+click inventory_hot_areas[0] 34 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[6] == 0x9
+# Troubadour: 44 Staff
+click inventory_hot_areas[0] 58 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[6] == 0xa
+# Troubadour: 45 Broad Sword
+click inventory_hot_areas[0] 82 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[6] == 0xb
+# Troubadour: 47 Battle Staff
+click inventory_hot_areas[0] 106 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[6] == 0xc
+# Troubadour: 49 Mithril Blade
+click inventory_hot_areas[0] 130 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[6] == 0xd
+# Troubadour: 4a Mithril Sword
+click inventory_hot_areas[0] 154 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[6] == 0xe
+# Troubadour: 4d Hero Staff
+click inventory_hot_areas[0] 178 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[6] == 0xf
+shot r0_hero1
+click inventory_hot_areas[7]
+wait idle
+# Assassin: 3f Moon Ring
+click inventory_hot_areas[0] 10 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[2].equipment[5] == 0x0
+# Assassin: 42 Dagger
+click inventory_hot_areas[0] 34 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[2].equipment[6] == 0x1
+# Assassin: 44 Staff
+click inventory_hot_areas[0] 58 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[2].equipment[6] == 0x2
+# Assassin: 46 Mithril Dagger
+click inventory_hot_areas[0] 82 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[2].equipment[6] == 0x3
+# Assassin: 47 Battle Staff
+click inventory_hot_areas[0] 106 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[2].equipment[6] == 0x4
+# Assassin: 4d Hero Staff
+click inventory_hot_areas[0] 130 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[2].equipment[6] == 0x5
+# Assassin: 50 Stealth Blade
+click inventory_hot_areas[0] 154 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[2].equipment[6] == 0x6
+# Assassin: 51 Death Blade
+click inventory_hot_areas[0] 178 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[2].equipment[6] == 0x7
+# Assassin: 57 Crystal Blade
+click inventory_hot_areas[0] 10 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[2].equipment[6] == 0x8
+# Assassin: 5b Mystic Dagger
+click inventory_hot_areas[0] 34 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[2].equipment[6] == 0x9
+# Assassin: 73 Scroll 
+click inventory_hot_areas[0] 58 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Assassin: 74 Scroll 
+click inventory_hot_areas[0] 82 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Assassin: 75 Scroll 
+click inventory_hot_areas[0] 106 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Assassin: 76 Scroll 
+click inventory_hot_areas[0] 130 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Assassin: 77 Scroll 
+click inventory_hot_areas[0] 154 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Assassin: 78 Scroll 
+click inventory_hot_areas[0] 178 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+shot r0_hero2
+click inventory_hot_areas[8]
+wait idle
+# Runemaster: 5c Mystic Staff
+click inventory_hot_areas[0] 10 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[3].equipment[6] == 0x0
+# Runemaster: 66 Amber Staff
+click inventory_hot_areas[0] 34 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 67 Moon Staff
+click inventory_hot_areas[0] 58 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 68 Crystal Staff
+click inventory_hot_areas[0] 82 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 69 Serpent Staff
+click inventory_hot_areas[0] 106 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 6a Sun Staff
+click inventory_hot_areas[0] 130 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 6b Dragon Staff
+click inventory_hot_areas[0] 154 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 6c Amber Wand
+click inventory_hot_areas[0] 178 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 6d Moon Wand
+click inventory_hot_areas[0] 10 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 6e Cloud Wand
+click inventory_hot_areas[0] 34 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 6f Dragon Wand
+click inventory_hot_areas[0] 58 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 70 Serpent Wand
+click inventory_hot_areas[0] 82 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 71 Sun Wand
+click inventory_hot_areas[0] 106 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 72 Crystal Wand
+click inventory_hot_areas[0] 130 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 73 Scroll 
+click inventory_hot_areas[0] 154 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 74 Scroll 
+click inventory_hot_areas[0] 178 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+shot r0_hero3
+click inventory_hot_areas[4]
+wait 4
+poke heroes[0].inventory = 0x48 0x49 0x4a 0x4b 0x4c 0x4d 0x4e 0x4f 0x53 0x54 0x55 0x56 0x59 0x73 0x74 0x75
+poke heroes[0].equipment = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke heroes[0].selected_slot = 0xff
+poke heroes[0].held_index = 0xff
+poke heroes[0].strength = 0xc
+poke heroes[0].strength_base = 0xc
+poke heroes[0].intelligence = 0xc
+poke heroes[0].intelligence_base = 0xc
+poke heroes[0].speed = 0xc
+poke heroes[0].speed_base = 0xc
+poke heroes[0].dexterity = 0xc
+poke heroes[0].dexterity_base = 0xc
+poke heroes[0].constitution = 0xc
+poke heroes[0].constitution_base = 0xc
+poke heroes[1].inventory = 0x4e 0x53 0x55 0x5a 0x73 0x74 0x75 0x76 0x77 0x78 0x79 0x7a 0x7b 0x7c 0x7d 0x7e
+poke heroes[1].equipment = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke heroes[1].selected_slot = 0xff
+poke heroes[1].held_index = 0xff
+poke heroes[1].strength = 0xc
+poke heroes[1].strength_base = 0xc
+poke heroes[1].intelligence = 0xc
+poke heroes[1].intelligence_base = 0xc
+poke heroes[1].speed = 0xc
+poke heroes[1].speed_base = 0xc
+poke heroes[1].dexterity = 0xc
+poke heroes[1].dexterity_base = 0xc
+poke heroes[1].constitution = 0xc
+poke heroes[1].constitution_base = 0xc
+poke heroes[2].inventory = 0x79 0x7a 0x7b 0x7c 0x7d 0x7e 0x7f 0x80 0x81 0x82 0x85 0 0 0 0 0
+poke heroes[2].equipment = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke heroes[2].selected_slot = 0xff
+poke heroes[2].held_index = 0xff
+poke heroes[2].strength = 0xc
+poke heroes[2].strength_base = 0xc
+poke heroes[2].intelligence = 0xc
+poke heroes[2].intelligence_base = 0xc
+poke heroes[2].speed = 0xc
+poke heroes[2].speed_base = 0xc
+poke heroes[2].dexterity = 0xc
+poke heroes[2].dexterity_base = 0xc
+poke heroes[2].constitution = 0xc
+poke heroes[2].constitution_base = 0xc
+poke heroes[3].inventory = 0x75 0x76 0x77 0x78 0x79 0x7a 0x7b 0x7c 0x7d 0x7e 0x7f 0x80 0x81 0 0 0
+poke heroes[3].equipment = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke heroes[3].selected_slot = 0xff
+poke heroes[3].held_index = 0xff
+poke heroes[3].strength = 0xc
+poke heroes[3].strength_base = 0xc
+poke heroes[3].intelligence = 0xc
+poke heroes[3].intelligence_base = 0xc
+poke heroes[3].speed = 0xc
+poke heroes[3].speed_base = 0xc
+poke heroes[3].dexterity = 0xc
+poke heroes[3].dexterity_base = 0xc
+poke heroes[3].constitution = 0xc
+poke heroes[3].constitution_base = 0xc
+click dungeon_hot_areas[2]
+wait idle
+click inventory_hot_areas[5]
+wait idle
+# Berserker: 48 Battle Axe
+click inventory_hot_areas[0] 10 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0x0
+# Berserker: 49 Mithril Blade
+click inventory_hot_areas[0] 34 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0x1
+# Berserker: 4a Mithril Sword
+click inventory_hot_areas[0] 58 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0x2
+# Berserker: 4b Mithril Axe
+click inventory_hot_areas[0] 82 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0x3
+# Berserker: 4c Broad Axe
+click inventory_hot_areas[0] 106 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0x4
+# Berserker: 4d Hero Staff
+click inventory_hot_areas[0] 130 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0x5
+# Berserker: 4e Heron Blade
+click inventory_hot_areas[0] 154 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0x6
+# Berserker: 4f Death Axe
+click inventory_hot_areas[0] 178 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0x7
+# Berserker: 53 Doom Blade
+click inventory_hot_areas[0] 10 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0x8
+# Berserker: 54 Blood Axe
+click inventory_hot_areas[0] 34 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0x9
+# Berserker: 55 Vorpal Blade
+click inventory_hot_areas[0] 58 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0xa
+# Berserker: 56 Slugger
+click inventory_hot_areas[0] 82 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0xb
+# Berserker: 59 Mystic Axe
+click inventory_hot_areas[0] 106 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0xc
+# Berserker: 73 Scroll 
+click inventory_hot_areas[0] 130 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Berserker: 74 Scroll 
+click inventory_hot_areas[0] 154 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Berserker: 75 Scroll 
+click inventory_hot_areas[0] 178 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+shot r1_hero0
+click inventory_hot_areas[6]
+wait idle
+# Troubadour: 4e Heron Blade
+click inventory_hot_areas[0] 10 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[6] == 0x0
+# Troubadour: 53 Doom Blade
+click inventory_hot_areas[0] 34 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[6] == 0x1
+# Troubadour: 55 Vorpal Blade
+click inventory_hot_areas[0] 58 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[6] == 0x2
+# Troubadour: 5a Mystic Sword
+click inventory_hot_areas[0] 82 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[6] == 0x3
+# Troubadour: 73 Scroll 
+click inventory_hot_areas[0] 106 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Troubadour: 74 Scroll 
+click inventory_hot_areas[0] 130 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Troubadour: 75 Scroll 
+click inventory_hot_areas[0] 154 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Troubadour: 76 Scroll 
+click inventory_hot_areas[0] 178 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Troubadour: 77 Scroll 
+click inventory_hot_areas[0] 10 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Troubadour: 78 Scroll 
+click inventory_hot_areas[0] 34 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Troubadour: 79 Scroll 
+click inventory_hot_areas[0] 58 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Troubadour: 7a Scroll 
+click inventory_hot_areas[0] 82 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Troubadour: 7b Hero Scroll
+click inventory_hot_areas[0] 106 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Troubadour: 7c Scroll 
+click inventory_hot_areas[0] 130 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Troubadour: 7d Scroll 
+click inventory_hot_areas[0] 154 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Troubadour: 7e Scroll 
+click inventory_hot_areas[0] 178 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+shot r1_hero1
+click inventory_hot_areas[7]
+wait idle
+# Assassin: 79 Scroll 
+click inventory_hot_areas[0] 10 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Assassin: 7a Scroll 
+click inventory_hot_areas[0] 34 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Assassin: 7b Hero Scroll
+click inventory_hot_areas[0] 58 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Assassin: 7c Scroll 
+click inventory_hot_areas[0] 82 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Assassin: 7d Scroll 
+click inventory_hot_areas[0] 106 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Assassin: 7e Scroll 
+click inventory_hot_areas[0] 130 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Assassin: 7f Scroll 
+click inventory_hot_areas[0] 154 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Assassin: 80 Scroll 
+click inventory_hot_areas[0] 178 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Assassin: 81 Scroll 
+click inventory_hot_areas[0] 10 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Assassin: 82 Scroll 
+click inventory_hot_areas[0] 34 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Assassin: 85 Skull Key
+click inventory_hot_areas[0] 58 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+shot r1_hero2
+click inventory_hot_areas[8]
+wait idle
+# Runemaster: 75 Scroll 
+click inventory_hot_areas[0] 10 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 76 Scroll 
+click inventory_hot_areas[0] 34 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 77 Scroll 
+click inventory_hot_areas[0] 58 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 78 Scroll 
+click inventory_hot_areas[0] 82 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 79 Scroll 
+click inventory_hot_areas[0] 106 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 7a Scroll 
+click inventory_hot_areas[0] 130 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 7b Hero Scroll
+click inventory_hot_areas[0] 154 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 7c Scroll 
+click inventory_hot_areas[0] 178 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 7d Scroll 
+click inventory_hot_areas[0] 10 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 7e Scroll 
+click inventory_hot_areas[0] 34 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 7f Scroll 
+click inventory_hot_areas[0] 58 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 80 Scroll 
+click inventory_hot_areas[0] 82 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Runemaster: 81 Scroll 
+click inventory_hot_areas[0] 106 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+shot r1_hero3
+click inventory_hot_areas[4]
+wait 4
+poke heroes[0].inventory = 0x76 0x77 0x78 0x79 0 0 0 0 0 0 0 0 0 0 0 0
+poke heroes[0].equipment = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke heroes[0].selected_slot = 0xff
+poke heroes[0].held_index = 0xff
+poke heroes[0].strength = 0xc
+poke heroes[0].strength_base = 0xc
+poke heroes[0].intelligence = 0xc
+poke heroes[0].intelligence_base = 0xc
+poke heroes[0].speed = 0xc
+poke heroes[0].speed_base = 0xc
+poke heroes[0].dexterity = 0xc
+poke heroes[0].dexterity_base = 0xc
+poke heroes[0].constitution = 0xc
+poke heroes[0].constitution_base = 0xc
+poke heroes[1].inventory = 0x7f 0x80 0x81 0x82 0 0 0 0 0 0 0 0 0 0 0 0
+poke heroes[1].equipment = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke heroes[1].selected_slot = 0xff
+poke heroes[1].held_index = 0xff
+poke heroes[1].strength = 0xc
+poke heroes[1].strength_base = 0xc
+poke heroes[1].intelligence = 0xc
+poke heroes[1].intelligence_base = 0xc
+poke heroes[1].speed = 0xc
+poke heroes[1].speed_base = 0xc
+poke heroes[1].dexterity = 0xc
+poke heroes[1].dexterity_base = 0xc
+poke heroes[1].constitution = 0xc
+poke heroes[1].constitution_base = 0xc
+poke heroes[2].inventory = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+poke heroes[2].equipment = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke heroes[2].selected_slot = 0xff
+poke heroes[2].held_index = 0xff
+poke heroes[2].strength = 0xc
+poke heroes[2].strength_base = 0xc
+poke heroes[2].intelligence = 0xc
+poke heroes[2].intelligence_base = 0xc
+poke heroes[2].speed = 0xc
+poke heroes[2].speed_base = 0xc
+poke heroes[2].dexterity = 0xc
+poke heroes[2].dexterity_base = 0xc
+poke heroes[2].constitution = 0xc
+poke heroes[2].constitution_base = 0xc
+poke heroes[3].inventory = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+poke heroes[3].equipment = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke heroes[3].selected_slot = 0xff
+poke heroes[3].held_index = 0xff
+poke heroes[3].strength = 0xc
+poke heroes[3].strength_base = 0xc
+poke heroes[3].intelligence = 0xc
+poke heroes[3].intelligence_base = 0xc
+poke heroes[3].speed = 0xc
+poke heroes[3].speed_base = 0xc
+poke heroes[3].dexterity = 0xc
+poke heroes[3].dexterity_base = 0xc
+poke heroes[3].constitution = 0xc
+poke heroes[3].constitution_base = 0xc
+click dungeon_hot_areas[2]
+wait idle
+click inventory_hot_areas[5]
+wait idle
+# Berserker: 76 Scroll 
+click inventory_hot_areas[0] 10 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Berserker: 77 Scroll 
+click inventory_hot_areas[0] 34 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Berserker: 78 Scroll 
+click inventory_hot_areas[0] 58 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Berserker: 79 Scroll 
+click inventory_hot_areas[0] 82 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+shot r2_hero0
+click inventory_hot_areas[6]
+wait idle
+# Troubadour: 7f Scroll 
+click inventory_hot_areas[0] 10 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Troubadour: 80 Scroll 
+click inventory_hot_areas[0] 34 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Troubadour: 81 Scroll 
+click inventory_hot_areas[0] 58 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+# Troubadour: 82 Scroll 
+click inventory_hot_areas[0] 82 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+shot r2_hero1
+click inventory_hot_areas[7]
+wait idle
+shot r2_hero2
+click inventory_hot_areas[8]
+wait idle
+shot r2_hero3
+click inventory_hot_areas[4]
+wait 4

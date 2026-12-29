@@ -1,0 +1,3 @@
+# rename.txt with video type 6
+set video 6
+include rename

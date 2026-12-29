@@ -1,0 +1,7 @@
+# corrections of ghidra/maps for the C source: without the names that exist only for the display in Ghidra
+x	0000:0231
+x	1024:00ca
+x	1024:00cc
+x	1024:00ce
+x	1024:01e1
+x	1024:0231

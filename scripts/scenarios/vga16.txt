@@ -1,0 +1,11 @@
+# 16 colours, planar, two pages; MT-32 driver commands
+set video 7
+set sound 1
+wait 8
+shot map
+dungeon 0
+wait 25
+shot dungeon
+click 160 80
+wait 20
+expect heroes[0].cell == 0x404

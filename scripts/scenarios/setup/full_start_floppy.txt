@@ -1,0 +1,7 @@
+# SETUP starts from the distribution disk in drive A
+full
+disk a 720 SETUP.EXE dist1
+disk a 720 dist2
+program A:\SETUP.EXE
+installed 15
+keys enter y down*3 enter y y enter enter enter y enter swap:a2 enter

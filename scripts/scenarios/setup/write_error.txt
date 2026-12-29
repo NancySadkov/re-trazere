@@ -1,0 +1,2 @@
+fail 40 skip 2 code 5
+keys enter y enter enter y enter enter enter

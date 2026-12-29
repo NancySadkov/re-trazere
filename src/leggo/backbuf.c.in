@@ -1,0 +1,17 @@
+/* LEGGO data: back buffer of the screen, load area of saved games, CGA and Tandy conversion tables.
+   The order and sizes give every variable its original offset. */
+#include "leg.h"
+
+uint16_t far loaded_magic_low = 0;  /* 0000 2e1f in a valid save game (start of the back buffer, load area) */
+uint16_t far loaded_magic_high = 0x200;  /* 0002 4c3d in a valid save game */
+/* 0004  */
+uint8_t far gap_4176_0004[7996] = {GAME_DATA};
+uint16_t far back_buffer_plane_1 = 0;  /* 1f40 second of the 4 planes of 1f40h bytes; in post_map_message only the plane size 1f40h (PLANE_BYTES) added to an offset */
+uint8_t far gap_4176_1f42[5453] = {0};  /* 1f42  */
+uint8_t far pointer_none = 0;  /* 348f address 34bf:ffff: the "no pointer" value ffff as shown by the decompiler */
+uint8_t far gap_4176_3490[2544] = {0};  /* 3490  */
+uint16_t far back_buffer_plane2 = 0;  /* 3e80 4000 words; the number 3e80h is also the word count of the whole buffer (60a5) */
+uint8_t far gap_4176_3e82[15998] = {0};  /* 3e82  */
+uint8_t far video_convert_table = 0;  /* 7d00 conversion tables behind the four planes: Tandy colour remap b[256], or CGA word tables of planes 1 and 0 */
+/* 7d01  */
+uint8_t far gap_4176_7d01[4351] = {GAME_DATA};

@@ -1,0 +1,3 @@
+# the old file is longer
+file LEGEND.CFG "old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text old text "
+keys enter y enter enter y enter

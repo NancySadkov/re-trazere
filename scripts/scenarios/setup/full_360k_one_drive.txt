@@ -1,0 +1,7 @@
+# 360 KB disks (hidden in this version) with one floppy drive: refused
+full
+disk a 720 dist1
+disk a 720 dist2
+poke text_automagic_done 'Copy_to_two_360K_disks'
+poke menu_dest_media+2 @text_automagic_done
+keys enter y enter enter altx y

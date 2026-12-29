@@ -1,0 +1,3 @@
+# party.txt with video type 8
+set video 8
+include party

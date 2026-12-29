@@ -1,0 +1,333 @@
+# LEGGO.EXE part 4: 1000:6303-846f  (HUD, text, planar blitters, room renderer, rune-spell interpreter)
+#
+# Off-screen format: ALL drawing goes to 320x200x16 PLANAR buffers of 4 planes * 0x1f40 (8000) bytes, 40 bytes/row
+#   (plane0 @0, plane1 @1f40, plane2 @3e80, plane3 @5dc0). Seg 4176 = back buffer, seg cs:068d = room background buffer.
+#   There is no per-video-mode blitter in this range: mode conversion happens when seg 4176 is copied to the screen (1000:60b1).
+# Sprites come as raw 4-plane words (8 bytes / 16 px) or 3-plane words (6 bytes / 16 px) recoloured through a 6-entry map (1000:751d).
+#
+# .PAC format (loader 1000:c95e = read file to 4176:0 with c84c/c853, max 7d00h bytes, then c976/c97d unpack to ES:DI):
+#   file = 1..n blocks, until a block whose header bit15 is clear. All 16-bit values BIG endian.
+#   +0  word  hdr   : bit15 = another block follows; bits0-14 = npairs-1
+#   +2  word        : ncodes-1
+#   +4  byte key[npairs]     (-> 1ca3:0432)
+#       byte second[npairs]  (-> 1ca3:0532)
+#       byte first[npairs]   (-> 1ca3:0632)
+#       byte code[ncodes]
+#   expand(b, lim): i = highest index <= lim with key[i]==b; none -> output b; else expand(first[i],i-1), expand(second[i],i-1).
+#   Every code byte is expanded with lim=npairs-1. Output of successive blocks is concatenated. No checksum, no stored unpacked size.
+#   (c9fa builds the lookup 1ca3:0732[256]: 0=literal, 80h|i=key used once at index i, FFh=several entries or index>=80h -> linear search down.)
+#   Verified: work/L4/unpac.py unpacks all 101 .PAC files with 0 trailing bytes; R02/R42/R82.PAC are byte-identical to R02/R42/R82.BIN.
+#
+# ---- hero action / HUD ----
+f	6303	clear_status_and_cancel_actions		IN DI=hero: flags(+0d)&=12h (keep only regeneration, antimage); if action_mode(+0e)!=0 sets it to 0 and redraws the HUD via store_action_mode
+f	630f	highlight_action		IN DI=hero AX=action index: ORs bit AX (DS:6e20) into action_mode(+0e) and redraws HUD
+f	632d	toggle_hand_action		IN DI=hero AX=0..4 (push,take,look,open,shut): clears item-use bit 80h (and bit 20h unless class 0 Berserker), clears rage flag 20h of +0d, cancels the move target (+02=ffff,+0a=ff), then toggles action bit AX
+l	6348	toggle_action_bit		IN DI=hero AX=bit number: action_mode ^= 1<<AX, then redraw
+l	6353	store_action_mode		IN AX=new action_mode for the SELECTED hero (DI reloaded by 2664): stores it and redraws quick-item tiles and action bar into the room background buffer; preserves all registers
+f	6384	restore_mascot_corner		Copies the 48x56 top-left corner (lounging demon mascot) of all planes (1 plane-loop less for CGA) from background seg cs:068d to back buffer 4176
+f	63b2	animate_corner_mascot		Per tick: if no animation runs, 1/32 chance to start sequence (tick&0f)+4; otherwise steps one frame and blits the 4 moving parts (table 1d47:a668) of the top-left demon into the background buffer. Purely decorative
+f	643a	draw_dungeon_hud		Rebuilds the dungeon screen: clears, draws corner walls, iso stone tiles 0-7, mascot, copies to background buffer, saves areas under quick-item tiles, draws quick items, fixed icons (pack, map arrows, flee), portraits, action bar and status strip
+f	64a4	save_quick_tile_areas		Saves three 32x20 rectangles (offsets DS:6de0) of the background buffer to DS:7a46 so that quick-item icons can be redrawn
+f	64e7	restore_quick_tile_areas		Inverse of save_quick_tile_areas
+f	652f	draw_quick_item_tiles		Restores then redraws stone tiles 0c-0f (use hand item, attack, use selected item, call party) highlighted when bits 6,7,8,9 of action_mode are set; draws icon 3 (colour map 37h) at (120h,80h)
+f	656b	save_health_columns		Saves the 16x27 health-head columns beside the 4 portraits from the background buffer to DS:76e6 (d8h bytes each)
+f	65a3	restore_health_columns		Inverse of save_health_columns
+f	65dd	redraw_party_panel		Redraws portraits, health columns and action bar into background buffer (cs:0689 switched temporarily); preserves all registers. Called on hero death and by Vivify
+f	6605	restore_and_draw_party_panel		restore_health_columns then falls into draw_party_panel
+f	6608	draw_party_panel		Draws 4 portraits, saves the columns under the health heads, draws the health column of each hero
+f	6625	update_health_column		IN DI=hero. Level=0 if dead/hp<0, 9 if hp>=maxhp, else hp*8/maxhp+2, cached in +4b; when it changes adds or erases little heads (one head per 2 levels, half value uses another head) at DS:6d3c[class slot]
+f	66d4	draw_health_head		IN DI=hero CX=x BX=y DX=0 for the topmost head. 16x9 head from 1d47:a3d6: grey when Luck(+1c)>=5, +48h green when 1..4, +90h red when 0; with DX=0 and even level the gold half-step head (+d8h) is used
+f	670e	draw_health_heads_upward		IN DL,DH=column x,y CL=level(2-9) DI=hero: draws level/2 heads bottom to top, 6 px apart
+f	672c	draw_portraits		Draws stone tiles 8-0b (highlight colour map for the selected hero) and the 4 hero sprites (4a56:hero*3c00+180, colours DS:460c+6*hero, all black when dead) at x/y tables 4a56:f000/f004; invalidates cached health levels
+f	679e	draw_quick_items		Redraws quick tiles and the icons of the selected hero's selected belt item (+36+[+40]), weapon (+3c) and off-hand item (+3d) using item bytes +6 (icon) and +7 (colour map, bit7=no icon)
+f	6802	draw_hud_object		IN BX=HUD object 0..0f, colours set by set_colour_map. Draws its parts list (count 1d47:985e, list ptr 1d47:983e, 4 bytes per part: image|80h=mirror, word x, byte y)
+f	683b	blit3_optional_mirror		IN AH bit7: set = blit3_mirror_h, clear = blit3
+f	6845	draw_action_bar		Draws the bottom bar for the selected hero at y=a4h: 8 slabs lit by action_mode bits (masks 1d47:9a26), texts PUSH/TAKE/LOOK/OPEN/SHUT for bits 0-4 and the class action name (DS:7e81) for bit 5
+f	6913	draw_status_strip		Clears 16x24 px at (130h,b0h) of the back buffer and stacks 16x8 icons: current song note (colour DS:6d70[song&7]) if DS:023d!=ff, regeneration (+0d bit1), antimage (+0d bit4)
+f	6967	draw_status_icon		IN CX=offset in 1d47 of 16x8 3-plane icon, BX=y; draws at x=130h, OUT BX+=8
+# ---- numbers ----
+f	6983	print_number_left_aligned		IN AX=0..9999 DI=text pos. Prints the 3 low digits with leading blanks moved behind the number. No caller found
+f	6997	print_number_3_digits		IN AX DI=text pos: prints 3 characters right aligned, leading zeros as blanks
+f	69ab	number_to_digits_blank_zeros		As number_to_digits but leading zeros of hundreds/tens become 20h
+f	69bd	number_to_digits		IN AX=0..9999 OUT DH=thousands DL=hundreds AH=tens AL=units (ASCII)
+f	69da	extract_decimal_digit		IN AX,BX=weight OUT DL='0'+AX/BX, AX=AX mod BX
+f	69e8	print_long_number		IN DX:AX=30 bit value, DH bit7/bit6 = print one/two leading blanks, DI=text pos, BP=char budget (decremented per digit). Up to 8 digits without leading zeros, using powers of ten DS:6df8
+f	6a4f	byte_to_hex		IN AL OUT DL=high hex digit, DH=low hex digit (ASCII; stored as word into file names such as M00.PAC, R00.PAC)
+f	6a60	nibble_to_hex		IN AL low nibble OUT AL=DH=ASCII hex digit
+f	6a6d	init_tables_and_spell_pools		Startup: builds bit-reverse table cs:6bcd, clears prepared spells, rune skill counters and spell node pools, builds floor-cell screen offsets DS:6fac (x=16*(col-row)+90h,y=8*(col+row)+6), prepares the mouse cursor for CGA/Tandy, then scatters the initial objects listed at DS:3b76
+# ---- text ----
+f	6cd0	reverse_word_bits		IN AX, BX=6bcd OUT AX with all 16 bits mirrored (byte swap + table)
+f	6cd7	find_word		IN AL=index OUT BX=text CX=length in word list DS:5844 (spell runes, names, messages)
+f	6cda	find_counted_string		IN AL=index BX=list of length-prefixed strings OUT BX=text CX=length
+f	6ce7	print_item_word		IN AL=index in item word list DS:5e98, DI=text pos; preserves DS
+f	6cf7	print_counted_string		IN AL=index BX=list DI=text pos DX=width left
+f	6cfc	print_word		IN AL=index in word list DS:5844, DI=text pos DX=width left; preserves DS
+f	6d09	print_word_ds		As print_word, DS must already be 34bf
+f	6d0c	print_chars_counted		IN BX=text CX=length: prints, skipping bytes >=80h; DX-=printed
+f	6d1a	print_message		IN SI=message DI=text pos DX=width-1. Codes: <f8 = word number followed by blank, f8 lo hi=number, f9 n=item word, fa c=glue char c, fb=back one position, fc x y=position, fd c=background, fe c=colour, ff=end (pads with blanks)
+f	6d3a	handle_message_code		IN AL>=f8 SI=next byte OUT CF=1 when a word was printed (blank follows)
+f	6d5b	print_two_digits_no_leading_zero		IN AH,AL=ASCII digits CL bit7=digit already printed. No caller found
+f	6d62	print_digit_suppress_zero		IN AL=digit: skipped if '0' and CL>=0; else printed, CL=ff
+f	6d82	print_raw_n		IN SI=text DX=count-1: prints DX+1 characters, still obeying codes >=80h
+f	6d8c	pad_with_spaces		IN DX: prints DX+1 blanks (nothing if negative)
+f	6da1	print_control_string_set_ds		DS=34bf, then print_control_string
+f	6da6	print_control_string		IN SI=ASCII text ended by ff with codes f7 (4 bytes: dl dh word = number), fc x y, fd bg, fe colour; DI=text pos
+f	6db6	handle_text_code		IN AL=code SI=argument. fe c -> DS:7e62 (ink); fd c -> DS:7e63 (paper); fc x y -> DI=y*320+x; f7 b0 b1 w -> number DL=b0 DH=b1 AX=w. OUT CF=1 for any other code (end)
+f	6e06	draw_char		IN AL=char DI=offset in plane 0. 8x8 1-bit glyph DS:bf64+8*c drawn to seg cs:0689 with ink/paper DS:7e62/7e63 as plane bits; paper transparent while cs:0683=0. OUT DI+1
+f	6e6f	print_big_text		IN SI=text ended by a byte >=80h, CX=x BX=y pixels; chars via draw_big_char, 8 px apart
+f	6e81	draw_big_char		IN AL=char CX=x BX=y. 8x8 2-plane glyph DS:c364+16*c expanded to a 3-plane image at DS:7fc8 and drawn with blit3 (uses current colour map). Preserves registers
+# ---- background decoration ----
+f	6ebb	draw_corner_walls		ORs brick texture triangles (1d47:a0a6/a1ae) into the left corners of planes 0 and 2, scrolls them 8 rows up/16 px left, then mirrors the left half of the screen to the right
+f	6f3b	draw_wall_triangle		IN SI=48x22 2-plane tile DI=dest BX=tiles-1 BP=row step DX=28h: ORs BX+1 tiles 32 px apart, then the next row with one tile less
+f	6f76	draw_inventory_wallpaper		Fills 6x10 cells of 32x32 px of the back buffer with tile 1d47:9926, alternately flipped vertically
+f	6fb6	draw_wallpaper_cell		IN DI=dest BP=start offset BX=row step(+-28h): 32x32 tile from 2-plane source mapped to colours 0/2/4/8 combinations
+# ---- blitters ----
+f	6ff6	blit3_four_way_mirror		IN SI,DX=dims,CX=x,BL=y, AX=x distance, BH=y distance: draws the 3-plane image and its vertical, horizontal and double mirror images (frames). Preserves registers
+f	7048	blit4_opaque		As blit4_opaque_es with ES=back buffer 4176
+f	704d	blit4_opaque_es		IN DS:SI=4-plane words, ES:DI=dest offset, DL=words wide, DH=rows; plain copy
+f	707c	blit4_masked		IN DS:SI=4-plane image, CX=x BL=y pixels, DL=words DH=rows: shifted blit to back buffer, colour 0 transparent
+f	718f	draw_item_icon		IN SI=icon number CX=x BX=y (y+=1d47:97ec[icon]). Image 1d47:b40c+[97b6+2n], 32 px wide, height from next offset; blit3
+f	71b2	draw_hero_sprite		DS=4a56 hero sprite bank; 32x32 3-plane image at SI, CX=x BL=y
+f	71b7	draw_sprite32		IN ES:SI=32x32 3-plane image CX=x BL=y; blit3 through the current colour map
+f	71c0	blit3_flip_v		As blit3 but drawn bottom-up (starts at y+height-1)
+f	71c8	blit3_aligned		IN DI=byte offset instead of x/y (no shift); dest seg cs:0689
+f	71d3	blit3		IN DS:SI=3-plane words, CX=x BL=y pixels, DL=words DH=rows. Recolours each 16 px via expand_3plane_word, shifts, masks (source colour 0 transparent) into 4-plane seg cs:0689
+f	71d5	blit3_dir		As blit3 with BH=0 down / ff up
+f	71da	blit3_es		As blit3_dir with caller supplied ES destination
+f	72e4	blit3_flip_hv		blit3 mirrored both ways
+f	72ec	blit3_mirror_h		blit3 mirrored horizontally (words fetched right to left, bits reversed via cs:6bcd)
+f	7449	expand_3plane_word		IN SI=3 words (planes 0-2) OUT BX,CX,DX,BP = destination planes 0,1,2,3 for 16 px. Source colour 0=transparent, 1=always palette index 4 (outline), 2..7=current colour map through self-modified calls
+l	7467	colour_call_src2		self-modified CALL target: destination colour of source colour 2
+l	7470	colour_call_src3		self-modified CALL target for source colour 3
+l	7485	colour_call_src4		self-modified CALL target for source colour 4
+l	7493	colour_call_src5		self-modified CALL target for source colour 5
+l	74a1	colour_call_src6		self-modified CALL target for source colour 6
+l	74ad	colour_call_src7		self-modified CALL target for source colour 7
+l	74b0	expand_end_or_outline_hook		RET (c3); patched to NOP (90) by 1000:1172 to fall into recolour_outline for hidden/teleporting figures
+f	74b1	recolour_outline		Replaces pixels that are only in plane 2 (outline colour 4) by colour cs:74e2; reached by falling through patched 74b0
+f	74e3	or_planes_1_0		colour stub: index 3 (entry +2 = index 1, +4 = nothing)
+f	74e8	or_planes_0_2_1		colour stub: index 7
+f	74ea	or_planes_2_1		colour stub: index 6
+f	74ec	or_plane_1		colour stub: index 2
+f	74ef	or_planes_0_2		colour stub: index 5
+f	74f1	or_plane_2		colour stub: index 4; the remaining stubs with plane 3 (indices 8-15) follow at 74f4-750f as data
+f	7510	select_colour_map		IN AL=map number: map DS:bc96+6*AL
+f	7513	select_colour_map_from		IN SI=table AL=map number (6 bytes each)
+f	751d	set_colour_map		IN DS(34bf):SI=6 logical colours for source colours 2..7; patches the CALL operands in expand_3plane_word. Logical 0-15 -> palette index 0,4,1,5,3,7,8,2,6,9,13,11,12,10,14,15
+# ---- room rendering ----
+f	7569	animate_room_objects		Per tick: advances door/object animations (list DS:500a, 16 frame sequences DS:724e, start by counter!=0, stops at 0 with frame=base) and cyclic frames of list DS:4fd0 (sequence 29f4:01f0+8*id, tick&7)
+f	760a	draw_room		Copies the background (and message scroll) to the back buffer, then draws all entries of the sorted display list DS:5642 (word count-1, then {cell index, object code}) at DS:6fac[cell]
+f	7634	draw_display_object		IN BL=object code DI=screen offset: 00-0f room object, 10-3f effect flash, 40-4f persistent spell, 50-7f missile, 80-8f furniture list DS:4fd0, f0-fb figure (hero 0-3, monster 4-0b). Object frames consist of one or two images
+f	768f	draw_object_image		IN BL=image number (ff=none) AL bit7=mirror, CL=width of previous half or ff, DI=cell offset. Uses 29f4: dims 0248+4n, up offset 024a+4n (BE), data 0542+BE[0444+2n]; mirrored or blit4_masked_aligned. OUT DL=words wide
+f	7757	blit4_masked_aligned		IN DS:SI=4-plane words ES:DI=dest DL=words DH=rows: byte-aligned blit, colour 0 transparent
+f	77a3	draw_room_floor		Draws all 10x10 floor cells into the background buffer rows 9..0, columns 9..0
+l	77b9	clear_floor_cell		Floor code 0: blacks out the 32x16 diamond with mask 1d47:1adc
+f	77ee	draw_floor_cell		IN BL=row CL=column. Code=DS:4e3e[row*10+col]; 0 -> clear_floor_cell; shape/colour from 1d47:799c[2*code]; colour ff = pseudo-random colour map from group table 1d47:0003 (group by code: <c0:0, c0-e4:2, e5-f1:3, f2:1, >f2:4) seeded from room and cell so it is stable. Shape 1d47:1b1c+c0h*n
+f	7912	clear_back_buffer		Zero fills seg 4176 (32000 bytes)
+f	7921	set_game_palette		cs:0680 >=8: DAC 0-15 from DS:817e; 7: DAC 0-7 and 10h-17h; 4-6: EGA registers + border from DS:81ae (int10 1002); <4: CGA int10 0b01 palette 0
+# ---- node pool / lines ----
+f	798d	alloc_node16		OUT ES:DI=16 byte node filled with ff, from free list DS:022a or bump pointer DS:022c. No upper limit check
+f	79be	free_node16		IN DI=node: pushes it on the free list DS:022a
+f	79c8	pixel_to_offset		IN CX=x BX=y OUT AX=y*40+x/8, CX=x&7 (BX destroyed)
+f	79e4	fill_rect		IN CX=x BL=y DX=width AX=height BH=palette index; back buffer
+f	79ef	draw_rect_outline		IN CX=x BL=y DX=width AX=height BH=palette index
+f	7a09	draw_vline		IN CX=x BL=y DX=height BH=palette index; back buffer
+f	7a57	draw_hline		IN CX=x BL=y DX=width BH=palette index; preserves BX CX DX
+f	7a89	plot_masked_byte_shifted		AL>>=CL then plot_masked_byte
+f	7a8b	plot_masked_byte		IN DS:DI AL=bit mask BH=palette index: sets those pixels in all 4 planes
+# ---- rune spell interpreter ----
+f	7b14	run_spell_triggered		Runs a stored rune program (missile hit, persistent spell, room script): SI=program (15 bytes) CL,CH=cell x,y DL=direction, target BX=ffff
+f	7b1c	run_spell_program		IN SI=runes ended by >=80h (max 16) CL,CH=cell x,y DL=direction 0-7 BX=target cell; power DS:0242, caster DS:0243. 0 Forward: step one cell (ends outside 0..9). 1 Surround: power=min(255,3*power), run rest in all 8 neighbour cells that have floor. 2 Missile: launch rest as missile, stop. 3 Continuous: attach the following effect runes to the cell. >=4: apply the run of effect runes to the cell
+l	7b60	spell_apply_effect_run		collects consecutive effect runes (>=4) into DS:8333 and calls apply_effects_at_cell
+l	7b89	spell_rune_continuous		rune 3: store program (or reuse id|80h) and add {cell,program} to persistent list
+l	7bc1	spell_rune_missile		rune 2: store the rest as missile program (or reuse id|80h) and launch it, except back towards DS:0228
+l	7bfe	spell_surround_missile		Surround+Missile: one shared program launched in all 8 directions except DS:0228
+l	7c28	spell_rune_surround		rune 1: triple power, clamp ff; copies the remaining program with nested Missile/Continuous parts replaced by shared program ids
+f	7cd1	free_unused_spell_programs		IN SI=16 pointer table: frees nodes whose reference count byte is ff
+f	7ced	store_missile_program		IN SI=runes BP=count-1 BX=target: allocates slot in DS:46e4, records target/power/caster in DS:46a4+4*slot. OUT AL=slot DI=node (count byte 0), SF=1 if all 16 slots are used; BP=ffff
+f	7d24	store_persistent_program		IN SI=runes: copies the effect runes up to the next rune<3 into a node in DS:4764, power/caster in DS:4784+2*slot. OUT AL=slot SF=1 if none free
+f	7d61	alloc_persistent_slot		alloc_program_slot on DS:4764
+f	7d64	alloc_program_slot		IN SI=16 pointer table OUT AX=slot DI=new node, SF=1 if full
+f	7d80	apply_effects_at_cell		IN CL,CH=cell, effect runes in DS:8333. Rune floor tile b0h+rune: fires room event 3af1 (CH=rune, CL=how many matching runes). Shows a flash, finds the occupant (33b6), applies each rune, then applies the accumulated damage once (4562)
+f	7e2e	rune_skill_bonus		IN BX=effect 0..0b OUT AX=bonus. 0 if caster bit7 (item/monster) set. n=use counter DS:4832[BX] (then incremented, max ff); step=5; while n>=step: bonus+=5,n-=step,step*=2,tier++; bonus+=n>>tier (5 uses:5, 15:10, 35:15, 75:20, 155:25)
+f	7e65	apply_spell_effect		IN BL=effect (rune-4) DL=occupant (0-3 hero, 4-0b monster, ff none) SI=figure CL,CH=cell. BP=power(DS:0242)+rune_skill_bonus; for heroes (not Antimage) minus max(0,Con(+1a)-12); then jump table DS:81c0
+l	7e8e	spell_effect_switch		JMP via DS:81c0[2*effect]; 12 entries (0-0b), the words from 81d8 on are the separate item power table
+l	7e90	effect_damage		rune 4: needs target without Antimage. p=max(0,power-8); n=3*p/2+2 (halved: (3p)>>1); damage += (n+1)+sum of n+1 rolls 0..7
+l	7eaf	accumulate_damage		AX added to the pending damage 1ca3:0000. If it would kill: heroes are hit at once, target voided if Luck(+1c) was 0; monsters without type flag 80h take only 1/8 of it, then hit at once [checked in emulator]
+l	7f01	effect_healing		rune 5: n=power/2+1; hp += (n+1)+sum of n+1 rolls 0..5, capped at maximum (hero +24, monster stat +0c)
+l	7f35	effect_dispell		rune 6: strips spell status of the figure, then removes all persistent spells on the cell
+l	8024	effect_speed		rune 7: flags bit0 (haste: no action delay), action delay=0 unless ff
+l	803d	effect_paralyze		rune 8: blocked by Antimage and by monsters without type flag 80h; n=2*power; action delay(+0b)=min(fe,(n+1)+sum of n+1 rolls 0..7); clears casting/thrall bit 40h; sets the caster as the monster's last attacker
+l	8087	effect_antimage		rune 9: flags bit4; blocks Damage, Paralyze, Thrall and weakens Disrupt
+l	8095	effect_thrall		rune 0a: monsters only, not with Antimage. Bit 40h set if caster is a hero, cleared if caster is a monster; stops it and stores controller (caster&3 or ff) in stat +04, target invalid flag 80h in +03
+l	80d8	effect_make_weapon		rune 0b: hero gets item 59h+hero (free or own old slot) equipped as weapon; bonus m=level+(level+1)/2 of hero 3 (Runemaster, DS:01c5), item param=8*m+1 (Strength +m). With cheat flag DS:0050 bit7 it also opens a door object on the cell (frame-=4a)
+l	8184	effect_teleport		rune 0c: flags bit3 (next move is a teleport); action delay set to 1 if it was 0
+l	8197	effect_regeneration		rune 0d: heroes only, flags bit1
+l	81ad	effect_disrupt		rune 0e: monsters need type flag 80h. a=((hp+1)*power)>>8 + 1000 + rolls(power) = certain kill; with Antimage or power 0 the result is multiplied by rand/256. NOTE DX (target number) is overwritten here and CX copy never restored before 7eb8 tests DL, looks like a bug for hero targets
+l	81e9	disrupt_scale_random		AX=AX*random(0..255)>>8, then accumulate_damage
+l	81f9	effect_vivify		rune 0f: only on an empty cell holding a corpse item 99h+hero. Removes it, hero returns with hp 0 at this cell, Luck current and max += power/16+1, dead bit in DS:0245 cleared, game-over countdown cancelled; later runes of the same run act on the revived hero
+f	7f4f	remove_persistent_at_cell		IN CL=packed cell (x<<4|y): deletes all entries of that cell from DS:47a4 and releases their programs
+f	7f8f	redraw_status_if_selected		IN DL=hero: draw_status_strip when it is the selected hero
+f	7f99	strip_spell_status		IN SI=figure DL=number: flags&=c2h, delay=0 unless ff; monsters also lose thrall; heroes lose regeneration, magic weapon (item 59h+hero) and re-equip the first usable weapon, stats recalculated
+f	82a4	roll_spell_power		IN DI=hero OUT BH=power = 3 rolls of 0..5 +3 (3d6) + max(0,Int-13) (1 if Int=13) + 2*level(+41)
+f	82b9	cast_prepared_spell		IN DI=hero BL=prepared spell slot 0-9 (bit7 set: built-in item spell number, no charge, no skill gain). Needs spell and charges (DS:4814/4828). If the first rune is Missile and flag 40h: remembers slot(+09), casting pose, waits; else charges-- and run_spell_program at the hero's cell
+l	82c0	release_prepared_spell		jumped to from 1000:1580 when the player clicks a target cell while aiming (flag 40h already cleared): BL=slot CX=target; rolls power and casts
+l	82c3	cast_with_given_power		jumped to from 1000:1586 for a queued item spell: BL=number|80h, BH=stored power(+08), CX=target
+l	8319	cast_from_spellbook		checks slot pointer and charge counter, marks action bit 20h while busy
+l	8367	cast_run		runs program BX for hero DI towards CX
+f	837b	face_target_cell		IN DI=hero CX=target: direction via 86c8; facing(+0c)=dir&3, pose(+05)=5*facing+15h (+1 for diagonal directions)
+f	83a6	use_equipped_item		IN DI=hero BP=equipment slot (6 weapon,7 off-hand,or +40) AX=action bit. Delay must be <0a. Item type 20h: casts built-in spell param&1f with power 3d6+((flags>>2)&30h)+Int(+14); Missile spells are queued (+08 power,+09 number|80h, pose, flag 40h). Type 30h: calls DS:81d8[param&1f]. Then consumes a charge (84a8) and highlights the action
+l	8460	item_used		delay=1, movement cancelled, charge consumed
+# ---- data: HUD ----
+d	6d37	health_level_y	b[5]	pixel offset of the top head for health level/2
+d	6d3c	health_column_pos	w[4]	per portrait: low byte x, high byte y of the health column
+d	6d44	class_to_portrait	b[4]	class (+4a) -> hero/portrait slot: 0,3,1,2
+d	6d70	song_icon_colour	b[8]	colour map of the note icon per song
+d	6de0	quick_tile_offsets	w[3]	buffer offsets 1014,1290,150c of the saved quick-item areas
+d	6de6	quick_item_pos	w[6]	x,y pairs for selected item, weapon, off-hand icons
+d	6df2	quick_item_fields	w[3]	hero field offsets of the 3 quick items; [0] is computed as 36h+[+40] or ffff, others 3c,3d
+d	6df8	powers_of_ten	w[16]	8 dwords 1..10000000
+d	6e18	bit_masks8	b[8]	1<<n
+d	6e20	bit_masks16	w[16]	1<<n
+d	76de	health_column_steps	w[4]	offset steps between the 4 saved columns (indexed 6,4,2,0)
+d	76e6	health_column_save	b[864]	4 columns, 27 rows x 8 bytes (planes 3,2,1,0)
+d	7a46	quick_tile_save	b[960]	3 areas of 20 rows x 16 bytes (planes 3,2,1,0)
+d	7e52	colour_stub_offsets	b[16]	logical colour -> code offset from 1000:74e3 of the stub that ORs its planes
+d	7e62	text_ink	b	plane bits of text colour
+d	7e63	text_paper	b	plane bits of text background
+d	7e68	action_words	c[25]	SHUT,OPEN,LOOK,TAKE,PUSH each ff terminated, 5 bytes apart
+d	7e81	class_action_names	w[4]	pointers by class: BERSERKER RAGE, CAST SPELL, BARDISH MELODY, HIDE IN SHADOW
+d	7fc8	big_char_image	b[48]	scratch 8x8 glyph as 16 px 3-plane image
+d	bc96	colour_maps	b[690]	6-byte colour maps (logical colours of source colours 2..7)
+d	bf4a	hud_tile_colours_normal	b[6]	
+d	bf50	hud_tile_colours_lit	b[6]	
+d	bf56	slab_colours_normal	b[4]	reads 6 bytes, overlaps the next map
+d	bf5a	slab_colours_lit	b[4]	reads 6 bytes, overlaps the next map
+d	bf5e	action_text_colours_normal	b[4]	CGA uses +2
+d	bf62	action_text_colours_lit	b[2]	
+d	bf64	font8x8	b[1024]	128 chars of 8 bytes, 1 bit/pixel; 00-0f are the 16 rune signs, 10-1f line drawing
+d	c364	font8x8_two_plane	b[2048]	128 chars of 16 bytes (plane0,plane1 per row); 60-7a are symbols
+d	460c	hero_colour_maps	b[24]	6 logical colours per hero (copied from 29f4:95f0 when created or edited)
+d	021b	mascot_anim_step	b	also used as animation step by other screens
+d	021c	mascot_anim_sequence	w	ffff = idle
+d	0214	selected_hero	b	0-3
+d	023d	current_song	b	ff none; low 3 bits song number, bits 3-7 singer level
+d	817e	vga_palette	b[48]	16 RGB triples, 6 bit
+d	81ae	ega_palette	b[17]	EGA palette registers + border
+d	8196	vga_palette_high	b[24]	colours 8-15, loaded to DAC 10h-17h for type 7
+d	5844	word_list		length-prefixed strings: 00-0f runes, 10-17 reagents, 18-23 names, then message words, places, songs, attributes, item words from bc
+d	5e98	item_word_list		length-prefixed strings used in item names (overlaps word_list from word bc)
+d	1000:6bcd	bit_reverse_table	b[256]	filled at startup
+d	1000:74e2	outline_colour_bits	b	palette index used by recolour_outline (1 = leave)
+d	1000:0683	text_paper_opaque	b	ff opaque, 0 transparent text background
+d	1000:0689	draw_target_segment	w	4176 back buffer or cs:068d background buffer
+d	1000:068d	background_segment	w	32000 byte buffer: room background without moving objects
+d	1000:0693	redraw_flags	b	bit7 bottom strip dirty, bit6 message area dirty, bit0 message area cleared
+d	1000:0680	video_type	b	0 CGA, <4 Tandy, 4-6 EGA, 7 VGA planar, 8 MCGA 13h
+d	1000:0682	tick_counter	b	incremented once per game loop
+d	1000:24f3	cell_random_seed	b	LFSR state for reproducible per-cell randomness
+# ---- data: figures and room ----
+d	0004	heroes	HeroRecord[4]	Berserker, Troubadour, Assassin, Runemaster; stride 80h
+d	0050	hero0_cheat_flags	b	bit7 set by naming cheat: invulnerable, and Make Weapon opens doors
+d	01c5	runemaster_level	b	level byte of hero 3
+d	021e	room_x	w	UNSURE: high digit of the room number on the level map
+d	0220	room_y	w	UNSURE: low digit of the room number on the level map
+d	0222	dungeon_floor	w	UNSURE: low digit of the level file Rxy.PAC
+d	0224	dungeon_number	w	UNSURE: high digit of Rxy.PAC; selects tile and object graphics set
+d	0245	dead_heroes_mask	b	bit per hero, cleared by Vivify
+d	0246	game_over_countdown	b	14h after the last death, 0 = running, ff = lost
+d	45ee	figure_pointers	w[12]	0-3 unused, 4-0b pointers to monster figures, ffff none
+d	4e3e	room_floor	b[100]	floor code per cell, row*10+col; 0 void, b4-bf rune trigger tiles
+d	4f6a	room_occupants	b[100]	f0+n figure, 80-8f furniture
+d	4fce	furniture_count	w	count-1
+d	4fd0	furniture_list	b[56]	4 bytes: packed cell, frame|80h mirror, base frame, -
+d	5008	room_object_count	w	count-1
+d	500a	room_object_list	b[64]	4 bytes: packed cell, frame|80h mirror, base frame, animation counter; base >=4c is a closed door
+d	5642	display_list_count	w	count-1; entries {cell index, object code} follow at 5644
+d	6f98	diagonal_base	b[19]	per diagonal row+col; cell drawing index = diagonal_base[row+col]+col
+d	6fac	cell_screen_offsets	w[100]	buffer offset of each floor cell in drawing order
+d	724e	object_anim_frames	b[160]	16 frames per animated object type (base frame-2, or -4c)
+d	3b76	level_data		level file contents (2048 bytes, Rxy.PAC); before the first load: 4-byte initial object list {floor|dungeon<<4, room, cell, item}, ended by byte >=80h
+d	12f6	floor_items_db		per room: word room id, word size, then {cell, count-1, {item, amount}...}
+d	12f4	floor_items_size	w	bytes used in floor_items_db
+d	61c0	item_types	ItemType[128]	
+# ---- data: spells ----
+d	4814	prepared_spells	w[10]	pointers to 16 byte rune programs, ffff empty
+d	4828	prepared_spell_charges	b[10]	
+d	4832	rune_use_counters	b[12]	casts per effect rune 4-0f, feeds rune_skill_bonus
+d	483e	node_pool		16 byte nodes: up to 96 before room_floor 4e3e
+d	022a	node_free_list	w	head, ffff none
+d	022c	node_pool_next	w	next never used node
+d	46a4	missile_program_info	w[32]	per slot: word target cell, byte power, byte caster
+d	46e4	missile_programs	w[16]	pointers to nodes: byte 0 reference count-1, then runes
+d	4704	missiles	w[48]	low byte packed cell; high byte bit7 just launched, bits4-6 direction, bits0-3 program
+d	0230	missile_count	w	count-1
+d	4764	persistent_programs	w[16]	pointers to nodes: byte 0 reference count-1, then effect runes
+d	4784	persistent_program_info	w[16]	low byte power, high byte caster
+d	47a4	persistent_spells	w[48]	low byte packed cell, high byte program slot
+d	0232	persistent_count	w	count-1
+d	4644	effect_flashes	w[48]	low byte packed cell, high byte animation start (DS:85a2)
+d	022e	effect_flash_count	w	count-1
+d	0228	missile_back_direction	b	direction a triggered missile came from, not re-launched there; ff none
+d	0242	spell_power	b	
+d	0243	spell_caster	b	0-3 hero, |80h via item, ff monster/trap
+d	8333	effect_rune_buffer	b[16]	effect runes being applied, ff padded
+d	7620	direction_dx	sb[8]	0 N,1 E,2 S,3 W,4 NE,5 SE,6 SW,7 NW: 0,1,0,-1,1,1,-1,-1
+d	7628	direction_dy	sb[8]	-1,0,1,0,-1,1,1,-1
+d	81c0	spell_effect_handlers	cp[12]	Damage,Healing,Dispell,Speed,Paralyze,Antimage,Thrall,Make Weapon,Teleport,Regeneration,Disrupt,Vivify
+d	81d8	item_power_handlers	cp[9]	item type 30h, param&1f: 0 hide(8475) 1 rage(847a) 2 full heal(847f) 3 nothing(8499) 4 full heal(8496) 5 Luck and max +1(849a) 6,7 nothing(84a0,84a1) 8 Luck and max +3(84a2)
+d	84ba	item_spell_table	w[32]	pointers to built-in rune programs, e.g. 0 Healing; 1 Healing,Healing,Surround,Healing; 0a Forward,Damage x4
+d	1ca3:0000	pending_damage	w	damage collected for the current target
+d	1ca3:000e	attack_attacker	b	
+d	1ca3:000f	attack_target	b	0-3 hero, 4-0b monster, ff none
+d	1ca3:0432	unpac_key	b[256]	PAC pair table: replaced byte
+d	1ca3:0532	unpac_second	b[256]	PAC pair table: second byte
+d	1ca3:0632	unpac_first	b[256]	PAC pair table: first byte
+d	1ca3:0732	unpac_lookup	b[256]	0 literal, 80h|i unique pair, ff search
+# ---- data: file names ----
+d	7e06	path_spit_m00	c[13]	digits patched: M00-M21 figure sprites (3c00h bytes = 40 frames 32x32x3 planes), M80-M87 per dungeon data to DS:5042
+d	7e13	path_pacs_f0	c[12]	F0/F1 object graphics to 29f4:0, F2 dungeon specific parts
+d	7e1f	path_tiles2	c[16]	diamond mask + 118 floor shapes to 1d47:1adc
+d	7e2f	path_tilesx	c[16]	7 dungeon sets: 600h bytes shapes, then 200h bytes floor code table each
+d	7e3f	path_partyusa	c[19]	full screen picture
+# ---- graphics segments ----
+d	1d47:0003	floor_colour_groups	b[40]	5 groups of 8 colour maps
+d	1d47:1adc	floor_diamond_mask	w[32]	32x16 AND mask
+d	1d47:1b1c	floor_shapes		c0h bytes each: 32x16, 3 planes
+d	1d47:739c	floor_shapes_dungeon	b[1536]	shapes 76-7d of the current dungeon set
+d	1d47:799c	floor_code_table	b[512]	per floor code: shape (bit7 ignored here), colour map (ff random)
+d	1d47:97aa	fixed_icon_pos	w[6]	x,y of pack, map and flee icons
+d	1d47:97b6	item_icon_offsets	w[27]	
+d	1d47:97ec	item_icon_y_adjust	b[26]	
+d	1d47:9806	hud_image_dims	w[14]	low byte words wide, high byte rows
+d	1d47:9822	hud_image_offsets	w[14]	relative to 9a2e
+d	1d47:983e	hud_object_parts	w[16]	
+d	1d47:985e	hud_object_part_count	b[16]	
+d	1d47:9926	wallpaper_tile	w[128]	32x32 2 planes
+d	1d47:9a26	action_bar_masks	b[8]	20,20,20,10,8,4,2,1
+d	1d47:9a2e	hud_images		3-plane stone tiles and hand signs
+d	1d47:a0a6	corner_wall_top	b[264]	
+d	1d47:a1ae	corner_wall_bottom	b[264]	
+d	1d47:a2b6	action_slab	b[216]	48x12
+d	1d47:a38e	action_slab_joint	b[72]	16x12
+d	1d47:a3d6	health_heads	b[288]	4 heads 16x9, 4 planes
+d	1d47:a4f6	status_icons	b[144]	note, regeneration, antimage 16x8 3 planes
+d	1d47:a636	mascot_part_offsets	w[4]	
+d	1d47:a63e	mascot_part_dims	w[4]	
+d	1d47:a646	mascot_part_base_image	b[4]	
+d	1d47:a64a	mascot_image_offsets	w[15]	
+d	1d47:a668	mascot_frames	b[156]	4 part images per frame
+d	1d47:a704	mascot_sequences	w[20]	pointers to frame lists ended by bit7; numbers >=20 clamp not checked
+d	1d47:a7ac	mascot_images		4-plane, image 0 = 48x56 whole figure
+d	1d47:b40c	item_icons		32 px wide 3-plane
+d	4a56:0000	hero_sprites		4 banks of 3c00h bytes, 40 frames 32x32 3 planes
+d	4a56:f000	portrait_x	b[4]	
+d	4a56:f004	portrait_y	b[4]	
+d	29f4:0000	object_frames		4 bytes per frame: image A, image B (ff none), flags, low nibble animation id
+d	29f4:01f0	object_cycle_frames		8 frames per animation id
+d	29f4:0248	object_image_dims		4 bytes: words-1, rows-1, BE offset*4 upward
+d	29f4:0444	object_image_offsets		big endian, relative to 0542
+d	29f4:0542	object_image_data		4-plane words
+s	0x80	HeroRecord		Hero (monster figures share +00..+0f) | +00 b x cell column, bit7 just entered/not placed | +01 b y cell row, bit7 dead or absent | +02 w target_cell y<<8 OR x, ffff none | +04 b attack_phase ff idle | +05 b sprite_frame 14h+5*facing = casting pose | +08 b queued_power power of an aimed item spell | +09 b queued_spell prepared slot, or 80h OR item spell | +0a b path_state ff recompute | +0b b action_delay ticks until next action, 0 ready, ff waiting for cast | +0c b facing 0 N 1 E 2 S 3 W | +0d b flags bit0 haste, bit1 regeneration, bit2 hidden, bit3 teleport, bit4 antimage, bit5 rage, bit6 aiming a spell (monster: thrall) | +0e w action_mode bits 0 push,1 take,2 look,3 open,4 shut,5 class action,6 use off-hand,7 weapon,8 use selected item,9 call party (monster figure: pointer to MonsterStats) | +10 b armour | +11 b armour_base | +12 b strength | +13 b strength_base | +14 b intelligence | +15 b intelligence_base | +16 b speed | +17 b speed_base | +18 b dexterity | +19 b dexterity_base | +1a b constitution above 12 weakens spells on the hero | +1b b constitution_base | +1c b luck | +1d b luck_max | +1e w defence_bonus | +20 w attack_bonus | +22 w hp | +24 w hp_max | +26 b[16] inventory item numbers, 0 empty | +36 b[9] equipment inventory index per slot, ff none; slot 6 weapon (+3c), 7 off-hand (+3d), 8 instrument (+3e) | +3f b held_index inventory index picked up in the inventory screen | +40 b selected_slot equipment slot shown as quick item | +41 b level | +42 w gold_lo | +44 w gold_hi | +46 w experience_lo shown divided by 8 | +48 w experience_hi | +4a b class 0 Berserker 1 Runemaster 2 Troubadour 3 Assassin | +4b b health_level cached heads 0-9 | +4c b misc_flags bit7 invulnerable cheat, bit4 alternate portrait set
+s	0x10	MonsterStats		Node pointed to by monster figure +0e | +00 w hp | +02 b level | +03 b prey hero number, bit7 none | +04 b controller hero that thralled it, ff none | +05 b speed | +06 b sprite_bank index into DS:0272 | +07 b colour_map | +08 b carried_item ff none, dropped on death | +0a b type_flags bit7 set: can be paralysed/disrupted and takes full lethal spell damage | +0b b last_attacker | +0c w hp_max
+s	0x8	ItemType		Item definition, DS:61c0+8*n | +00 b icon | +01 b colour_map | +02 b name_word1 item_word_list index | +03 b name_word2 | +04 b flags bits0-3 class may not use it, bits4-5 type 10h stat bonus/20h casts spell/30h special power, bits6-7 spell power +16 each | +05 b param type 10h: bits0-2 stat, bits3-7 bonus; type 20h/30h: bits0-4 number, bits5-7 charges (0 = unlimited, 1 = single use, else 20 percent wear per use) | +06 b quick_icon | +07 b quick_colour_map bit7 none

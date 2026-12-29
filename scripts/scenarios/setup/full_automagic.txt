@@ -1,0 +1,6 @@
+# automagic_mode 1: no question for the source disks
+full
+disk a 720 dist1
+disk a 720 dist2
+poke automagic_mode 0100
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 enter

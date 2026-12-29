@@ -1,0 +1,278 @@
+# LEGGO.EXE 1000:2000-429b  (work tag L2)
+# Conventions: x,y = room cell 0..9; packed position byte = x<<4|y; cell index = y*10+x; dir 0=y-1 1=x+1 2=y+1 3=x-1
+# Hero order (index 0..3): 0 berserker, 1 troubadour, 2 assassin, 3 runemaster. Actor index 0-3 heroes, 4-11 monsters.
+f	2016	load_dungeon_fixture_gfx		Loads PACS\F<n>.PAC (digit from cs:208b[dungeon], clamp 7) to seg 29f4:0000 and PACS\F2.PAC to work buffer; copies common 0x888 words to 29f4:8bea, then the per-dungeon variant blocks chosen by cs:2093 / cs:209b (0xfa8 bytes each)
+f	207f	copy_fixture_variant_block		IN: AL=variant index, SI=base, CX=words, DS=work buffer, ES:DI=dest; SI+=AL*0xfa8 then REP MOVSW
+f	20a3	load_dungeon_tile_gfx		Loads PACS\TILES2.PAC to 1d47:1adc and PACS\TILESX.PAC to work buffer; copies dungeon set (0 if index>=7): 0x600 bytes to 1d47:739c and 0x200 bytes to 1d47:799c (tile_property_table)
+f	20fa	cmd_gather_and_attack		Gather/fight button. IN: DI=active hero. Requests command bit 9, sends every other living hero not on an exit tile to the leader's cell, clears all pending bits except 5, sets attack bit 7 for heroes with empty weapon hand or a weapon (item category 6); clears flee bit 0x10 and pristine bit 0x80 of room_state_flags
+f	2160	select_berserker		Selects hero 0 (DX=0) through select_active_hero
+f	2165	select_troubadour		Selects hero 1 (DX=1) through select_active_hero
+f	216a	select_assassin		Selects hero 2 (DX=2) through select_active_hero
+f	216f	select_runemaster		Selects hero 3 (DX=3), falls into select_active_hero
+f	2172	select_active_hero		IN: DL=hero index. Refused if already active, if current or new hero stands on a tile of type 1 (exit), or if the new hero has not entered the room (x bit7); otherwise falls into set_active_hero_redraw
+f	21ba	set_active_hero_redraw		IN: DL=hero index. Stores active_hero and redraws hero bars, equipment slots, command buttons (into work buffer) and status icons (into 4176). Preserves registers
+f	21e8	order_push		Command button 0 (PUSH): toggles pending command bit 0 of active hero
+f	21ee	order_take		Command button 1 (TAKE): toggles pending command bit 1 of active hero
+f	21f4	order_look		Command button 2 (LOOK): toggles pending command bit 2 of active hero
+f	21fa	order_open		Command button 3 (OPEN): toggles pending command bit 3 of active hero
+f	2200	order_shut		Command button 4 (SHUT): toggles pending command bit 4 of active hero
+f	2206	order_class_ability		Command button 5. IN: DI=hero (ignored on exit tiles <5). Class +4a: 3 assassin toggles hidden (flag 4); 2 troubadour opens Known Songs panel and sets/clears active_song; 0 berserker toggles rage+haste (flags 0x21); 1 runemaster opens mixed-spell list (10 rows, only if delay<10) and casts chosen slot
+f	2418	roll_three_d6		OUT: AX=3d6 (3..18): loads AX=2 and falls into roll_n_plus_one_d6
+f	241b	roll_n_plus_one_d6		IN: AX=n. OUT: AX=sum of (n+1) six-sided dice (n+1 .. 6(n+1)). Preserves BX,CX,DX
+f	2430	roll_n_plus_one_d8		IN: AX=n. OUT: AX=sum of (n+1) eight-sided dice (rnd&7 + 1 each). Preserves BX,CX
+f	2447	random_percent		OUT: AX=random 0..99
+f	244b	random_below_six		OUT: AX=random 0..5 (DL=6)
+f	244d	random_below		IN: DL=limit. OUT: AX=(random_byte*DL)>>8, i.e. 0..DL-1
+f	2457	random_byte		8-bit LFSR at cs:2473: new=(old>>1)|((bit0^bit3)<<7). OUT: AL=new state (AH untouched). A zero state would stay zero [checked in emulator]
+f	2474	seed_room_random		Seeds cs:24f3 deterministically from room x (021e), y (0220), level (0222), dungeon (0224) (plus 0380/0381 when outdoors) so generated room contents repeat on revisits. DX=mixed hash, OUT DL=seed (result 0 becomes ff)
+f	24cd	seeded_random_byte		Same LFSR as random_byte but on the room-seeded state cs:24f3 (0 is replaced by ff). OUT: AL
+f	255e	timer_tick_update		Called from the timer ISR; only runs if SS=1ca3 and not re-entered (cs:255d). Decrements frame_countdown cs:067f (stops at 0), then by video type redraws mouse pointer or, on EGA/VGA (type 4-7), performs the pending page flip (cs:0684) by writing CRTC start address 0/8000h
+f	2634	hit_test_rects		IN: SI=table of {x0,x1,y0,y1} words, DX=last index. Tests pointer cs:0677,0679 from last to first (x0<=x<x1, y0<=y<y1). OUT: DX=index, SF set if none
+f	2664	get_active_hero		OUT: DI=0004+(active_hero&3)*0x80, DS=34bf, AX=offset
+f	2679	get_hero_by_index		IN: AL=index (masked &3). OUT: DI=0004+index*0x80, DS=34bf
+f	268b	init_dungeon_session		Resets all 4 heroes, room flags, message line state, fallen_hero_mask, active_song=ff, damage popups, then recomputes stats; sets 0247=80, game_over_countdown=0
+f	26f4	reset_hero_action_state		IN: DI=hero. flags=0, facing=2, pending commands=0, cursor item=ff, then recomputes derived stats
+f	2708	build_room_draw_list		Fills draw_list (5642) with {packed pos, id} words: effect flashes id 10h+, continuous spells id 40h+, missiles id 50h+, heroes f0-f3, monsters f4-fb
+f	27a5	add_actor_to_draw_list		IN: SI=actor, AH=draw id, ES:DI=list. Skips actors not in room (x bit7). A walking actor in the first half of its step is listed at the cell it came from
+f	27cc	try_leave_room		IN: DI=hero. If the hero stands on an exit tile (<5) at the room border, leaves the room: collects followers, saves or discards room items, moves room x/y by the exit side, leaves dungeon when y becomes ff, changes level for tiles 3/4 (change_level 9875) and builds the new room. OUT: ZF=1 room changed, NZ=not an exit
+f	28ff	collect_pursuing_monsters		IN: CX=exit cell. Monsters with a free path to the exit stay in the list and follow the party; the others are freed and add 4 each to monster_reserve. If 6+ monsters are alive about half of them keep their entering/dead bits and are dropped
+f	297a	find_nearest_visible_hero		IN: DI=monster. OUT: AL=hero index with smallest manhattan distance, SF if none. Heroes with hidden flag 4 or outside room are ignored
+f	29ad	target_nearest_enemy_monster		IN: DI=actor. Sets its target (+2) to the nearest uncharmed monster's cell (4,4 if that monster stands on an exit tile) and clears its path. OUT: SF if none
+f	29d8	find_nearest_uncharmed_monster		IN: CX=own cell. OUT: SI=monster, AH=distance, SF if none. Skips monsters with flag 0x40, those outside room and distance 0
+f	2a10	manhattan_distance		IN: CX=cell, BX=other cell. OUT: DL=|dx|+|dy|, BL=|dx|, BH=|dy|, DH bit0 set if other y is smaller, bit1 if other x is smaller
+f	2a29	regenerate_hero_hp		Per frame: +1 HP every 256 frames; every 16 frames with song 5 active + (level+1)/2 where level=active_song>>3 (doubled for the troubadour); +1 every frame with regeneration flag 2; capped at max HP +24
+f	2a9f	update_all_heroes		Runs update_actor for heroes 0-3 with current_actor=0..3
+f	2ac4	update_all_monsters		Runs AI (special casting, blinking/teleporting, target selection) then update_actor for each of 8 monster slots; current_actor=4..11
+f	2c0a	monster_cast_spell		IN: DI=monster (delay<10). Builds a rune sequence at spell_scratch by random and story stage, power=(3d6+3*level)/2, launches it toward its target and sets delay 8. Variants: missile-buff on fellow monster, dispel on a continuous spell, one of 8 prepared combos (stage>=6), or generic missile spell
+f	2d79	monster_teleport_along_path		IN: DI=monster, AX=target cell. If a path exists, jumps to the first path cell whose occupancy is free, updates occupancy map and creates flash 0Ch; clears teleport flag 8
+f	2dec	spawn_reinforcements		Activates dormant monster_reserve by chance (timer, or at once when fleeing) and every 16 frames spawns one monster at a border exit: allocates records, rolls level stats, special flags and gfx
+f	2f1e	update_actor		IN: DI=actor, current_actor. Per-frame state machine: action delay, attack animation (+4), 4-phase walking, path following with doors, triggers, pressure tiles, blocking actors, melee attack, room exit and pending hero commands
+f	3332	repath_around_blocker		IN: DI=actor. Finds a new path to its target, randomly ignoring other actors. Hero with attack bit gives up when blocked; monster drops its target (and 1/4 of the time picks a random hero), clears charm flag
+f	338f	turn_toward_step		IN: DI=actor, AL=wanted direction. Turns facing one quarter by the shorter way (right when opposite), then sets idle frame
+f	33b6	find_actor_at_cell		IN: CL=x, CH=y. OUT: DL=actor index 0-11, SI=actor record, SF set (DL=ff) if the cell holds no actor
+f	33f3	run_pending_hero_command		IN: DI=hero that reached its target. Executes the highest pending command bit 4..0 (or 5/attack) via hero_command_table. Handler result AH: 0 done (bit cleared), 1 keep trying, ff cancel everything (flags &=12h)
+f	3492	do_push		Command 0. Hero must face 0 or 3 toward a lever fixture (gfx 38-4b) of matching orientation: toggles gfx bit 0, plays sound 0Ah/0Bh and fires the trigger at the fixture cell. OUT: AH=0
+f	34ea	do_take		Command 1. Takes item under the hero, else opens container ahead and takes from the cell(s) ahead. Gold (item 5d): adds (4*(level+difficulty+1)+1)d8 + rnd 0..63 to gold +42 and walks on to further gold in the room (delay 2). OUT: AH=0 done, 1 continue
+f	35fe	show_hero_message		IN: SI=message template. Writes current hero's name token into byte 0 and queues it on the message line. OUT: AH=0
+f	360d	say_hero_finds_treasure		Shows "<hero> finds treasure" (msg 6dd2)
+f	3612	do_look		Command 2. Facing a plaque fixture (gfx 36/37) shows its text via room_inscriptions; otherwise reports treasure here or ahead, no treasure, monsters or the hero ahead
+f	3742	do_open		Command 3. DL=40h (opens container property bit), joins door handling in do_shut
+f	3746	do_shut		Command 4 (DL=20h); shared open/shut body. Finds the door at the hero's edge; turns the hero to it; locked doors (gfx>=4c) need the matching key in hand slot +3c/+3d, which is used up; starts/reverses door animation; without a door acts on a container ahead
+f	38de	operate_container_ahead		IN: DI=hero, DL=40h open / 20h shut. If the fixture ahead has that property bit in 29f4 table, steps its gfx by +1 / -1 and plays sound 0Dh. OUT: AH=0
+f	392c	do_attack_nearest		Command 5. Targets nearest uncharmed monster. OUT: AH=1 target set, ff no monsters
+f	3937	append_item_name		IN: SI=message buffer, BP=index, CH=item id. Appends article ("the" for hero corpses 99-9c, "a"/"an" unless item flag bit7) and the 1-2 name words as F9 tokens, FF terminator
+f	39c5	get_cell_ahead		IN: DI=actor. OUT: CX=cell in facing direction, BX=direction, CF=1 if inside the 10x10 room
+f	39dd	show_window_wait_key		IN: SI=window text. Clears screen buffer, draws the window, waits for a key only. OUT: AL=scancode, AH=0
+f	39f5	show_window_on_blank		IN: SI=window text. Clears screen buffer then show_window_wait_input
+f	39fa	show_inscription		Shows plaque text only if the hero is idle (+4 bit7), else returns AH=1 (retry)
+f	3a02	show_window_wait_input		IN: SI=window text. Draws window, waits for key or click, clears both. OUT: AL=scancode or 0, AH=0
+f	3a17	draw_text_window		IN: SI={x,y,w,h in 8-pixel units, text ending FF}. Draws framed box and text (fg 0Ah, bg 0Fh) and shows the buffer
+f	3a6b	wait_key_or_click		OUT: AL=scancode (key press) or 0 if mouse button
+f	3a8c	wait_key_press		OUT: AL=scancode; key releases (bit7) are ignored
+f	3a9d	get_door_key_item		IN: SI=door record. OUT: AL=item id of key needed or 0 if none exists, BX=locked_door_table entry, BP=template object. Random rooms use the per-side ids at random_room_door_locks (5c87)
+f	3aca	find_locked_door_entry		IN: CL=dungeon<<4|level, CH=room, AH=packed pos. OUT: BX=entry (or end mark), AL=key item (id+85h) or 0 if not listed or key id>=7fh
+f	3af1	fire_cell_trigger		IN: BL=packed pos, DI=acting actor (or CL=hits,CH=spell effect when hit by a spell). Only in fixed rooms 0-15 without rotation. Finds an unspent trigger, marks one-shot (type bit 40h) spent and dispatches type 0-19h via trigger_type_table
+f	3b2e	find_room_trigger		IN: DL=dungeon<<4|level, DH=room, BL=packed pos. OUT: ZF=1 and SI=trigger record if found and not spent, else NZ
+f	3d1c	set_room_tile		IN: DH=room (low nibble), CL=packed pos, DL=tile, SI=trigger. Writes the room template (void tiles c0-ca stored as c0) and, if it is the trigger's own room and no actor stands there, the live tile, occupancy map and screen
+f	3ec3	teleport_actor_between_cells		IN: CL=source packed pos, AL=destination. Moves the actor there if destination occupancy is 0, clears path and teleport flag, delay=1, flash effect 0Ch. OUT: ZF=1 success
+f	3fa0	locate_level_map_bit		IN: SI=trigger (+4 dungeon<<4|level, +5 packed room xy). OUT: BP+SI=row word in level_room_bitmaps, AX=row (byte-swapped to logical), BX=2*(x^0Fh) mask index, DL/DH=target/own level, SF if the level has no map
+f	412e	show_victory_picture		Loads PACS\PARTYUSA.PAC into work buffer (retries on error), unpacks it to 4176 and shows it
+f	4205	aim_fixture_at_param		IN: SI=trigger. DL=param +4, falls into aim_fixture_at_cell
+f	4208	aim_fixture_at_cell		IN: DL=packed pos of a fixture, CH=effect rune, CL=range. OUT: spell_scratch={Missile,CH,ff,ff}, CX=cell, DL=direction (2, or 1 if fixture gfx bit7), AL=range, BH=0, power=1, caster=ff
+f	426b	find_template_object		IN: BH=room (low nibble), AL=packed pos. Searches 14 {pos,gfx} pairs at 3bda+room*80h. OUT: ZF=1 BX=entry, CX=remaining
+f	4282	find_live_door		IN: AL=packed pos. OUT: ZF=1 and BX=record in room_doors
+f	4287	find_live_fixture		IN: AL=packed pos. OUT: ZF=1 and BX=record in room_fixtures
+# ---- labels
+l	226d	draw_known_songs_loop		Lists songs whose bit is set in known_songs_mask, two words each from word 8Fh+2n
+l	2302	apply_song_choice		BL=song 0-7 or ff: active_song=(hero level<<3)|song when an instrument is equipped (+3e); choosing the same song stops it
+l	2345	toggle_berserk_rage		Class 0: sets flags 21h (berserk+haste) or clears them if ability already pending
+l	237d	choose_mixed_spell		Class 1: list of 10 mixed spells; key 1..0 or mouse row
+l	2368	finish_ability_button		Clears input and toggles pending bit 5 to redraw the button
+l	24f5	refresh_pointer_tandy		Timer path for video types 1-3
+l	2525	refresh_pointer_cga		Timer path for video type 0 (other types <4 jump to refresh_pointer_tandy)
+l	259c	flip_ega_page		Pending page flip: CRTC regs 0Ch/0Dh = 0 or 8000h, toggles draw page
+l	2607	refresh_pointer_mcga		Timer path for video type 8: toggles one pixel (xor 8, 7/0Fh) at the pointer
+l	2835	discard_unchanged_room		Room untouched: clears its visited bit so it is generated again next time
+l	2850	keep_room_items		Room changed: advances room_items_offset past this room's item block unless it is empty (size 4)
+l	2c47	monster_dispel_player_spell		1/6 chance: missile with Dispell aimed at a random active continuous spell
+l	2c6d	monster_buff_ally		1/6 chance: missile with Healing/Speed/Antimage/Thrall on nearest fellow monster, then Surround+Missile+effect
+l	2c96	monster_prepared_combo		1/6 chance when story_stage>=6: copies one of 8 sequences from monster_combo_spells
+l	2ccc	monster_generic_spell		Random shape rune then effect rune (Disrupt becomes Speed/Teleport in dungeon 0), 21% extra Dispell
+l	2e34	wake_monster_reserve		Reached when rnd&3f < counter: reserve wakes with 3/4 chance (always when party is fleeing) at half the counter, quarter on dungeon 0 level 0
+l	2e84	spawn_reserve_monster		Allocates and initialises one reinforcement monster
+l	2f6e	update_actor_animation		+4: ff idle, 0 walking, low nibble 1-12 = combat action n-1 with high nibble frame counter
+l	2fe0	update_actor_walking		Advances walk phase in +5; on 4th phase the step is complete, heroes try to leave the room
+l	3005	update_actor_movement		Compares cell with target and computes path when none
+l	305a	try_step_forward		Facing equals path direction: checks door at the edge
+l	30de	step_meets_shut_door		Locked (gfx>=4c): hero stops; monster on an exit tile walks back out
+l	3111	monster_backs_out		First time: delay 8, reverse facing, backing sprite, flag 80h; second time monster is removed from play
+l	314d	step_opens_door		Door state low nibble 0: start opening with sound; closing is reversed; actor waits
+l	3172	check_next_cell_occupancy		Dispatches on occupancy map value of the next cell
+l	31af	step_on_toggle_tile		Occupancy b1: tile a0-af gets its low bit flipped and is redrawn before the step
+l	31cc	step_onto_exit_tile		Occupancy b0: monsters may not enter; a hero stepping there becomes the active hero
+l	31e1	begin_step		Marks new cell occupied, frees old one, shifts packed path by 2 bits, +a--
+l	322d	enter_cell_trigger		If trigger_cell_map marks the cell, plays sound 9 on tiles a0-af and fires the trigger
+l	325e	step_blocked		Next cell taken: attack, ask ally to move, or repath
+l	32a6	attack_blocker		repath_around_blocker then melee_attack 429c with DH=attacker, DL=defender
+l	32b2	ask_ally_to_step_aside		Idle ally in the way gets a one-cell path if possible
+l	3313	actor_reached_target		Heroes run their pending command; otherwise target is cleared
+l	33ab	set_idle_frame		+5=facing, +4=ff
+l	3599	announce_item_taken		Builds "<hero> takes a <item>" and redraws the cell
+l	3830	unlock_door_with_key		Removes lock (gfx-4a both sides), key id=ff, deletes the key, records it in the room template, sound gfx+4
+l	37de	open_locked_door		Looks for key in hand slots +3d then +3c, else tells which key is needed
+l	3b2c	dispatch_trigger_type		JMP via trigger_type_table; AX=handler, SI=trigger, BX=2*type
+l	3b45	next_trigger_record		Stride 8
+l	4281	trigger_return		Common RET
+l	3b4a	trigger_unlock_door		Type 0: params +4 level,+5 room,+6 pos. Key id=ff, template gfx=1 (open); on the same level the live door loses its lock and starts opening (state 1)
+l	3ba5	trigger_lock_door		Type 1: params +4 level,+5 room,+6 pos,+7 key id. Adds 4Ah to gfx (gfx 1 becomes 3 first), sets the key; live door starts closing (state 9)
+l	3c17	trigger_remove_fixture		Type 2: +4 room,+5 pos. Fixture gfx=0; in the current room its cell becomes free
+l	3c5d	trigger_place_fixture		Type 3: +4 room,+5 pos,+6 gfx. Changes or adds a fixture in the template and live room, occupancy 80h+n unless an actor stands there
+l	3ce5	trigger_flip_fixture		Type 4: +4 room,+5 pos. Toggles fixture orientation bit7
+l	3d13	trigger_set_tile		Type 5: +4 room,+5 pos,+6 tile. Falls into set_room_tile
+l	3d81	trigger_set_tile_pair		Type 6: +4 low nibble room, bits 4-5 direction; +5 pos; +6 tile there; +7 tile of the neighbour cell in that direction
+l	3da4	trigger_move_platform		Type 7: +4 current pos,+5 direction variable (bit7=initialised),+6 initial direction,+7 home pos. Moves a floor tile one cell over void (c0) in the variable's direction if it is unoccupied; if it is no longer there resets to home
+l	3e83	trigger_change_direction_var		Type 8: +4 variable,+5 op (0 inc,1 dec,else set to +6),+7 pos of the arrow tile to redraw (0/ff none)
+l	3ebd	trigger_teleport_cell		Type 9: +4 source pos,+5 destination. Teleports whoever stands on source
+l	3f43	trigger_teleport_stepper		Type 0Ah: +4..+7 up to 4 destinations (ff ends). Teleports the triggering actor to the first free one
+l	3f70	trigger_remove_map_room		Type 0Bh: +4 level,+5 room xy. Clears the room bit in the level map (also current_level_map if same level)
+l	3f92	trigger_add_map_room		Type 0Ch: +4 level,+5 room xy. Sets the room bit in the level map. No record in the shipped table uses it
+l	3f80	store_map_row		Writes the changed row back, and into current_level_map when target is the current level
+l	3fe6	trigger_set_fixed_room		Type 0Dh: +4 room xy,+5 room id. room_id_map cell = fixed room id, orientation from its top bits
+l	3fff	trigger_clear_fixed_room		Type 0Eh: +4 room xy,+5 keep. room_id_map cell=ffff (random room) and room bit set if +5!=0, else cleared. Unused in shipped table
+l	4049	trigger_rotate_room		Type 0Fh: +4 room xy,+5 sense (0 or other). Advances the 3 orientation bits (top of room byte) through room_rotation_table
+l	4087	trigger_advance_story		Type 10h: +4 stage. If story_stage&7f equals it, story_stage+1 (clears bits 7 and up)
+l	409a	trigger_cast_spell		Type 11h: +4 index in trigger_spell_table,+5 source pos,+6 target pos,+7 power. Launches the rune sequence, caster=ff
+l	4108	trigger_set_trigger_type		Type 12h: +4 level,+5 room,+6 pos,+7 new type. Rewrites the type byte of another unspent trigger, so it enables, disables (3Fh) or changes it
+l	411a	trigger_win_game		Type 13h: ending text and picture, then the disk menu
+l	4153	trigger_request_boss		Type 14h: sets room_state_flags bit 3; next generated room creates the dungeon boss (4ef6)
+l	4159	trigger_toggle_void_cells		Type 15h: +4..+7 up to 4 cells (0/ff ends). If none is occupied, each void c0 becomes floor cb and vice versa
+l	41e4	trigger_fixture_missile		Type 16h: +4 fixture pos,+5 effect rune. Fixture shoots a missile with power 1 in the direction it faces
+l	41ed	trigger_relay_spell		Type 17h: +4 fixture pos. When struck by a spell (CH=rune, CL=count) the fixture emits that rune toward the cell CL steps ahead
+l	4253	trigger_armed_fixture_missile		Type 18h: +6 fixture pos,+7 effect rune. Same as type 16h; only reached after type 12h changes a record to it (its +4/+5 belong to the other form)
+l	425f	trigger_enable_reinforcements		Type 19h: reinforcements_enabled=ff and monster_reserve=ffff
+# ---- code-segment data
+d	1000:208b	dungeon_fixture_file_digit	b[8]	ASCII digit for PACS\F?.PAC per dungeon ("01011100")
+d	1000:2093	fixture_variant_block_a	b[8]	Per dungeon index of first 0xfa8-byte fixture variant block (047c words copied)
+d	1000:209b	fixture_variant_block_b	b[8]	Per dungeon index of second fixture variant block (0358 words copied)
+d	1000:2473	random_state	b	LFSR state of random_byte
+d	1000:24f3	seeded_random_state	b	LFSR state of seeded_random_byte
+d	1000:255d	timer_tick_busy	b	Re-entrancy guard of timer_tick_update
+d	1000:066f	last_item_taken	b	Item id of the last item picked up by 5cc5 (5d=gold)
+d	1000:0682	frame_counter	b	Incremented once per main-loop frame
+# ---- data
+d	0214	active_hero	b	Index 0-3 of hero under control
+d	0215	room_state_flags	b	80 room untouched since entry, 40 generate contents (first visit), 20 previous room was untouched, 10 party fleeing/retreating to entrance, 08 boss requested by trigger 14h
+d	0216	current_actor	w	Index of actor being updated: 0-3 heroes, 4-11 monsters
+d	0218	room_entry_cell	w	x,y bytes of the exit tile the party came in by
+d	021b	ambient_anim_frame	b	UNSURE: frame counter of the panel animation stepped by 63b2
+d	021c	ambient_anim_id	w	UNSURE: current panel animation 0..13h chosen by 63b2, ffff none; random 0-3 on entering a room
+d	021e	room_map_x	w	Room column 0-15 in the level
+d	0220	room_map_y	w	Room row 0-15; ff after leaving the dungeon through the north
+d	0222	dungeon_level	w	Floor within dungeon (0-based)
+d	0224	dungeon_index	w	Current dungeon number (selects graphics, first nibble of level codes)
+d	0226	outdoor_battle_flag	b	Bit7 set = overland battle instead of dungeon (ff = fresh battle)
+d	0228	missile_skip_direction	b	UNSURE: direction 0-7 in which spell launch emits no missile, ff none
+d	022e	flash_count	w	Number of effect flashes minus 1 (ffff none)
+d	0230	missile_count	w	Number of missiles in flight minus 1 (ffff none, max 30h)
+d	0232	continuous_spell_count	w	Number of continuous spell fields minus 1 (ffff none)
+d	0234	monster_reserve	w	Reinforcement budget; bit15 = dormant (then a counter growing by 1 per 256 frames that raises the wake chance)
+d	0236	current_room_id	w	room_id_map entry (logical): bit15 random room, low nibble fixed-room template, top 3 bits of low byte orientation
+d	023c	known_songs_mask	b	Bit n = song n known
+d	023d	active_song	b	level<<3|song 0-7, ff none. Song 5 heals
+d	0242	spell_power	b	Power of the spell being launched
+d	0243	spell_caster	b	Hero index of caster, bit7 = from item, ff = monster/trap
+d	0245	fallen_hero_mask	b	Bit n set when hero n dies, cleared on vivify
+d	0246	game_over_countdown	b	Set to 14h when the last hero dies; decremented per frame, defeat text at 0; ff in end menu
+d	0247	screen_mode_flags	b	UNSURE: 80 in dungeon, 40 leaving, 20 inventory, 10 rune mixing
+d	024d	story_stage	w	Quest progress in low 7 bits; raises monster magic and treasure
+d	0253	dungeon_difficulty	b	Added to dungeon_level for monster level and gold
+d	025d	reinforcements_enabled	b	0 = no random reinforcements in dungeons; set by trigger type 19h
+d	025e	damage_popups	w[8]	Per hero {last damage, display frames left}
+d	094e	random_room_door_locks	b[4]	Per side key id of the locked door of a generated room, bit7 none
+d	0952	direction_variables	b[16]	Direction values (0-3) for moving platforms, used by trigger types 7 and 8
+d	0510	locked_door_table		4-byte LockedDoor records {dungeon<<4|level, room, pos, key id}; key id+85h = item, 7f no key opens it, ff unlocked; bit15 of first word ends
+d	0962	trigger_table		294 RoomTrigger records of 8 bytes, ended by a byte with bit7
+d	12b4	trigger_spell_table	w[10]	Pointers to rune sequences (ff-terminated) for trigger type 11h
+d	12f4	room_items_offset	w	Offset from 12f6 of the current room's item block
+d	12f6	room_items_buffer		Per-room blocks {id/link word, size word, then piles: pos, count-1, items as byte pairs}
+d	22f6	level_map_offsets	w[64]	Big-endian offsets into level_room_bitmaps indexed by dungeon*8+level, bit15 none
+d	2376	level_room_bitmaps		16 big-endian row words per level: bit (15-x) = room exists
+d	3b76	room_templates		16+ RoomTemplate records of 80h: 100 tiles then 14 {pos,gfx} objects
+d	3bda	room_template_objects		First object list (room_templates+64h)
+d	4376	room_id_map	w[256]	Fixed room id per level cell y*16+x (big-endian), ffff random
+d	4576	current_level_map	w[16]	Room bitmap of current level (big-endian rows)
+d	4596	visited_rooms	w[16]	Visited-room bitmap, row y, mask bit_masks_w[x^0Fh]
+d	45f6	monster_slots	w[8]	Pointers to monster Actor records, ffff empty (actor index 4-11)
+d	4644	flash_list	w[48]	Effect flashes {packed pos, kind<<4|phase}
+d	4704	missile_list	w[48]	Missiles in flight {packed pos, direction<<4|spell slot}
+d	46e4	missile_spell_slots	w[16]	Per slot pointer to 16-byte record {byte 0 reference count, then rune sequence}, ffff free
+d	46a4	missile_slot_params	w[32]	Per missile slot {w target cell or ffff, b power, b caster}
+d	4764	continuous_spell_slots	w[16]	Same as missile_spell_slots for continuous spells
+d	4784	continuous_slot_params	w[16]	Per continuous slot {b power, b caster}
+d	47a4	continuous_spell_list	w[48]	Continuous spell fields {packed pos, slot}
+d	4e3e	room_tiles	b[100]	Live tile per cell y*10+x: 0 none, 1-4 exits (3/4 also change level), 5+ floor, a0-af pressure tiles, b0-bf spell-sensitive (rune=low nibble), c0-cb void/floor
+d	4ea2	trigger_cell_map	b[100]	ff where an active trigger exists that is fired by stepping
+d	4f06	path_work_map	b[100]	Scratch copy of occupancy map used by pathfinding
+d	4f6a	occupancy_map	b[100]	0 free, 80-8f fixture n, b0 exit tile, b1 toggle tile, c0 blocked, f0-f3 heroes, f4-fb monsters
+d	4fce	room_fixture_count	w	Count minus 1
+d	4fd0	room_fixtures		14 RoomObject records of 4 bytes
+d	5008	room_door_count	w	Count minus 1
+d	500a	room_doors		14 RoomObject records of 4 bytes
+d	5042	inscription_offsets	w[16]	Big-endian text offsets relative to this table
+d	5062	room_inscriptions		4-byte records {level, room, packed pos, text index}, bit7 ends
+d	5642	draw_list	w	Entry count followed by {packed pos, id} words, depth-sorted by 5765
+d	6d33	arrow_tile_by_direction	b[4]	Tiles f7,ff,fb,f3 showing a direction variable
+d	6d88	hero_command_table	cp[6]	Near handlers of pending command bits 0-5: push 3492, take 34ea, look 3612, open 3742, shut 3746, attack 392c
+d	6d94	msg_door_will_not_budge	b[5]	"The door will not budge"
+d	6d99	msg_door_locked_with	b[13]	"The door is locked with a.." + key name
+d	6dbe	msg_hero_takes_item	b[10]	"<hero> takes .." + item
+d	6dc8	msg_hero_sees_nothing_there	b[5]	Used when take or look finds nothing
+d	6dcd	msg_hero_cannot_carry_more	b[5]	
+d	6dd2	msg_hero_finds_treasure	b[4]	
+d	6dd6	msg_hero_finds_no_treasure	b[5]	
+d	6ddb	msg_hero_sees_actor	b[4]	Byte 2 patched with "monsters" (43) or hero name token
+d	6e18	bit_masks_b	b[8]	1<<n
+d	6e20	bit_masks_w	w[16]	1<<n
+d	6e6e	spawn_flags_minor	b[8]	Random flags for reinforcements costing 1 reserve (02 caster, 20 erratic)
+d	6e76	spawn_flags_major	b[16]	Random flag combinations (01 haste, 04 phantom, 10 antimage)
+d	6eb4	monster_buff_runes	b[4]	Healing, Speed, Antimage, Thrall
+d	6eb8	monster_first_runes	b[16]	First 16 of 32 random choices (continues in next table)
+d	6ec8	monster_effect_runes	b[16]	Random effect runes; also upper half of monster_first_runes
+d	6ed8	monster_combo_spells	b[128]	8 prepared rune sequences of 16 bytes, ff-padded
+d	6f58	spell_scratch	b[16]	Rune sequence being built by monsters and triggers
+d	6f68	room_rotation_table	b[16]	Next orientation bits (indexed by old>>5) for each sense, 8 bytes each
+d	6f78	exit_side_fixed_coord	b[4]	Border coordinate (0,9,9,0) per side
+d	6f7c	exit_side_scan_order	b[10]	0,9,1,8,.. order in which border cells are tried
+d	721a	trigger_type_table	cp[26]	Near handlers of trigger types 0-19h
+d	753c	main_button_rects	w[72]	18 rectangles {x0,x1,y0,y1} of the dungeon screen
+d	75cc	main_button_table	cp[18]	Handlers: click room, map, inventory, flee, use slots, magic, gather, 4 hero selects, 6 commands
+d	75f0	command_key_table	cp[10]	Keyboard handlers: Enter gather, Esc flee, F5-F10 commands
+d	7604	entry_x_after_exit	b[4]	New x for exit side 0-3 (ff = keep)
+d	7608	entry_y_after_exit	b[4]	New y for exit side 0-3 (ff = keep)
+d	7614	dir_cell_delta	sb[4]	-10,+1,+10,-1
+d	7618	dir_packed_delta	sb[8]	Packed position step for 8 directions (0-3 straight, 4-7 diagonal)
+d	7620	dir_dx	sb[8]	0,1,0,-1,1,1,-1,-1
+d	7628	dir_dy	sb[8]	-1,0,1,0,-1,1,1,-1
+d	7640	action_anim_offsets	b[12]	Offsets from 7640 of ff-terminated frame lists for combat actions (0-7 attacks bash..slice, 8-11 dodge, ward, block, parry)
+d	764c	action_anim_frames	b[39]	Frame deltas added to 14h+facing*5
+d	7e13	path_fixture_pac	b[12]	"PACS\F0.PAC", digit at +6 patched
+d	7e1f	path_tiles_pac	b[16]	"PACS\TILES2.PAC"
+d	7e2f	path_tiles_extra_pac	b[16]	"PACS\TILESX.PAC"
+d	7e3f	path_victory_pac	b[18]	"PACS\PARTYUSA.PAC"
+d	7e62	text_color	b	Foreground colour of text
+d	7e63	text_background	b	Background colour of text
+d	7ec3	text_known_songs	b[17]	Title text "Known Songs"
+d	61c0	item_table		8-byte ItemInfo records, item ids 0-b2h (records continue after)
+d	67c4	text_victory_window		Ending text window
+d	68a4	text_defeat_window		Defeat text window
+d	1d47:799c	tile_property_table	b[512]	Per tile {+0 bit7 blocks movement + shape, +1 gfx/bit7 random} loaded per dungeon
+d	1d47:739c	tile_colour_sets	b[1536]	UNSURE: per-dungeon tile colour data from TILESX.PAC
+d	1ca3:0020	item_category_min_id	b[9]	Lowest item id of each category (01 helm,11 amulet,17 boots,1d shield,28 body armour,35 gloves/rings,42 weapons,5d misc,a9 instruments), used by 1a38
+# ---- structs
+s	0x10	Actor		First 10h bytes of hero records and whole monster record (monster_slots) | +00 b x (bit7 = still entering, not on map) | +01 b y (bit7 = dead/removed) | +02 b target_x (ff none) | +03 b target_y | +04 b action (ff idle, 0 walking, low nibble 1-12 combat action, high nibble frame) | +05 b sprite_frame (0-3 idle dir, 4-13h walk (dir+1)*4+phase, 14h+dir*5+n action) | +06 w path_hi | +08 w path_lo (16 2-bit directions, top first; while aiming a spell +8=power,+9=spell slot or bit7 item spell) | +0a b path_steps_left (ff no path) | +0b b delay (frames until next action, ff frozen/not present) | +0c b facing 0-3 | +0d b flags: 01 haste, 02 regeneration (monster: spell caster), 04 hidden (monster: phantom, blinks), 08 may teleport, 10 antimage, 20 berserk (monster: erratic targets), 40 hero aiming spell / monster charmed, 80 monster turned back at a locked exit | +0e w heroes: pending command bits 0 push,1 take,2 look,3 open,4 shut,5 class ability,7 attack,6/8/9 other buttons; monsters: near pointer to MonsterStats
+s	0x10	MonsterStats		Pointed to by Actor+0e of monsters | +00 w hp | +02 b level | +03 b target hero index (bit7 = pick new) | +04 b charming hero (ff none) | +05 b speed (attack recovery (18h-speed)/2 frames) | +06 b sprite class 0-3+ | +07 b gfx variant | +08 b dropped item (ff none/random gold) | +09 b ff normal, else drawn walking backwards | +0a b bit7 clear = boss (resists paralysis, otherwise fatal spell damage cut to 1/8) | +0b b hero who paralysed it (experience share) | +0c w max_hp
+s	0x80	Hero		Character record, 4 at DS:0004 stride 80h; starts with Actor | +10 b[14] pairs effective,base: +10 armour,+12 strength,+14 intelligence,+16 speed,+18 dexterity,+1a constitution,+1c luck | +1e w defence bonus | +20 w attack bonus | +22 w hp | +24 w max_hp | +26 b[16] inventory item ids | +36 b[9] equipment slot -> inventory index (6 and 7 hands, 8 instrument/bowl), bit7 empty | +3f b item on cursor | +40 b selected magic slot | +41 b level | +42 d gold | +46 d experience | +4a b class 0 berserker,1 runemaster,2 troubadour,3 assassin | +4b b hp bar length | +4c b cheat bits: 80 invulnerable, free teleport by click
+s	0x4	RoomObject		Door or fixture | +00 b packed pos | +01 b gfx one side (bit7 orientation) | +02 b gfx other/next | +03 b state; doors: low nibble 0 shut,1-7 opening,8 open,9-15 closing. Door gfx 1 = open passage, >=4c locked (+4a); fixtures 36/37 plaque, 38-4b lever
+s	0x8	RoomTrigger		Trigger record | +00 b dungeon<<4|level | +01 b room | +02 b packed pos | +03 b type 0-19h, 40 one-shot, 80 spent (3Fh = disabled) | +04 b[4] parameters
+s	0x4	LockedDoor		Locked door | +00 b dungeon<<4|level | +01 b room | +02 b packed pos | +03 b key id (item-85h), 7f unopenable, ff unlocked
+s	0x80	RoomTemplate		Fixed room | +00 b[100] tiles | +64 b[28] 14 pairs {packed pos, gfx}

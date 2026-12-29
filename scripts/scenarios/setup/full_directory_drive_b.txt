@@ -1,0 +1,5 @@
+# a floppy drive is no hard disk
+full
+disk a 720 dist1
+disk a 720 dist2
+keys enter y down*3 enter n "b:\x" enter enter "c:x\" enter y altx y

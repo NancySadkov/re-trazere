@@ -1,0 +1,61 @@
+# inventory: exchange with a worn thing, dropping in town, a dead hero, more than 999 of a reagent
+# written by gen_seldom.py
+wait 3
+town 1
+until current_scene != 0xff max 60
+wait 5
+click town_regions[4]
+wait idle
+poke heroes[0].inventory = 0x43 0x86 0x44 0x5f 0 0 0 0 0 0 0 0 0 0 0 0
+poke heroes[0].equipment = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke heroes[0].held_index = 0xff
+poke heroes[0].selected_slot = 0xff
+poke heroes[0].equipment[6] = 0
+click inventory_hot_areas[5]
+wait idle
+click inventory_hot_areas[0] 58 10
+wait idle
+click inventory_hot_areas[0] 10 10
+wait idle
+expect heroes[0].equipment[6] == 0x2
+expect heroes[0].inventory[0] == 0x44
+poke reagent_stock = 0x3e6 0x3e6 0x3e6 0x3e6 0x3e6 0x3e6 0x3e6 0x3e6
+poke heroes[0].held_index = 0xff
+click inventory_hot_areas[8]
+wait idle
+poke heroes[3].inventory = 0x5f 0x60 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+poke heroes[3].equipment = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke heroes[3].held_index = 0xff
+poke heroes[3].selected_slot = 0xff
+click inventory_hot_areas[0] 10 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 34 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[3].inventory[0] == 0x0
+shot reagents
+click inventory_hot_areas[5]
+wait idle
+poke heroes[0].held_index = 0xff
+click inventory_hot_areas[0] 34 10
+wait idle
+click inventory_hot_areas[2]
+wait idle
+expect heroes[0].inventory[1] == 0x86
+poke heroes[0].held_index = 0xff
+click inventory_hot_areas[0] 10 10
+wait idle
+click inventory_hot_areas[2]
+wait idle
+expect heroes[0].inventory[0] == 0x0
+shot dropped
+poke heroes[0].inventory[4] = 0x45
+poke heroes[0].cell = 0x8080
+click inventory_hot_areas[0] 106 10
+wait idle
+click inventory_hot_areas[2]
+wait idle
+expect heroes[0].inventory[4] == 0x45

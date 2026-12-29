@@ -1,0 +1,6 @@
+# wrong answers for the directory
+full
+disk a 720 dist1
+disk a 720 dist2
+installed 15   # all but NOEXT: a name without a point does not fit "*.*"
+keys enter y down*3 enter n "q:\x" enter enter "c:\a+b" enter enter "c:rel" enter n n "C:\AB CD" enter enter "c:\deep\er\dir\" enter y up*2 enter enter enter y enter swap:a2 enter

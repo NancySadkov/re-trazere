@@ -1,0 +1,48 @@
+c	VIDEO_SET_PAGE_00H	0x500	INT 10h: select display page 0
+c	SEG_DATA	0x1024
+c	SEG_FINGERPRINT_DATA	0x107f
+c	OFF_FINGERPRINT	0x28	offset of machine_fingerprint
+c	OFF_TAG_ROUTE	0x96	offset of tag_route
+c	OFF_FNAME_TIMBRE_BANK	0xaa	offset of fname_timbre_bank
+c	OFF_ENV_NAME_SHELL	0xc
+c	OFF_ENV_NAME_COMSPEC	0x12
+c	OFF_ENV_NAME_PATH	0x1a
+c	CONFIG_SCAN_LIMIT	0x64	only this many bytes of LEGEND.CFG are searched
+c	CONFIG_BUFFER_PARAS	0x100
+c	DRIVER_BUFFER_PARAS	0x500
+c	PROGRAM_PARAS	0x500
+c	LOAD_FILE_MAX	0x4e20
+c	ROUTE_DIGITS	0x5
+c	TO_LOWER_BIT	0x20
+c	SCREEN_LAST_COL	0x50
+c	SCREEN_LAST_ROW	0x19
+c	TEXT_ATTR_GREY	0x7
+c	S00_FN_INIT_ROLAND	0x4	AH=0 initialise, AL=4 Roland
+c	S00_FN_SHUTDOWN_AX	0xa00	AH=0Ah
+c	SEG_ROM_DATE	0xffff	ROM BIOS date is at FFFF:0005
+c	MONTH_MAX	0xc
+c	DAY_MAX	0x1f
+c	YEAR_MIN	0x46	1970
+c	YEAR_MAX	0x63	1999
+c	BIOS_GET_CONFIG	0xc0	INT 15h AH
+c	DOS_GET_PSP	0x62
+c	DOS_GET_DRIVE_INFO	0x1c
+c	PSP_ENVIRONMENT	0x2c	PSP field: environment segment
+c	ENV_PROGRAM_PATH_MIN	0x81	lowest offset searched for the program path behind the environment
+c	ENV_SCAN_BYTES	0x2000
+c	ENV_SHELL_LEN	0x6
+c	ENV_COMSPEC_LEN	0x8
+c	ENV_PATH_LEN	0x5
+c	DRIVES_PER_MASK	0x10	drives A-P in drive_mask_lo, Q-Z in drive_mask_hi
+c	MEDIA_FIXED_DISK	0xf8
+c	FINGERPRINT_BYTES	0xc
+c	CRC16_POLYNOMIAL	0xa001	CRC-16/ARC, reflected
+c	CRC_BITS_PER_BYTE	0x8
+s	0x7	ConfigTag		name searched in LEGEND.CFG | +00 b length | +01 c[6] text 8 characters in tag_locator
+s	0x06	RomConfig		start of the INT 15h AH=C0h table | +00 w length | +02 b model | +03 b submodel | +04 b revision | +05 b features
+c	SEG_CODE	0x1000
+c	SP_AT_START	0x190	initial SP in the EXE header
+c	DOS_STRING_END	0x24	'$' ends a string of DOS function 9, which returns it in AL
+c	BIOS_CONFIG_SHORT	0x6	length of the INT 15h AH=C0h table without the feature byte
+c	FEATURE_BITS_USED	0xfe	bit 0 of the feature byte does not go into the check number
+c	DIGIT_VALUE_MASK	0xf	value of an ASCII digit

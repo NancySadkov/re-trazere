@@ -1,0 +1,3 @@
+# other order, half matches, a letter at 64h
+set config ROUTE=ok ROUROUTE=1 LOCATOR=Key SOUNSOUND=adlib VIDEO=tandy eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+wait exit

@@ -1,0 +1,6 @@
+# a file cannot be created, also not after the directory was made
+full
+disk a 720 dist1
+disk a 720 dist2
+fail 3c skip 0 times 0 code 5
+keys enter y down*3 enter y y up*2 enter enter enter y enter enter

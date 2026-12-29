@@ -1,0 +1,15 @@
+# message for each error code and disk area
+fail 0e critical 19 ah 1b
+fail 0e critical 20 ah 1a
+fail 0e critical 21 ah 19
+fail 0e critical 22 ah 18
+fail 0e critical 23 ah 1d
+fail 0e critical 24 ah 1c
+fail 0e critical 25 ah 1f
+fail 0e critical 26 ah 1e
+fail 0e critical 27 ah 1b
+fail 0e critical 28 ah 1a
+fail 0e critical 29 ah 19
+fail 0e critical 30 ah 18
+fail 0e critical 31 ah 1d
+keys a a a a a a a a a a a a a a a enter y enter enter y enter

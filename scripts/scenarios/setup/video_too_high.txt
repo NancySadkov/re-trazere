@@ -1,0 +1,2 @@
+# Tandy on a VGA machine: refused, asked again
+keys enter n end enter enter y enter enter y enter

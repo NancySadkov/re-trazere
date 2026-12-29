@@ -1,0 +1,2 @@
+keys enter y down*2 enter down enter y enter
+screen SOUND: Roland

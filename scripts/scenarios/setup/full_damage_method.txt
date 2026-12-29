@@ -1,0 +1,6 @@
+# an unknown method: an empty file
+full
+disk a 720 dist1
+disk a 720 dist2
+damage LEGEND02.TZF 8 08
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 enter

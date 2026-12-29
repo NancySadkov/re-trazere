@@ -1,0 +1,7 @@
+# C prototypes (addr proto PROTOTYPE) and the structs they return (struct DECLARATION)
+struct typedef struct ConfigValue { char far *text; bool8 not_found; } ConfigValue;
+0000 proto void intro_main(word psp_segment)
+0196 proto ConfigValue find_config_tag(char *tag)
+01cd proto bool8 load_file(char *file_name, word dest_segment)
+01f9 proto byte *print_message_char(byte ch, byte *text)
+104a:0000 proto word machine_fingerprint_crc(void)

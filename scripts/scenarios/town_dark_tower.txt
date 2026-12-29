@@ -1,0 +1,72 @@
+# Dark Tower: wrong name, Escape, click, editing (Backspace, Caps Lock, too long, keys without a character), right name
+wait 3
+town 21
+until current_scene != 0xff max 60
+wait 5
+key 2
+wait 3
+key 1
+wait 3
+shot question
+key k i l i
+wait 3
+key enter
+wait 3
+shot wrong
+key space
+wait 3
+key 1
+wait 3
+key esc
+wait 3
+shot cancelled
+click town_regions[11] 40 28
+wait 3
+key a b
+wait 3
+click town_regions[8]
+wait 3
+shot clicked_away
+key 1
+wait 3
+key backspace
+wait 3
+key a
+wait 3
+key backspace
+wait 3
+key enter
+wait 3
+shot empty
+key 1
+wait 3
+key 1
+wait 3
+key t h e
+wait 3
+key space
+key a b c d e f
+wait 3
+key g h i j k l
+wait 3
+key m n o p
+wait 3
+wait 3
+shot long
+wait 3
+key backspace backspace backspace backspace backspace backspace backspace
+wait 5
+key backspace backspace backspace backspace backspace backspace backspace
+wait 6
+key f1 tab lshift
+wait 4
+shot erased
+key k i l i j a
+wait 3
+key n
+wait 3
+key enter
+until screen_mode_flags & 0x80 max 60
+wait 12
+shot dungeon
+expect dungeon_index == DUNGEON_DARK_TOWER

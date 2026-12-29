@@ -1,0 +1,52 @@
+# the party walks through level 50 from room to room. Written by gen_dun.py
+set every 2
+wait 3
+dungeon 5 0 0x89 0x7
+wait 1
+poke heroes[0].hp = 900
+poke heroes[0].hp_max = 900
+poke heroes[1].hp = 900
+poke heroes[1].hp_max = 900
+poke heroes[2].hp = 900
+poke heroes[2].hp_max = 900
+poke heroes[3].hp = 900
+poke heroes[3].hp_max = 900
+wait 14
+click 48 71
+wait 13
+expect room_map_x == 7
+expect room_map_y == 9
+wait 10
+click 80 55
+wait 40
+# not reached: something is in the way
+click 80 55
+wait 17
+expect room_map_x == 6
+expect room_map_y == 9
+wait 10
+click 80 55
+wait 40
+# not reached: something is in the way
+click 80 55
+wait 15
+expect room_map_x == 5
+expect room_map_y == 9
+wait 10
+shot walk
+click 112 39
+wait 39
+expect room_map_x == 4
+expect room_map_y == 9
+wait 10
+click 208 39
+wait 33
+expect room_map_x == 4
+expect room_map_y == 8
+wait 10
+click 112 39
+wait 36
+expect room_map_x == 3
+expect room_map_y == 8
+wait 10
+shot end

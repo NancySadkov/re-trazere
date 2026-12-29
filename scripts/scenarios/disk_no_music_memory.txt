@@ -1,0 +1,8 @@
+# Memory for the Roland driver but not for its music: the driver is given back, LEGGO goes over to the speaker (type 2)
+set sound 1
+set fail alloc skip 2
+wait 5
+expect sound_type == SOUND_SPEAKER_FALLBACK
+dungeon 0
+wait 25
+expect screen_mode_flags & 0x80

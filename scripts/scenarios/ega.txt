@@ -1,0 +1,11 @@
+# EGA, 16 fixed colours, planar, two pages; AdLib
+set video 6
+set sound 0
+wait 8
+shot map
+dungeon 0
+wait 25
+shot dungeon
+click 160 80
+wait 20
+expect heroes[0].cell == 0x404

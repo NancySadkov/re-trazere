@@ -1,0 +1,7 @@
+# rule 0 is for all archives, the others are never reached
+full
+disk a 720 dist1
+disk a 720 dist2
+poke file_rules+18 ffff
+installed 15
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 enter

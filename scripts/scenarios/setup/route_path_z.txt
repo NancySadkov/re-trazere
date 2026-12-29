@@ -1,0 +1,4 @@
+# only the drives Q to Z
+dos set PATH=Z:\;Y:\
+dos set SHELL=
+keys enter y enter enter y enter

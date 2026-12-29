@@ -1,0 +1,17 @@
+# Esc in the line editor ends the program (bug of the original); the old name stays
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[4]
+wait 5
+key a
+wait 3
+key b
+wait 3
+key c
+wait 3
+key enter
+wait 3
+key d
+wait 3
+key esc
+wait exit

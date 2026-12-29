@@ -1,0 +1,55 @@
+# missiles in the furnished first room: into chests, plaques, walls and the exits
+# written by gen_spells.py
+wait 3
+dungeon 0
+wait 22
+key f4
+wait 2
+poke node_pool[960] = 2 4 1 8 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke prepared_spells[0] = 0x4bfe
+poke prepared_spell_charges[0] = 0x32
+poke heroes[3].delay = 0
+key 1
+wait 1
+click 176 38
+wait 14
+poke heroes[3].delay = 0
+key 1
+wait 1
+click 192 46
+wait 14
+poke heroes[3].delay = 0
+key 1
+wait 1
+click 256 78
+wait 14
+poke heroes[3].delay = 0
+key 1
+wait 1
+click 80 70
+wait 14
+poke heroes[3].delay = 0
+key 1
+wait 1
+click 64 94
+wait 14
+poke heroes[3].delay = 0
+key 1
+wait 1
+click 240 54
+wait 14
+poke heroes[3].delay = 0
+key 1
+wait 1
+click 96 46
+wait 14
+poke heroes[3].delay = 0
+key 1
+wait 1
+click 240 118
+wait 14
+poke heroes[3].delay = 0
+key 1
+wait 1
+click 96 126
+wait 14

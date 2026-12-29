@@ -1,0 +1,5 @@
+# a directory with more letters than there is room for
+full
+disk a 720 dist1
+disk a 720 dist2
+keys enter y down*3 enter n "c:\abcdefgh\abcdefgh\abcdefgh\abcdefgh\abcdefgh\abcdefgh\abcdefgh\abcdefgh" enter n altx y

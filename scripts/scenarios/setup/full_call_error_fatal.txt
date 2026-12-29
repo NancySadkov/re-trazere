@@ -1,0 +1,5 @@
+# show_error that ends the program
+full
+disk a 720 dist1
+disk a 720 dist2
+keys enter call:show_error("The_end",1) enter

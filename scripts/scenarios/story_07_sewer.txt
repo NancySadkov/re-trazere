@@ -1,0 +1,86 @@
+# Balenhalm: the Ratmen, their sewer, the Serpent Crystal
+# written by gen_story.py
+set load story_07
+wait idle
+click inventory_hot_areas[4]
+wait 10
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+town 13
+until current_scene != 0xff max 60
+wait 5
+shot ratmen
+key space
+wait 3
+poke dungeon_entry_table+12 = 0x0
+poke dungeon_entry_table+13 = 0x38
+poke dungeon_entry_table+14 = 0x55
+key 5
+until screen_mode_flags & 0x80 max 60
+wait 2
+expect dungeon_index == 3
+poke heroes[0].misc_flags = MISC_INVULNERABLE
+poke heroes[1].misc_flags = MISC_INVULNERABLE
+poke heroes[2].misc_flags = MISC_INVULNERABLE
+poke heroes[3].misc_flags = MISC_INVULNERABLE
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke selected_hero = 0
+poke heroes[0].cell = 0x405
+poke heroes[0].target = 0x405
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[45] = 0xf0
+poke heroes[0].delay = 1
+wait 2
+key f6
+wait 2
+click 176 87
+until last_item_taken == ITEM_SERPENT_CRYSTAL max 40
+wait 4
+shot takes_serpent_crystal
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke selected_hero = 0
+poke heroes[0].cell = 0x705
+poke heroes[0].target = 0x705
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[75] = 0xf0
+poke heroes[0].delay = 1
+wait 10
+expect quest_stage == QUEST_DELIVER_CRYSTAL
+poke heroes[0].misc_flags = 0
+poke heroes[1].misc_flags = 0
+poke heroes[2].misc_flags = 0
+poke heroes[3].misc_flags = 0
+call leave_dungeon
+wait 10
+click town_regions[6]
+wait 8
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+town 7
+until current_scene != 0xff max 60
+wait 5
+click town_regions[4]
+wait idle
+key numlock
+wait idle
+key f10
+wait idle
+key 8
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+savefile LEGEND08.SAV story_08

@@ -1,0 +1,6 @@
+# copy_file: the disk gets full, the copy stays incomplete without a message
+full
+disk a 720 dist1
+disk a 720 dist2
+fail 40 skip 34 times 1 short 0
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 call:copy_file("C:\LEGEND\ENGINE.BIN","C:\COPY.BIN") enter

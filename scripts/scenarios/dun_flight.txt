@@ -1,0 +1,46 @@
+# the party flees from room to room with monsters behind it. Written by gen_dun.py
+wait 3
+dungeon 1 1 0x77 0x5
+wait 1
+poke heroes[0].hp = 900
+poke heroes[0].hp_max = 900
+poke heroes[1].hp = 900
+poke heroes[1].hp_max = 900
+poke heroes[2].hp = 900
+poke heroes[2].hp_max = 900
+poke heroes[3].hp = 900
+poke heroes[3].hp_max = 900
+wait 14
+click 224 127
+wait 40
+click 80 55
+wait 10
+wait 12
+key esc
+wait 11
+wait 12
+key esc
+wait 31
+wait 12
+shot flight
+dungeon 2 1 0x54 0x40
+wait 1
+poke heroes[0].hp = 900
+poke heroes[0].hp_max = 900
+poke heroes[1].hp = 900
+poke heroes[1].hp_max = 900
+poke heroes[2].hp = 900
+poke heroes[2].hp_max = 900
+poke heroes[3].hp = 900
+poke heroes[3].hp_max = 900
+wait 14
+click 224 47
+wait 12
+wait 12
+key esc
+wait 44
+wait 12
+key esc
+wait 11
+wait 12
+shot flight

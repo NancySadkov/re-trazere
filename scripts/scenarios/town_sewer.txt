@@ -1,0 +1,13 @@
+# after the crystal: sewer always open
+wait 3
+poke quest_stage = QUEST_MOONHENGE
+town 13
+until current_scene != 0xff max 60
+wait 5
+shot list
+click town_regions[11] 40 36
+wait 3
+until screen_mode_flags & 0x80 max 60
+wait 12
+shot sewer
+expect dungeon_index == DUNGEON_SEWER

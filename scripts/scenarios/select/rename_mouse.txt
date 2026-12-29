@@ -1,0 +1,50 @@
+# a click cancels; the parts entered so far are lost
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[4]
+wait 5
+key a
+wait 3
+key b
+wait 3
+click 5 5
+wait 6
+click hotspot_rects[4]
+wait 5
+key a
+wait 3
+key b
+wait 3
+key enter
+wait 3
+key c
+wait 3
+key d
+wait 3
+click hotspot_rects[3]
+wait 60
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[4]
+wait 5
+key a
+wait 3
+key b
+wait 3
+key enter
+wait 3
+key c
+wait 3
+key d
+wait 3
+key enter
+wait 3
+key e
+wait 3
+key f
+wait 3
+click hotspot_rects[4]
+wait 10
+click hotspot_rects[5]
+wait 5
+wait exit

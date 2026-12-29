@@ -1,0 +1,67 @@
+# cell triggers of level 11 (dungeon and level): every record fired in its room. Written by gen_trig.py
+set at fire_cell_trigger
+wait 3
+poke level_room_bitmaps+0x320 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # all rooms visited before: no monsters
+
+# record 53: room b cell 55 type 0a args 12 81 88 68: walk
+dungeon 1 1 0x5b 0x65
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+click 160 95
+wait 2
+expect heroes[0].cell == 0x201
+wait 3
+
+# record 54: room c cell 23 type 0a args 45 41 21 00: walk
+dungeon 1 1 0x84 0x33
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+click 144 55
+wait 11
+expect heroes[0].cell == 0x504
+wait 3
+
+# record 55: room c cell 72 type 02 args 0e 63 00 00: push
+dungeon 1 1 0x84 0x73
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke occupancy_map[47] = 0x0
+poke heroes[0].cell = 0x307
+poke heroes[0].target = 0x307
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[37] = 0xf0
+poke heroes[0].order.action_mode = 0x1
+wait 1
+expect room_templates[14].objects[1].gfx == 0
+wait 3
+
+# record 56: room d cell 16 type 02 args 0e 43 00 00: push
+call click_exit_inventory        # empties the stack: every entry by a call leaves something there
+wait 1
+dungeon 1 1 0x75 0x26
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke heroes[0].cell = 0x602
+poke heroes[0].target = 0x602
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 3
+poke heroes[0].sprite_frame = 3
+poke occupancy_map[62] = 0xf0
+poke heroes[0].order.action_mode = 0x1
+wait 1
+expect room_templates[14].objects[2].gfx == 0
+wait 3

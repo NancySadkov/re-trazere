@@ -1,0 +1,99 @@
+# Keep: horses and crystals
+wait 3
+town 5
+until current_scene != 0xff max 60
+wait 5
+key 2
+wait 3
+shot horses
+key 1
+wait 3
+key 2
+wait 3
+key 5
+wait 3
+key 6
+wait 3
+key 2
+wait 3
+shot nags
+key space
+wait 3
+key n
+wait 3
+key 2
+wait 3
+key 3
+wait 3
+poke heroes[0].gold_lo = 49
+key y
+wait 3
+shot no_credit
+poke heroes[0].gold_lo = 5000
+key y
+wait 3
+expect steed_type == 2
+key 2
+wait 3
+click town_regions[11] 40 36
+wait 3
+shot destriers
+click town_regions[11] 40 44
+wait 3
+expect steed_type == 3
+print heroes[0].gold_lo
+expect site_garrison[5] == 1001
+poke quest_stage = QUEST_DELIVER_CRYSTAL
+poke heroes[1].inventory[9] = ITEM_SERPENT_CRYSTAL ITEM_MOON_CRYSTAL ITEM_DRAGON_CRYSTAL ITEM_CHAOS_CRYSTAL
+poke heroes[1].held_index = 9
+poke site_garrison[3] = 0x8040
+poke site_garrison[11] = 0x8123
+poke army_mobs[2].strength = 20
+poke army_mobs[7].strength = 0x7f
+key esc
+wait 3
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+town 5
+until current_scene != 0xff max 60
+wait 5
+shot can_give
+key 3
+wait 3
+shot miracle
+expect quest_stage == QUEST_MOONHENGE
+expect army_mobs[2].strength == 0xff
+expect site_garrison[11] == 100
+print site_garrison[3] site_garrison[11]
+key space
+wait 3
+key 3
+wait 3
+expect heroes[1].inventory[10] == 0
+expect quest_stage == QUEST_MOONHENGE
+key space
+wait 3
+key 3
+wait 3
+key space
+wait 3
+expect heroes[1].inventory[11] == 0
+click town_regions[11] 40 36
+wait 3
+shot menu_again
+key 1
+wait 3
+key 1
+wait 3
+key 3
+wait 3
+shot last_gem
+expect quest_stage == 9
+key space
+wait 3
+key 3
+wait 3
+shot nothing_left
+expect menu_state == 0xffff
+expect site_garrison[3] == 0x7f

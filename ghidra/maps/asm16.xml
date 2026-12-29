@@ -1,0 +1,29 @@
+<prototype name="__asm16" extrapop="2" stackshift="2" strategy="register">
+  <input>
+    <pentry minsize="1" maxsize="2"><register name="AX"/></pentry>
+    <pentry minsize="1" maxsize="2"><register name="BX"/></pentry>
+    <pentry minsize="1" maxsize="2"><register name="CX"/></pentry>
+    <pentry minsize="1" maxsize="2"><register name="DX"/></pentry>
+    <pentry minsize="1" maxsize="2"><register name="SI"/></pentry>
+    <pentry minsize="1" maxsize="2"><register name="DI"/></pentry>
+    <pentry minsize="1" maxsize="2"><register name="BP"/></pentry>
+  </input>
+  <output>
+    <pentry minsize="1" maxsize="2"><register name="AX"/></pentry>
+  </output>
+  <unaffected>
+    <register name="SP"/>
+    <register name="CS"/>
+    <register name="DS"/>
+    <register name="SS"/>
+    <register name="DF"/>
+  </unaffected>
+  <killedbycall>
+    <register name="CF"/>
+    <register name="PF"/>
+    <register name="AF"/>
+    <register name="ZF"/>
+    <register name="SF"/>
+    <register name="OF"/>
+  </killedbycall>
+</prototype>

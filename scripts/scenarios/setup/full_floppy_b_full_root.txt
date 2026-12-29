@@ -1,0 +1,6 @@
+# not one free cluster on the disk in drive B
+full
+disk a 720 dist1
+disk a 720 dist2
+disk b 720 free=0
+keys enter y down enter y up*2 enter up enter enter enter y enter enter enter enter enter

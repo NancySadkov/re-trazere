@@ -1,0 +1,2 @@
+# keys that no prompt takes
+keys a 1 f1 up enter up down a 1 enter n a f1 esc enter enter y enter enter enter y enter enter y enter enter

@@ -1,0 +1,83 @@
+/* LEGGO data: texts of the King, the Ancient, Dark Tower, Moonhenge, UnShrine and the keeps.
+   The order and sizes give every variable its original offset. */
+#include "leg.h"
+
+uint8_t gap_34bf_8900[1] = {0xff};  /* 8900  */
+uint8_t str_gold_label[14] = {0xfc, 5, 0x14, 0xfe, 0xd, 0x47, 0x6f, 0x6c, 0x64, 0x3a, 0x20, 0xfe, 0xb, 0xff};  /* 8901 Gold: */
+uint16_t town_intro_handlers[7] = {0xb1cd, 0xb22b, 0xb275, 0xb292, 0xb298, 0xb29e, 0xb2a4};  /* 890f draw_location_menu handlers of scenes 0..6 */
+/* 891d  */
+uint8_t txt_king_no_permit[84] = {GAME_DATA};
+/* 8971  */
+uint8_t txt_king_unbidden[73] = {GAME_DATA};
+/* 89ba  */
+uint8_t txt_king_insane_visit[92] = {GAME_DATA};
+/* 8a16  */
+uint8_t txt_king_fool[109] = {GAME_DATA};
+/* 8a83 King page with permit */
+uint8_t txt_king_has_permit[68] = {GAME_DATA};
+/* 8ac7  */
+uint8_t txt_king_gives_key[129] = {GAME_DATA};
+char txt_king_guards = -2;  /* 8b48 Control text */
+/* 8b49  */
+uint8_t gap_34bf_8b49[119] = {GAME_DATA};
+/* 8bc0  */
+uint8_t txt_ancient_ask[52] = {GAME_DATA};
+/* 8bf4  */
+uint8_t txt_ancient_wants_staff[127] = {GAME_DATA};
+/* 8c73  */
+uint8_t txt_ancient_thanks[131] = {GAME_DATA};
+/* 8cf6  */
+uint8_t txt_fagranc_gate[61] = {GAME_DATA};
+char txt_gates_locked = -2;  /* 8d33 Control text */
+/* 8d34  */
+uint8_t gap_34bf_8d34[30] = {GAME_DATA};
+char txt_gate_opened = -2;  /* 8d52 Control text */
+/* 8d53  */
+uint8_t gap_34bf_8d53[115] = {GAME_DATA};
+/* 8dc6  */
+uint8_t txt_dark_tower_voice[64] = {GAME_DATA};
+char txt_dark_tower_question = -4;  /* 8e06 Control text */
+/* 8e07  */
+uint8_t gap_34bf_8e07[21] = {GAME_DATA};
+uint8_t answer_dark_tower[8] = {0x6b, 0x69, 0x6c, 0x69, 0x6a, 0x61, 0x6e, 0};  /* 8e1c 'kilijan' */
+/* 8e24  */
+uint8_t txt_moonhenge_stones[86] = {GAME_DATA};
+char txt_moonhenge_question = -4;  /* 8e7a Control text */
+/* 8e7b  */
+uint8_t gap_34bf_8e7b[60] = {GAME_DATA};
+uint8_t answer_moonhenge[16] = {0xff, 0x7a, 0x65, 0x6e, 0x64, 0x69, 0x74, 0x65, 0x73, 0, 0x64, 0x72, 0x75, 0x69, 0x64, 0};  /* 8eb7 FF 'zendites' 0 'druid' 0 */
+char txt_unshrine_portents = -2;  /* 8ec7 Control text */
+/* 8ec8  */
+uint8_t gap_34bf_8ec8[77] = {GAME_DATA};
+uint8_t unshrine_direction_texts[4] = {4, 0xb, 0x11, 0x18};  /* 8f15 Offsets from this table to the texts North, East, South, West */
+/* 8f19  */
+uint8_t gap_34bf_8f19[26] = {GAME_DATA};
+/* 8f33  */
+uint8_t txt_unshrine_riddles[90] = {GAME_DATA};
+char txt_riddle_1 = -4;  /* 8f8d Control text */
+/* 8f8e  */
+uint8_t gap_34bf_8f8e[77] = {GAME_DATA};
+char txt_riddle_2 = -4;  /* 8fdb Control text */
+/* 8fdc  */
+uint8_t gap_34bf_8fdc[78] = {GAME_DATA};
+char txt_riddle_3 = -4;  /* 902a Control text */
+/* 902b  */
+uint8_t gap_34bf_902b[82] = {GAME_DATA};
+uint8_t answer_unshrine_first[12] = {0x74, 0x65, 0x74, 0x72, 0x61, 0x68, 0x61, 0x67, 0x61, 0x65, 0x6c, 0};  /* 907d 'tetrahagael' */
+uint8_t answer_unshrine_second[11] = {0x73, 0x6b, 0x61, 0x6c, 0x65, 0x74, 0x20, 0x72, 0x68, 0x61, 0};  /* 9089 'skalet rha' */
+uint8_t answer_unshrine_third[7] = {0x6d, 0x79, 0x73, 0x74, 0x69, 0x63, 0};  /* 9094 'mystic' */
+uint8_t unshrine_corner_nodes[4] = {0x70, 0xf8, 0x7f, 6};  /* 909b 70 (north) f8 (east) 7f (south) 06 (west), x<<4 or y */
+/* 909f  */
+uint8_t txt_unshrine_manifests[38] = {GAME_DATA};
+uint8_t txt_keep_menu[6] = {0xfc, 0x1a, 4, 0xf7, 0, 0};  /* 90c5 +6 patched with the garrison word */
+int16_t keep_menu_garrison = 0;  /* 90cb Number shown in txt_keep_menu */
+/* 90cd  */
+uint8_t gap_34bf_90cd[58] = {GAME_DATA};
+/* 9107  */
+uint8_t txt_keep_give_crystal[18] = {GAME_DATA};
+char txt_crystal_given = -2;  /* 9119 Control text */
+/* 911a  */
+uint8_t gap_34bf_911a[105] = {GAME_DATA};
+char txt_last_crystal = -2;  /* 9183 Control text */
+/* 9184  */
+uint8_t gap_34bf_9184[112] = {GAME_DATA};

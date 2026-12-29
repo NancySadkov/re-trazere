@@ -1,0 +1,32 @@
+# The vanguard finds the party (hiding fails), the party flees: the army keeps its strength, the horses are lost
+wait 3
+poke steed_type = 2
+poke current_scene = 0xff
+click 199 90
+wait 5
+poke army_mobs[4].strength = 90
+poke army_mobs[4].x = @party_mob.x
+poke army_mobs[4].y = @party_mob.y
+until current_scene == 15 max 30
+wait 5
+poke rng_state = 0x02
+key 1
+wait 3
+shot hide
+key space
+wait 20
+print screen_mode_flags field_battle_flag
+shot battle
+key esc
+wait 20
+shot retreat
+click dungeon_hot_areas[1]
+wait 12
+shot fled
+key space
+wait 10
+shot map
+print steed_type army_mobs[4].strength screen_mode_flags
+expect steed_type == 0
+expect army_mobs[4].strength < 0x80
+expect screen_mode_flags == 0

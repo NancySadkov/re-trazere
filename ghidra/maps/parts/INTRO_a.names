@@ -1,0 +1,26 @@
+d	0000:04f0	bios_comm	BiosCommArea	Shared by all programs.
+d	1000:022a	sound_driver_entry	FarVector	S00.BIN entry: offset 0, segment of the loaded file.
+d	0002	msg_loading	b[15]	FC 00 04 "Loading... " FF
+d	0011	msg_init_roland	b[46]	"Initialising Roland Card" / "Please wait... ".
+d	003f	msg_hardware_changed	b[16]	59 bytes; declared short so that the search limit in find_config_tag is not shown as this text. "Hardware configuration changed." / "Please reinstall.".
+d	007f	tag_video	ConfigTag	6, "VIDEO="
+d	0086	tag_sound	ConfigTag	6, "SOUND="
+d	008d	tag_locator	ConfigTag	8, "LOCATOR=" (two characters longer than the type)
+d	0096	tag_route	ConfigTag	6, "ROUTE=". There is no HASH= tag: SETUP writes the constant HASH=8 and INTRO ignores it.
+d	107f:0028	machine_fingerprint	MachineFingerprint	Record hashed by the CRC.
+d	1024:0258	caller_Stack_258	w	Display only: word on the stack: return address, 1000h = CS pushed by a far call, or the pushed ROUTE value (25e).
+d	1024:025a	caller_Stack_25a	w	Display only: word on the stack: return address, 1000h = CS pushed by a far call, or the pushed ROUTE value (25e).
+d	1024:025c	caller_Stack_25c	w	Display only: word on the stack: return address, 1000h = CS pushed by a far call, or the pushed ROUTE value (25e).
+d	1024:025e	caller_Stack_25e	w	Display only: word on the stack: return address, 1000h = CS pushed by a far call, or the pushed ROUTE value (25e).
+d	1024:022a	sound_driver_entry_alias	FarVector	Display only: CALLF CS:[022a] is shown as DS:022a (Ghidra drops the CS prefix). Read sound_driver_entry.
+d	f000:fff5	rom_bios_date	c[8]	MM/DD/YY at FFFF:0005
+d	0000:018e	pushed_route_value	uint	Display only: the ROUTE= value on the stack (SS:025e), pushed at 0088. The decompiler looks for it in segment 0.
+l	0143	load_timbre_bank		DS:00AA = fname_timbre_bank "PACS\R00.BIN".
+l	008e	compare_fingerprint		POP BX fetches the ROUTE= value pushed at 0088. The decompiler lets far calls pop only 2 bytes, so it shows the word of the pushed CS here.
+l	104a:0115	read_environment_segment		ES = PSP: this is PSP:002C, the environment segment, not machine_fingerprint.
+l	104a:0169	no_shell_match		Name length + 1 = 7 (SHELL=), 9 (COMSPEC=), 6 (PATH=): past the end, cannot match again in this variable.
+d	1024:003f	msg_hardware_changed	b[59]	"Hardware configuration changed." / "Please reinstall."
+d	1024:007f	tag_video	c[7]	length byte, "VIDEO="
+d	1024:0086	tag_sound	c[7]	length byte, "SOUND="
+d	1024:008d	tag_locator	c[9]	length byte, "LOCATOR="
+d	1024:0096	tag_route	c[7]	length byte, "ROUTE=". SETUP also writes HASH=8, which nobody reads

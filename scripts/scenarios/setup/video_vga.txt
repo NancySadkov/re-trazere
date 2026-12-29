@@ -1,0 +1,2 @@
+keys enter n down*2 enter enter enter y enter
+screen VIDEO: a Video Graphics Array

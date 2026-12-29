@@ -1,0 +1,3 @@
+# All kinds of screens with video type 7 (VGA)
+set video 7
+include video_tour.inc

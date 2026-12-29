@@ -1,0 +1,6 @@
+# the volume labels of a disk
+full
+disk a 720 dist1
+disk a 720 dist2
+disk b 720 label=FIRST
+keys enter y down*3 enter y y up*2 enter enter enter y enter call:get_volume_label(2,@text_automagic_done) call:message_box(@text_automagic_done,10,0) enter call:rename_volume_label(2,"first","second_long") call:get_volume_label(2,@text_automagic_done) call:message_box(@text_automagic_done,10,0) enter call:delete_volume_label(2,"SECOND_LONG") call:get_volume_label(2,@text_automagic_done) call:message_box(@text_automagic_done,10,0) enter call:create_volume_label(2,"third") call:create_volume_label(2,"third") call:rename_volume_label(2,"nothing","x") call:delete_volume_label(2,"nothing") altx y

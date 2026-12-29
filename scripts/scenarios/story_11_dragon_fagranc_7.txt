@@ -1,0 +1,94 @@
+# The Dragon Crystal goes to a keep; the last level of Fagranc and the Chaos Crystal
+# written by gen_story.py
+set load story_11
+wait idle
+click inventory_hot_areas[4]
+wait 10
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+town 11
+until current_scene != 0xff max 60
+wait 5
+key 3
+wait 3
+shot miracle
+key space
+wait 3
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+town 19
+until current_scene != 0xff max 60
+wait 5
+poke dungeon_entry_table+4 = 0x7
+poke dungeon_entry_table+5 = 0x66
+poke dungeon_entry_table+6 = 0x47
+key 1
+until screen_mode_flags & 0x80 max 60
+wait 2
+expect dungeon_index == 1
+poke heroes[0].misc_flags = MISC_INVULNERABLE
+poke heroes[1].misc_flags = MISC_INVULNERABLE
+poke heroes[2].misc_flags = MISC_INVULNERABLE
+poke heroes[3].misc_flags = MISC_INVULNERABLE
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke selected_hero = 0
+poke heroes[0].cell = 0x204
+poke heroes[0].target = 0x204
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[24] = 0xf0
+poke heroes[0].delay = 1
+wait 2
+key f6
+wait 2
+click 192 63
+until last_item_taken == ITEM_CHAOS_CRYSTAL max 40
+wait 4
+shot takes_chaos_crystal
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke selected_hero = 0
+poke heroes[0].cell = 0x804
+poke heroes[0].target = 0x804
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[84] = 0xf0
+poke heroes[0].delay = 1
+wait 10
+expect quest_stage == QUEST_DELIVER_CHAOS_CRYSTAL
+poke heroes[0].misc_flags = 0
+poke heroes[1].misc_flags = 0
+poke heroes[2].misc_flags = 0
+poke heroes[3].misc_flags = 0
+call leave_dungeon
+wait 10
+click town_regions[6]
+wait 8
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+town 7
+until current_scene != 0xff max 60
+wait 5
+click town_regions[4]
+wait idle
+key numlock
+wait idle
+key f10
+wait idle
+key 2
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+savefile LEGEND02.SAV story_12

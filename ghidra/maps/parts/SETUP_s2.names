@@ -1,0 +1,109 @@
+d	3738	_openfd	HandleFlags[20]	Flags of the open handles, FFFFh = closed
+d	3760	_fmode	OpenFlags	fcntl.h: O_TEXT or O_BINARY default
+d	3762	_notUmask	FileMode	complement of umask
+d	378e	_video	VideoState	RTL console state
+d	379f	rtl_compaq_text	c[7]	"COMPAQ" for the CGA snow test
+d	37a6	rtl_ungetch_flag	b	1 = rtl_ungetch_char is valid
+d	37a7	rtl_ungetch_char	b	character of ungetch
+d	37a8	_doserrno	int	dos.h
+d	37aa	_dosErrorToSV	sbyte[90]	DOS error to errno
+d	3804	printf_null_text	c[7]	"(null)"
+d	380b	printf_char_class	PrintfClass[96]	class of the characters 20h..7Fh in a conversion
+d	386c	near_heap_first	NearHeapBlock*	
+d	386e	near_heap_last	NearHeapBlock*	
+d	3870	near_heap_rover	NearHeapBlock*	start of the free ring
+d	3880	environ	char**	
+d	3882	pkware_push_sp_changes	w	0 on 286+; not 0 on 8086, where the stack switch needs CLI
+d	3884	implode_work	ImplodeWork far*	
+d	3888	explode_work	ExplodeWork far*	
+d	388c	repetition_kmp_table	int[516]	KMP failure table of pkware_find_repetition; ends about 3C94, stack above
+d	4084	repetition_input	byte*	pkware_find_repetition private stack: pushed BX, input position
+d	4086	repetition_kmp_prefix	uint	
+d	4088	repetition_kmp_length	uint	
+d	408a	repetition_hash	uint	hash offset, later the candidate position
+d	408c	repetition_index_ptr	uint*	entry of phash_offs in work
+d	408e	repetition_best_length	uint	
+d	4090	repetition_start	byte*	
+d	4096	repetition_saved_ss	w	
+d	4098	repetition_saved_sp	w	
+d	409a	color_scheme_table	ColorScheme[2]	index color_scheme; both rows end at 40F5 (the earlier start 40A0 was wrong)
+d	41bc	int24_area_names	char*[4]	disk area of a critical error
+d	419c	dos_error_messages	char*[16]	by critical error code
+d	40f7	progress_blink	b	toggled at every show_copy_progress call
+d	440e	box_corner_top_left	c[4]	index: double top * 2 + double left
+d	4412	box_corner_top_right	c[4]	
+d	4416	box_corner_bottom_left	c[4]	
+d	441a	box_corner_bottom_right	c[4]	
+d	441e	box_horizontal	c[2]	single, double
+d	4420	box_vertical	c[2]	
+d	45d2	startup_table	InitEntry[4]	c0.asm InitStart: #pragma startup functions. __RealCvtVector (printf float hook) is an empty segment at the same address: %f would jump into this table
+d	5abe	rtl_read_char	b	one character buffer of unbuffered streams
+d	5ac0	rtl_harderr_handler	cp	
+d	5ac2	rtl_harderr_sp	w	SP inside the INT 24h trampoline, used by hardresume/hardretn
+d	5ac4	progress_bar_text	c[35]	
+d	5bfe	critical_error_bad_fat	int	1 = block device without DOS error: bad FAT image
+d	5cae	wait_box_window	TextWindow	
+d	1000:8009	far_heap_first	w	segment
+d	1000:800b	far_heap_last	w	segment
+d	1000:800d	far_heap_rover	w	segment, start of the free ring
+d	1000:800f	far_heap_saved_ds	w	
+d	1000:8011	far_realloc_size_hi	w	
+d	1000:8013	far_realloc_size_lo	w	
+d	1000:8a05	spawn_saved_sp	w	
+d	1000:8a07	spawn_saved_ss	w	
+d	1a97:0082	pkware_dist_bits	b[64]	
+d	1a97:00c2	pkware_dist_codes	b[64]	
+d	1a97:0102	pkware_ex_len_bits	b[16]	
+d	1a97:0112	pkware_len_base	w[16]	
+d	1a97:0132	pkware_len_bits	b[16]	
+d	1a97:0142	pkware_len_codes	b[16]	
+d	1a97:0152	pkware_ch_bits_asc	b[256]	
+d	1a97:0252	pkware_ch_codes_asc	w[256]	
+f	6b06	_brk		BC++ 2.0 RTL: brk(addr) = __brk(addr); the library match "operator delete" was wrong
+f	7a36	_unlink		BC++ 2.0 RTL, module UNLINK: same code as remove, int21h/41h
+l	7ac4	vprinter_loop		
+l	84dc	huge_add_tail		
+l	8520	huge_sub_tail		
+l	8559	huge_plus_tail		
+l	8588	huge_minus_tail		
+f	712d	rtl_int24_handler		INT 24h entry installed by harderr: saves all registers, calls handler(DI & ff = error code, AX, BP, SI), returns its result in AX, IRET
+d	009c	rtl_near_brk	void*	___brklvl: end of the near heap, below the stack
+d	40f8	progress_labels	char*[3]	by CopyPhase: READING, WRITING, SEARCHING
+d	40fe	fmt_short_path	c[8]	"%c%c:..."
+d	4125	fmt_file_name_reading	c[5]	"%-*s"
+d	412a	fmt_file_name_writing	c[5]	"%-*s"
+d	412f	fmt_file_name_searching	c[5]	"%-*s"
+d	4155	progress_blank_text	c[34]	erases the file percent line
+d	43c2	critical_error_separator	c[4]	
+d	44a0	fmt_screen_footer	c[6]	" %s "
+d	44dc	invalid_path_characters	c[31]	
+d	44fb	path_separator	c[2]	"\\"
+d	451b	fmt_error	c[3]	"%s"
+d	452a	menu_help_text	c[30]	key help below a menu
+d	4549	fmt_menu_line_spacer	c[7]	" %-*s " for texts with the prefix '>'
+d	4550	fmt_menu_line	c[7]	" %-*s "
+d	45cd	yes_no_keys	c[3]	"YN"
+d	45d0	wrap_buffer	char*	malloc'ed expanded text of wrap_next_line
+d	5aea	progress_window	TextWindow	Window record of show_copy_progress
+d	5c34	color_scheme	ColorSchemeIndex	row of color_schemes
+d	5c42	panel_background	uint*	malloc'ed screen copy below the text panel
+d	5c44	menu_strings	char**	String list of the open menu
+d	5d18	wrap_position	char*	Read position in wrap_buffer
+d	407c	repetition_work_seg	w	pkware_find_repetition private stack: segment of implode_work
+d	407e	repetition_saved_ds	w	
+d	4080	repetition_saved_si	w	
+d	4082	repetition_saved_di	w	
+d	4094	repetition_saved_bp	w	
+d	0000:0417	bios_keyboard_flags	b	0040:0017 shift state, bit 5 = NumLock
+d	0000:0484	bios_screen_rows	b	0040:0084 text rows - 1
+d	0000:0487	bios_ega_info	b	0040:0087 EGA control byte
+d	0613	version_text	c[6]	"1.0.0"
+d	0000	near_null_word	w	start of DGROUP; in far-heap functions DS is a heap block and this is its size in paragraphs
+d	5c00	critical_error_device	DeviceHeader	header of the failing device driver, copied by critical_error_handler
+d	5c12	critical_error_window	TextWindow	window record of critical_error_handler
+f	9470	init_screen		Saves INT 1/3 vectors and Ctrl-Break state, installs ctrlbrk and harderr handlers, requires text mode 2/3/7, picks color scheme, draws the background and the title/version/Alt-X lines. Original bug, confirmed in the code: the fill loop counts 1..0FA0h cells of 2 bytes (8000 bytes) in a malloc block of 0FA0h bytes, so 4000 bytes behind it are overwritten; 80*25=2000 cells were meant
+f	8b17	show_copy_progress		IN: total percent, file percent, file name, phase 0=READING 1=WRITING 2=SEARCHING 3=close. Draws the progress window (15,11)-(65,22) with two bars. Original bug: 34 cells are meant, but the text is filled with 33 blanks and byte 33 stays 0 (bss), where _strnset and _cputs stop: 33 cells. x2 = PROGRESS_WINDOW_X1 + PROGRESS_WINDOW_WIDTH, folded.
+d	45ea	bss_start	w	c0.asm bdata@ = InitEnd = ExitStart = ExitEnd: cleared from here, exit table is empty
+d	5d1a	bss_end	b	c0.asm edata@
+d	5d9e	startup_stack_word	w	first word pushed on the 80h byte stack of the EXE header
+f	9ca8	get_files_disk_usage		IN: drive, pattern. OUT: DX:AX=bytes the matching files occupy: whole clusters per file, 32 bytes of directory each, plus 5 clusters; -1 without a drive. No callers. found_file.ff_reserved = 5Bh, 9Dh in the C is a pushed return address (9D5Bh) that the decompiler maps onto the unused bytes of the find record.

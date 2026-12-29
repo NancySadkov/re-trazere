@@ -1,0 +1,972 @@
+; The songs of the speaker driver: song table, order lists and patterns (0b47-16af). R41.PAC (dungeon) and R42 (overland, SELECT)
+; differ only in the song table: R42 has all music, but plays song 9 for every number.
+        INCLUDE r42.inc
+
+SONGS SEGMENT BYTE PUBLIC 'DRIVER'
+
+        PUBLIC  SONG_TABLE
+; tempo (ticks per step), order lists of the four voices
+SONG_TABLE LABEL BYTE
+IFDEF R41
+        DB      3
+        DW      DGROUP:song1_a_order, DGROUP:song1_b_order, DGROUP:song1_c_order, DGROUP:song1_d_order
+        DB      3
+        DW      DGROUP:song2_a_order, DGROUP:song2_b_order, DGROUP:song2_c_order, DGROUP:song2_d_order
+        DB      2
+        DW      DGROUP:song3_a_order, DGROUP:song3_b_order, DGROUP:song3_c_order, DGROUP:song3_d_order
+        DB      2
+        DW      DGROUP:song4_a_order, DGROUP:song4_b_order, DGROUP:song4_c_order, 0
+        DB      3
+        DW      DGROUP:song5_a_order, DGROUP:song5_b_order, DGROUP:song5_c_order, 0
+        DB      3
+        DW      DGROUP:song6_a_order, DGROUP:song6_b_order, DGROUP:song6_c_order, DGROUP:song6_d_order
+        DB      4
+        DW      DGROUP:song7_a_order, DGROUP:song7_b_order, DGROUP:song7_c_order, DGROUP:song7_d_order
+        DB      3
+        DW      DGROUP:song8_a_order, DGROUP:song8_b_order, DGROUP:song8_c_order, DGROUP:song8_d_order
+        DB      3
+        DW      DGROUP:song9_a_order, DGROUP:song9_b_order, DGROUP:song9_c_order, 0
+ELSE
+        REPT    9
+        DB      3
+        DW      DGROUP:song9_a_order, DGROUP:song9_b_order, DGROUP:song9_c_order, 0
+        ENDM
+ENDIF
+
+song1_a_order LABEL BYTE
+        DW      DGROUP:song1_a
+song1_b_order LABEL BYTE
+        DW      DGROUP:song1_b
+song1_d_order LABEL BYTE
+        DW      DGROUP:song1_d
+song1_c_order LABEL BYTE
+        DW      DGROUP:song1_c
+song1_a LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, OP_JUMP
+        DW      DGROUP:song1_a
+song1_b LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, OP_JUMP
+        DW      DGROUP:song1_b
+song1_d LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST, ?, ?, ?, ?, ?, ?, ?, ?, OP_JUMP
+        DW      DGROUP:song1_d
+song1_c LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_JUMP
+        DW      DGROUP:song1_c
+song2_a_order LABEL BYTE
+        DW      DGROUP:song2_a
+song2_b_order LABEL BYTE
+        DW      DGROUP:song2_b
+song2_c_order LABEL BYTE
+        DW      DGROUP:song2_c
+song2_d_order LABEL BYTE
+        DW      DGROUP:song2_d
+song2_a LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_TIE
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_TIE
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, ?, ?, ?, OP_JUMP
+        DW      DGROUP:song2_a
+song2_b LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, ?, ?, ?, OP_REST, ?, ?, ?
+        DB      ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST, OP_JUMP
+        DW      DGROUP:song2_b
+song2_c LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_REST
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, ?, OP_JUMP
+        DW      DGROUP:song2_c
+song2_d LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, ?, OP_REST, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, ?, OP_JUMP
+        DW      DGROUP:song2_d
+song3_a_order LABEL BYTE
+        DW      DGROUP:song3_a
+song3_b_order LABEL BYTE
+        DW      DGROUP:song3_b
+song3_d_order LABEL BYTE
+        DW      DGROUP:song3_d
+song3_c_order LABEL BYTE
+        DW      DGROUP:song3_c
+song3_a LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, OP_JUMP
+        DW      DGROUP:song3_a
+song3_b LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, OP_JUMP
+        DW      DGROUP:song3_b
+song3_d LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_TIE, OP_REST, OP_REST, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_TIE, OP_REST, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_TIE, OP_REST, OP_REST, OP_JUMP
+        DW      DGROUP:song3_d
+song3_c LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_REST, OP_REST, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_TIE, OP_REST, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_TIE, OP_REST, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_TIE, OP_REST, OP_REST, OP_JUMP
+        DW      DGROUP:song3_c
+song4_a_order LABEL BYTE
+        DW      DGROUP:song4_a
+song4_b_order LABEL BYTE
+        DW      DGROUP:song4_b
+song4_c_order LABEL BYTE
+        DW      DGROUP:song4_c
+song4_a LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST, ?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        DB      OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        DB      OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_JUMP
+        DW      DGROUP:song4_a
+song4_b LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_REST, OP_REST, OP_REST
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST, OP_REST
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST
+        DB      OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_JUMP
+        DW      DGROUP:song4_b
+song4_c LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_TIE
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_TIE
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, OP_JUMP
+        DW      DGROUP:song4_c
+song5_a_order LABEL BYTE
+        DW      DGROUP:song5_a
+song5_b_order LABEL BYTE
+        DW      DGROUP:song5_b
+song5_c_order LABEL BYTE
+        DW      DGROUP:song5_c
+song5_a LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST
+        DB      OP_REST, OP_REST, OP_REST
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST, OP_REST, OP_REST, ?, OP_REST, OP_REST, OP_REST, ?, OP_REST, ?, OP_REST, ?
+        DB      OP_REST, ?, ?, OP_JUMP
+        DW      DGROUP:song5_a
+song5_b LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST, ?, ?, ?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST, ?, ?, ?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        DB      ?, ?, ?, OP_JUMP
+        DW      DGROUP:song5_b
+song5_c LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        DB      ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        DB      ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        DB      ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        DB      ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        DB      ?, ?, ?, OP_JUMP
+        DW      DGROUP:song5_c
+song6_a_order LABEL BYTE
+        DW      DGROUP:song6_a
+song6_b_order LABEL BYTE
+        DW      DGROUP:song6_b
+song6_c_order LABEL BYTE
+        DW      DGROUP:song6_c
+song6_d_order LABEL BYTE
+        DW      DGROUP:song6_d
+song6_a LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, OP_TIE
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, OP_TIE, ?, OP_TIE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_JUMP
+        DW      DGROUP:song6_a
+song6_b LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, OP_TIE
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_INSTRUMENT+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, OP_TIE
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, OP_TIE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_JUMP
+        DW      DGROUP:song6_b
+song6_c LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, OP_TIE, ?, OP_TIE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, OP_TIE, OP_REST, OP_REST
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_JUMP
+        DW      DGROUP:song6_c
+song6_d LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_INSTRUMENT+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_INSTRUMENT+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_JUMP
+        DW      DGROUP:song6_d
+song7_a_order LABEL BYTE
+        DW      DGROUP:song7_a
+song7_b_order LABEL BYTE
+        DW      DGROUP:song7_b
+song7_c_order LABEL BYTE
+        DW      DGROUP:song7_c
+song7_d_order LABEL BYTE
+        DW      DGROUP:song7_d
+song7_a LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_JUMP
+        DW      DGROUP:song7_a
+song7_b LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_JUMP
+        DW      DGROUP:song7_b
+song7_c LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_JUMP
+        DW      DGROUP:song7_c
+song7_d LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_JUMP
+        DW      DGROUP:song7_d
+song8_a_order LABEL BYTE
+        DW      DGROUP:song8_a
+song8_b_order LABEL BYTE
+        DW      DGROUP:song8_b
+song8_c_order LABEL BYTE
+        DW      DGROUP:song8_c
+song8_d_order LABEL BYTE
+        DW      DGROUP:song8_d
+song8_a LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, OP_TIE, ?, OP_REST, ?, OP_TIE, ?, ?, ?
+        DB      ?, ?, ?, ?, OP_TIE, ?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, OP_TIE, ?, OP_TIE, ?, OP_TIE, ?, OP_TIE, ?, OP_TIE, ?, OP_TIE, OP_JUMP
+        DW      DGROUP:song8_a
+song8_b LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, OP_REST, ?, OP_TIE, ?, ?, ?, ?, ?
+        DB      ?, ?, ?, ?, OP_REST, ?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_JUMP
+        DW      DGROUP:song8_b
+song8_c LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_REST, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, OP_TIE, ?, OP_TIE, ?, OP_TIE, ?, OP_TIE, ?, OP_TIE, OP_JUMP
+        DW      DGROUP:song8_c
+song8_d LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_TIE
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        DB      ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, OP_JUMP
+        DW      DGROUP:song8_d
+song9_a_order LABEL BYTE
+        DW      DGROUP:song9_a
+song9_b_order LABEL BYTE
+        DW      DGROUP:song9_b
+song9_c_order LABEL BYTE
+        DW      DGROUP:song9_c
+; not used
+        DB      ?h, ?h
+song9_a LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, OP_REST, ?, ?, ?, ?, OP_REST, ?, ?, ?, ?, OP_REST, ?, ?
+        DB      ?, ?, OP_REST, ?, ?, ?, ?, OP_REST, ?, ?, ?, ?, OP_REST, ?
+        DB      ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_TIE
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_REST, OP_REST, OP_REST
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_REST
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, OP_REST, OP_JUMP
+        DW      DGROUP:song9_a
+song9_b LABEL BYTE
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_REST
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_TIE
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, OP_REST
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_REST, OP_JUMP
+        DW      DGROUP:song9_b
+song9_c LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_REST
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, OP_REST, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, OP_REST, ?, ?, ?, OP_REST, ?, ?, ?, OP_REST, ?
+        DB      ?, ?, OP_REST, ?, ?, ?, OP_REST, ?, ?, ?, OP_REST, ?, ?, ?
+        DB      OP_REST, ?, ?, ?, OP_REST, ?, ?, ?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, OP_REST, ?, ?, ?, OP_REST, ?, ?, ?, OP_REST, ?
+        DB      ?, ?, OP_REST, ?, ?, ?, OP_REST, ?, ?, ?, OP_REST, ?, ?, ?
+        DB      OP_REST, ?, ?, ?, OP_REST, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_REST, OP_REST
+        DB      OP_INSTRUMENT+?
+        DB      OP_NOTE_LENGTH+?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, OP_REST, OP_JUMP
+        DW      DGROUP:song9_c
+; not used
+        DB      ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h
+        DB      ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h
+        DB      ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h
+        DB      ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h
+        DB      ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h, ?h
+        DB      ?, ?, ?, ?
+SONGS ENDS
+        END

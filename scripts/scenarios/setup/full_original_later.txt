@@ -1,0 +1,5 @@
+# the original disk is recognised at the third try
+full
+original a skip 6
+disk a 720 dist1
+keys enter enter enter y altx y

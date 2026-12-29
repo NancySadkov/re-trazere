@@ -1,0 +1,543 @@
+# SETUP, functions 0000-68bd: Borland C++ 2.0 header types and the installer's own tables
+c	MAXPATH	0x50	dir.h
+c	MAXDRIVE	0x3	dir.h
+c	MAXDIR	0x42	dir.h
+c	MAXFILE	0x9	dir.h
+c	MAXEXT	0x5	dir.h
+c	BUFSIZ	0x200	stdio.h
+c	EOF	0xffff	stdio.h EOF
+c	FOPEN_MAX	0x14	stdio.h; entries of _streams and _openfd
+c	ATEXIT_MAX	0x20	entries of _atexittbl
+c	DRIVE_COUNT	0x1a	drive letters A..Z
+c	ROM_ROUTINE_AREA	0x3e8	bytes of the interrupt vector table saved, overwritten and restored around an encrypted routine
+c	ROM_ROUTINE_KEY_ADD	0x6	XOR key = first byte of the routine + 6
+c	ENC_VGA_ROM_SIZE	0x27	bytes of enc_vga_rom_checksum
+c	ENC_BIOS_ROM_SIZE	0x62	bytes of enc_bios_rom_checksum
+c	ENC_BIOS_ONLY_SIZE	0x21	bytes of enc_bios_only_checksum
+c	FAR_COPY_MAX	0x8000	largest block of copy_file
+c	APPEND_BLOCK_SIZE	0x2710	block of append_and_delete_file
+c	ARCHIVE_READ_BLOCK	0x4000	piece of read_archive_data
+c	STORED_BLOCK_SIZE	0x2000	block of copy_stored_member
+c	EXPLODE_WORKSPACE_SIZE	0x311e	work buffer of pkware_explode
+c	ARCHIVE_ENTRY_SIZE	0x1d	
+c	ARCHIVE_ENTRY_LAST	0x6d	highest index of archive_entries
+c	ZIP_HEADER_SIZE	0x1a	ArchiveHeader
+c	ARCHIVE_SIG_LO	0x5754	"TW"
+c	ARCHIVE_SIG_HI	0x5852	"RX"
+c	RULE_SIZE	0x18	FileRule
+c	RULE_NOT_WANTED	0xfff9	entry_rule value while no rule matched
+c	FINAL_MESSAGE_SIZE	0x3b6	
+c	CRC16_POLY_REFLECTED	0xa001	
+c	FINGERPRINT_SIZE	0xc	bytes of hw_fingerprint
+c	MEDIA_ID_FIXED_DISK	0xf8	FAT media byte
+c	CGA_CRTC_INDEX	0x3d4	
+c	MDA_CRTC_INDEX	0x3b4	
+c	CRTC_CURSOR_LOW	0xf	6845 register
+c	CRTC_TEST_VALUE	0x66	
+c	MDA_STATUS_VSYNC	0x80	
+c	HGC_ID_MASK	0x70	status port 3BAh
+c	HGC_ID_PLUS	0x10	
+c	PROTECTED_TRACK	0x27	track 39
+c	PROTECTED_SECTOR_CODE	0x3	1024 bytes per sector
+c	FCB_FLAG_EXTENDED	0xff	
+c	VOLUME_LABEL_LENGTH	0xb	
+c	FCB_SIZE	0x2c	
+c	DISK_LABEL_COMPARE	0x6	characters of the volume label compared
+c	SETUP_KB_FOR_TGA	0x200	more KB than this makes a CGA of a class 3 machine a TGA
+c	COPYRIGHT_YEAR	0x7c8	1992
+c	INT_DOS	0x21	software interrupt number
+c	INT_DISK	0x13	
+c	INT_MULTIPLEX	0x2f	
+c	INT_VIDEO_NO	0x10	
+c	INT_KEYBOARD_NO	0x16	
+c	INT_BREAKPOINT	0x3	
+c	INT_SINGLE_STEP	0x1	
+c	INT_MEMORY_SIZE	0x12	int12h
+c	INT_CTRL_BREAK	0x23	
+c	DOS_SET_LOGICAL_DRIVE	0x440f	AX value for int86
+c	DOS_GET_LOGICAL_DRIVE	0x440e	AX value for int86
+c	DOS_SELECT_DISK_AX	0xe00	
+c	DOS_GET_DISK_AX	0x1900	
+c	BIOS_DRIVE_PARAMETERS	0x8	int13h AH
+c	MSCDEX_DRIVE_CHECK	0x150b	int2Fh AX
+c	MSCDEX_SIGNATURE	0xadad	BX when MSCDEX is present
+c	DOS_DRIVE_IS_REMOTE	0x4409	
+c	DEVICE_ATTR_REMOTE	0x1000	bit 12 of DX from int21h/4409h
+c	DOS_FLUSH_AND_READ	0xc	int21h AH
+c	DOS_CONSOLE_IO	0x6	function run after the flush
+c	CONSOLE_IO_INPUT	0xff	DL for int21h/06h: read without waiting
+c	DOS_GET_ATTRIBUTES_AX	0x4300	
+c	DOS_GET_PSP_AX	0x6200	
+c	DOS_READ_AX	0x3f00	
+c	DOS_WRITE_AX	0x4000	
+c	FCB_FIND_FIRST	0x11	int21h AH
+c	FCB_CLOSE	0x10	int21h AH
+c	FCB_CREATE	0x16	int21h AH
+c	FCB_DELETE	0x13	int21h AH
+c	FCB_RENAME	0x17	int21h AH
+c	DOS_GET_DTA	0x2f	int21h AH
+c	DOS_GET_DRIVE_DATA_AH	0x1c	int21h AH: allocation data
+c	DOS_GET_SWITCHAR_AX	0x3700	
+c	DOS_SET_SWITCHAR_AX	0x3701	
+c	BIOS_GET_CONFIGURATION	0xc0	int15h AH
+c	CONFIG_TABLE_MIN_LENGTH	0x6	int15h/C0h table with revision byte
+c	CONFIG_FEATURE_MASK	0xfe	drops the dual bus bit of feature byte 1
+c	BIOS_INT15_7000	0x7000	int15h function answered by some model FFh machines
+c	VIDEO_EGA_INFO	0x10	int10h AH=12h BL
+c	DRIVE_LAST	0x19	25 = Z:
+c	DRIVE_CLASS_CODE_MASK	0xff01	Bug: AND FF01h leaves only bit 0 of the low byte and the high byte, so no floppy class matches the switch
+c	DRIVE_CLASS_FLOPPY_MAX	0x401	1.44M, highest floppy class
+c	CPU_LOOPS_CLASS_1	0x1770	count_loops_per_tick upper limit of speed class 1
+c	CPU_LOOPS_CLASS_2	0x1b58	
+c	CPU_LOOPS_CLASS_3	0x1f40	
+c	CPU_LOOPS_CLASS_4	0x2710	
+c	CPU_LOOPS_CLASS_5	0x36b0	exclusive limit
+c	CPU_CLASS_FAST	0x4	first class with is_fast_cpu
+c	CHECKSUM_SAMPLES	0x3	
+c	MESSAGE_WIDTH_WIDE	0x3c	set_text_box_width argument
+c	FINAL_MESSAGE_WIDTH	0x47	
+c	CWD_BUFFER_MAX	0xff	getcwd buflen
+c	TEXT_PATH_SEPARATOR	0x5c	'\\' as int
+c	WILDCARD_ANY	0x2a	'*' as int
+c	WILDCARD_ONE	0x3f	'?' as int
+c	LIST_SEPARATOR	0x2c	','
+c	VARIABLE_MARK	0x24	'$'
+c	FIND_LIST_NAME_MAX	0xe	
+c	FIND_LEVEL_SIZE	0x2b	sizeof(ffblk)
+c	ARCHIVE_BUFFER_RESERVE	0x4000	far memory left free by archive_buffer
+c	ARCHIVE_ENTRY_COUNT	0x6e	entries of archive_entries
+c	ARCHIVE_ENTRIES_REST_SIZE	0xc76	bytes of archive_entries behind the first
+c	ARCHIVE_SIG_SIZE	0x4	
+c	INSTALL_SIZE_ROW	0xc	bytes per product in install_size_kb
+c	BYTES_PER_KB_1000	0x3e8	the size table counts KB of 1000 bytes
+c	PERCENT	0x64	
+c	PORT_DELAY_DUMMY	0x2e8	read only for the delay
+c	PORT_25D	0x25d	the program does not tell which device it is (no text, no caller)
+c	CFG_FIELD_CLEAR	0x30	bytes cleared: cfg_video, cfg_sound, cfg_locator, cfg_hash
+c	OPEN_READ_BINARY	0x8001	O_BINARY|O_RDONLY
+c	OPEN_APPEND_BINARY	0x8804	O_BINARY|O_APPEND|O_RDWR
+c	OPEN_REOPEN_OUTPUT	0x8104	O_BINARY|O_CREAT|O_RDWR
+c	ENV_SCAN_MAX	0x2000	bytes of environment searched
+c	ENV_SHELL_LENGTH	0x6	"SHELL="
+c	ENV_COMSPEC_LENGTH	0x8	"COMSPEC="
+c	ENV_PATH_LENGTH	0x5	"PATH="
+c	PSP_TAIL_TEXT	0x81	
+c	DRIVES_PER_WORD	0x10	bits of a candidate_drives word
+c	VIDEO_PROBE_COUNT	0x4	
+c	MDA_STATUS_PORT_LOW	0xba	low byte of 3BAh
+c	MDA_STATUS_POLLS	0x8000	
+c	CRTC_SETTLE_LOOPS	0x100	
+c	VIDEO_MODE_MONO	0x7	
+c	INT1E_VECTOR_OFFSET	0x78	0000:0078
+c	FAR_POINTER_SIZE	0x4	
+c	DISKETTE_PARAMS_SIZE	0xb	
+c	FCB_ANY_CHAR	0x3f	'?'
+c	ROM_SEARCH_LENGTH	0x100	
+c	BIOS_TICKS_OFFSET	0x6c	0040:006C
+c	ROM_SEG_MODEL	0xf000	F000:FFFE model byte
+c	ROM_MODEL_OFFSET	0xfffe	
+c	ROM_SEG_FC00	0xfc00	
+c	ROM_SEG_FC30	0xfc30	
+c	ROM_SEG_FE00	0xfe00	
+c	ROM_SEG_F800	0xf800	
+c	ROM_WORD_F800	0x2121	"!!"
+c	EXPLORER_LINE_SIZE	0x64	
+c	ROW_12	0xc	message_box row / menu start row
+c	ROW_11	0xb	
+c	ROW_13	0xd	
+c	ROW_14	0xe	
+c	ROW_10	0xa	
+c	ROW_9	0x9	
+c	ROW_8	0x8	
+c	DGROUP_FREE_MAX	0x1000	paragraphs of a 64 KB data segment
+c	STARTUP_TABLE_ENTRY	0x6	sizeof(InitEntry)
+c	INIT_TYPE_DONE	0xff	InitEntry.calltype already run
+c	NULL_CHECK_LENGTH	0x2f	bytes from DS:0 covered by the checksum
+c	NULL_CHECK_SUM	0xd5c	expected sum
+c	RTL_MSG_NULL_LENGTH	0x19	
+c	RTL_MSG_ABORT_LENGTH	0x1e	
+c	SCROLL_UP	0x6	int10h AH
+c	COLOR_BACKGROUND_MASK	0x70	text attribute bits
+c	COLOR_FOREGROUND_BLINK_MASK	0x8f	
+c	COLOR_INTENSITY	0x8	
+c	COLOR_NOT_INTENSITY	0xf7	
+c	PUTTER_CPUTN	0x4fb5	near address of __CPUTN
+c	PUTTER_FPUTN	0x5fe1	near address of __FPUTN
+c	PUTTER_SPRINTF	0x6519	near address of rtl_sprintf_put
+c	XFFLUSH_ADDRESS	0x6a4b	near address of _xfflush
+c	XFCLOSE_ADDRESS	0x6a2a	near address of _xfclose
+c	CTRLBRK_ISR	0x5115	near address of the INT 23h handler
+c	ENV_BLOCK_MAX	0x2000	largest environment of a child
+c	PARAGRAPH_ROUND	0xf	
+c	PARAGRAPH_MASK	0xfff0	
+c	HEAP_ROUND_KB	0x3f	rounds paragraphs up to 1 KB
+c	FAR_HEAP_HEADER_BYTES	0x10	
+c	FNSPLIT_CASES	0x7	
+c	FNSPLIT_DOT_CASES	0x4	
+c	FNSPLIT_CASE_TABLE	0x57c6	sparse switch table in the code segment
+c	FNSPLIT_DOT_CASE_TABLE	0x5656	
+c	FNSPLIT_NAME_MAX	0x8	MAXFILE - 1
+c	FNSPLIT_EXT_MAX	0x4	MAXEXT - 1
+c	FNSPLIT_DIR_MAX	0x41	MAXDIR - 1
+c	SETVBUF_SIZE_MAX	0x7fff	
+c	COMMAND_TAIL_MAX	0x80	
+c	COMMAND_TAIL_EXTRA	0x5	length byte, switch, "c ", CR
+c	CHAR_CR	0xd	
+c	CHAR_LF	0xa	
+c	DECIMAL_RADIX	0xa	
+c	ASCII_CASE_BIT	0x20	
+c	CHAR_BLANK	0x20	
+c	FAR_CORE_MASK	0xfff0	
+c	DOS_GET_PSP	0x62	int21h AH
+c	DRIVE_LETTER_A	0x41	'A'; drive number 0
+c	DIGIT_ZERO	0x30	'0'
+c	OFS_PLAY_DISK_CHECKED_1	0x1a1	DS offset of play_disk_checked - 1 (disks count from 1)
+c	OFS_PRODUCT_DIRS	0x695	DS offset of product_dirs
+c	OFS_DEST_DIR	0x699	DS offset of dest_dir
+c	OFS_SUBDIR_NAME	0x6e9	DS offset of subdir_table.name
+c	OFS_SUBDIR_LAST_DISK	0x6eb	DS offset of subdir_table.last_disk
+c	OFS_PLAY_DISK_COUNT_720K	0x6ff	DS offset of play_disk_count_720k
+c	OFS_PLAY_DISK_COUNT_360K	0x70b	DS offset of play_disk_count_360k
+c	OFS_PLAY_DISK_COUNT_1440K	0x717	DS offset of play_disk_count_1440k
+c	OFS_PLAY_DISK_COUNT_1200K	0x723	DS offset of play_disk_count_1200k
+c	OFS_SOURCE_LABELS_720K_1	0x72d	DS offset of source_labels_720k - 1 entry
+c	OFS_SOURCE_LABELS_360K_1	0x733	DS offset of source_labels_360k - 1 entry
+c	OFS_PLAY_LABELS_360K	0x741	DS offset of play_labels_360k
+c	OFS_PLAY_LABELS_720K	0x76b	DS offset of play_labels_720k
+c	OFS_PLAY_LABELS_1200K	0x781	DS offset of play_labels_1200k
+c	OFS_PLAY_LABELS_1440K	0x797	DS offset of play_labels_1440k
+c	OFS_DISK_LABEL_PREFIXES	0x7ab	DS offset of disk_label_prefixes
+c	OFS_PRODUCT_NAMES	0x7af	DS offset of product_names
+c	OFS_PRODUCT_COMMANDS	0x7b3	DS offset of product_commands
+c	OFS_FIRST_SOURCE_DISK_720K	0x7b7	DS offset of first_source_disk_720k
+c	OFS_FIRST_SOURCE_DISK_360K	0x7c3	DS offset of first_source_disk_360k
+c	OFS_FIRST_SOURCE_DISK_1200K	0x7cf	DS offset of first_source_disk_1200k
+c	OFS_LAST_SOURCE_DISK_720K	0x7db	DS offset of last_source_disk_720k
+c	OFS_LAST_SOURCE_DISK_360K	0x7e7	DS offset of last_source_disk_360k
+c	OFS_LAST_SOURCE_DISK_1200K	0x7f3	DS offset of last_source_disk_1200k
+c	OFS_INSTALL_SIZE_KB	0x7ff	DS offset of install_size_kb
+c	OFS_VIDEO_MEMORY_NEEDS	0x81f	DS offset of video_memory_needs
+c	OFS_VIDEO_CARD_LETTER	0x83f	DS offset of video_card_table.letter
+c	OFS_VIDEO_CARD_CONFIG	0x841	DS offset of video_card_table.config_name
+c	OFS_VIDEO_CARD_DESCRIPTION	0x843	DS offset of video_card_table.description
+c	OFS_MEDIA_NAMES	0x863	DS offset of media_names
+c	OFS_RULE_SOURCE	0x8c9	DS offset of file_rules.source_pattern
+c	OFS_RULE_DEST	0x8cb	DS offset of file_rules.dest_pattern
+c	OFS_RULE_PLAY_DISK	0x8cd	DS offset of file_rules.play_disk
+c	OFS_RULE_PRODUCT	0x8d9	DS offset of file_rules.product
+c	OFS_RULE_ARCHIVE	0x8db	DS offset of file_rules.archive_index
+c	OFS_RULE_SUBDIR	0x8dd	DS offset of file_rules.subdir
+c	OFS_RULE_ACTION	0x8df	DS offset of file_rules.action
+c	OFS_WORD_IT	0x36e	DS offset of word_it
+c	OFS_PLURAL_NONE	0x371	DS offset of plural_none
+c	OFS_PLURAL_S	0x375	DS offset of plural_s
+c	OFS_WORD_THEM	0x377	DS offset of word_them
+c	OFS_EMPTY_STRING	0x465	DS offset of empty_string
+c	OFS_INSTALL_PATH	0x11c	DS offset of install_path
+c	OFS_BASE_DIR	0xcc	empty base directory string
+c	OFS_INSTALL_PATH_DIR	0x11e	install_path behind the drive
+c	OFS_ARCHIVE_NAMES	0x8bd	DS offset of archive_names
+c	CHAR_BELL	0x7	'\a'
+c	LETTER_TO_DRIVE	0xffbf	-'A': drive letter to number, A = 0
+c	DIGIT_TO_NUMBER	0xffd0	-'0'
+c	MARKER_DIGIT_DISKS	0xa	disk numbers below use the digit '0'+n in DI?.QPZ, the others a letter ('7'+n, 10 = 'A')
+c	WRONG_DISK_TEXT_SIZE	0x1e	sizeof(wrong_disk_text)
+c	CONFIRM_QUESTION_SIZE	0x12	sizeof(confirm_question_full), also _brief
+c	TEXT_VARIABLES_SIZE	0x30	sizeof(text_variable_names)
+c	MEDIA_CODES_SIZE	0xc	sizeof(media_code_names)
+c	ARCHIVE_DONE_MARK	0x21	'!' written over the first letter of an archive name after it was unpacked
+c	ENV_SIZE_MAX	0x7fff	c0.asm: environment cannot be > 32 KB
+c	MINSTACK_BYTES	0x200	c0.asm: 2 * MINSTACK, smallest stack
+c	ENV_POINTER_ROUND	0xfff8	c0.asm: not (dPtrSize * 4 - 1)
+c	OFS_BSS_START	0x45ea	c0.asm bdata@: start of the cleared data
+c	OFS_BSS_END	0x5d1a	c0.asm edata@: end of the cleared data, bottom of the stack
+c	OPCODE_JB	0x72	JA becomes JB in rtl_run_priority_table: exit functions run in reverse priority
+c	ZERO_DIVIDE_ISR	0x15c	near address of the INT 0 handler ZeroDivision
+c	PROTECTED_BAD_SECTOR	0xa	this sector must fail to verify on an original disk
+c	ROM_TEXT_TANDY	0x30f3	code offset of "Tandy"
+c	ROM_TEXT_TANDON	0x30f9	code offset of "Tandon"
+c	ROM_TEXT_010200	0x3100	code offset of "01.02.00"
+c	ROM_TEXT_1400LT	0x3109	code offset of "1400 LT"
+c	OFS_ARCHIVE_ENTRY_BEFORE	0x4d95	DS offset of archive_entries[-1]
+c	OFS_ENTRY_RULE_BEFORE	0x4632	DS offset of entry_rule[-1]
+c	ROUTE_INT24_HANDLER	0x49f4	compute_route_fingerprint itself is the INT 24h handler
+c	_O_RUNFLAGS	0x700	fcntl.h: flags that matter only to open
+c	_F_RDWR	0x3	stdio.h
+enum	BiosDiskCommand	2		biosdisk() command (int13h AH)
+c	BIOSDISK_RESET	0x0	
+c	BIOSDISK_VERIFY	0x4	
+enum	MediaType	2		Disk type of source_media/dest_media, index of media_names
+c	MEDIA_360K	0x0	5.25"
+c	MEDIA_720K	0x1	3.5"
+c	MEDIA_1200K	0x2	5.25" HD
+c	MEDIA_1440K	0x3	3.5" HD
+c	MEDIA_HARD_DISK	0x4	
+c	MEDIA_CDROM	0x5	only find_drive_by_media
+c	MEDIA_NONE	0xffff	
+enum	DriveClass	2		Entry of drive_class_table
+c	DRIVE_ABSENT	0x0	
+c	DRIVE_HARD_DISK	0x1	
+c	DRIVE_FLOPPY_360K	0x101	high byte = CMOS drive type
+c	DRIVE_FLOPPY_1200K	0x201	
+c	DRIVE_FLOPPY_720K	0x301	
+c	DRIVE_FLOPPY_1440K	0x401	
+c	DRIVE_FIXED_OTHER	0xfd01	int21h/440Eh failed with error 1
+c	DRIVE_CDROM	0xfe01	MSCDEX
+c	DRIVE_NETWORK	0xff01	
+enum	VideoCard	2		video_card, index of video_card_table
+c	CARD_MDA	0x0	
+c	CARD_HGA	0x1	
+c	CARD_CGA	0x2	
+c	CARD_EGA	0x3	
+c	CARD_VGA	0x4	
+c	CARD_TGA	0x5	
+c	CARD_UNKNOWN	0xffff	
+enum	SoundCard	1		sound_card, index of menu_sound and sound_cfg_names
+c	SNDCARD_NONE_CHOSEN	0x0	
+c	SNDCARD_PCSPKR	0x1	
+c	SNDCARD_ADLIB	0x2	
+c	SNDCARD_SOURCE	0x3	hidden
+c	SNDCARD_ROLAND	0x4	
+c	SNDCARD_PASFM	0x5	hidden
+c	SNDCARD_SOUND_BLASTER	0x6	asbfm
+c	SNDCARD_SBPFM	0x7	hidden
+c	SNDCARD_TANDY	0x8	hidden
+c	SNDCARD_NONE	0x9	
+enum	ControllerType	2		controller, index of menu_controller
+c	CONTROLLER_KEYBOARD	0x1	
+c	CONTROLLER_MOUSE	0x2	
+c	CONTROLLER_JOYSTICK	0x3	hidden
+enum	HashMethod	2		HASH= value of LEGEND.CFG: how ROUTE was computed
+c	HASH_AUTOMATIC	0x0	forced_hash_method: try 1, 2, 3
+c	HASH_VIDEO_ROM	0x1	XOR of C000-FFFF
+c	HASH_BIOS_AND_OPTION_ROMS	0x2	
+c	HASH_BIOS_ROM	0x3	XOR of F000:C000-DFFF
+c	HASH_UNSTABLE	0x4	no method gave the same value twice
+c	HASH_FINGERPRINT	0x8	CRC of hw_fingerprint
+enum	MachineClass	2		machine_class
+c	MACHINE_CLASS_OTHER	0x1	MachineId below MACHINE_TANDY_AT
+c	MACHINE_CLASS_TANDY	0x2	Tandy or Tandon without the graphics of the Tandy 1000
+c	MACHINE_CLASS_TANDY_1000	0x3	from MACHINE_TANDY_1000 on
+enum	MachineId	2		Result of identify_machine
+c	MACHINE_UNKNOWN	0x0	another model byte
+c	MACHINE_PC	0x1	model byte FFh
+c	MACHINE_XT	0x2	FEh
+c	MACHINE_PCJR	0x3	FDh
+c	MACHINE_AT	0x4	FCh
+c	MACHINE_TANDY_AT	0x5	FCh, "Tandy" in the ROM
+c	MACHINE_TANDY_OTHER	0x6	another model byte, "Tandy" in the ROM
+c	MACHINE_TANDON	0x7	FEh, "Tandon" in the ROM
+c	MACHINE_TANDY_1000	0x8	from here on: model byte FFh, byte 21h at FC00:0
+c	MACHINE_TANDY_1000_INT15	0x9	int15h/7000h succeeds
+c	MACHINE_TANDY_1000_F800	0xa	word 2121h at F800:0
+c	MACHINE_TANDY_1000_010200	0xb	ROM text 01.02.00
+c	MACHINE_TANDY_1400LT	0xc	model byte FFh, no 21h, "1400 LT" in the ROM
+enum	VideoAdapter	1		Adapter code of detect_video_system
+c	ADAPTER_NONE	0x0	
+c	ADAPTER_MDA	0x1	
+c	ADAPTER_CGA	0x2	
+c	ADAPTER_EGA	0x3	
+c	ADAPTER_MCGA	0x4	
+c	ADAPTER_VGA	0x5	
+c	ADAPTER_HERCULES	0x80	
+c	ADAPTER_HERCULES_PLUS	0x81	
+c	ADAPTER_HERCULES_INCOLOR	0x82	
+enum	VideoDisplay	1		Display code of detect_video_system
+c	DISPLAY_NONE	0x0	
+c	DISPLAY_MDA	0x1	monochrome TTL
+c	DISPLAY_CGA	0x2	
+c	DISPLAY_EGA	0x3	
+c	DISPLAY_PS2_MONO	0x4	
+c	DISPLAY_PS2_COLOR	0x5	
+enum	RuleAction	2		FileRule.action
+c	RULE_COPY	0x0	
+c	RULE_WRITE_CONFIG	0x1	rewrite the configuration file afterwards
+c	RULE_REJECT	0xfffe	
+c	RULE_APPEND	0xffff	append to an existing file
+enum	PackMethod	2		Compression method of an archive member
+c	METHOD_STORED	0x0	
+c	METHOD_IMPLODED	0x6	PKWARE DCL
+enum	DiskKind	2		First argument of prompt_insert_disk
+c	DISK_DISTRIBUTION	0x1	
+c	DISK_PLAY	0x2	
+enum	FileMode	2		sys/stat.h permission bits
+c	S_IWRITE	0x80	
+c	S_IREAD	0x100	
+enum	SeekOrigin	2		io.h whence
+c	SEEK_SET	0x0	
+c	SEEK_CUR	0x1	
+c	SEEK_END	0x2	
+enum	BufferMode	2		stdio.h setvbuf type
+c	_IOFBF	0x0	
+c	_IOLBF	0x1	
+c	_IONBF	0x2	
+enum	FileAttr	1		dos.h attributes
+c	FA_NORMAL	0x0	
+c	FA_RDONLY	0x1	
+c	FA_HIDDEN	0x2	
+c	FA_SYSTEM	0x4	
+c	FA_LABEL	0x8	
+c	FA_DIREC	0x10	
+c	FA_ARCH	0x20	
+enum	PathParts	2		dir.h result of fnsplit
+c	WILDCARDS	0x1	
+c	EXTENSION	0x2	
+c	FILENAME	0x4	
+c	DIRECTORY	0x8	
+c	DRIVE	0x10	
+enum	CharClass	1		ctype.h
+c	_IS_SP	0x1	
+c	_IS_DIG	0x2	
+c	_IS_UPP	0x4	
+c	_IS_LOW	0x8	
+c	_IS_HEX	0x10	
+c	_IS_CTL	0x20	
+c	_IS_PUN	0x40	
+s	0x10	FILE		stdio.h | +0 int level bytes left in the buffer; negative = room left for writing | +2 FileFlags flags | +4 char fd -1 = free entry | +5 byte hold | +6 int bsize | +8 byte* buffer | +a byte* curp | +c uint istemp number of a temporary file to delete at close | +e FILE* token address of the FILE itself when valid
+s	0x2b	ffblk		dir.h | +0 byte[21] ff_reserved | +15 FileAttr ff_attrib | +16 uint ff_ftime | +18 uint ff_fdate | +1a long ff_fsize | +1e char[13] ff_name
+s	8	dfree		dos.h | +0 uint df_avail | +2 uint df_total | +4 uint df_bsec bytes per sector | +6 uint df_sclus sectors per cluster
+s	0x10	WORDREGS		dos.h | +0 uint ax | +2 uint bx | +4 uint cx | +6 uint dx | +8 uint si | +a uint di | +c uint cflag | +e uint flags
+s	8	BYTEREGS		dos.h | +0 byte al | +1 byte ah | +2 byte bl | +3 byte bh | +4 byte cl | +5 byte ch | +6 byte dl | +7 byte dh
+u	REGS		WORDREGS x | BYTEREGS h
+s	8	SREGS		dos.h | +0 uint es | +2 uint cs | +4 uint ss | +6 uint ds
+s	0xb	text_info		conio.h | +0 byte winleft | +1 byte wintop | +2 byte winright | +3 byte winbottom | +4 byte attribute | +5 byte normattr | +6 byte currmode | +7 byte screenheight | +8 byte screenwidth | +9 byte curx | +a byte cury
+s	0xf	VideoState		RTL _video | +0 byte windowx1 | +1 byte windowy1 | +2 byte windowx2 | +3 byte windowy2 | +4 byte attribute | +5 byte normattr | +6 byte currmode | +7 byte screenheight | +8 byte screenwidth | +9 byte graphicsmode | +a byte snow CGA snow avoidance | +b uint display_offset | +d uint display_segment
+s	6	InitEntry		Entry of the #pragma startup/exit tables | +0 byte calltype 0 near, 1 far, FFh done | +1 byte priority 0 first | +2 cp near_function | +4 uint function_segment
+s	0x2c	ExtendedFcb		DOS extended file control block | +0 byte flag FFh | +1 byte[5] reserved | +6 FileAttr attribute | +7 byte drive 1 = A | +8 char[11] name | +13 byte[5] fcb_fields | +18 char[11] new_name int21h/17h | +23 byte[9] rest
+s	0x1a	ArchiveHeader		Local member header after the 4 signature bytes, PKZIP layout | +0 uint version_needed | +2 uint flags | +4 PackMethod method | +6 uint mod_time | +8 uint mod_date | +a ulong crc32 | +e long packed_size | +12 long size | +16 uint name_length | +18 uint extra_length
+s	0x1d	ArchiveEntry		Loaded TZF member | +0 char[13] name empty = skipped | +d PackMethod method | +f uint flags | +11 long packed_size | +15 long size | +19 long loaded_size bytes of it in archive_buffer
+s	0x18	FileRule		Install rule for archive members | +0 char* source_pattern name with wildcards, 0 ends the table | +2 char* dest_pattern empty = same name | +4 int[5] play_disk play disk number by dest_media, 0 = not installed | +e uint reserved zero in all rows | +10 int product product_index | +12 int archive_index index of archive_names, -1 any | +14 int subdir index of subdir_table | +16 RuleAction action
+s	4	SubdirRow		Row of subdir_table | +0 char* name | +2 int last_disk highest play disk used
+s	6	VideoCardRow		Row of video_card_table | +0 char* letter | +2 char* config_name VIDEO= value | +4 char* description
+s	2	VideoId		Result pair of detect_video_system | +0 VideoAdapter adapter | +1 VideoDisplay display
+s	3	VideoProbe		Row of video_probe_table | +0 byte enabled | +1 cp probe
+s	0xc	HwFingerprint		CRC input of compute_route_fingerprint | +0 byte model int15h/C0h | +1 byte submodel | +2 byte bios_revision | +3 byte feature_byte int15h/C0h feature byte 1 without bit 0 | +4 char bios_month of the ROM date at F000:FFF5 | +5 char bios_day | +6 char bios_year | +7 byte sectors_per_cluster first fixed disk | +8 uint cluster_count | +a uint bytes_per_sector
+s	4	NameListNode		Node of find_dir_with_files | +0 NameListNode* next | +2 char* name
+s	0x50	PathBuffer		 | +0 char[80] text
+s	0xb	DisketteParams		INT 1Eh diskette parameter table | +0 byte specify1 | +1 byte specify2 | +2 byte motor_off_ticks | +3 byte sector_size_code 2 = 512, 3 = 1024 bytes | +4 byte sectors_per_track | +5 byte gap_length | +6 byte data_length | +7 byte format_gap | +8 byte format_fill | +9 byte head_settle_ms | +a byte motor_start
+enum	OpenFlags	2		fcntl.h open() access
+c	O_RDONLY	0x1	
+c	O_WRONLY	0x2	
+c	O_RDWR	0x4	
+c	O_DENYALL	0x10	sharing mode: a value of bits 4-6, no flags
+c	O_DENYWRITE	0x20	
+c	O_DENYREAD	0x30	
+c	O_DENYNONE	0x40	
+c	O_NOINHERIT	0x80	
+c	O_CREAT	0x100	
+c	O_TRUNC	0x200	
+c	O_EXCL	0x400	
+c	O_APPEND	0x800	
+c	O_CHANGED	0x1000	
+c	O_DEVICE	0x2000	
+c	O_TEXT	0x4000	
+c	O_BINARY	0x8000	
+enum	HandleFlags	2		_openfd entry: OpenFlags without _O_RUNFLAGS; bit 9 is reused as _O_EOF
+c	O_RDONLY	0x1	
+c	O_WRONLY	0x2	
+c	O_RDWR	0x4	
+c	O_DENYALL	0x10	
+c	O_DENYWRITE	0x20	
+c	O_DENYREAD	0x30	
+c	O_DENYNONE	0x40	
+c	O_NOINHERIT	0x80	
+c	O_CREAT	0x100	
+c	_O_EOF	0x200	set when a text file hits ^Z
+c	O_EXCL	0x400	
+c	O_APPEND	0x800	
+c	O_CHANGED	0x1000	
+c	O_DEVICE	0x2000	
+c	O_TEXT	0x4000	
+c	O_BINARY	0x8000	
+c	OPENFD_FREE	0xffff	closed handle
+enum	Errno	2		errno.h
+c	EZERO	0x0	
+c	EINVFNC	0x1	
+c	ENOENT	0x2	
+c	ENOPATH	0x3	
+c	EMFILE	0x4	
+c	EACCES	0x5	
+c	EBADF	0x6	
+c	ECONTR	0x7	
+c	ENOMEM	0x8	
+c	EINVMEM	0x9	
+c	EINVENV	0xa	
+c	EINVFMT	0xb	
+c	EINVACC	0xc	
+c	EINVDAT	0xd	
+c	ENODEV	0xf	
+c	ECURDIR	0x10	
+c	ENOTSAM	0x11	
+c	ENMFILE	0x12	
+c	EINVAL	0x13	
+c	E2BIG	0x14	
+c	ENOEXEC	0x15	
+c	EXDEV	0x16	
+c	EDOM	0x21	
+c	ERANGE	0x22	
+c	EEXIST	0x23	
+enum	FileFlags	2		stdio.h FILE.flags
+c	_F_READ	0x1	
+c	_F_WRIT	0x2	
+c	_F_BUF	0x4	malloc'ed buffer
+c	_F_LBUF	0x8	line buffered
+c	_F_ERR	0x10	
+c	_F_EOF	0x20	
+c	_F_BIN	0x40	
+c	_F_IN	0x80	data is incoming
+c	_F_OUT	0x100	data is outgoing
+c	_F_TERM	0x200	file is a terminal
+enum	DriveSearchKey	2		find_drive_by_media: MediaType on entry, replaced by the class word to look for; 1 occurs in both roles
+c	MEDIA_360K	0x0	
+c	MEDIA_720K_OR_DRIVE_HARD_DISK	0x1	argument: MEDIA_720K; after the switch: DRIVE_HARD_DISK
+c	MEDIA_1200K	0x2	
+c	MEDIA_1440K	0x3	
+c	MEDIA_HARD_DISK	0x4	
+c	MEDIA_CDROM	0x5	
+c	DRIVE_FLOPPY_360K	0x101	
+c	DRIVE_FLOPPY_1200K	0x201	
+c	DRIVE_FLOPPY_720K	0x301	
+c	DRIVE_FLOPPY_1440K	0x401	
+c	DRIVE_CDROM	0xfe01	
+enum	TextVariable	2		$token$ of expand_text_variables, index of text_variable_names (sorted)
+c	TEXTVAR_LEGEND	0x0	$$ (empty name): Mindscape Legend
+c	TEXTVAR_CMD	0x1	
+c	TEXTVAR_D3D1	0x2	label of 3.5" play disk 1
+c	TEXTVAR_D5D1	0x3	
+c	TEXTVAR_D5D2	0x4	
+c	TEXTVAR_DATA_DRIVE	0x5	
+c	TEXTVAR_DEST_DIR	0x6	
+c	TEXTVAR_DEST_DRIVE	0x7	
+c	TEXTVAR_DEST_MEDIA	0x8	
+c	TEXTVAR_DEST_ROOT_DIR	0x9	
+c	TEXTVAR_MACHINE_NAME	0xa	not implemented, expands to nothing
+c	TEXTVAR_PRODUCT_NAME	0xb	
+c	TEXTVAR_S	0xc	$s$
+c	TEXTVAR_S3D1	0xd	label of 3.5" distribution disk 1
+c	TEXTVAR_S5D1	0xe	
+c	TEXTVAR_S5D2	0xf	
+c	TEXTVAR_SOUND_CARD	0x10	
+c	TEXTVAR_SOURCE_DRIVE	0x11	
+c	TEXTVAR_SOURCE_MEDIA	0x12	
+c	TEXTVAR_STARTUP_DRIVE	0x13	
+c	TEXTVAR_VIDEO_LETTER	0x14	$VidCard$
+c	TEXTVAR_VIDEO_NAME	0x15	
+c	TEXTVAR_INSTALL_DIR	0x16	$Zpath$
+s	0x06	RomConfig		start of the INT 15h AH=C0h table | +00 w length | +02 b model | +03 b submodel | +04 b revision | +05 b features
+c	CODE_SEG	0x1000	code segment of the program
+c	NULL_HANDLER_OFFSET_HIGH	0x15	high byte of the address of null_int1_int3_handler, left in AH after _setvect
+c	LONG_SIGN_WORD	0x8000	sign bit in the high word of a long
+c	DECIMAL_BASE	0xa	
+c	DAY_MAX	0x1f	
+c	BIOS_YEAR_MIN	0x46	70
+c	BIOS_YEAR_MAX	0x63	99
+c	PSP_ENVIRONMENT	0x2c	segment of the environment in the program segment prefix
+c	PROGRESS_WINDOW_RIGHT	0x41	
+c	WAIT_BOX_RIGHT	0x41	
+c	SCREEN_CELL_SIZE	0x2	character and attribute
+c	CMP_DSIZE_MASK_BIT_4K	0x20	sixth bit of dsize_mask
+c	CMP_WORD_INDEX_MASK	0x7fff	an index that was doubled for a word table and halved again
+c	SHIFT_COUNT_MASK	0x1f	the decompiler's model of a shift count in CL; the code only uses small counts
+c	EXPLODE_OUT_BUFF	0x1a	offset of out_buff in ExplodeWork
+c	PANEL_SAVE_RIGHT	0x4f	right column and bottom row of the background saved by show_screen_text
+c	PANEL_SAVE_BOTTOM	0x18	

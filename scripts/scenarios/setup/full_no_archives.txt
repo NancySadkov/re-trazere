@@ -1,0 +1,6 @@
+# no archive at all, and one with another name
+full
+disk a 720 dist1 -LEGEND01.TZF -LEGEND02.TZF -LEGEND03.TZF OTHER.TZF=xyz
+disk a 720 dist2 -LEGEND04.TZF -LEGEND05.TZF
+installed 0
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 enter

@@ -1,0 +1,2 @@
+# every entry of the menu, answers in both cases, wrong keys
+keys enter Y enter enter N home enter n home down enter y n down*2 enter space*2 enter n end enter end enter n down*3 enter enter x 1 esc y enter

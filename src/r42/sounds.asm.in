@@ -1,0 +1,278 @@
+; The sound effects of the speaker driver: table and streams of the two voices (16b0-18cd).
+; Effects 1 to 8 only start the song with this number.
+        INCLUDE r42.inc
+
+SOUNDS SEGMENT BYTE PUBLIC 'DRIVER'
+
+        PUBLIC  SFX_TABLE
+SFX_TABLE LABEL WORD
+        DW      DGROUP:sfx01_a, DGROUP:sfx_no_voice    ; 1
+        DW      DGROUP:sfx02_a, DGROUP:sfx_no_voice    ; 2
+        DW      DGROUP:sfx03_a, DGROUP:sfx_no_voice    ; 3
+        DW      DGROUP:sfx04_a, DGROUP:sfx_no_voice    ; 4
+        DW      DGROUP:sfx05_a, DGROUP:sfx_no_voice    ; 5
+        DW      DGROUP:sfx06_a, DGROUP:sfx_no_voice    ; 6
+        DW      DGROUP:sfx07_a, DGROUP:sfx_no_voice    ; 7
+        DW      DGROUP:sfx08_a, DGROUP:sfx_no_voice    ; 8
+        DW      DGROUP:sfx09_a, DGROUP:sfx09_b    ; 9
+        DW      DGROUP:sfx10_a, DGROUP:sfx10_b    ; 10
+        DW      DGROUP:sfx11_a, DGROUP:sfx11_b    ; 11
+        DW      DGROUP:sfx12_a, DGROUP:sfx12_b    ; 12
+        DW      DGROUP:sfx13_a, DGROUP:sfx13_b    ; 13
+        DW      DGROUP:sfx14_a, DGROUP:sfx14_b    ; 14
+        DW      DGROUP:sfx15_a, DGROUP:sfx15_b    ; 15
+        DW      DGROUP:sfx16_a, DGROUP:sfx16_b    ; 16
+        DW      DGROUP:sfx17_a, DGROUP:sfx17_b    ; 17
+        DW      DGROUP:sfx18_a, DGROUP:sfx18_b    ; 18
+        DW      DGROUP:sfx19_a, DGROUP:sfx19_b    ; 19
+        DW      DGROUP:sfx20_a, DGROUP:sfx20_b    ; 20
+        DW      DGROUP:sfx21_a, DGROUP:sfx21_b    ; 21
+        DW      DGROUP:sfx22_a, DGROUP:sfx22_b    ; 22
+        DW      DGROUP:sfx23_a, DGROUP:sfx23_b    ; 23
+        DW      DGROUP:sfx24_a, DGROUP:sfx24_b    ; 24
+        DW      DGROUP:sfx25_a, DGROUP:sfx25_b    ; 25
+        DW      DGROUP:sfx26_a, DGROUP:sfx26_b    ; 26
+        DW      DGROUP:sfx27_a, DGROUP:sfx27_b    ; 27
+        DW      DGROUP:sfx28_a, DGROUP:sfx28_b    ; 28
+        DW      DGROUP:sfx29_a, DGROUP:sfx29_b    ; 29
+        DW      DGROUP:sfx30_a, DGROUP:sfx30_b    ; 30
+        DW      DGROUP:sfx31_a, DGROUP:sfx31_b    ; 31
+        DW      DGROUP:sfx32_a, DGROUP:sfx32_b    ; 32
+        DW      DGROUP:sfx33_a, DGROUP:sfx33_b    ; 33
+        DW      DGROUP:sfx33_a, DGROUP:sfx33_b    ; 34 above SFX_REQUEST_MAX
+
+sfx_no_voice LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST
+        DB      OP_REST, OP_REST, OP_REST, OP_END_SFX
+sfx01_a LABEL BYTE
+        DB      OP_REQUEST_SONG, ?
+; not used
+        DB      ?h
+sfx02_a LABEL BYTE
+        DB      OP_REQUEST_SONG, ?
+; not used
+        DB      ?h
+sfx03_a LABEL BYTE
+        DB      OP_REQUEST_SONG, ?
+; not used
+        DB      ?h
+sfx04_a LABEL BYTE
+        DB      OP_REQUEST_SONG, ?
+; not used
+        DB      ?h
+sfx05_a LABEL BYTE
+        DB      OP_REQUEST_SONG, ?
+; not used
+        DB      ?h
+sfx06_a LABEL BYTE
+        DB      OP_REQUEST_SONG, ?
+; not used
+        DB      ?h
+sfx07_a LABEL BYTE
+        DB      OP_REQUEST_SONG, ?
+; not used
+        DB      ?h
+sfx08_a LABEL BYTE
+        DB      OP_REQUEST_SONG, ?
+; not used
+        DB      ?h
+sfx09_a LABEL BYTE
+        DB      OP_PITCH_SLIDE
+        DW      120
+        DB      ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_END_SFX
+sfx09_b LABEL BYTE
+        DB      OP_PITCH_SLIDE
+        DW      80
+        DB      ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_END_SFX
+sfx10_a LABEL BYTE
+        DB      OP_PITCH_SLIDE
+        DW      120
+        DB      ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_END_SFX
+sfx10_b LABEL BYTE
+        DB      OP_PITCH_SLIDE
+        DW      180
+        DB      ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_END_SFX
+sfx11_a LABEL BYTE
+        DB      OP_PITCH_SLIDE
+        DW      120
+        DB      ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_END_SFX
+sfx11_b LABEL BYTE
+        DB      OP_PITCH_SLIDE
+        DW      80
+        DB      ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_END_SFX
+sfx12_a LABEL BYTE
+        DB      OP_PITCH_SLIDE
+        DW      20
+        DB      ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_END_SFX
+sfx12_b LABEL BYTE
+        DB      OP_PITCH_SLIDE
+        DW      80
+        DB      ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_END_SFX
+sfx13_a LABEL BYTE
+        DB      OP_TRANSPOSE, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, OP_END_SFX
+sfx13_b LABEL BYTE
+        DB      OP_TRANSPOSE, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, ?, ?, ?, OP_END_SFX
+sfx14_a LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, OP_PITCH_SLIDE
+        DW      10
+        DB      ?
+        DB      ?, OP_END_SFX
+sfx14_b LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, OP_PITCH_SLIDE
+        DW      220
+        DB      ?
+        DB      ?, OP_END_SFX
+sfx15_a LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, OP_PITCH_SLIDE
+        DW      10
+        DB      ?
+        DB      ?, OP_END_SFX
+sfx15_b LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, OP_PITCH_SLIDE
+        DW      220
+        DB      ?
+        DB      ?, OP_END_SFX
+sfx16_a LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, OP_PITCH_SLIDE
+        DW      -31734
+        DB      ?
+        DB      ?, OP_END_SFX
+sfx16_b LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, OP_PITCH_SLIDE
+        DW      -32292
+        DB      ?
+        DB      ?, OP_END_SFX
+sfx17_a LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST, ?, OP_END_SFX
+sfx17_b LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST, ?, OP_END_SFX
+sfx18_a LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, ?, ?, OP_END_SFX
+sfx18_b LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, ?, ?, OP_END_SFX
+sfx19_a LABEL BYTE
+        DB      OP_END_SFX
+sfx19_b LABEL BYTE
+        DB      OP_END_SFX
+sfx20_a LABEL BYTE
+        DB      OP_END_SFX
+sfx20_b LABEL BYTE
+        DB      OP_END_SFX
+sfx21_a LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, OP_END_SFX
+sfx21_b LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, OP_END_SFX
+sfx22_a LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, OP_END_SFX
+sfx22_b LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, OP_END_SFX
+sfx23_a LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, ?, OP_END_SFX
+sfx23_b LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, OP_END_SFX
+sfx24_a LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, ?, OP_END_SFX
+sfx24_b LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, ?, ?, ?, OP_END_SFX
+sfx25_a LABEL BYTE
+        DB      OP_TRANSPOSE, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_END_SFX
+sfx25_b LABEL BYTE
+        DB      OP_TRANSPOSE, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_END_SFX
+sfx26_a LABEL BYTE
+        DB      OP_PITCH_SLIDE
+        DW      112
+        DB      ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, OP_PITCH_SLIDE
+        DW      12
+        DB      ?
+        DB      ?, OP_END_SFX
+sfx26_b LABEL BYTE
+        DB      OP_PITCH_SLIDE
+        DW      112
+        DB      ?
+        DB      OP_NOTE_LENGTH+?, ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, OP_PITCH_SLIDE
+        DW      12
+        DB      ?
+        DB      ?, OP_END_SFX
+sfx27_a LABEL BYTE
+        DB      OP_TRANSPOSE, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, OP_END_SFX
+sfx27_b LABEL BYTE
+        DB      OP_TRANSPOSE, ?
+        DB      OP_NOTE_LENGTH+?, ?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, OP_END_SFX
+sfx28_a LABEL BYTE
+        DB      OP_TRANSPOSE, ?
+        DB      OP_NOTE_LENGTH+?, OP_PITCH_SLIDE
+        DW      -56
+        DB      ?
+        DB      ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, OP_END_SFX
+sfx28_b LABEL BYTE
+        DB      OP_TRANSPOSE, ?
+        DB      OP_NOTE_LENGTH+?, OP_PITCH_SLIDE
+        DW      -96
+        DB      ?
+        DB      ?
+        DB      OP_NOTE_LENGTH+?, OP_REST
+        DB      OP_NOTE_LENGTH+?, ?, OP_END_SFX
+sfx29_a LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, OP_PITCH_SLIDE
+        DW      261
+        DB      ?
+        DB      ?, OP_END_SFX
+sfx29_b LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, OP_PITCH_SLIDE
+        DW      271
+        DB      ?
+        DB      ?, OP_END_SFX
+sfx30_a LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, ?, OP_PITCH_SLIDE
+        DW      8
+        DB      ?
+        DB      ?, OP_TIE, OP_END_SFX
+sfx30_b LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_END_SFX
+sfx31_a LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, ?, OP_PITCH_SLIDE
+        DW      8
+        DB      ?
+        DB      ?, OP_TIE, OP_END_SFX
+sfx31_b LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_END_SFX
+sfx32_a LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, ?, OP_PITCH_SLIDE
+        DW      28
+        DB      ?
+        DB      ?, OP_TIE, OP_END_SFX
+sfx32_b LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_END_SFX
+sfx33_a LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, ?, OP_PITCH_SLIDE
+        DW      28
+        DB      ?
+        DB      ?, OP_TIE, OP_END_SFX
+sfx33_b LABEL BYTE
+        DB      OP_NOTE_LENGTH+?, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_REST, OP_END_SFX
+SOUNDS ENDS
+        END

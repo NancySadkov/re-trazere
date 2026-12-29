@@ -1,0 +1,30 @@
+/* LEGGO data: state of the dungeons in a saved game: doors, triggers, items on the floor, visited rooms.
+   The order and sizes give every variable its original offset. */
+#include "leg.h"
+
+/* 0510 LockedDoor records; an entry with bit7 in dungeon_level ends the list */
+LockedDoor locked_door_table[271] = {GAME_DATA};
+uint8_t gap_34bf_094c[2] = {0xff, 0xff};  /* 094c  */
+uint8_t random_room_door_locks[4] = {0};  /* 094e Template number of the adjoining fixed room per side N,E,S,W of a generated room, bit7 none. Its door objects are shared with that room */
+uint8_t direction_variables[16] = {0};  /* 0952 Direction values (0-3) for moving platforms, used by trigger types 7 and 8 */
+/* 0962 294 RoomTrigger records of 8 bytes, ended by a byte with bit7 */
+RoomTrigger room_triggers[294] = {GAME_DATA};
+/* 1292  */
+uint8_t gap_34bf_1292[34] = {GAME_DATA};
+/* 12b4 rune sequences of trigger type 11h, ended by ff */
+NEAR_PTR(Rune) trigger_spell_table[10] = {
+    (Rune *)0x12c8, (Rune *)0x12cc, (Rune *)0x12cf, (Rune *)0x12d3,
+    (Rune *)0x12d8, (Rune *)0x12de, (Rune *)0x12e4, (Rune *)0x12e7,
+    (Rune *)0x12eb, (Rune *)0x12ed};
+/* 12c8  */
+uint8_t gap_34bf_12c8[44] = {GAME_DATA};
+uint16_t floor_items_size = 0;  /* 12f4 Offset from 12f6 of the current room's floor item record (kept last) */
+uint8_t floor_items_db[4096] = {0};  /* 12f6 FloorRecord store: header, then piles {cell, entries-1, (item, count)...}; the current room is the last record */
+/* 22f6 Big-endian offsets into level_room_bitmaps indexed by dungeon*8+level, bit15 none */
+Offset level_map_offsets[64] = {
+    0x15, 1, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0x17, 2, 3, 4, 5, 6, 7, 8, 9,
+    0xa, 0xb, 0x14, 0x13, 0xe, 0xffff, 0xffff, 0xffff, 0xc, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
+    0, 0xd, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xf, 0x16, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
+    0x10, 0x11, 0x12, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff};
+/* 2376 16 big-endian row words per level: bit (15-x) = room exists */
+uint8_t level_room_bitmaps[6144] = {GAME_DATA};

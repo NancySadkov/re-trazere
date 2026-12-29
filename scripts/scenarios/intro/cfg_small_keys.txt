@@ -1,0 +1,4 @@
+# vga, keys
+set config VIDEO=vga SOUND=none LOCATOR=keys HASH=8 ROUTE=ok
+wait exit
+expect bios_comm.video_type != 0xff

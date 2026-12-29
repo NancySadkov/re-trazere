@@ -1,0 +1,78 @@
+/* LEGGO data: file names and texts of dungeon and inventory, disk requests, sound tables, palettes.
+   The order and sizes give every variable its original offset. */
+#include "leg.h"
+
+uint8_t sprite_file_name[13] = {0x53, 0x50, 0x49, 0x54, 0x5c, 0x4d, 0x30, 0x30, 0x2e, 0x50, 0x41, 0x43, 0};  /* 7e06 digits patched: M00-M21 figure sprites (3c00h bytes = 40 frames 32x32x3 planes), M80-M87 per dungeon data to DS:5042 */
+uint8_t path_fixture_pac[12] = {0x50, 0x41, 0x43, 0x53, 0x5c, 0x46, 0x30, 0x2e, 0x50, 0x41, 0x43, 0};  /* 7e13 F0/F1 object graphics to 29f4:0, F2 dungeon specific parts */
+uint8_t path_tiles_pac[16] = {0x50, 0x41, 0x43, 0x53, 0x5c, 0x54, 0x49, 0x4c, 0x45, 0x53, 0x32, 0x2e, 0x50, 0x41, 0x43, 0};  /* 7e1f diamond mask + 118 floor shapes to 1d47:1adc */
+uint8_t path_tiles_extra_pac[16] = {0x50, 0x41, 0x43, 0x53, 0x5c, 0x54, 0x49, 0x4c, 0x45, 0x53, 0x58, 0x2e, 0x50, 0x41, 0x43, 0};  /* 7e2f 7 dungeon sets: 600h bytes shapes, then 200h bytes floor code table each */
+char path_victory_pac[19] = "PACS\134PARTYUSA.PAC\000\220";  /* 7e3f full screen picture */
+uint8_t colour_stub_offsets[16] = {4, 0xe, 2, 0xc, 0, 5, 0x13, 9, 7, 0x11, 0x1d, 0x16, 0x1f, 0x18, 0x26, 0x24};  /* 7e52 logical colour -> code offset from 1000:74e3 of the stub that ORs its planes */
+uint8_t text_colour = 8;  /* 7e62 Foreground colour of the character printer */
+uint8_t text_background_colour = 7;  /* 7e63 Background colour of the character printer */
+uint8_t popup_text_buffer[4] = {0};  /* 7e64 digits, ff ended (first used as colour palette) */
+char action_words[25] = "SHUT\377OPEN\377LOOK\377TAKE\377PUSH\377";  /* 7e68 SHUT,OPEN,LOOK,TAKE,PUSH each ff terminated, 5 bytes apart */
+NEAR_PTR(uint8_t) class_action_names[4] = {0x7e89, 0x7e98, 0x7ea5, 0x7eb4};  /* 7e81 pointers by class: BERSERKER RAGE, CAST SPELL, BARDISH MELODY, HIDE IN SHADOW */
+/* 7e89  */
+uint8_t gap_34bf_7e89[58] = {GAME_DATA};
+/* 7ec3 Title text "Known Songs" */
+uint8_t text_known_songs[17] = {GAME_DATA};
+uint8_t gap_34bf_7ed4[2] = {0x73, 0xff};  /* 7ed4  */
+/* 7ed6 Af Df Ac Str Int Spd Dex Con Lck and hits template */
+StatisticsText txt_statistics = {{
+    0xfc, 6, 7, 0xfe, 0, 0x41, 0x66, 0x3a, 0x20, 0xfe, 0xa, 0xf7, 0, 0, 0, 0,
+    0xfc, 0xf, 7, 0xfe, 0, 0x44, 0x66, 0x3a, 0x20, 0xfe, 0xa, 0xf7, 0, 0, 0, 0,
+    0xfc, 0x18, 7, 0xfe, 0, 0x41, 0x63, 0x3a, 0x20, 0xfe, 0xa}, 0x2b, {0xf7}, 0, 0, 0, {
+    0, 0xfc, 6, 8, 0xfe, 1, 0x53, 0x74, 0x72, 0x20, 0xfe, 0xc, 0xf7, 0, 0, 0,
+    0, 0xfc, 0xf, 8, 0xfe, 1, 0x49, 0x6e, 0x74, 0x20, 0xfe, 0xc, 0xf7, 0, 0, 0,
+    0, 0xfc, 0x18, 8, 0xfe, 1, 0x53, 0x70, 0x64, 0x20, 0xfe, 0xc, 0xf7, 0, 0, 0,
+    0, 0xfc, 6, 9, 0xfe, 1, 0x44, 0x65, 0x78, 0x20, 0xfe, 0xc, 0xf7, 0, 0, 0,
+    0, 0xfc, 0xf, 9, 0xfe, 1, 0x43, 0x6f, 0x6e, 0x20, 0xfe, 0xc, 0xf7, 0, 0, 0,
+    0, 0xfc, 0x18, 9, 0xfe, 1, 0x4c, 0x63, 0x6b, 0x20, 0xfe, 0xc, 0xf7, 0, 0, 0,
+    0, 0xfc, 0xd, 0xc, 0xfe, 0xc, 0x2f, 0xf7, 0, 0, 0, 0, 0xfc, 5, 0xc, 0xfe,
+    0, 0x48, 0x69, 0x74, 0x73, 0x20, 0xfe, 0xa, 0xff}};
+uint8_t txt_cannot_use[16] = {0x20, 0x63, 0x61, 0x6e, 0x27, 0x74, 0x20, 0x75, 0x73, 0x65, 0x20, 0x74, 0x68, 0x61, 0x74, 0xff};  /* 7f7f " can't use that" */
+uint8_t txt_held_item_line[16] = {0xfc, 5, 0xe, 0xfe, 4, 0xfd, 0xf, 0xf9, 0, 0xf9, 0, 0xff, 0xfc, 0, 0, 0xfe};  /* 7f8f Held item name template; byte 0 set to ff requests the "can't use that" message */
+/* 7f9f  */
+uint8_t gap_34bf_7f9f[19] = {GAME_DATA};
+MapTownLine txt_map_town_name = {{0xfc}, 0xc, {2, 0xfe, 9, 0xfd, 0xf}, 0, {0x66, 0xff}};  /* 7fb2 Column at +1, string index at +7 */
+MapLevelLine txt_map_level = {{0x20, 0x2d, 0x20, 0x4c, 0x65, 0x76, 0x65, 0x6c, 0x20}, 0x30, {0xff}};  /* 7fbc " - Level 0", digit at +9 */
+uint8_t gap_34bf_7fc7[1] = {0x90};  /* 7fc7  */
+uint8_t big_char_image[48] = {0};  /* 7fc8 scratch 8x8 glyph as 16 px 3-plane image */
+PointerSaveUnder pointer_save_under = {0, {0}};  /* 7ff8 Screen contents under the mouse pointer */
+uint8_t world_disk_probe_name[13] = {0x50, 0x41, 0x43, 0x53, 0x5c, 0x41, 0x30, 0x30, 0x2e, 0x50, 0x41, 0x43, 0};  /* 807a PACS\A00.PAC */
+/* 8087 Please insert LEGEND WORLD disk */
+uint8_t msg_insert_world_disk[57] = {GAME_DATA};
+uint8_t dungeon_disk_probe_name[13] = {0x53, 0x50, 0x49, 0x54, 0x5c, 0x4d, 0x30, 0x30, 0x2e, 0x50, 0x41, 0x43, 0};  /* 80c0 SPIT\M00.PAC */
+/* 80cd Please insert LEGEND DUNGEON disk */
+uint8_t msg_insert_dungeon_disk[59] = {GAME_DATA};
+uint8_t game_disk_probe_name[12] = {0x50, 0x41, 0x43, 0x53, 0x5c, 0x46, 0x30, 0x2e, 0x50, 0x41, 0x43, 0};  /* 8108 PACS\F0.PAC */
+/* 8114 Please insert LEGEND GAME disk */
+uint8_t msg_insert_game_disk[56] = {GAME_DATA};
+uint8_t sound_driver_file_name[13] = {0x50, 0x41, 0x43, 0x53, 0x5c, 0x53, 0x30, 0x30, 0x2e, 0x42, 0x49, 0x4e, 0};  /* 814c PACS\S00.BIN */
+uint8_t music_file_name[13] = {0x50, 0x41, 0x43, 0x53, 0x5c, 0x52, 0x34, 0x32, 0x2e, 0x50, 0x41, 0x43, 0};  /* 8159 PACS\R42.PAC, digits patched at +6 */
+/* 8166 indexed by SoundEffect; id 10h would read the first byte of song_tune_map */
+DriverSound sound_effect_map[16] = {
+    DRV_DAMAGE, DRV_FLASH_8FRAME_1, DRV_FLASH_8FRAME_2, DRV_FLASH_8FRAME_3,
+    DRV_FLASH_4FRAME, DRV_MELEE_HIT, DRV_UNLOCK_DOOR_2, DRV_UNLOCK_DOOR_3,
+    DRV_UNLOCK_DOOR_4, DRV_PRESSURE_TILE, DRV_BUTTON, DRV_LEVER,
+    DRV_MOVE_DOOR_2, DRV_MOVE_DOOR_3, DRV_MOVE_DOOR_4, DRV_DAMAGE};
+/* 8176 indexed by Song */
+DriverTune song_tune_map[8] = {
+    TUNE_THIEF_OF_DOLIK_PASS,
+    TUNE_WARRIORS_AWAKING,
+    TUNE_BALLAD_ELEANOR,
+    TUNE_KIJAMS_LITANY,
+    TUNE_SMITHIE_SONG,
+    TUNE_MARCH_OF_THE_BOLD_ONES,
+    TUNE_ADIEU_SWEET_DULLARD,
+    TUNE_DANCE_OF_THE_FAERIE_QUEEN};
+/* 817e 16 RGB entries for INT 10h AX=1012 (video type 7/8) */
+uint8_t palette_dac[24] = {GAME_DATA};
+/* 8196 colours 8-15, loaded to DAC 10h-17h for type 7 */
+uint8_t vga_palette_high[24] = {GAME_DATA};
+/* 81ae EGA palette registers for INT 10h AX=1002 */
+uint8_t palette_ega[17] = {
+    0, 0x10, 0x11, 7, 0, 7, 0x15, 0x17, 1, 2, 6, 0x12, 4, 0x12, 0x14, 0x16,
+    0};
+uint8_t gap_34bf_81bf[1] = {0};  /* 81bf  */

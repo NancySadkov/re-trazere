@@ -1,0 +1,23 @@
+# What port/tools/offsets.py must not take for an address: name as it prints it      # reason
+common/common.h:ax      # registers for int86/intdos: hold anything
+common/common.h:bx
+common/common.h:cx
+common/common.h:dx
+common/common.h:ds
+common/common.h:es
+common/common.h:value   # argument of WORD_AT and the like
+leggo/leg.h:ax
+leggo/leg.h:bx
+leggo/leg.h:cx
+leggo/leg.h:dx
+leggo/leg.h:ds
+leggo/leg.h:es
+leggo/system.h:value
+leggo/blit3.c:size                  # difference of two offsets
+leggo/dungstat.c:floor_items_size   # sizes; the offset of the last record is the size of those before
+leggo/flooritm.c:kept_size
+leggo/flooritm.c:old_size
+leggo/flooritm.c:tail_size
+s00/midi.c:i                        # numbers of voices, tracks and slots, also used times 2 as offset
+s00/adlib.c:i
+s00/roland.c:i

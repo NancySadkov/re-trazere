@@ -1,0 +1,74 @@
+# Artificer (Creyndor): list, buying, selling, and the price limit read outside of its table when the sewer is offered
+wait 3
+poke quest_stage = QUEST_KILL_KING
+town 3
+until current_scene != 0xff max 60
+wait 5
+key 3
+wait 3
+shot shop
+key 1
+wait 3
+shot list
+key pgdn
+wait 3
+key pgdn
+wait 3
+key pgdn
+wait 3
+key pgdn
+wait 3
+key pgdn
+wait 3
+key pgdn
+wait 3
+key pgdn
+wait 3
+shot list_end
+poke heroes[0].gold_lo = 60000
+key 1
+wait 3
+key 2
+wait 3
+key 3
+wait 3
+key 4
+wait 3
+key 5
+wait 3
+shot bought
+key esc
+wait 3
+poke heroes[0].held_index = 2
+poke heroes[0].inventory[2] = ITEM_HORN
+key 2
+wait 3
+shot sell
+key y
+wait 3
+poke heroes[0].held_index = 5
+poke heroes[0].inventory[5] = 0x71
+key 2
+wait 3
+key y
+wait 3
+shot sold
+poke heroes[0].held_index = 5
+poke heroes[0].inventory[5] = 1
+key 2
+wait 3
+shot no_trade
+poke quest_stage = 0x4006
+key 1
+wait 3
+shot list_bug
+key pgdn
+wait 3
+key pgdn
+wait 3
+poke quest_stage = 0x8003
+key esc
+wait 3
+key 1
+wait 3
+shot list_stage3

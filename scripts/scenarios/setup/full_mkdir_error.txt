@@ -1,0 +1,6 @@
+# the directory cannot be made
+full
+disk a 720 dist1
+disk a 720 dist2
+fail 39 skip 0 times 0 code 3
+keys enter y down*3 enter y y

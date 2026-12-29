@@ -1,0 +1,3 @@
+# another card than the detected one
+keys enter n enter enter enter y enter
+screen VIDEO: a Color Graphics Adapter

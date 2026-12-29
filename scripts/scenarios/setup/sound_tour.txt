@@ -1,0 +1,4 @@
+# all keys of a menu, each sound card by way of "Modify which item"
+keys enter y down*7 up*9 home end left*2 right space*3 home f1 x esc enter end enter
+keys n down*2 enter home down enter y enter
+screen SOUND: AdLib

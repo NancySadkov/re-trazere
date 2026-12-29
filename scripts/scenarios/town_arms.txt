@@ -1,0 +1,103 @@
+# Blacksmith (Creyndor): list with pages, hover prices, buying until full, selling, wrong goods
+wait 3
+poke quest_stage = QUEST_DELIVER_CRYSTAL
+town 3
+until current_scene != 0xff max 60
+wait 5
+key 1
+wait 3
+shot shop
+key 2
+wait 3
+shot what_selling
+key 1
+wait 3
+shot list
+move town_regions[11] 40 4
+wait 3
+shot price1
+move town_regions[11] 40 28
+wait 3
+shot price4
+move 20 20
+wait 2
+key pgup
+wait 3
+key pgdn
+wait 3
+shot list2
+click town_regions[10]
+wait 3
+click town_regions[10]
+wait 3
+click town_regions[10]
+wait 3
+click town_regions[10]
+wait 3
+shot list_end
+move town_regions[11] 40 28
+wait 2
+click town_regions[9]
+wait 3
+key 6
+wait 3
+key 2
+wait 3
+key y
+wait 3
+poke heroes[0].gold_lo = 50000
+click town_regions[11] 40 12
+wait 3
+shot bought
+click town_regions[11] 40 4
+wait 3
+click town_regions[11] 40 20
+wait 3
+click town_regions[11] 40 28
+wait 3
+click town_regions[11] 40 36
+wait 3
+poke heroes[0].inventory[0] = 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+click town_regions[11] 40 4
+wait 3
+print heroes[0].gold_lo heroes[0].held_index
+key esc
+wait 3
+poke heroes[0].held_index = 3
+poke heroes[0].equipment[4] = 3
+key 2
+wait 3
+shot sell
+key space
+wait 3
+key n
+wait 3
+key 2
+wait 3
+key y
+wait 3
+shot sold
+expect heroes[0].inventory[3] == 0
+expect heroes[0].equipment[4] == 0xff
+poke heroes[0].held_index = 5
+poke heroes[0].inventory[5] = 0x60
+key 2
+wait 3
+shot no_trade
+poke heroes[0].inventory[5] = ITEM_PERMIT
+key 2
+wait 3
+key esc
+wait 3
+poke heroes[0].inventory[5] = 0x30
+key 2
+wait 3
+shot sell2
+poke selected_hero = 1
+click town_regions[11] 40 36
+wait 3
+shot sold2
+key esc
+wait 3
+key esc
+wait 3

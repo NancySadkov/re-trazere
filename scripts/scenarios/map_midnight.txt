@@ -1,0 +1,23 @@
+# Clock from 23 to 1 o'clock: garrisons of the enemy march out, random armies, then no free army slot
+wait 3
+poke game_hour = 23
+poke game_minute = 50
+poke site_garrison[0] = 0x80ff
+poke site_garrison[8] = 0x8100
+poke site_garrison[12] = 0x8014
+poke evil_level = 9
+poke evil_base = 0x27
+until game_hour == 1 max 60
+shot armies
+print army_mobs[0].strength army_mobs[1].strength army_mobs[2].strength army_mobs[3].strength army_mobs[4].strength
+expect army_mobs[0].strength != 0xff
+expect site_aid_requested[0] == 1
+poke site_garrison[9] = 0x8200
+poke site_garrison[10] = 0x8200
+repeat 12
+poke game_hour = 0
+poke frame_counter = 31
+wait 2
+end
+shot all_out
+expect army_mobs[7].strength != 0xff

@@ -1,0 +1,450 @@
+# doors: on the cell of the door in all directions, turned round while they move, locked doors of corridors, a monster in front of a locked door. Written by gen_dun.py
+wait 3
+
+# level 01 room 2, door on cell 44
+poke level_room_bitmaps+0x120 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # no monsters
+dungeon 0 1 0xd1 0x59
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke heroes[0].cell = 0x404
+poke heroes[0].target = 0x404
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[44] = 0xf0
+poke heroes[0].order.action_mode = 0x0
+poke occupancy_map[44] = 0
+poke heroes[0].cell = 0x404
+poke heroes[0].target = 0x404
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[44] = 0xf0
+poke heroes[0].target = 0x404
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x8
+wait 3
+expect room_doors[0].state & 0xf
+wait 7
+poke heroes[0].target = 0x404
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x10
+wait 3
+poke heroes[0].target = 0x404
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x8
+wait 3
+poke heroes[0].target = 0x404
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x10
+wait 12
+poke occupancy_map[44] = 0
+poke heroes[0].cell = 0x404
+poke heroes[0].target = 0x404
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 1
+poke heroes[0].sprite_frame = 1
+poke occupancy_map[44] = 0xf0
+poke heroes[0].target = 0x404
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x8
+wait 3
+expect room_doors[0].state & 0xf
+wait 6
+poke heroes[0].target = 0x404
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x10
+wait 3
+poke heroes[0].target = 0x404
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x8
+wait 3
+poke heroes[0].target = 0x404
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x10
+wait 12
+poke occupancy_map[44] = 0
+poke heroes[0].cell = 0x404
+poke heroes[0].target = 0x404
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 2
+poke heroes[0].sprite_frame = 2
+poke occupancy_map[44] = 0xf0
+poke heroes[0].target = 0x404
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x8
+wait 3
+expect room_doors[0].state & 0xf
+wait 5
+poke heroes[0].target = 0x404
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x10
+wait 3
+poke heroes[0].target = 0x404
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x8
+wait 3
+poke heroes[0].target = 0x404
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x10
+wait 12
+poke occupancy_map[44] = 0
+poke heroes[0].cell = 0x404
+poke heroes[0].target = 0x404
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 3
+poke heroes[0].sprite_frame = 3
+poke occupancy_map[44] = 0xf0
+poke heroes[0].target = 0x404
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x8
+wait 3
+expect room_doors[0].state & 0xf
+wait 6
+poke heroes[0].target = 0x404
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x10
+wait 3
+poke heroes[0].target = 0x404
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x8
+wait 3
+poke heroes[0].target = 0x404
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x10
+wait 12
+shot door_0
+
+# level 11 room a, door on cell 53
+poke level_room_bitmaps+0x320 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # no monsters
+dungeon 1 1 0xa3 0x40
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke occupancy_map[14] = 0
+poke heroes[0].cell = 0x305
+poke heroes[0].target = 0x305
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[35] = 0xf0
+poke heroes[0].order.action_mode = 0x0
+poke occupancy_map[35] = 0
+poke heroes[0].cell = 0x305
+poke heroes[0].target = 0x305
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[35] = 0xf0
+poke heroes[0].target = 0x305
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x8
+wait 3
+expect room_doors[1].state & 0xf
+wait 6
+poke heroes[0].target = 0x305
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x10
+wait 3
+poke heroes[0].target = 0x305
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x8
+wait 3
+poke heroes[0].target = 0x305
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x10
+wait 12
+poke occupancy_map[35] = 0
+poke heroes[0].cell = 0x305
+poke heroes[0].target = 0x305
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 1
+poke heroes[0].sprite_frame = 1
+poke occupancy_map[35] = 0xf0
+poke heroes[0].target = 0x305
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x8
+wait 3
+expect room_doors[1].state & 0xf
+wait 5
+poke heroes[0].target = 0x305
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x10
+wait 3
+poke heroes[0].target = 0x305
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x8
+wait 3
+poke heroes[0].target = 0x305
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x10
+wait 12
+poke occupancy_map[35] = 0
+poke heroes[0].cell = 0x305
+poke heroes[0].target = 0x305
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 2
+poke heroes[0].sprite_frame = 2
+poke occupancy_map[35] = 0xf0
+poke heroes[0].target = 0x305
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x8
+wait 3
+expect room_doors[1].state & 0xf
+wait 6
+poke heroes[0].target = 0x305
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x10
+wait 3
+poke heroes[0].target = 0x305
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x8
+wait 3
+poke heroes[0].target = 0x305
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x10
+wait 12
+poke occupancy_map[35] = 0
+poke heroes[0].cell = 0x305
+poke heroes[0].target = 0x305
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 3
+poke heroes[0].sprite_frame = 3
+poke occupancy_map[35] = 0xf0
+poke heroes[0].target = 0x305
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x8
+wait 3
+expect room_doors[1].state & 0xf
+wait 7
+poke heroes[0].target = 0x305
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x10
+wait 3
+poke heroes[0].target = 0x305
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x8
+wait 3
+poke heroes[0].target = 0x305
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x10
+wait 12
+shot door_80
+
+# level 00 room 2: archway on cell 93, nothing to open or shut
+poke level_room_bitmaps+0x1520 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # no monsters
+dungeon 0 0 0x82 0x7
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke occupancy_map[71] = 0
+poke heroes[0].cell = 0x309
+poke heroes[0].target = 0x309
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[39] = 0xf0
+poke heroes[0].order.action_mode = 0x0
+poke heroes[0].target = 0x309
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x8
+wait 2
+poke heroes[0].target = 0x309
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x10
+wait 2
+expect heroes[0].order.action_mode == 0
+
+# level 00 room c: archway on cell 85, nothing to open or shut
+poke level_room_bitmaps+0x1520 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # no monsters
+dungeon 0 0 0xe3 0x4
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke occupancy_map[41] = 0
+poke heroes[0].cell = 0x508
+poke heroes[0].target = 0x508
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[58] = 0xf0
+poke heroes[0].order.action_mode = 0x0
+poke heroes[0].target = 0x508
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x8
+wait 2
+poke heroes[0].target = 0x508
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x10
+wait 2
+expect heroes[0].order.action_mode == 0
+
+# level 00 room b: door on cell 85 ahead, but it closes another side; somebody stands there
+poke level_room_bitmaps+0x1520 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # no monsters
+call click_exit_inventory        # empties the stack: every entry by a call leaves something there
+wait 1
+dungeon 0 0 0xb4 0x5
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke occupancy_map[51] = 0
+poke heroes[0].cell = 0x608
+poke heroes[0].target = 0x608
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[68] = 0xf0
+poke heroes[0].order.action_mode = 0x0
+poke heroes[1].cell = 0x508
+poke heroes[1].target = 0x508
+poke heroes[1].action = 0xff
+poke heroes[1].path_steps_left = 0xff
+poke heroes[1].delay = 0
+poke heroes[1].facing = 2
+poke heroes[1].sprite_frame = 2
+poke occupancy_map[58] = 0xf1
+poke heroes[1].delay = 0xf0
+poke heroes[0].target = 0x508
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x8
+wait 4
+poke heroes[0].target = 0x508
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x10
+wait 4
+
+# level 00 room f: shut at a locked door
+poke level_room_bitmaps+0x1520 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # no monsters
+dungeon 0 0 0xc5 0x4
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke occupancy_map[41] = 0
+poke heroes[0].cell = 0x208
+poke heroes[0].target = 0x208
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 2
+poke heroes[0].sprite_frame = 2
+poke occupancy_map[28] = 0xf0
+poke heroes[0].order.action_mode = 0x0
+poke heroes[0].target = 0x208
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x10
+wait 3
+expect room_doors[2].gfx_other & 0x40
+expect heroes[0].order.action_mode == 0
+
+# locked door between a corridor and a fixed room, seen from the corridor
+poke level_room_bitmaps+0x1520 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # no monsters
+dungeon 0 0 0x81 0x55
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke heroes[0].cell = 0x105
+poke heroes[0].target = 0x105
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[15] = 0xf0
+poke heroes[0].order.action_mode = 0x0
+shot corridor
+poke heroes[0].target = 0x5
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x8
+wait 3
+poke heroes[0].inventory[15] = 0x8b
+poke heroes[0].equipment[7] = 15
+poke heroes[0].target = 0x5
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x8
+wait 3
+expect room_doors[2].gfx_other !& 0x40
+expect locked_door_table[7].key == 0xff
+expect heroes[0].inventory[15] == 0
+# the neighbour room is not known: nothing opens it
+poke locked_door_table[7].key = 6
+poke room_doors[2].gfx = 0x4c
+poke room_doors[2].gfx_other = 0x4c
+poke room_doors[2].state = 0
+poke random_room_door_locks = 0xff 0xff 0xff 0xff
+poke occupancy_map[15] = 0
+poke heroes[0].cell = 0x105
+poke heroes[0].target = 0x105
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[15] = 0xf0
+poke heroes[0].target = 0x5
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x8
+wait 3
+expect room_doors[2].gfx_other & 0x40
+
+# a monster enters by an exit with a locked door: it turns back, the second time it goes
+call click_exit_inventory
+wait 1
+poke visited_rooms = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+poke level_room_bitmaps+0x20 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+poke level_room_bitmaps+0x1520 = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+dungeon 0 0 0x74 0x70
+wait 1
+poke heroes[0].hp = 900
+poke heroes[0].hp_max = 900
+poke heroes[1].hp = 900
+poke heroes[1].hp_max = 900
+poke heroes[2].hp = 900
+poke heroes[2].hp_max = 900
+poke heroes[3].hp = 900
+poke heroes[3].hp_max = 900
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+# monster 0 is the record at 483e
+poke occupancy_map[67] = 0
+poke heroes+18490 = 0x7 0x9 0x7 0x5 0xff 0x0
+poke heroes+18496 = 0x0 0x0 0x0 0x0 0x3 0x0 0x0
+poke occupancy_map[97] = 0xf4
+wait 3
+shot turns_back
+wait 10
+wait 6

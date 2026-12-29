@@ -1,0 +1,47 @@
+# cell triggers of level 51 (dungeon and level): every record fired in its room. Written by gen_trig.py
+set at fire_cell_trigger
+wait 3
+poke level_room_bitmaps+0x1620 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # all rooms visited before: no monsters
+
+# record 242: room 8 cell 51 type 0a args 22 87 82 27: walk
+dungeon 5 1 0x86 0x52
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+click 224 63
+wait 10
+expect heroes[0].cell == 0x202
+wait 3
+
+# record 243: room 8 cell 59 type 12 args 51 08 51 ff: walk
+dungeon 5 1 0x86 0x58
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+click 96 127
+wait 3
+expect room_triggers[242].opcode == 0xff
+wait 3
+poke room_triggers+1939 = 0xa
+
+# record 244: room 8 cell 50 type 10 args 0a 00 00 00: stand
+poke quest_stage = 10
+dungeon 5 1 0x86 0x50
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke occupancy_map[22] = 0x0
+poke heroes[0].cell = 0x5
+poke heroes[0].target = 0x5
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 1
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[5] = 0xf0
+wait 1
+expect quest_stage == 11
+wait 3

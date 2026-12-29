@@ -1,0 +1,50 @@
+# pointer moved by the keys: speeds, edges, fire keys (right is faster while they are held: bug of the original)
+set locator 0
+until anim_state & ANIM_IDLE max 400
+wait 3
+hold left 60
+wait 64
+hold up 50
+wait 54
+hold right 70
+wait 74
+hold down 70
+wait 74
+hold left 3
+wait 7
+hold right 1
+wait 5
+hold up 12
+wait 16
+hold left 13
+wait 17
+hold down 2
+wait 6
+hold ctrl 3
+wait 7
+hold kp5 3
+wait 7
+poke held_direction_keys.now = 9
+wait 20
+poke held_direction_keys.now = 0x18
+wait 20
+poke held_direction_keys.now = 0x38
+wait 20
+poke held_direction_keys.now = 0x26
+wait 20
+poke held_direction_keys.now = 0x0f
+wait 20
+poke held_direction_keys.now = 0
+wait 3
+poke pointer_x = 0xb8
+poke pointer_y = 0xb8
+wait 3
+hold ctrl 6
+wait 30
+poke pointer_x = 0x100
+poke pointer_y = 0xaa
+wait 3
+hold kp5 40
+wait 60
+key esc
+wait exit

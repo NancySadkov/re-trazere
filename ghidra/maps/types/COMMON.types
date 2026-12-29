@@ -1,0 +1,115 @@
+enum	VideoType	1		BiosCommArea.video_type
+c	VIDEO_CGA	0x0	mode 4
+c	VIDEO_TANDY	0x2	mode 9
+c	VIDEO_EGA	0x6	mode 0Dh
+c	VIDEO_VGA	0x7	mode 0Dh with VGA palette
+c	VIDEO_MCGA	0x8	mode 13h; LEGGO only
+c	VIDEO_CHECK_FAILED	0xff	INTRO configuration check failed
+enum	LocatorType	1		BiosCommArea.locator
+c	LOCATOR_KEYBOARD	0x0	
+c	LOCATOR_MOUSE	0x1	
+enum	SoundType	1		BiosCommArea.sound_type
+c	SOUND_ADLIB	0x0	S00.BIN
+c	SOUND_ROLAND	0x1	S00.BIN, MT-32
+c	SOUND_SPEAKER_FALLBACK	0x2	set by LEGGO when memory is short
+c	SOUND_SPEAKER	0x3	R42.BIN
+c	SOUND_NONE	0x4	
+enum	ScanCode	1		PC XT keyboard make codes
+c	KEY_NONE	0x0	
+c	KEY_ESC	0x1	
+c	KEY_1	0x2	
+c	KEY_2	0x3	
+c	KEY_3	0x4	
+c	KEY_4	0x5	
+c	KEY_5	0x6	
+c	KEY_6	0x7	
+c	KEY_7	0x8	
+c	KEY_8	0x9	
+c	KEY_9	0xa	
+c	KEY_0	0xb	
+c	KEY_MINUS	0xc	
+c	KEY_EQUALS	0xd	
+c	KEY_BACKSPACE	0xe	
+c	KEY_TAB	0xf	
+c	KEY_Q	0x10	
+c	KEY_W	0x11	
+c	KEY_E	0x12	
+c	KEY_R	0x13	
+c	KEY_T	0x14	
+c	KEY_Y	0x15	
+c	KEY_U	0x16	
+c	KEY_I	0x17	
+c	KEY_O	0x18	
+c	KEY_P	0x19	
+c	KEY_LBRACKET	0x1a	
+c	KEY_RBRACKET	0x1b	
+c	KEY_ENTER	0x1c	
+c	KEY_CTRL	0x1d	
+c	KEY_A	0x1e	
+c	KEY_S	0x1f	
+c	KEY_D	0x20	
+c	KEY_F	0x21	
+c	KEY_G	0x22	
+c	KEY_H	0x23	
+c	KEY_J	0x24	
+c	KEY_K	0x25	
+c	KEY_L	0x26	
+c	KEY_SEMICOLON	0x27	
+c	KEY_QUOTE	0x28	
+c	KEY_BACKQUOTE	0x29	
+c	KEY_LSHIFT	0x2a	
+c	KEY_BACKSLASH	0x2b	
+c	KEY_Z	0x2c	
+c	KEY_X	0x2d	
+c	KEY_C	0x2e	
+c	KEY_V	0x2f	
+c	KEY_B	0x30	
+c	KEY_N	0x31	
+c	KEY_M	0x32	
+c	KEY_COMMA	0x33	
+c	KEY_PERIOD	0x34	
+c	KEY_SLASH	0x35	
+c	KEY_RSHIFT	0x36	
+c	KEY_KP_STAR	0x37	
+c	KEY_ALT	0x38	
+c	KEY_SPACE	0x39	
+c	KEY_CAPSLOCK	0x3a	
+c	KEY_F1	0x3b	
+c	KEY_F2	0x3c	
+c	KEY_F3	0x3d	
+c	KEY_F4	0x3e	
+c	KEY_F5	0x3f	
+c	KEY_F6	0x40	
+c	KEY_F7	0x41	
+c	KEY_F8	0x42	
+c	KEY_F9	0x43	
+c	KEY_F10	0x44	
+c	KEY_NUMLOCK	0x45	
+c	KEY_SCROLLLOCK	0x46	
+c	KEY_HOME	0x47	
+c	KEY_UP	0x48	
+c	KEY_PGUP	0x49	
+c	KEY_KP_MINUS	0x4a	
+c	KEY_LEFT	0x4b	
+c	KEY_KP5	0x4c	
+c	KEY_RIGHT	0x4d	
+c	KEY_KP_PLUS	0x4e	
+c	KEY_END	0x4f	
+c	KEY_DOWN	0x50	
+c	KEY_PGDN	0x51	
+c	KEY_INS	0x52	
+c	KEY_DEL	0x53	
+enum	TextCode	1		control bytes in text strings
+c	TXT_NUMBER	0xf7	32-bit number follows
+c	TXT_CURSOR	0xfc	x y follow
+c	TXT_BACKGROUND	0xfd	colour follows
+c	TXT_COLOUR	0xfe	colour follows
+c	TXT_END	0xff	
+s	0x08	BiosCommArea		at 0000:04F0, shared by all programs | +00 VideoType video_type 0=CGA 2=Tandy 6=EGA 7=VGA (mode 0Dh), 8 = MCGA mode 13h accepted by LEGGO but never set by INTRO; FFh = INTRO check failed (LBOOT exits) | +01 LocatorType locator 0=keyboard 1=mouse | +02 SoundType sound_type 0=AdLib(S00) 1=Roland MT-32(S00) 2=speaker (LEGGO fallback when memory is short) 3=speaker/other or Roland init failed, 4=none | +03 b saved_video_mode BIOS mode before INTRO, restored by LEGGO | +04 w save_segment 0xF00-paragraph block allocated by LBOOT: first word ABCDh = show menu; 1F 2E 3D 4C = a saved game was loaded; else SELECT character block | +06 w tick_countdown decremented to 0 by LBOOT's timer ISR at 54.6 Hz
+c	INT_SYSTEM	0x15	
+c	INT_KEYBOARD	0x16	
+c	INT_TIME	0x1a	
+c	INT_MOUSE	0x33	
+c	INT_VIDEO	0x10	
+c	INT_DISK	0x13	
+c	INT_DOS	0x21	software interrupt numbers

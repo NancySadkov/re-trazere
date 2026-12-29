@@ -1,0 +1,8 @@
+# a disk whose label begins like a play disk
+full
+disk a 720 dist1
+disk a 720 dist2
+disk b 720 label=LEG
+disk b 720 label=LEGACY
+disk b 720
+keys enter y down enter y up*2 enter up enter enter enter y enter enter swap:b2 enter enter swap:b3 enter swap:a2 enter enter enter

@@ -1,0 +1,3 @@
+# Alt-X in the menu of the destination
+full
+keys enter y down altx y

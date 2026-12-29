@@ -1,0 +1,10 @@
+# other names for the files: a pattern with ? and *, a fixed name
+full
+disk a 720 dist1
+disk a 720 dist2
+poke text_automagic_done '?????.PAC','N???.*','ONE.PAC','OTHER.NAM'
+poke file_rules+24 @text_automagic_done
+poke file_rules+26 @text_automagic_done+10
+poke file_rules+48 @text_automagic_done+17
+poke file_rules+50 @text_automagic_done+25
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 enter

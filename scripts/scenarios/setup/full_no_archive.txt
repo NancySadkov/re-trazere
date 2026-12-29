@@ -1,0 +1,6 @@
+# an archive is not on the disk: the others are copied, its files are missing
+full
+disk a 720 dist1 -LEGEND02.TZF
+disk a 720 dist2
+installed 9
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 enter

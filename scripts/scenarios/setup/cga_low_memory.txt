@@ -1,0 +1,4 @@
+# less memory. The message "not enough memory" needs less than 44 KB, but then SETUP itself does not start
+memory 420
+keys enter n enter enter down enter enter enter y enter enter
+machine svga_s3

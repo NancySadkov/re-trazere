@@ -1,0 +1,8 @@
+# to two 1.2 MB disks in drive B
+full
+disk a 720 dist1
+disk a 720 dist2
+disk b 1200
+disk b 1200
+installed 15
+keys enter y enter y up*2 enter up enter enter enter y enter enter swap:b2 enter swap:a2 enter enter enter

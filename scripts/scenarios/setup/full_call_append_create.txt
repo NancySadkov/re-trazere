@@ -1,0 +1,5 @@
+# append_and_delete_file: the target cannot be opened
+full
+disk a 720 dist1
+disk a 720 dist2
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 call:append_and_delete_file("NODIR\X.TXT","ENGINE.BIN") enter

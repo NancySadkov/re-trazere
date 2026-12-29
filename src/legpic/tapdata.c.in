@@ -1,0 +1,25 @@
+/* LEGPIC data: file names, scripts and palettes of the animations.
+   The order and sizes give every variable its original offset. */
+#include "program.h"
+
+char far fname_m_tap[11] = "PACS\134M.TAP";  /* 0000 "PACS\M.TAP" (first logo animation). */
+char far fname_d_tap[11] = "PACS\134D.TAP";  /* 000b "PACS\D.TAP" (second animation). */
+char far fname_sound_driver_unused[13] = "PACS\134S00.BIN";  /* 0016 "PACS\S00.BIN" - not referenced. */
+char far fname_music_bank_unused[13] = "PACS\134R02.BIN";  /* 0023 "PACS\R02.BIN" - not referenced. */
+char far fname_mcga_pac[14] = "PACS\134MCGA.PAC";  /* 0030 "PACS\MCGA.PAC" */
+char far fname_4xusa_pac[15] = "PACS\1344XUSA.PAC";  /* 003e "PACS\4XUSA.PAC" */
+char far fname_title_pac[15] = "PACS\134TITLE.PAC";  /* 004d "PACS\TITLE.PAC" */
+uint8_t far script_m_tap[15] = {1, 0x64, 2, 0, 0, 0, 0, 3, 0, 0, 0xa, 6, 1, 0x64, 0xff};  /* 005c Animation script for M.TAP, commands are TapOp. */
+/* 006b Animation script for D.TAP, FF terminated. */
+uint8_t far script_d_tap[187] = {GAME_DATA};
+uint8_t far tap_dac_palette[48] = {0};  /* 0126 VGA DAC palette converted from the .TAP header. */
+/* 0156 EGA palette used with script_m_tap. */
+uint8_t far tap_ega_palette[17] = {
+    0, 0x16, 0x16, 0x14, 0x14, 6, 6, 6, 6, 6, 4, 4, 4, 0, 0, 0x17,
+    0};
+/* 0167 EGA palette for 4XUSA. */
+uint8_t far picture_ega_palette[17] = {
+    0, 0x10, 0x11, 7, 0, 0x10, 0x15, 0x17, 1, 2, 6, 0x12, 4, 0x12, 0x14, 0x16,
+    0};
+/* 0178 VGA DAC palette for 4XUSA (first 8 colours; DAC 10h-17h from +18h). */
+uint8_t far picture_dac_palette[48] = {GAME_DATA};

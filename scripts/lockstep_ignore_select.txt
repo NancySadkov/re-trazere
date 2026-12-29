@@ -1,0 +1,2 @@
+# Differences that lockstep.py does not count for SELECT.EXE (format: lockstep_ignore.txt)
+range 1a78 0640 0842          stack of the original; the rebuild has its own stack segment

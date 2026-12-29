@@ -1,0 +1,81 @@
+# Bottom panel: portraits, dead hero, pool and split with remainder, item strip, mixing for the Runemaster only, inventory and back
+wait 3
+town 6
+until current_scene != 0xff max 60
+wait 5
+poke heroes[0].gold_lo = 0xfff0 1
+poke heroes[1].gold_lo = 3 0
+poke heroes[2].gold_lo = 0x9000 0
+poke heroes[3].gold_lo = 8 0
+key enter
+wait 3
+click town_regions[0]
+wait 3
+shot hero2
+click town_regions[1]
+wait 3
+shot hero3
+click town_regions[5]
+wait 3
+shot pooled
+expect heroes[2].gold_hi == 2
+expect heroes[0].gold_lo == 0
+click town_regions[3]
+wait 3
+shot split
+print heroes[0].gold_lo heroes[1].gold_lo heroes[2].gold_lo heroes[3].gold_lo
+poke heroes[1].gold_lo = 7
+click town_regions[2]
+wait 3
+click town_regions[3]
+wait 3
+click town_regions[5]
+wait 3
+click town_regions[3]
+wait 3
+poke heroes[2].cell.y = 0x80
+click town_regions[0]
+wait 3
+click town_regions[1]
+wait 3
+shot dead_hero
+click town_regions[2]
+wait 3
+click town_regions[7] 4 10
+wait 3
+shot held
+click town_regions[7] 4 10
+wait 3
+click town_regions[7] 40 10
+wait 3
+click town_regions[7] 250 10
+wait 3
+shot held2
+poke selected_hero = 0
+key s
+wait 3
+click town_regions[12]
+wait 3
+shot no_mixing
+expect selected_hero == 0
+click town_regions[4]
+wait 3
+wait idle
+shot inventory
+click inventory_hot_areas[4]
+wait 6
+shot back
+click 100 130
+wait 3
+click 100 60
+wait 3
+hold kpminus 20
+wait 5
+key q
+wait 3
+key 9
+wait 3
+key 0
+wait 3
+key f1
+wait 3

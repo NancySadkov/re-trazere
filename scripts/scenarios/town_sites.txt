@@ -1,0 +1,197 @@
+# every site of the map once: picture, name, menu, bottom panel, leave with the exit button or by a click outside
+set every 4
+wait 3
+poke unshrine_node = 0x70
+poke unshrine_phase = 8
+town 0
+until current_scene != 0xff max 60
+wait 6
+shot 00_Leercote
+expect current_site == 0
+click town_regions[6]
+wait 6
+expect screen_mode_flags == 0
+town 1
+until current_scene != 0xff max 60
+wait 6
+shot 01_Zorendorf
+expect current_site == 1
+click town_regions[6]
+wait 6
+expect screen_mode_flags == 0
+town 2
+until current_scene != 0xff max 60
+wait 6
+shot 02_Delmortis
+expect current_site == 2
+click town_regions[6]
+wait 6
+expect screen_mode_flags == 0
+town 3
+until current_scene != 0xff max 60
+wait 6
+shot 03_Creyndor
+expect current_site == 3
+click town_regions[6]
+wait 6
+expect screen_mode_flags == 0
+town 4
+until current_scene != 0xff max 60
+wait 6
+shot 04_Martindale
+expect current_site == 4
+click town_regions[6]
+wait 6
+expect screen_mode_flags == 0
+town 5
+until current_scene != 0xff max 60
+wait 6
+shot 05_Hightower
+expect current_site == 5
+click town_regions[6]
+wait 6
+expect screen_mode_flags == 0
+town 6
+until current_scene != 0xff max 60
+wait 6
+shot 06_Smathost
+expect current_site == 6
+click town_regions[6]
+wait 6
+expect screen_mode_flags == 0
+town 7
+until current_scene != 0xff max 60
+wait 6
+shot 07_Treihadwyl
+expect current_site == 7
+click town_regions[6]
+wait 6
+expect screen_mode_flags == 0
+town 8
+until current_scene != 0xff max 60
+wait 6
+shot 08_Goriah
+expect current_site == 8
+click town_regions[6]
+wait 6
+expect screen_mode_flags == 0
+town 9
+until current_scene != 0xff max 60
+wait 6
+shot 09_Pongbarn
+expect current_site == 9
+click town_regions[6]
+wait 6
+expect screen_mode_flags == 0
+town 10
+until current_scene != 0xff max 60
+wait 6
+shot 10_Hills_End
+expect current_site == 10
+click town_regions[6]
+wait 6
+expect screen_mode_flags == 0
+town 11
+until current_scene != 0xff max 60
+wait 6
+shot 11_Ebs_Pass
+expect current_site == 11
+click town_regions[6]
+wait 6
+expect screen_mode_flags == 0
+town 12
+until current_scene != 0xff max 60
+wait 6
+shot 12_Groghurst
+expect current_site == 12
+click town_regions[6]
+wait 6
+expect screen_mode_flags == 0
+town 13
+until current_scene != 0xff max 60
+wait 6
+shot 13_Balenhalm
+expect current_site == 13
+click town_regions[6]
+wait 6
+expect screen_mode_flags == 0
+town 14
+until current_scene != 0xff max 60
+wait 6
+shot 14_Titanshal
+expect current_site == 14
+click town_regions[6]
+wait 6
+expect screen_mode_flags == 0
+town 15
+until current_scene != 0xff max 60
+wait 6
+shot 15_Boot_Hill
+expect current_site == 15
+click town_regions[6]
+wait 6
+expect screen_mode_flags == 0
+town 16
+until current_scene != 0xff max 60
+wait 6
+shot 16_Daks_Pond
+expect current_site == 16
+click town_regions[6]
+wait 6
+expect screen_mode_flags == 0
+town 17
+until current_scene != 0xff max 60
+wait 6
+shot 17_Brodfird
+expect current_site == 17
+click town_regions[6]
+wait 6
+expect screen_mode_flags == 0
+town 18
+until current_scene != 0xff max 60
+wait 6
+shot 18_King
+expect current_site == 18
+click town_regions[6]
+wait 6
+expect screen_mode_flags == 0
+town 19
+until current_scene != 0xff max 60
+wait 6
+shot 19_Fagranc
+expect current_site == 19
+click town_regions[6]
+wait 6
+expect screen_mode_flags == 0
+town 20
+until current_scene != 0xff max 60
+wait 6
+shot 20_MoonHenge
+expect current_site == 20
+click town_regions[6]
+wait 6
+expect screen_mode_flags == 0
+town 21
+until current_scene != 0xff max 60
+wait 6
+shot 21_Dark_Tower
+expect current_site == 21
+click town_regions[6]
+wait 6
+expect screen_mode_flags == 0
+town 22
+until current_scene != 0xff max 60
+wait 6
+shot 22_Ancient
+expect current_site == 22
+click town_regions[6]
+wait 6
+expect screen_mode_flags == 0
+town 23
+until current_scene != 0xff max 60
+wait 6
+shot 23_UnShrine
+expect current_site == 23
+click town_regions[6]
+wait 6
+expect screen_mode_flags == 0

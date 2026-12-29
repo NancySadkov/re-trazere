@@ -1,0 +1,513 @@
+{
+"funcs": {
+"0000": {
+"name": "legpic_main",
+"ret": [],
+"args": []
+},
+"008d": {
+"name": "show_first_picture",
+"ret": [],
+"args": []
+},
+"02bb": {
+"name": "load_pac_file",
+"ret": [],
+"args": []
+},
+"02e2": {
+"name": "keyboard_isr",
+"ret": [],
+"args": []
+},
+"030d": {
+"name": "depack_picture",
+"ret": [],
+"args": []
+},
+"031e": {
+"name": "clear_frame_buffer",
+"ret": [],
+"args": []
+},
+"032e": {
+"name": "load_tap_file",
+"ret": [],
+"args": []
+},
+"0368": {
+"name": "play_tap_animation",
+"ret": [],
+"args": []
+},
+"054c": {
+"name": "wait_countdown",
+"ret": [],
+"args": []
+},
+"0558": {
+"name": "seek_animation_frame",
+"ret": [],
+"args": []
+},
+"05cf": {
+"name": "apply_xor_frame",
+"ret": [],
+"args": []
+},
+"05ff": {
+"name": "normalize_ds_si",
+"ret": [
+[
+"DS:SI",
+"",
+4
+]
+],
+"args": [
+[
+"DS:SI",
+"ptr",
+4,
+"byte far *ptr"
+]
+]
+},
+"0613": {
+"name": "print_text",
+"ret": [],
+"args": []
+},
+"0628": {
+"name": "text_control_code",
+"ret": [],
+"args": []
+},
+"0665": {
+"name": "draw_text_char",
+"ret": [],
+"args": []
+},
+"06cb": {
+"name": "depack_pac",
+"ret": [],
+"args": []
+},
+"0713": {
+"name": "depack_expand_byte",
+"ret": [],
+"args": []
+},
+"0736": {
+"name": "depack_expand_next",
+"ret": [],
+"args": []
+},
+"0748": {
+"name": "depack_build_lookup",
+"ret": [],
+"args": []
+},
+"077b": {
+"name": "present_frame",
+"ret": [],
+"args": []
+},
+"08c9": {
+"name": "set_game_palette",
+"ret": [],
+"args": []
+},
+"091e": {
+"name": "init_video_hardware",
+"ret": [],
+"args": []
+}
+},
+"symbols": {
+"int9_vector": [
+0,
+36,
+"FarVector",
+4
+],
+"bios_crtc_port": [
+0,
+1123,
+"w",
+2
+],
+"bios_comm": [
+0,
+1264,
+"BiosCommArea",
+8
+],
+"old_int9_segment": [
+4096,
+733,
+"w",
+2
+],
+"old_int9_offset": [
+4096,
+735,
+"w",
+2
+],
+"last_scancode": [
+4096,
+737,
+"ScanCode",
+1
+],
+"save_block_segment": [
+4096,
+779,
+"w",
+2
+],
+"tap_segment": [
+4096,
+857,
+"w",
+2
+],
+"draw_page_segment": [
+4096,
+859,
+"w",
+2
+],
+"anim_delta_offset": [
+4096,
+861,
+"w",
+2
+],
+"anim_delta_segment": [
+4096,
+863,
+"w",
+2
+],
+"anim_script_start": [
+4096,
+865,
+"w",
+2
+],
+"anim_next_frame": [
+4096,
+867,
+"b",
+1
+],
+"anim_shown_frame": [
+4096,
+868,
+"b",
+1
+],
+"anim_frame_delay": [
+4096,
+869,
+"b",
+1
+],
+"anim_frame_step": [
+4096,
+870,
+"b",
+1
+],
+"anim_last_frame": [
+4096,
+871,
+"b",
+1
+],
+"video_type": [
+4096,
+2333,
+"VideoType",
+1
+],
+"default_dac_palette": [
+4096,
+2413,
+"b[48]",
+48
+],
+"default_ega_palette": [
+4096,
+2461,
+"b[17]",
+17
+],
+"pac_pair_codes": [
+4251,
+0,
+"b[256]",
+256
+],
+"pac_pair_second": [
+4251,
+256,
+"b[256]",
+256
+],
+"pac_pair_first": [
+4251,
+512,
+"b[256]",
+256
+],
+"pac_code_lookup": [
+4251,
+768,
+"b[256]",
+256
+],
+"frame_buffer": [
+4347,
+0,
+"b[32000]",
+32000
+],
+"packed_picture": [
+4347,
+32000,
+"b[24000]",
+24000
+],
+"text_background_color": [
+4347,
+56000,
+"b",
+1
+],
+"text_color": [
+4347,
+56001,
+"b",
+1
+],
+"text_opaque": [
+4347,
+56002,
+"b",
+1
+],
+"msg_menu": [
+4347,
+56003,
+"b[53]",
+53
+],
+"msg_which_file": [
+4347,
+56056,
+"b[61]",
+61
+],
+"msg_ready_to_load": [
+4347,
+56117,
+"b[31]",
+31
+],
+"msg_save_digit": [
+4347,
+56148,
+"b",
+1
+],
+"msg_ready_to_load_tail": [
+4347,
+56149,
+"b[51]",
+51
+],
+"msg_load_failure": [
+4347,
+56200,
+"b[16]",
+16
+],
+"msg_replace_disk": [
+4347,
+56216,
+"b[35]",
+35
+],
+"msg_press_any_key": [
+4347,
+56251,
+"b[29]",
+29
+],
+"fname_save": [
+4347,
+56280,
+"c[13]",
+13
+],
+"font_8x8": [
+4347,
+56294,
+"b[1024]",
+1024
+],
+"cga_plane1_table": [
+4347,
+57318,
+"w[256]",
+512
+],
+"cga_plane0_table": [
+4347,
+57830,
+"w[256]",
+512
+],
+"tandy_color_remap": [
+4347,
+58342,
+"b[256]",
+256
+],
+"tandy_plane3_left": [
+4347,
+58598,
+"w[256]",
+512
+],
+"tandy_plane3_right": [
+4347,
+59110,
+"w[256]",
+512
+],
+"tandy_plane2_left": [
+4347,
+59622,
+"w[256]",
+512
+],
+"tandy_plane2_right": [
+4347,
+60134,
+"w[256]",
+512
+],
+"tandy_plane1_left": [
+4347,
+60646,
+"w[256]",
+512
+],
+"tandy_plane1_right": [
+4347,
+61158,
+"w[256]",
+512
+],
+"tandy_plane0_left": [
+4347,
+61670,
+"w[256]",
+512
+],
+"tandy_plane0_right": [
+4347,
+62182,
+"w[256]",
+512
+],
+"fname_m_tap": [
+8266,
+0,
+"c[11]",
+11
+],
+"fname_d_tap": [
+8266,
+11,
+"c[11]",
+11
+],
+"fname_sound_driver_unused": [
+8266,
+22,
+"c[13]",
+13
+],
+"fname_music_bank_unused": [
+8266,
+35,
+"c[13]",
+13
+],
+"fname_mcga_pac": [
+8266,
+48,
+"c[14]",
+14
+],
+"fname_4xusa_pac": [
+8266,
+62,
+"c[15]",
+15
+],
+"fname_title_pac": [
+8266,
+77,
+"c[15]",
+15
+],
+"script_m_tap": [
+8266,
+92,
+"b[15]",
+15
+],
+"script_d_tap": [
+8266,
+107,
+"b[187]",
+187
+],
+"tap_dac_palette": [
+8266,
+294,
+"b[48]",
+48
+],
+"tap_ega_palette": [
+8266,
+342,
+"b[17]",
+17
+],
+"picture_ega_palette": [
+8266,
+359,
+"b[17]",
+17
+],
+"picture_dac_palette": [
+8266,
+376,
+"b[48]",
+48
+]
+},
+"segs": {
+"1000": 2480,
+"109b": 1536,
+"10fb": 62704,
+"204a": 424
+}
+}

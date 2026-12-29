@@ -1,0 +1,157 @@
+# SELECT - functions, labels, data (tag SM)
+f	0000	select_main		Character creation entry. Hooks INT 9, SP=0840h (stack seg 1a78 shared with cursor data), reads 04F0/04F1, depacks and shows the background, runs character_select_loop, then writes the SelectBlock to segment [04F4]: 4 flag bytes, 4 x 8 final stat bytes (base + element modifiers), 4 x 30-byte names = 9Ch bytes. Then it writes FCh to DS:197C (its own rename prompt) - evidently meant as the end marker of the output block, which LEGGO 1000:0298 scans for. Restores INT 9, exits. 60 words copied at the end = CLASS_COUNT * NAME_RECORD_BYTES / 2.
+f	00e5	character_select_loop		Main loop: scroll or idle animation, page flip, keys and hotspot dispatch. Ends on Esc or on hotspot 5 (exit_select, which drops its return address).
+f	01f1	exit_select		Hotspot 5 (done). POP AX + RET: returns from character_select_loop.
+f	01f3	draw_class_name_frame		Blits the 96x13 class name banner frame at (16,2). Frame = (anim_state AND 3Fh)/4, source 4b49: class*1380h + frame*270h.
+f	0233	draw_class_weapon_frame		Blits the 48x64 class weapon picture frame at (128,96). Source 5029: class*3000h + frame*600h.
+f	0273	draw_portrait_scroll		Shows the 128x128 portrait window at (0,24) from the 4 pre-shifted scroll strips at 1cef: offset (n AND 3)*4000h + (n/4)*2, i.e. 4 pixels per step n=anim_state AND 3Fh.
+f	0376	step_portrait_scroll		draw_portrait_scroll, then anim_state +1 (forward) or -1 (bit 40h set).
+f	038d	step_portrait_morph		Idle state (bit 80h): only draws. Otherwise shows the frame and moves anim_state to the next frame; reaching 0 -> 80h, reaching 7 -> 87h. When the first-time animation ends (flag 80h of the class flags) clears that flag, loads the male/female morph animation and starts at frame 0.
+f	03ab	store_anim_state		IN: AL -> anim_state.
+f	03df	seek_and_draw_portrait		IN: BL=frame (0-7). Steps the XOR deltas until portrait_frame==BL, then draws the portrait.
+f	03f8	step_portrait_delta		IN: AL=0 forward, FFh backward. Applies one XOR delta frame (backward: scans the stream for the previous 00 00).
+f	0442	apply_portrait_delta		XOR delta decoder (00 n = skip n, 00 00 = end, else XOR) from portrait_delta_ptr into 1afd:01F4. OUT: SI=end of frame.
+f	0473	draw_portrait		Blits the 96x123 portrait buffer (1afd:01F4) to screen offset 03C2 (16,24).
+f	0483	blit_planar_rect		Blit a 4-plane image to the draw page. IN: DS:SI=source (plane after plane), DI=screen offset, BL=width in bytes, BH=height. EGA/VGA writes page A000/A800 with map mask; CGA/Tandy write the 1158 plane buffer (CGA only planes 0-1). The size parameter holds the height in the high byte and the width in bytes in the low byte.
+f	0554	load_portrait_animation		IN: BX=class (0-3). Selects portrait_anim_segments[class] when the first-time flag 80h is set, else [class+4]; clears the buffer, decodes frame 0.
+f	058f	select_male		Hotspot 0. Idle only: clears bit 10h of the class flags and plays the morph backwards (anim_state=47h) unless already at frame 0.
+f	05bb	select_female		Hotspot 1. Idle only: sets bit 10h of the class flags and plays the morph forwards (anim_state=0) unless already at frame 7.
+f	05e7	select_previous_class		Hotspot 2. AX=FFFFh, joins select_next_class.
+f	05ec	select_next_class		Hotspot 3. current_class = (current_class +-1) AND 3; grabs the old and new portrait windows, builds the 4 pre-shifted scroll strips and starts the 32-step scroll.
+f	06d5	grab_portrait_window		Reads the 128x128 window at screen offset 03C0 to 5c29:DI (4 planes). IN: DI=0 or 2000h.
+f	0759	rename_character		Hotspot 4. Edits common name (11 chars), rest of name and "from" (shared limits: common+rest up to about 16, all three about 22), then rebuilds the 30-byte name record: FC 16 04 common FF rest FC 19 05 from FF. Esc or click cancels. Finally redraws the stats panel.
+f	0803	edit_text_field		IN: SI=field record (FE 08 FC x y text), CX=max length, DX=number of extra fields to draw. Scancode-driven line editor; Shift toggles case (first letter upper case automatically), Backspace deletes. OUT: ZF=1 cancelled (Esc/click), ZF=0 Enter; BP=length.
+f	08b8	draw_rename_panel		Draws the panel, "Rename Character" and DX (0-2) further prompts with their edit fields. Preserves BP CX DX SI DS.
+f	0900	toggle_element_earth		Hotspot 6: toggles element bit 01h (index 0).
+f	0904	toggle_element_fire		Hotspot 7: toggles element bit 02h (index 1).
+f	0908	toggle_element_air		Hotspot 8: toggles element bit 04h (index 2).
+f	090c	toggle_element_water		Hotspot 9: toggles element bit 08h (index 3). Shared body at 090e: XOR class_flags with element_bit_masks, element_icon_frame = 0 or 1, then redraw stats. Element names are from the icon pictures (land, flame, clouds, waves), not from text.
+f	0941	refresh_stats_panel		Sets ui_flags bit 2 (redraw next frame too) and falls into draw_stats_panel.
+f	094b	draw_stats_panel		Draws panel, name, Ac/Df/Af, Str Int Dex Con Spd Lck and Hits. Ac = 10 - stat0. bonus(x)=0 if x<13, 1 if x=13, else x-13. Af = (10 for Runemaster, 20 others) + 6*bonus(Str, +3 if Berserker) + (5*bonus(Dex, +1 if Berserker)+1)/2. Df = (5 Runemaster, 10 others) + 9*bonus(Dex, +1 if Berserker).
+f	0a5d	compute_final_stats		IN: current_class. Copies class_base_stats[class] to work_stats and adds, per stat, sum(modifiers of selected elements)/number selected (signed, truncated toward zero); nothing added when none selected. OUT: work_stats, ES=DS=1afd. There is no random roll. [checked in emulator]
+f	0aca	stat_bonus		IN: AH=stat. OUT: AL = 0 if AH<13, 1 if AH=13, else AH-13.
+f	0ad8	draw_stats_background		Blits the 144x104 panel (674a:0) to screen offset 0516 (144,32).
+f	0ae8	reset_element_icons		element_icon_frame[i] = 1 if the current class has element bit i, else 0.
+f	0b0e	animate_element_icons		Advances each non-zero icon frame; 1..15, then loops 4..15. Falls into draw_element_icons.
+f	0b2d	draw_element_icons		Blits four 32x28 icons at screen offset 19F2 + 4*i (16,166). Source 604a: i*1C00h + frame*1C0h.
+f	0b68	draw_gender_icons		Blits the 48x12 male/female pair at screen offset 1C84 (160,182): 4b25:0 male highlighted, 4b25:120 female highlighted (class flag 10h). cursor_save_buffer_b.pixels + 0x20 is really offset 120h in segment 4b25, the second picture (GENDER_ICON_BYTES).
+f	0bc8	update_pointer		Reads the mouse (INT 33h AX=3, X/2) or moves the pointer from held keys with acceleration (step 2 up to 5, +1 every 12 frames). Clamps to X 0-136h, Y 0-B8h. Updates button_state: bit7 = new click (latched until cleared), bit6 = button held. Ram00010ba0 = held_direction_keys read as one word: low byte now, high byte previous frame.
+f	0cd2	keyboard_isr		INT 9: last make code to last_scancode (not Shift); the six pointer keys go to held_direction_keys bits instead. Acknowledges 61h, EOI.
+f	0d28	save_and_draw_cursor		Dispatches to the CGA, Tandy or EGA cursor draw. A0A0h = TANDY_BANKS_REWIND subtracted from the bank step; 7Eh = cursor_save_buffer_a.pixels.
+f	0d3e	draw_cursor_tandy		Saves the 16x16 background (5 bytes x 16) and draws the pointer, Tandy 4bpp.
+f	0dc9	restore_cursor_background		Dispatches to the CGA, Tandy or EGA background restore.
+f	0ddf	restore_cursor_tandy		Restores the 5x16-byte background.
+f	0e09	draw_cursor_cga		Saves 3x16 bytes and draws the pointer, CGA 2bpp with 4 pre-shifted images.
+f	0e81	restore_cursor_cga		Restores the 3x16-byte background.
+f	0eac	restore_cursor_ega		Restores the background on the visible page from cursor_save_ptr.
+f	0eba	write_cursor_background_ega		IN: ES=page, SI=save buffer in 1afd (offset word + 4 planes x 16 words).
+f	0ee2	draw_cursor_ega		Saves the 4-plane 16x16 background from the visible page, then ANDs the mask and ORs the 4 planes of the pointer via GC data rotate/functions.
+f	0fea	update_screen_cga_tandy		Waits for retrace, copies the back buffer if dirty, updates the pointer and cursor.
+f	1062	flip_page		Marks the frame ready (page_flip_pending=FFh) and falls into update_screen.
+f	1068	update_screen		Counts frame_delay down; EGA/VGA: flips the CRTC start address if a flip is pending, otherwise just moves the cursor at retrace; CGA/Tandy: update_screen_cga_tandy.
+f	1141	find_hotspot		IN: SI=rect table, DX=count-1. Scans backwards for the rect x0<=X<x1, y0<=Y<y1. OUT: DX=index, SF=1 if none.
+f	1171	screen_offset		IN: BX=y, CX=x. OUT: AX=y*40+x/8, CX=x AND 7.
+f	118d	prepare_cursor_images		CGA: makes 3 shifted copies of the cursor and mask; Tandy: copies 140h bytes 1a78:0100 -> 0000 (the draw routine still reads 0100).
+f	11df	depack_pac		.PAC byte pair depacker. IN: DS:SI=source, ES:DI=destination. Same format as LEGPIC. Tables in 1a78:0240/0340/0440/0540.
+f	1227	depack_expand_byte		IN: AL=code, DX=pairs-1; recursive expansion with STOSB.
+f	124a	depack_expand_next		Continuation of the expansion for a lower pair index.
+f	125c	depack_build_lookup		Builds pac_code_lookup for the block. IN: DS:SI=codes, BX=pairs-1.
+f	128f	copy_buffer_to_page		Copies the 4-plane buffer 1158:0000 to the draw page (EGA/VGA) or converts it to B800 (CGA/Tandy tables). 1F64h and A004h: next Tandy row with the 4 bytes of the last column already added, without and with the bank rewind.
+f	13a0	print_text		IN: SI=string in DS 1afd. Sets DS and falls into print_text_ds.
+f	13a5	print_text_ds		IN: DS:SI=control-coded string, prints until a code other than F7/FC/FD/FE (FF).
+f	13b5	text_control_code		IN: AL=code. FE c foreground, FD c background, FC x y cursor (DI=y*320+x), F7 lo hi w = print 32-bit number (byte lo + flags byte hi: 80h leading space, 40h minus; then low word). OUT: CF=1 end.
+f	146c	draw_text_char		IN: AL=ASCII, DI=screen offset. 8x8 glyph to the draw page (EGA/VGA) or the plane buffer (body at 1405). OUT: DI+1.
+f	150d	print_number		IN: DX:AX=value (DH bits 7/6 = leading space / minus sign). Prints decimal without leading zeros using powers_of_ten. The loop runs down from the last entry and ends below powers_of_ten[0]; &text_background_color is just the address in front of the table. 40000000h / 80000000h are the space / minus flags, 3FFFFFFFh the value.
+l	0095	store_final_stats_loop		For class 3..0: compute_final_stats, write the result back over class_base_stats[class] (this destroys the table, harmless because the program exits).
+l	00c8	write_block_terminator		MOV [SI],FCh writes DS:197C instead of ES:DI: apparent bug, see select_main.
+l	0131	end_or_continue_scroll		Scroll finished when anim_state was 40h (backward) or 20h (forward).
+l	01ae	pause_key_loop		Spins while the last key is keypad minus (4Ah).
+l	01db	discard_click		Click outside all hotspots.
+l	0683	build_scroll_strips		Interleaves old/new 128-pixel windows to a 256-pixel strip per plane and makes 3 more copies each shifted 4 pixels.
+l	090e	toggle_element		IN: BL=element index 0-3.
+l	0c1a	keyboard_pointer		Pointer movement from held_direction_keys.
+f	0fbf	update_cursor_tandy		Tandy part of update_screen_cga_tandy.
+l	10cf	flip_ega_page		Draws the cursor on the hidden page, programs CRTC 0Ch/0Dh, waits for retrace, cleans the old page.
+l	12d5	convert_buffer_cga		CGA conversion.
+l	131d	convert_buffer_tandy		Tandy conversion.
+l	1405	draw_text_char_buffer		CGA/Tandy glyph drawing into the 1158 plane buffer.
+d	1000:0b90	old_int9_segment	w	Saved INT 9 vector segment.
+d	1000:0b92	old_int9_offset	w	Saved INT 9 vector offset.
+d	1000:0b9d	last_scancode	b	Last make code; 1 (Esc) ends the program.
+d	1000:0b9e	locator_type	b	From 04F1: 0 keyboard, 1 mouse.
+d	1000:0b9f	button_state	b	bit7 new click latched, bit6 held.
+d	1000:0ba0	held_direction_keys	b[2]	bits 0 up,1 down,2 left,3 right,4 fire (Ctrl),5 fire (keypad 5). Next byte = previous value.
+d	1000:0ba2	pointer_speed	w	Low byte step 2-5, high byte frame counter.
+d	1000:0ba4	pointer_x	w	0-136h.
+d	1000:0ba6	pointer_y	w	0-B8h.
+d	1000:0ba8	drawn_pointer_x	w	X where the cursor is drawn.
+d	1000:0baa	drawn_pointer_y	w	Y where the cursor is drawn.
+d	1000:0bac	frame_delay	b	Retraces until the next animation step (1 scrolling, 6 idle).
+d	1000:0bad	video_type	b	From 04F0.
+d	1000:0bae	text_opaque	b	0 = transparent text, FFh = paint text_background_color.
+d	1000:0baf	page_flip_pending	b	Non-zero = draw page complete.
+d	1000:0bb2	portrait_frame	b	Frame decoded in the portrait buffer (0 male - 7 female).
+d	1000:0bb3	anim_state	b	bit7 idle, bit6 backwards, low bits frame (0-7) or scroll step (0-20h, or 60h down to 40h).
+d	1000:0bb4	portrait_delta_offset	w	Offset of the next delta frame.
+d	1000:0bb6	portrait_delta_segment	w	Segment of the current portrait animation.
+d	1000:0bb8	sequencer_map_mask_shadow	w	Last value written to 3C4h (index/data), restored after cursor drawing.
+d	1000:0bba	read_map_select_shadow	w	Last value written to 3CEh index 4.
+d	1000:0bbc	draw_page_segment	w	A800h/A000h hidden page.
+d	1000:0bbe	back_buffer_segment	w	1158: plane buffer for CGA/Tandy.
+d	1000:0bc0	cursor_save_ptr	w	007Ch or 00FEh: cursor background save buffer in 1afd of the visible page.
+d	1000:0bc2	pointer_key_scancodes	b[6]	4C 1D 4D 4B 50 48 -> bits 20h 10h 08h 04h 02h 01h of held_direction_keys.
+d	0000	ui_flags	b	bit0 portrait scrolling, bit1 stats panel changed (redraw on second page), bit3 upper-case typing.
+d	0001	current_class	b	0 Berserker, 1 Troubadour, 2 Assassin, 3 Runemaster.
+d	0002	class_flags	b[4]	Per class: bits 0-3 elements earth/fire/air/water, bit 10h female, bit 80h first-time animation not shown yet. Initially 80h. LEGGO keeps AND 1Fh.
+d	0006	element_icon_frame	b[4]	0 closed, 1-15 animation frame.
+d	000a	text_color	b	Foreground colour.
+d	000b	text_background_color	b	Background colour.
+d	000c	powers_of_ten	d[8]	1 .. 10000000, used by print_number from the top.
+d	002c	element_bit_masks	b[8]	01 02 04 08 10 20 40 80.
+d	0034	work_stats	b[8]	ClassStats being displayed/written (Ac field is converted to 10-x for display).
+d	003c	class_base_stats	b[32]	4 x ClassStats: Berserker 2,15,9,13,14,14,6,82; Troubadour 1,14,12,14,15,12,6,73; Assassin 0,13,13,16,16,12,6,56; Runemaster 0,10,16,10,12,8,6,38.
+d	005c	element_stat_modifiers	sb[32]	4 x ClassStats signed: earth +2,+2,-2,-1,-1,+1,0,+20; fire -2,-1,+1,+2,+2,-1,0,-10; air -2,-2,+3,+1,+1,-3,0,-10; water +2,+1,-1,-2,+1,+2,0,+10. Columns sum to 0 except HP (+10).
+d	007c	cursor_save_buffer_a	w[65]	Screen offset + 4 x 16 words of background.
+d	00fe	cursor_save_buffer_b	w[65]	Same for the other page.
+d	0180	portrait_anim_segments	w[8]	0-3 first-time animations, 4-7 male-to-female morphs, per class (relocated; Ghidra 2cef 3084 33c9 36ea 3b23 3f46 42d4 46b7).
+d	0190	hotspot_rects	w[40]	10 x (x0,x1,y0,y1): male, female, previous, next, rename, done, earth, fire, air, water.
+d	01e0	hotspot_handlers	cp[10]	Near routines for hotspot_rects.
+d	01f4	portrait_buffer	b[12]	5904 bytes: 123 rows of 12 bytes x 4 planes. Only the first row is declared: screen offsets, stack addresses and code offsets fall in the same number range and were shown as this buffer.
+d	1904	character_names	b[120]	4 x 30 bytes: FC 16 04 common FF rest FC 19 05 from FF. Defaults: Slyzaar Mantric Smathost, Tunarle Roscart Pongbarn, Thai-Chang Krayne Yinn, Zothen Runecaster Phrool.
+d	197c	msg_rename_character		"Rename Character" + "Common name:".
+d	19a3	msg_rest_of_name		"Rest of name:".
+d	19b6	msg_from		"From:".
+d	19c1	edit_common_name		FE 08 FC 17 07 + 12 chars.
+d	19d3	edit_rest_of_name		FE 08 FC 17 0A + 14 chars.
+d	19e7	edit_from_name		FE 08 FC 17 0D + 12 chars.
+d	19fa	stat_number_text	b[89]	11 x (FC x y F7 dl dh ax): Ac, Str, Int, Spd, Dex, Con, Lck, Af, Df, max hits, current hits; values are patched in.
+d	1a53	msg_stat_labels		"of Af Df Ac Str Int Dex Con Spd Lck Hits /".
+d	1aa0	scancode_to_ascii	b[128]	FF ignored, 00 case toggle, 01 Backspace, 02 Esc, 0D Enter, else ASCII.
+d	1b20	font_8x8	b[1024]	128 glyphs x 8 bytes.
+d	1158:0000	picture_buffer	b[32000]	background picture, 4 planes x 200 rows of 40 bytes; back buffer on CGA and Tandy
+d	1158:7d00	cga_plane1_table	w[256]	Plane 1 byte -> CGA pixels.
+d	1158:7f00	cga_plane0_table	w[256]	Plane 0 byte -> CGA pixels.
+d	1158:8100	tandy_color_remap	b[256]	Tandy pixel pair recolour.
+d	1158:8200	tandy_plane3_left	w[256]	Plane 3 byte -> its left 4 pixels as one bit per Tandy pixel (2 bytes, 4 bits per pixel).
+d	1158:8400	tandy_plane3_right	w[256]	Plane 3 byte -> its right 4 pixels as one bit per Tandy pixel (2 bytes, 4 bits per pixel).
+d	1158:8600	tandy_plane2_left	w[256]	Plane 2 byte -> its left 4 pixels as one bit per Tandy pixel (2 bytes, 4 bits per pixel).
+d	1158:8800	tandy_plane2_right	w[256]	Plane 2 byte -> its right 4 pixels as one bit per Tandy pixel (2 bytes, 4 bits per pixel).
+d	1158:8a00	tandy_plane1_left	w[256]	Plane 1 byte -> its left 4 pixels as one bit per Tandy pixel (2 bytes, 4 bits per pixel).
+d	1158:8c00	tandy_plane1_right	w[256]	Plane 1 byte -> its right 4 pixels as one bit per Tandy pixel (2 bytes, 4 bits per pixel).
+d	1158:8e00	tandy_plane0_left	w[256]	Plane 0 byte -> its left 4 pixels as one bit per Tandy pixel (2 bytes, 4 bits per pixel).
+d	1158:9000	tandy_plane0_right	w[256]	Plane 0 byte -> its right 4 pixels as one bit per Tandy pixel (2 bytes, 4 bits per pixel).
+d	1a78:0000	cursor_cga_images	b[96]	First of 4 blocks at 60h steps holding shifted 24x16 2bpp images; mask set follows at +30h of each 60h block. The EGA planes (0060) and mask (00e0) overlay this area on EGA/VGA.
+d	1a78:0100	cursor_tandy_images	b[320]	Two pixel phases of A0h bytes: image 50h + mask 50h.
+d	1a78:0240	pac_pair_codes	b[256]	Depacker table.
+d	1a78:0340	pac_pair_second	b[256]	Depacker table.
+d	1a78:0440	pac_pair_first	b[256]	Depacker table.
+d	1a78:0540	pac_code_lookup	b[256]	Depacker table.
+d	1cef:0000	portrait_scroll_strips	b[0x4000]	256x128 strip with the old and the new portrait: 4 planes x 128 rows of 32 bytes
+d	1cef:4000	shifted_scroll_strips	b[32]	49152 bytes: the copies shifted by 4, 8 and 12 pixels, 4000h bytes each.
+d	4b25:0000	gender_icon_images	b[2][288]	48x12, 4 planes: male chosen, female chosen
+d	4b49:0000	class_name_images	b[4][8][624]	96x13 banner of each class, 8 frames
+d	5029:0000	class_weapon_images	b[4][8][1536]	48x64 weapon of each class (double axe, sword, dagger, staff), 8 frames
+d	604a:0000	element_icon_images	b[4][16][448]	32x28 icon of each element, 16 frames
+d	5c29:0000	packed_background	b[0x4210]	packed background picture; when it is unpacked the two grabbed portrait windows, 2000h bytes each
+d	5c29:2000	second_window_grab	b[0x2000]	the second portrait window: 4 planes x 128 rows of 16 bytes
+d	674a:0000	stats_panel_image	b[7488]	144x104 4-plane.

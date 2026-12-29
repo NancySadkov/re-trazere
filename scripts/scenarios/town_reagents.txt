@@ -1,0 +1,107 @@
+# Apothecaries: all reagents of several shops, quantities, limit 999, no credit
+wait 3
+town 3
+until current_scene != 0xff max 60
+wait 5
+key 4
+wait 3
+shot creyndor
+key 6
+wait 3
+key 1
+wait 3
+shot offer1
+key space
+wait 3
+key 1
+wait 3
+key 5
+wait 3
+key 2
+wait 3
+shot offer5
+key 2
+wait 3
+key 3
+wait 3
+key 4
+wait 3
+shot no_gold
+print reagent_stock[0] reagent_stock[3] heroes[0].gold_lo
+poke heroes[0].gold_lo = 50000
+click town_regions[11] 40 28
+wait 3
+click town_regions[11] 40 36
+wait 3
+click town_regions[11] 40 44
+wait 3
+shot bought
+print reagent_stock[0] reagent_stock[1] reagent_stock[2] reagent_stock[3] reagent_stock[4] reagent_stock[5] reagent_stock[6] reagent_stock[7]
+key 4
+wait 3
+key 4
+wait 3
+key 4
+wait 3
+key 4
+wait 3
+key 4
+wait 3
+key 4
+wait 3
+key 4
+wait 3
+key 4
+wait 3
+key 4
+wait 3
+key 4
+wait 3
+shot limit
+click town_regions[11] 40 20
+wait 3
+key 3
+wait 3
+shot offer3
+key esc
+wait 3
+click town_regions[6]
+wait 3
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+town 9
+until current_scene != 0xff max 60
+wait 5
+key 1
+wait 3
+shot pongbarn
+key 1
+wait 3
+key 2
+wait 3
+key esc
+wait 3
+key 4
+wait 3
+key 3
+wait 3
+key esc
+wait 3
+click town_regions[6]
+wait 3
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+town 17
+until current_scene != 0xff max 60
+wait 5
+key 1
+wait 3
+shot brodfird
+key 5
+wait 3
+key 2
+wait 3
+key esc
+wait 3

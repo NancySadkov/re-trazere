@@ -1,0 +1,61 @@
+/* LEGGO data: experience, keyboard table, shops and positions of the sites, scene files.
+   The order and sizes give every variable its original offset. */
+#include "leg.h"
+
+/* a6fa Experience/8 needed at level n */
+uint32_t level_exp_table[29] = {
+    0L, 0x7d0L, 0x1770L, 0x2ee0L, 0x61a8L, 0xc350L, 0x186a0L, 0x30d40L,
+    0x493e0L, 0x668a0L, 0x86470L, 0xaae60L, 0xcf850L, 0xf4240L, 0x1312d0L, 0x16e360L,
+    0x1ab3f0L, 0x1e8480L, 0x2625a0L, 0x2dc6c0L, 0x3d0900L, 0x4c4b40L, 0x5b8d80L, 0x7a1200L,
+    0x989680L, 0x1312d00L, 0x2faf080L, 0x5f5e0ffL, 0xffffffffL};
+/* a76e FF ignore,0 caps,1 backspace,2 escape,0Dh enter */
+uint8_t scancode_to_char[60] = {GAME_DATA};
+/* a7aa  */
+uint8_t gap_34bf_a7aa[68] = {GAME_DATA};
+/* a7ee box size bytes then text */
+uint8_t txt_kingdom_fallen[246] = {GAME_DATA};
+/* a8e4 0 st 1 nd 2 rd 3 th per 0-based day */
+uint8_t day_suffix_index[31] = {GAME_DATA};
+uint8_t village_shop_pairs[16] = {0xff, 0xc, 0xff, 0xc, 0xe, 0xa, 0xa, 0xe, 0xff, 0xc, 0xff, 0xa, 0xe, 0xc, 0xff, 0xc};  /* a903 2 shop ids per village instance, stored swapped */
+uint8_t town_shop_sets[16] = {0xc, 0xd, 0xb, 0xa, 0xd, 0xa, 0xb, 0xe, 0xb, 0xc, 0xd, 0xe, 0xe, 0xa, 0xc, 0xd};  /* a913 4 shop ids per town instance, each word swapped */
+/* a923 low nibble scene type (6 keep 7 town 8 village, 0..5 specials), high nibble instance number */
+uint8_t site_type[24] = {GAME_DATA};
+uint16_t garrison_cap[9] = {0x3e8, 0, 0, 0, 0, 0, 0x7fe0, 0x7f, 0x1f};  /* a93b Men restored after a crystal is given, by page type: 1000 King, 127 city, 31 town */
+/* a94d Marker position of sites 0..12h; y is 3 too large */
+ScreenXY site_marker_xy[19] = {
+    {0x75, 0x2b}, {0x9b, 0x2d}, {0xcb, 0x2d}, {0xf8, 0x38}, {0x7b, 0x46}, {0xa6, 0x3d}, {0x56, 0x5b}, {0x99, 0x59},
+    {0xc9, 0x58}, {0x107, 0x5d}, {0x1e, 0x61}, {0xef, 0x64}, {0x95, 0x76}, {0x11a, 0x74}, {0x23, 0x80}, {0x48, 0x7b},
+    {0x6d, 0x82}, {0xd0, 0x7c}, {0x86, 0x49}};
+uint8_t anim_active_bits[4] = {0};  /* a999 32 scene animation flags, byte = (id^1f)>>3 */
+/* a99d Scenes loaded in save_block_segment, 2ee0h bytes each: 0 = the site itself, 1-4 its shops */
+SceneByte loaded_town_pages[5] = {
+    SCENE_NOT_LOADED, SCENE_NOT_LOADED, SCENE_NOT_LOADED, SCENE_NOT_LOADED,
+    SCENE_NOT_LOADED};
+char name_scene_pac[13] = "PACS\134A00.PAC";  /* a9a2 PACS A00.PAC, digits patched at +6 (offset of 00) */
+char name_abordpc_pac[17] = "PACS\134ABORDPC.PAC";  /* a9af  */
+char name_uinv_pac[14] = "PACS\134UINV.PAC";  /* a9c0  */
+/* a9ce 4 monster graphic set numbers per Evil army slot 0..7; monster level also rises with the slot */
+uint8_t army_monster_sets[32] = {GAME_DATA};
+char name_world_pac[15] = "PACS\134WORLD.PAC";  /* a9ee  */
+/* a9fd Keys of the town screens */
+ScanCode town_scancodes[16] = {
+    KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8,
+    KEY_Y, KEY_N, KEY_PGUP, KEY_PGDN, KEY_ENTER, KEY_S, KEY_ESC, KEY_SPACE};
+/* aa0d Command of each key */
+TownCommand town_key_commands[16] = {
+    CMD_1, CMD_2, CMD_3, CMD_4, CMD_5, CMD_6, CMD_7, CMD_8,
+    CMD_YES, CMD_NO, CMD_PAGE_UP, CMD_PAGE_DOWN, CMD_ENTER, CMD_MIX, CMD_ESCAPE, CMD_OTHER_KEY};
+char path_rooms_pac[14] = "ROOMS\134R00.PAC";  /* aa1d ROOMS R00.PAC, digits patched at +7 */
+uint8_t gap_34bf_aa2b[1] = {0x90};  /* aa2b  */
+uint8_t overland_frame_colours[4] = {0xb, 0xc, 0xd, 0xe};  /* aa2c colour map passed to the frame drawer */
+uint8_t scene_colour_map[6] = {0};  /* aa30 working copy of the current 6-byte colour map */
+/* aa36 16x16 icons: 29f4:9858 9918 98b8 and 34bf:ad66 */
+FAR_PTR(void) command_icon_ptrs[4] = {
+    (uint8_t far *)uinv_gfx,
+    (uint8_t far *)uinv_gfx + 0xc0,
+    (uint8_t far *)uinv_gfx + 0x60,
+    (uint8_t far *)inventory_button_images + 0x120};
+/* aa46 box size bytes then text */
+uint8_t txt_error_loading[116] = {GAME_DATA};
+/* aaba Version 1.02 USA / Mar. 18 1992 */
+uint8_t txt_version[54] = {GAME_DATA};

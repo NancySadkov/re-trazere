@@ -1,0 +1,83 @@
+# Month ends of a year, evil level and base grow up to their limits, new year
+wait 3
+poke game_hour = 23
+poke game_minute = 57
+poke day_of_month = 30
+wait 3
+expect day_of_month == 0
+expect game_month == 1
+shot month2
+poke game_hour = 23
+poke game_minute = 57
+poke day_of_month = 27
+wait 3
+expect day_of_month == 0
+expect game_month == 2
+poke game_hour = 23
+poke game_minute = 57
+poke day_of_month = 30
+wait 3
+expect day_of_month == 0
+expect game_month == 3
+poke game_hour = 23
+poke game_minute = 57
+poke day_of_month = 29
+wait 3
+expect day_of_month == 0
+expect game_month == 4
+poke game_hour = 23
+poke game_minute = 57
+poke day_of_month = 30
+wait 3
+expect day_of_month == 0
+expect game_month == 5
+poke game_hour = 23
+poke game_minute = 57
+poke day_of_month = 29
+wait 3
+expect day_of_month == 0
+expect game_month == 6
+shot month7
+poke game_hour = 23
+poke game_minute = 57
+poke day_of_month = 30
+wait 3
+expect day_of_month == 0
+expect game_month == 7
+poke game_hour = 23
+poke game_minute = 57
+poke day_of_month = 30
+wait 3
+expect day_of_month == 0
+expect game_month == 8
+poke game_hour = 23
+poke game_minute = 57
+poke day_of_month = 29
+wait 3
+expect day_of_month == 0
+expect game_month == 9
+poke game_hour = 23
+poke game_minute = 57
+poke day_of_month = 30
+wait 3
+expect day_of_month == 0
+expect game_month == 10
+poke game_hour = 23
+poke game_minute = 57
+poke day_of_month = 29
+wait 3
+expect day_of_month == 0
+expect game_month == 11
+poke game_hour = 23
+poke game_minute = 57
+poke day_of_month = 30
+wait 3
+expect day_of_month == 0
+expect game_month == 0
+shot new_year
+print evil_level evil_base game_year
+poke game_hour = 23
+poke game_minute = 57
+poke day_of_month = 30
+wait 3
+print evil_level evil_base game_year

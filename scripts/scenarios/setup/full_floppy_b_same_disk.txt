@@ -1,0 +1,7 @@
+# the first play disk is still in the drive when the second one is wanted
+full
+disk a 720 dist1
+disk a 720 dist2
+disk b 720
+disk b 720
+keys enter y down enter y up*2 enter up enter enter enter y enter enter enter enter swap:b2 enter swap:a2 enter enter enter

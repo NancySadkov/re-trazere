@@ -1,0 +1,367 @@
+# items 3c-77 in the inventory: picture, name, equip (or "can not use"), one row taken off again, attributes at the end
+# written by gen_items.py
+wait 3
+dungeon 0
+wait 22
+poke heroes[0].inventory = 0x3c 0x40 0x43 0x48 0x4a 0x4b 0x4c 0x4f 0x54 0x56 0x59 0x72 0x71 0x70 0x6f 0
+poke heroes[0].equipment = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke heroes[0].selected_slot = 0xff
+poke heroes[0].held_index = 0xff
+poke heroes[1].inventory = 0x3e 0x41 0x45 0x49 0x4e 0x53 0x55 0x5a 0x73 0x75 0x77 0x6e 0x6d 0x6c 0x6b 0
+poke heroes[1].equipment = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke heroes[1].selected_slot = 0xff
+poke heroes[1].held_index = 0xff
+poke heroes[2].inventory = 0x3d 0x42 0x46 0x4d 0x50 0x51 0x57 0x5b 0x74 0x76 0x6a 0x69 0x68 0x67 0x66 0
+poke heroes[2].equipment = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke heroes[2].selected_slot = 0xff
+poke heroes[2].held_index = 0xff
+poke heroes[3].inventory = 0x3f 0x44 0x47 0x52 0x58 0x5c 0x5d 0x5e 0x5f 0x60 0x61 0x62 0x63 0x64 0x65 0
+poke heroes[3].equipment = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke heroes[3].selected_slot = 0xff
+poke heroes[3].held_index = 0xff
+click dungeon_hot_areas[2]
+wait idle
+# hero 0: Blood Ring, Mithril Gloves, Short Sword, Battle Axe, Mithril Sword, Mithril Axe, Broad Axe, Death Axe, Blood Axe, Slugger, Mystic Axe, Crystal Wand, Sun Wand, Serpent Wand, Dragon Wand
+click inventory_hot_areas[5]
+wait idle
+shot hero0
+click inventory_hot_areas[0] 10 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[5] == 0x0
+click inventory_hot_areas[0] 34 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[5] == 0x1
+click inventory_hot_areas[0] 58 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0x2
+click inventory_hot_areas[0] 82 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0x3
+click inventory_hot_areas[0] 106 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0x4
+click inventory_hot_areas[0] 106 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 130 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0x5
+click inventory_hot_areas[0] 154 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0x6
+click inventory_hot_areas[0] 178 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0x7
+click inventory_hot_areas[0] 10 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0x8
+click inventory_hot_areas[0] 34 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0x9
+click inventory_hot_areas[0] 34 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 58 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[6] == 0xa
+click inventory_hot_areas[0] 82 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 106 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 130 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 154 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 154 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+shot hero0_equipped
+# hero 1: Sun Ring, Battle Gloves, Broad Sword, Mithril Blade, Heron Blade, Doom Blade, Vorpal Blade, Mystic Sword, Scroll , Scroll , Scroll , Cloud Wand, Moon Wand, Amber Wand, Dragon Staff
+click inventory_hot_areas[6]
+wait idle
+shot hero1
+click inventory_hot_areas[0] 10 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[5] == 0x0
+click inventory_hot_areas[0] 34 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[5] == 0x1
+click inventory_hot_areas[0] 58 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[6] == 0x2
+click inventory_hot_areas[0] 82 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[6] == 0x3
+click inventory_hot_areas[0] 106 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[6] == 0x4
+click inventory_hot_areas[0] 106 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 130 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[6] == 0x5
+click inventory_hot_areas[0] 154 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[6] == 0x6
+click inventory_hot_areas[0] 178 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[6] == 0x7
+click inventory_hot_areas[0] 10 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 34 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 34 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 58 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 82 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 106 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 130 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 154 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 154 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+shot hero1_equipped
+# hero 2: Stealth Gloves, Dagger, Mithril Dagger, Hero Staff, Stealth Blade, Death Blade, Crystal Blade, Mystic Dagger, Scroll , Scroll , Sun Staff, Serpent Staff, Crystal Staff, Moon Staff, Amber Staff
+click inventory_hot_areas[7]
+wait idle
+shot hero2
+click inventory_hot_areas[0] 10 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[2].equipment[5] == 0x0
+click inventory_hot_areas[0] 34 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[2].equipment[6] == 0x1
+click inventory_hot_areas[0] 58 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[2].equipment[6] == 0x2
+click inventory_hot_areas[0] 82 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[2].equipment[6] == 0x3
+click inventory_hot_areas[0] 106 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[2].equipment[6] == 0x4
+click inventory_hot_areas[0] 106 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 130 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[2].equipment[6] == 0x5
+click inventory_hot_areas[0] 154 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[2].equipment[6] == 0x6
+click inventory_hot_areas[0] 178 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[2].equipment[6] == 0x7
+click inventory_hot_areas[0] 10 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 34 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 34 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 58 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 82 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 106 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 130 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 154 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 154 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+shot hero2_equipped
+# hero 3: Moon Ring, Staff, Battle Staff, Arcane Sword, Ancient Staff, Mystic Staff, Bag of Gold, Bag of bat wings, Bag of sulphur, Bag of roots, Bag of crystals, Bag of venom sacs, Bag of ugly teeth, Bag of berries, Bag of fiery claws
+click inventory_hot_areas[8]
+wait idle
+shot hero3
+click inventory_hot_areas[0] 10 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[3].equipment[5] == 0x0
+click inventory_hot_areas[0] 34 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[3].equipment[6] == 0x1
+click inventory_hot_areas[0] 58 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[3].equipment[6] == 0x2
+click inventory_hot_areas[0] 82 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[3].equipment[6] == 0x3
+click inventory_hot_areas[0] 106 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[3].equipment[6] == 0x4
+click inventory_hot_areas[0] 106 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 130 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[3].equipment[6] == 0x5
+click inventory_hot_areas[0] 154 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[3].equipment[7] != 0x6
+click inventory_hot_areas[0] 178 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 10 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 34 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 34 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 58 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 82 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 106 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 130 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 154 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 154 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+shot hero3_equipped
+click inventory_hot_areas[4]
+wait 6

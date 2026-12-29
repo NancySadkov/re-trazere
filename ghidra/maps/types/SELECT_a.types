@@ -1,0 +1,198 @@
+c	SEG_DATA	0x1afd
+c	SEG_CODE	0x1000
+c	SEG_PICTURE	0x1158
+c	SEG_CURSOR	0x1a78	also the stack segment
+c	SEG_SCROLL_STRIPS	0x1cef
+c	SEG_GENDER_ICONS	0x4b25
+c	SEG_NAME_BANNERS	0x4b49
+c	SEG_WEAPONS	0x5029
+c	SEG_BACKGROUND	0x5c29
+c	SEG_ELEMENT_ICONS	0x604a
+c	SEG_STATS_PANEL	0x674a
+c	OFF_BIOS_COMM	0x4f0
+c	OFF_KEYBOARD_ISR	0xcd2
+c	INT9_VECTOR_OFFSET	0x24
+c	CS_POINTER_KEYS	0xbc2	pointer_key_scancodes in the code segment
+c	DS_CLASS_FLAGS	0x2	offset of class_flags
+c	DS_ELEMENT_ICON_FRAME	0x6	offset of element_icon_frame
+c	DS_POWERS_OF_TEN	0xc	offset of powers_of_ten
+c	DS_LARGEST_POWER	0x28	last entry of powers_of_ten
+c	DS_ELEMENT_BIT_MASKS	0x2c	offset of element_bit_masks
+c	DS_CLASS_BASE_STATS	0x3c	offset of class_base_stats
+c	DS_CURSOR_SAVE_A	0x7c	offset of cursor_save_buffer_a
+c	DS_CURSOR_SAVE_B	0xfe	offset of cursor_save_buffer_b
+c	DS_PORTRAIT_SEGMENTS	0x180	offset of portrait_anim_segments
+c	DS_HOTSPOT_HANDLERS	0x1e0	offset of hotspot_handlers
+c	DS_FONT	0x1b20	offset of font_8x8
+c	PAC_CODES_OFF	0x240	tables in segment 1a78
+c	PAC_SECOND_OFF	0x340
+c	PAC_FIRST_OFF	0x440
+c	PAC_LOOKUP_OFF	0x540
+c	CGA_PLANE1_TABLE	0x7d00	tables in segment 1158
+c	CGA_PLANE0_TABLE	0x7f00
+c	TANDY_COLOR_REMAP	0x8100
+c	TANDY_PLANE3_LEFT	0x8200
+c	TANDY_PLANE3_RIGHT	0x8400
+c	TANDY_PLANE2_LEFT	0x8600
+c	TANDY_PLANE2_RIGHT	0x8800
+c	TANDY_PLANE1_LEFT	0x8a00
+c	TANDY_PLANE1_RIGHT	0x8c00
+c	TANDY_PLANE0_LEFT	0x8e00
+c	TANDY_PLANE0_RIGHT	0x9000
+c	UI_NOT_SCROLLING	0xfe
+c	UI_BUSY	0x3	scrolling or a stats redraw is pending
+c	NOT_FEMALE	0xef
+c	NOT_FIRST_ANIMATION	0x7f
+c	HOTSPOT_TABLE_WORDS	0x14	two words per hotspot are counted here: 10 areas x 2
+c	HOT_AREA_BYTES	0x8
+c	STAT_COUNT	0x8
+c	STATS_WORDS	0x4	one ClassStats
+c	STATS_ALL_WORDS	0x10	four ClassStats
+c	STAT_NUMBER_VALUE_OFF	0x4	offset of StatNumberText.value_high
+c	NEEDS_NO_SPACE	0xa	two digits
+c	NUM_WIDTH_GUARD	0x4000	keeps the digit counter from running into bit 15
+c	NUM_WIDTH_MASK	0x7fff
+c	NUM_DIGIT_PRINTED	0x8000
+c	SCROLL_STRIP_WORDS	0x2000
+c	SCROLL_STRIP_ROWS	0x200	128 rows x 4 planes
+c	CURSOR_SCREEN_BYTES	0x280	16 screen rows
+c	CURSOR_TANDY_BANK_STEP	0x1ffb	one bank minus 5 bytes
+c	EGA_PAGE1_START_WORD	0x8000	CRTC start address of page A800h
+c	VGA_PORT_HIGH	0x3	high byte of the VGA ports
+c	ALL_PLANES	0xf
+c	ANIM_IDLE	0x80	anim_state bit 7
+c	ANIM_BACKWARD	0x40	anim_state bit 6
+c	ANIM_POSITION_MASK	0x3f
+c	ANIM_IDLE_MALE	0x80	idle, frame 0
+c	ANIM_IDLE_FEMALE	0x87	idle, frame 7
+c	ANIM_MORPH_TO_MALE	0x47	backwards from frame 7
+c	ANIM_SCROLL_BACK_START	0x60	backwards from step 20h
+c	ANIM_SCROLL_BACK_END	0x40	backwards, step 0
+c	SCROLL_STEPS	0x20
+c	SCROLL_LAST_STEP	0x1f
+c	PORTRAIT_LAST_FRAME	0x7
+c	CLASS_MASK	0x3
+c	CLASS_COUNT	0x4
+c	DELAY_SCROLL	0x1
+c	DELAY_IDLE	0x6
+c	NAME_BANNER_FRAME_BYTES	0x270	96x13
+c	NAME_BANNER_CLASS_BYTES	0x1380	8 frames
+c	NAME_BANNER_SCREEN_POS	0x52	(16,2)
+c	NAME_BANNER_SIZE	0xd0c	height, width in bytes
+c	WEAPON_FRAME_BYTES	0x600	48x64
+c	WEAPON_CLASS_BYTES	0x3000	8 frames
+c	WEAPON_SCREEN_POS	0xf10	(128,96)
+c	WEAPON_SIZE	0x4006	height, width in bytes
+c	PORTRAIT_BYTES	0x1710
+c	PORTRAIT_WORDS	0xb88
+c	PORTRAIT_SCREEN_POS	0x3c2	(16,24)
+c	PORTRAIT_SIZE	0x7b0c	height, width in bytes: 96x123
+c	SCROLL_STRIP_BYTES	0x4000	256x128, 4 planes
+c	SCROLL_WINDOW_POS	0x3c0	(0,24)
+c	SCROLL_WINDOW_ROWS	0x80
+c	SCROLL_WINDOW_WORDS	0x8	128 pixels
+c	SCROLL_WINDOW_BYTES	0x2000	128x128, 4 planes
+c	SCROLL_WINDOW_SKIP	0x18	screen row minus window row
+c	STATS_PANEL_POS	0x516	(144,32)
+c	STATS_PANEL_SIZE	0x6812	height, width in bytes: 144x104
+c	ELEMENT_COUNT	0x4
+c	ELEMENT_LAST	0x3
+c	ELEMENT_ICON_FRAME_BYTES	0x1c0	32x28
+c	ELEMENT_ICON_BYTES	0x1c00	16 frames
+c	ELEMENT_ICON_POS	0x19f2	(16,166)
+c	ELEMENT_ICON_SIZE	0x1c04	height, width in bytes
+c	ELEMENT_ICON_FRAMES	0x10
+c	ELEMENT_ICON_LOOP_FRAME	0x4
+c	GENDER_ICON_BYTES	0x120	48x12
+c	GENDER_ICON_POS	0x1c84	(160,182)
+c	GENDER_ICON_SIZE	0xc06	height, width in bytes
+c	POINTER_MAX_X	0x136
+c	POINTER_MAX_Y	0xb8
+c	POINTER_MIN_STEP	0x2
+c	POINTER_MAX_STEP	0x5
+c	POINTER_SPEEDUP_FRAMES	0xc
+c	CURSOR_ROWS	0x10
+c	CURSOR_ROW_SKIP	0x26	screen row minus two bytes
+c	CURSOR_CGA_IMAGE_BYTES	0x60	image and mask, 24x16 2bpp
+c	CURSOR_CGA_ROWS	0x60	rows shifted: three copies, image and mask
+c	CURSOR_TANDY_PHASE_BYTES	0xa0
+c	CURSOR_TANDY_WORDS	0xa0
+c	CURSOR_IMAGE_OFF_EGA	0x60	four planes in the cursor segment
+c	CURSOR_MASK_OFF_EGA	0xe0
+c	CURSOR_IMAGE_OFF_TANDY	0x100
+c	NAME_RECORD_BYTES	0x1e
+c	NAMES_WORDS	0x3c
+c	NAME_COMMON_MAX	0xb
+c	NAME_COMMON_REST_MAX	0x10	common name + rest
+c	NAME_REST_LIMIT	0xf
+c	NAME_REST_MAX	0xe
+c	NAME_TOTAL_MAX	0x16	all three parts
+c	NAME_FROM_LIMIT	0xd
+c	NAME_FROM_MAX	0xc
+c	NAME_FROM_COL	0x19
+c	NAME_FROM_ROW	0x5
+c	TEXT_COLOUR_STATS	0x8
+c	ASCII_CASE_BIT	0x20
+c	STATS_SHOWN	0x7	all but hits
+c	STAT_BONUS_BASE	0xd	stats up to 12 give no bonus
+c	ARMOUR_CLASS_BASE	0xa	shown Ac = 10 - armour_bonus
+c	NUM_LEADING_SPACE	0x80	high byte of a TXT_NUMBER value
+c	NUM_MINUS	0x40
+c	NUM_VALUE_MASK	0x3f
+c	ATTACK_BASE_RUNEMASTER	0xa	doubled for the others
+c	DEFENCE_BASE_RUNEMASTER	0x5	doubled for the others
+c	BERSERKER_STRENGTH_BONUS	0x3	only for the attack factor
+c	HITS_NEED_NO_SPACE	0x64
+c	STACK_TOP	0x840
+c	CTYPE_ENTER	0xd	scancode_to_ascii value
+# named in the C by maps/SELECT.expr
+c	CURSOR_CGA_PHASE_BYTES	0x30	colours of one 24x16 picture; the mask follows
+c	CURSOR_CGA_ROW_BYTES	0x3
+c	CURSOR_TANDY_ROW_BYTES	0x5
+c	SCROLL_STRIP_SKIP	0x10	strip row (256 pixels) minus the 128 pixels of the window
+c	SCROLL_SHIFTED_COPIES	0x3	copies of the strip shifted by 4, 8 and 12 pixels
+c	HOTSPOT_LAST	0x9	index of the last rectangle of hotspot_rects
+c	MORPH_BACKWARD	0xff	the portrait animation runs backwards
+enum	SelectClass	1		class and hero slot number of SELECT and SelectBlock (LEGGO's HeroClass differs)
+c	SLOT_BERSERKER	0x0
+c	SLOT_TROUBADOUR	0x1
+c	SLOT_ASSASSIN	0x2
+c	SLOT_RUNEMASTER	0x3
+enum	HeroChoice	1		class_flags
+c	CHOICE_EARTH	0x1
+c	CHOICE_FIRE	0x2
+c	CHOICE_AIR	0x4
+c	CHOICE_WATER	0x8
+c	CHOICE_FEMALE	0x10
+c	CHOICE_FIRST_ANIMATION	0x80	first-time portrait animation not shown yet
+enum	UiFlags	1		ui_flags
+c	UI_SCROLLING	0x1	portrait scroll to the next class is running
+c	UI_STATS_CHANGED	0x2	stats panel must be drawn on the second page too
+c	UI_CAPITALS	0x8	the line editor types capital letters
+enum	ButtonState	1		button_state
+c	BUTTON_HELD	0x40
+c	BUTTON_NEW_CLICK	0x80	latched until the program clears it
+enum	DirectionKeys	1		held_direction_keys
+c	DIR_UP	0x1
+c	DIR_DOWN	0x2
+c	DIR_LEFT	0x4
+c	DIR_RIGHT	0x8
+c	DIR_FIRE_CTRL	0x10
+c	DIR_FIRE_KP5	0x20
+s	0x8	StatModifiers		signed changes, same order as ClassStats | +00 sb armour_bonus | +01 sb strength | +02 sb intelligence | +03 sb speed | +04 sb dexterity | +05 sb constitution | +06 sb luck | +07 sb hits
+s	0x8	StatNumberText		one number in stat_number_text | +00 TextCode cursor_code | +01 b col | +02 b row | +03 TextCode number_code | +04 NumberFlags value_high high word: flags and value bits 16-29 | +06 w value
+s	0x12	EditField		control-coded text of the line editor | +00 TextCode colour_code | +01 b colour | +02 TextCode cursor_code | +03 b col | +04 b row | +05 c[13] text up to 15 bytes in edit_rest_of_name, ends with FF
+s	0x1e	CharacterName		30-byte name | +00 TextCode cursor_code | +01 b col | +02 b row | +03 c[27] text common name FF rest FC 19 05 from FF
+s	0x82	CursorBackground		screen content under the pointer | +00 w screen_offset | +02 w[64] pixels EGA: 4 planes x 16 rows; Tandy and CGA use the first 80 or 48 bytes
+s	0x8	HotArea		mouse rectangle | +00 w x0 | +02 w x1 exclusive | +04 w y0 | +06 w y1 exclusive
+c	SCROLL_WINDOW_SIZE	0x8008	rows (high byte, 128) and words per row of the scroll window
+c	SCROLL_SHIFT_BYTES	0x3fff	bytes rotated by 4 pixels per strip copy, one less than SCROLL_STRIP_BYTES
+c	DS_WORK_STATS	0x34	offset of work_stats
+c	CGA_ROW_PAIR_MASK	0xfe	CGA: even row of the pair that shares a bank offset
+c	TANDY_ROW_GROUP_MASK	0xfc	Tandy: first of the four rows that share a bank offset
+enum	NumberFlags	2		flags in the high word of a TXT_NUMBER value
+c	NUMF_LEADING_SPACE	0x8000	
+c	NUMF_MINUS	0x4000	
+s	0x55	TandyCursorRow		one row of a 16x16 Tandy cursor picture; the 80 bytes of mask follow the 80 bytes of colour | +00 w colour_0 | +02 w colour_1 | +04 b colour_2 | +50 w mask_0 | +52 w mask_1 | +54 b mask_2
+s	0x33	CgaCursorRow		one row of a 24x16 CGA cursor picture; the 48 bytes of mask follow the 48 bytes of colour | +00 w colour_0 | +02 b colour_1 | +30 w mask_0 | +32 b mask_1
+s	0x02	HeldKeys		pointer keys, read as one word | +00 DirectionKeys now | +01 DirectionKeys previous held keys of the previous frame

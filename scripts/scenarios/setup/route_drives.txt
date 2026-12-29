@@ -1,0 +1,5 @@
+# COMSPEC, SHELL and PATH with several drives
+dos mount d "DRIVE_D"
+dos set SHELL=D:\COMMAND.COM
+dos set PATH=Z:\;D:\;C:\DOS;x:;[:;Q:\
+keys enter y enter enter y enter

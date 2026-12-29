@@ -1,0 +1,9 @@
+/* LEGGO data: fonts.
+   The order and sizes give every variable its original offset. */
+#include "leg.h"
+
+/* bf64 128 chars of 8 bytes, 1 bit/pixel; 00-0f are the 16 rune signs, 10-1f line drawing */
+uint8_t font8x8[1024] = {GAME_DATA};
+/* c364 128 chars of 16 bytes (plane0,plane1 per row); 60-7a are symbols */
+uint8_t font8x8_two_plane[2048] = {GAME_DATA};
+uint8_t gap_34bf_cb64[12] = {0};  /* cb64  */

@@ -1,0 +1,3 @@
+# tags behind the 64h bytes that are searched, and an earlier half match
+set config VIDEVIDEO=EGA VVIDEO=EGA XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX ROUTE=ok SOUND=adlib
+wait exit

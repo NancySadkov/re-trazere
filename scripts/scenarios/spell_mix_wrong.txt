@@ -1,0 +1,159 @@
+# wrong, missing and double reagents, taking back, empty stock, unknown runes, refused shape runes, reset, recipe chart, exit
+# written by gen_heroes.py
+wait 3
+town 1
+until screen_mode_flags & 0x40 max 60
+wait 8
+click town_regions[2]
+wait 3
+click town_regions[12]
+wait 6
+poke runes_known = 0xffff
+poke reagent_stock = 0x63 0x63 0x63 0x63 0x63 0x63 0x63 0x63
+every 2
+click mixing_regions[1] 8 8
+wait 1
+click mixing_regions[10] 8 8
+wait 1
+click mixing_regions[6] 12 8
+wait 1
+click mixing_regions[6] 12 8
+wait 1
+click mixing_regions[10] 8 8
+wait 3
+expect mix_spell_length == 0x0
+# forward
+click mixing_regions[0] 8 8
+wait 1
+click mixing_regions[6] 236 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# missile
+click mixing_regions[0] 40 8
+wait 1
+click mixing_regions[6] 12 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# missile
+click mixing_regions[0] 40 8
+wait 1
+click mixing_regions[6] 12 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# surround
+click mixing_regions[0] 24 8
+wait 1
+click mixing_regions[6] 204 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# forward
+click mixing_regions[0] 8 8
+wait 1
+click mixing_regions[6] 236 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# missile
+click mixing_regions[0] 40 8
+wait 1
+click mixing_regions[6] 12 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# missile
+click mixing_regions[0] 40 8
+wait 1
+click mixing_regions[6] 12 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# surround
+click mixing_regions[0] 24 8
+wait 1
+click mixing_regions[6] 204 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# missile
+click mixing_regions[0] 40 8
+wait 1
+click mixing_regions[6] 12 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# missile
+click mixing_regions[0] 40 8
+wait 1
+click mixing_regions[6] 12 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# continuous
+click mixing_regions[0] 56 8
+wait 1
+click mixing_regions[6] 108 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+# forward
+click mixing_regions[0] 8 8
+wait 1
+click mixing_regions[6] 236 8
+wait 1
+click mixing_regions[10] 8 8
+wait 2
+shot shapes
+click mixing_regions[4] 8 8
+wait 3
+expect mix_spell_length == 0x0
+click mixing_regions[6] 12 8
+wait 1
+click mixing_regions[6] 108 8
+wait 1
+click mixing_regions[6] 236 8
+wait 1
+click mixing_regions[6] 172 8
+wait 1
+shot bowl
+click mixing_regions[7] 8 8
+wait 1
+click mixing_regions[7] 8 8
+wait 1
+click mixing_regions[8] 8 8
+wait 1
+click mixing_regions[9] 8 8
+wait 1
+click mixing_regions[9] 8 8
+wait 1
+click mixing_regions[6] 30 8
+wait 1
+poke reagent_stock = 0 0 0 0 0 0 0 0
+click mixing_regions[6] 12 8
+wait 1
+poke reagent_stock = 1 1 1 1 1 1 1 1
+click mixing_regions[6] 12 8
+wait 1
+click mixing_regions[6] 12 8
+wait 1
+poke runes_known = 0
+click mixing_regions[1] 8 24
+wait 1
+click mixing_regions[0] 24 8
+wait 1
+poke runes_known = 0x5555
+click mixing_regions[1] 8 40
+wait 1
+click mixing_regions[1] 8 56
+wait 1
+click mixing_regions[11] 5 5
+wait idle
+shot chart
+click 100 100
+wait 3
+click mixing_regions[2] 8 8
+wait 6
+shot exit

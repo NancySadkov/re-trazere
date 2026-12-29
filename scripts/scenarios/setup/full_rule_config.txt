@@ -1,0 +1,11 @@
+# every rule writes LEGEND.CFG afterwards
+full
+disk a 720 dist1
+disk a 720 dist2
+poke file_rules+22 0100
+poke file_rules+46 0100
+poke file_rules+70 0100
+poke file_rules+94 0100
+poke file_rules+118 0100
+installed 15
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 enter

@@ -1,0 +1,6 @@
+/* SELECT data: Berserker portrait, male to female.
+   The order and sizes give every variable its original offset. */
+#include "program.h"
+
+/* 0000 XOR frames, male to female */
+uint8_t far berserker_morph_animation[16944] = {GAME_DATA};

@@ -1,0 +1,8 @@
+/* LEGGO data: dictionaries of the texts.
+   The order and sizes give every variable its original offset. */
+#include "leg.h"
+
+/* 5844 Length-prefixed words: 0-0Fh runes, 10h-17h reagents, 18h-1Fh hero names, 46h-5Dh locations, 5Eh-64h buildings, 8Fh.. song titles, 9Fh-A6h attributes */
+uint8_t word_list[1620] = {GAME_DATA};
+/* 5e98 Length-prefixed words used by item names (index = item_defs name bytes); 63h.. rune glyph strings of spell items */
+uint8_t item_word_list[808] = {GAME_DATA};

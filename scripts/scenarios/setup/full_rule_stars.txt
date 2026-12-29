@@ -1,0 +1,10 @@
+# stars in the middle of the patterns
+full
+disk a 720 dist1
+disk a 720 dist2
+poke text_automagic_done 'A*.P*','X?Y*.*','?*.*','Q*.?'
+poke file_rules+24 @text_automagic_done
+poke file_rules+26 @text_automagic_done+6
+poke file_rules+48 @text_automagic_done+13
+poke file_rules+50 @text_automagic_done+18
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 enter

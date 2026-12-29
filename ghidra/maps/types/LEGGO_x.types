@@ -1,0 +1,1 @@
+t	ImageOffset	uint	near offset of planar pixels in the segment DS holds at the call (usually 1ca3-relative graphics such as 29f4 or 1d47, not the 34bf data)

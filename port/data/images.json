@@ -1,0 +1,46 @@
+{
+"leggo": {
+"size": 307539,
+"changes": {
+"1674": 65
+},
+"add": [],
+"remove": [
+1673
+]
+},
+"select": {
+"size": 365024,
+"changes": {},
+"add": [],
+"remove": [
+3006,
+45392,
+45394,
+45396,
+45398,
+45400,
+45402,
+45404,
+45406
+]
+},
+"legpic": {
+"size": 67144,
+"changes": {},
+"add": [],
+"remove": []
+},
+"intro": {
+"size": 2102,
+"changes": {},
+"add": [],
+"remove": []
+},
+"lboot": {
+"size": 642,
+"changes": {},
+"add": [],
+"remove": []
+}
+}

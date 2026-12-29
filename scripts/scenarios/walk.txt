@@ -1,0 +1,18 @@
+# overland: walk by clicks until the party enters a town, leave it, walk on
+wait 3
+click 152 91
+wait 3
+click 201 87
+wait 3
+click 152 91
+until screen_mode_flags & 0x40 max 200
+wait 9
+shot town
+expect current_site == 7
+click town_regions[6]
+wait 10
+shot left
+expect screen_mode_flags == 0
+click 60 120
+wait 60
+shot walking

@@ -1,0 +1,7 @@
+# Differences that lockstep.py does not count. One per line: KIND WHAT  reason
+#   var NAME[.field]          a variable, or one field of it
+#   range SEG OFF OFF         bytes of a segment of the original (Ghidra numbers), end not included
+#   block NAME OFF OFF         bytes of an allocated block (save_block work_buffer sound_driver_block music_data), end not included
+#   event KIND                events of this kind (WAIT IDLE PRESENT SITE SOUND DOS CALL)
+range 1ca3 0832 0a34          stack of the original; the rebuild has its own stack segment
+block sound_driver_block 0b96 0c9c    S00.BIN: SS:SP of the caller, the driver's own 256-byte stack and the caller's flags; they depend on the caller's registers

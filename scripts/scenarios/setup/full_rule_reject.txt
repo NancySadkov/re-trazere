@@ -1,0 +1,7 @@
+# rule 1 (LEGEND02.TZF) gets the action "reject": its files are left out
+full
+disk a 720 dist1
+disk a 720 dist2
+poke file_rules+46 feff
+installed 9
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 enter

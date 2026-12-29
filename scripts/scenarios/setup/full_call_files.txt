@@ -1,0 +1,5 @@
+# functions for files that nobody calls
+full
+disk a 720 dist1
+disk a 720 dist2
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 call:copy_file("C:\LEGEND\ENGINE.BIN","C:\COPY.BIN") call:copy_file("C:\LEGEND\EMPTY.DAT","C:\COPY0.DAT") call:has_free_disk_space(1000,0) call:has_free_disk_space(0,0x7fff) call:chdir_to_dest_root() call:write_run_batch("RUN.BAT") call:file_exists("C:\COPY.BIN") call:file_exists("C:\NOTHING") enter

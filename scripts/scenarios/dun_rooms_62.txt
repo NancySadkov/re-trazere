@@ -1,0 +1,317 @@
+# every room of level 62 is entered for the first time. Written by gen_dun.py
+set every 2
+wait 3
+dungeon 6 2 0x22 0x92
+wait 1
+poke heroes[0].hp = 900
+poke heroes[0].hp_max = 900
+poke heroes[1].hp = 900
+poke heroes[1].hp_max = 900
+poke heroes[2].hp = 900
+poke heroes[2].hp_max = 900
+poke heroes[3].hp = 900
+poke heroes[3].hp_max = 900
+wait 1
+# 32: template 08
+poke room_map_x = 3
+poke room_map_y = 2
+poke room_entry_cell = 0x200
+poke room_state_flags = 0x80
+call dismiss_all_monsters
+wait 1
+call enter_room
+wait 1
+call draw_room_floor
+wait 1
+expect current_room_id == 0x8
+# 42: corridor
+poke room_map_x = 4
+poke room_map_y = 2
+poke room_entry_cell = 0x902
+poke room_state_flags = 0x80
+call dismiss_all_monsters
+wait 1
+call enter_room
+wait 1
+call draw_room_floor
+wait 1
+expect current_room_id & 0x8000
+# 23: template e0
+poke room_map_x = 2
+poke room_map_y = 3
+poke room_entry_cell = 0x2
+poke room_state_flags = 0x80
+call dismiss_all_monsters
+wait 1
+call enter_room
+wait 1
+call draw_room_floor
+wait 1
+expect current_room_id == 0xe0
+# 43: template a0
+poke room_map_x = 4
+poke room_map_y = 3
+poke room_entry_cell = 0x2
+poke room_state_flags = 0x80
+call dismiss_all_monsters
+wait 1
+call enter_room
+wait 1
+call draw_room_floor
+wait 1
+expect current_room_id == 0xa0
+# 63: template 44
+poke room_map_x = 6
+poke room_map_y = 3
+poke room_entry_cell = 0x902
+poke room_state_flags = 0x80
+call dismiss_all_monsters
+wait 1
+call enter_room
+wait 1
+call draw_room_floor
+wait 1
+expect current_room_id == 0x44
+# 73: template a3
+poke room_map_x = 7
+poke room_map_y = 3
+poke room_entry_cell = 0x200
+poke room_state_flags = 0x80
+call dismiss_all_monsters
+wait 1
+call enter_room
+wait 1
+call draw_room_floor
+wait 1
+expect current_room_id == 0xa3
+# 83: template 04
+poke room_map_x = 8
+poke room_map_y = 3
+poke room_entry_cell = 0x200
+poke room_state_flags = 0x80
+call dismiss_all_monsters
+wait 1
+call enter_room
+wait 1
+call draw_room_floor
+wait 1
+expect current_room_id == 0x4
+# 24: corridor
+poke room_map_x = 2
+poke room_map_y = 4
+poke room_entry_cell = 0x2
+poke room_state_flags = 0x80
+call dismiss_all_monsters
+wait 1
+call enter_room
+wait 1
+call draw_room_floor
+wait 1
+expect current_room_id & 0x8000
+call draw_floor_items
+wait 1
+shot room_24
+# 34: template 00
+poke room_map_x = 3
+poke room_map_y = 4
+poke room_entry_cell = 0x200
+poke room_state_flags = 0x80
+call dismiss_all_monsters
+wait 1
+call enter_room
+wait 1
+call draw_room_floor
+wait 1
+expect current_room_id == 0x0
+# 44: corridor
+poke room_map_x = 4
+poke room_map_y = 4
+poke room_entry_cell = 0x2
+poke room_state_flags = 0x80
+call dismiss_all_monsters
+wait 1
+call enter_room
+wait 1
+call draw_room_floor
+wait 1
+expect current_room_id & 0x8000
+# 54: corridor
+poke room_map_x = 5
+poke room_map_y = 4
+poke room_entry_cell = 0x400
+poke room_state_flags = 0x80
+call dismiss_all_monsters
+wait 1
+call enter_room
+wait 1
+call draw_room_floor
+wait 1
+expect current_room_id & 0x8000
+# 64: template 45
+poke room_map_x = 6
+poke room_map_y = 4
+poke room_entry_cell = 0x400
+poke room_state_flags = 0x80
+call dismiss_all_monsters
+wait 1
+call enter_room
+wait 1
+call draw_room_floor
+wait 1
+expect current_room_id == 0x45
+# 74: template 02
+poke room_map_x = 7
+poke room_map_y = 4
+poke room_entry_cell = 0x200
+poke room_state_flags = 0x80
+call dismiss_all_monsters
+wait 1
+call enter_room
+wait 1
+call draw_room_floor
+wait 1
+expect current_room_id == 0x2
+# 84: template 05
+poke room_map_x = 8
+poke room_map_y = 4
+poke room_entry_cell = 0x200
+poke room_state_flags = 0x80
+call dismiss_all_monsters
+wait 1
+call enter_room
+wait 1
+call draw_room_floor
+wait 1
+expect current_room_id == 0x5
+# 94: corridor
+poke room_map_x = 9
+poke room_map_y = 4
+poke room_entry_cell = 0x904
+poke room_state_flags = 0x80
+call dismiss_all_monsters
+wait 1
+call enter_room
+wait 1
+call draw_room_floor
+wait 1
+expect current_room_id & 0x8000
+# 65: template c4
+poke room_map_x = 6
+poke room_map_y = 5
+poke room_entry_cell = 0x2
+poke room_state_flags = 0x80
+call dismiss_all_monsters
+wait 1
+call enter_room
+wait 1
+call draw_room_floor
+wait 1
+expect current_room_id == 0xc4
+# 75: template e3
+poke room_map_x = 7
+poke room_map_y = 5
+poke room_entry_cell = 0x200
+poke room_state_flags = 0x80
+call dismiss_all_monsters
+wait 1
+call enter_room
+wait 1
+call draw_room_floor
+wait 1
+expect current_room_id == 0xe3
+# 85: template 84
+poke room_map_x = 8
+poke room_map_y = 5
+poke room_entry_cell = 0x200
+poke room_state_flags = 0x80
+call dismiss_all_monsters
+wait 1
+call enter_room
+wait 1
+call draw_room_floor
+wait 1
+expect current_room_id == 0x84
+# 95: template 06
+poke room_map_x = 9
+poke room_map_y = 5
+poke room_entry_cell = 0x4
+poke room_state_flags = 0x80
+call dismiss_all_monsters
+wait 1
+call enter_room
+wait 1
+call draw_room_floor
+wait 1
+expect current_room_id == 0x6
+# 96: corridor
+poke room_map_x = 9
+poke room_map_y = 6
+poke room_entry_cell = 0x4
+poke room_state_flags = 0x80
+call dismiss_all_monsters
+wait 1
+call enter_room
+wait 1
+call draw_room_floor
+wait 1
+expect current_room_id & 0x8000
+# 77: template 0a
+poke room_map_x = 7
+poke room_map_y = 7
+poke room_entry_cell = 0x505
+poke room_state_flags = 0x80
+call dismiss_all_monsters
+wait 1
+call enter_room
+wait 1
+call draw_room_floor
+wait 1
+expect current_room_id == 0xa
+# 97: template 07
+poke room_map_x = 9
+poke room_map_y = 7
+poke room_entry_cell = 0x2
+poke room_state_flags = 0x80
+call dismiss_all_monsters
+wait 1
+call enter_room
+wait 1
+call draw_room_floor
+wait 1
+expect current_room_id == 0x7
+# 78: template 09
+poke room_map_x = 7
+poke room_map_y = 8
+poke room_entry_cell = 0x5
+poke room_state_flags = 0x80
+call dismiss_all_monsters
+wait 1
+call enter_room
+wait 1
+call draw_room_floor
+wait 1
+expect current_room_id == 0x9
+# 88: template 0b
+poke room_map_x = 8
+poke room_map_y = 8
+poke room_entry_cell = 0x500
+poke room_state_flags = 0x80
+call dismiss_all_monsters
+wait 1
+call enter_room
+wait 1
+call draw_room_floor
+wait 1
+expect current_room_id == 0xb
+# 98: corridor
+poke room_map_x = 9
+poke room_map_y = 8
+poke room_entry_cell = 0x2
+poke room_state_flags = 0x80
+call dismiss_all_monsters
+wait 1
+call enter_room
+wait 1
+call draw_room_floor
+wait 1
+expect current_room_id & 0x8000

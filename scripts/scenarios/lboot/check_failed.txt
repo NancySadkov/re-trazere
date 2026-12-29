@@ -1,0 +1,3 @@
+# INTRO has found another machine: nothing is started
+set video 0xff
+wait exit

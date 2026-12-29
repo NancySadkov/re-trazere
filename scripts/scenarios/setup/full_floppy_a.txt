@@ -1,0 +1,8 @@
+# one drive for both: the disks are changed after every archive
+full
+disk a 720 dist1
+disk a 720 dist2
+disk a 720
+disk a 720
+installed 15
+keys enter y down enter y up*2 enter up*2 enter enter enter y enter swap:a3 enter swap:a1 enter swap:a3 enter swap:a1 enter swap:a4 enter swap:a2 enter swap:a4 enter swap:a2 enter swap:a4 enter

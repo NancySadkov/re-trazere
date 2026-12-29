@@ -1,0 +1,61 @@
+/* LEGGO data: building of rooms: exits, furniture, loot, triggers, corridors.
+   The order and sizes give every variable its original offset. */
+#include "leg.h"
+
+uint8_t room_rotation_table[16] = {0xa0, 0x40, 0xe0, 0, 0x20, 0xc0, 0x60, 0x80, 0x60, 0x80, 0x20, 0xc0, 0xe0, 0, 0xa0, 0x40};  /* 6f68 Next orientation bits (indexed by old>>5) for each sense, 8 bytes each */
+uint8_t exit_side_fixed_coord[4] = {0, 9, 9, 0};  /* 6f78 fixed coordinate of side N,E,S,W: 0,9,9,0 */
+uint8_t exit_side_scan_order[10] = {0, 9, 1, 8, 2, 7, 3, 6, 4, 5};  /* 6f7c 0,9,1,8,.. order in which border cells are tried */
+/* 6f86 9 pairs: character field offset, text offset in 7ed6 */
+uint8_t stat_display_layout[18] = {GAME_DATA};
+/* 6f98 index of the first cell of each isometric diagonal; +x gives the depth key */
+uint8_t diagonal_start[19] = {GAME_DATA};
+uint8_t gap_34bf_6fab[1] = {0x90};  /* 6fab  */
+Offset cell_screen_offsets[100] = {0};  /* 6fac buffer offset of each floor cell in drawing order */
+/* 7074 16 types (<15h) per dungeon */
+uint8_t furniture_small_by_dungeon[112] = {GAME_DATA};
+/* 70e4 16 types (>=15h) per dungeon */
+uint8_t furniture_large_by_dungeon[112] = {GAME_DATA};
+uint8_t wilderness_scenery[16] = {0x23, 0x24, 0x25, 0x2e, 0x2f, 0x30, 0x23, 0x25, 0xf, 0x10, 0x23, 0x25, 0x2e, 0x2f, 0x30, 0x24};  /* 7154 object types */
+/* 7164 8 types per dungeon */
+uint8_t corridor_furniture_by_dungeon[56] = {GAME_DATA};
+/* 719c item category lists (ff ended) by ObjectFrame loot class - 1 */
+NEAR_PTR(uint8_t) loot_class_lists[12] = {
+    (uint8_t *)0x71b4, (uint8_t *)0x71bc, (uint8_t *)0x71c2, (uint8_t *)0x71c8,
+    (uint8_t *)0x71e0, (uint8_t *)0x71e0, (uint8_t *)0x71cc, (uint8_t *)0x71d3,
+    (uint8_t *)0x71d8, (uint8_t *)0x71e0, (uint8_t *)0x71e0, (uint8_t *)0x71ee};
+/* 71b4  */
+uint8_t gap_34bf_71b4[63] = {GAME_DATA};
+uint8_t captain_loot_list[8] = {0, 1, 2, 4, 4, 6, 6, 0xff};  /* 71f3 item categories */
+uint8_t mage_loot_list[4] = {1, 7, 8, 0xff};  /* 71fb item categories */
+/* 71ff  */
+ItemCategoryRange item_category_ranges[13] = {
+    {ITEM_HELM, 0xf},
+    {ITEM_SUN_AMULET, 5},
+    {ITEM_LEATHER_BOOTS, 5},
+    {ITEM_LEATHER_BOOTS, 0x10},
+    {ITEM_ROBES, 0xc},
+    {ITEM_LEATHER_GLOVES, 0xc},
+    {ITEM_DAGGER, 0x16},
+    {ITEM_BAG_OF_BAT_WINGS, 7},
+    {ITEM_AMBER_STAFF, 0xb},
+    {ITEM_SCROLL_HEALING, 0xf},
+    {ITEM_SERPENT_POTION, 0xd},
+    {ITEM_HORN, 9},
+    {ITEM_SKULL_KEY, 0}};
+uint8_t gap_34bf_7219[1] = {0x90};  /* 7219  */
+/* 721a Near handlers of trigger types 0-19h */
+handler trigger_type_table[26] = {
+    0x3b4a, 0x3ba5, 0x3c17, 0x3c5d, 0x3ce5, 0x3d13, 0x3d81, 0x3da4, 0x3e83, 0x3ebd, 0x3f43, 0x3f70, 0x3f92, 0x3fe6, 0x3fff, 0x4049,
+    0x4087, 0x409a, 0x4108, 0x411a, 0x4153, 0x4159, 0x41e4, 0x41ed, 0x4253, 0x425f};
+/* 724e 16 frames per animated object type (base frame-2, or -4c) */
+uint8_t object_anim_frames[64] = {GAME_DATA};
+uint8_t corridor_centre_cells[16] = {0x21, 0x22, 0x23, 0x24, 0x2b, 0x2c, 0x2d, 0x2e, 0x35, 0x36, 0x37, 0x38, 0x3f, 0x40, 0x41, 0x42};  /* 728e  */
+uint8_t corridor_exits[4] = {0};  /* 729e exit mask N,E,S,W, bits 7-2 positions, 1-0 door type */
+/* 72a2 8 cells per side */
+uint8_t corridor_arm_cells[32] = {GAME_DATA};
+uint8_t corridor_edge_start[4] = {2, 0x1d, 0x5c, 0x14};  /* 72c2 first exit cell per side */
+uint16_t corridor_door_start[4] = {0x2000, 0x8280, 0x2800, 0x280};  /* 72c6 first door object per side (position, flip) */
+/* 72ce 8 widening cells per side */
+uint8_t corridor_corner_cells[32] = {GAME_DATA};
+/* 72ee [transform>>5][side] = template side, bit7 = reversed order */
+uint8_t transform_side_map[32] = {GAME_DATA};

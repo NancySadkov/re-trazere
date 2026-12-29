@@ -1,0 +1,58 @@
+# INTRO - functions, labels, data (tag SM)
+f	0000	intro_main		Program entry. Saves current BIOS video mode to 0000:04F3, selects display page 0, loads LEGEND.CFG into a 0x1000-byte buffer, parses ROUTE= (up to 5 decimal digits -> 16-bit), pushes it, calls machine_fingerprint_crc and requires equality; mismatch / missing file / missing ROUTE -> 04F0=FFh + "Hardware configuration changed". Then sets 04F0 video, 04F1 locator, 04F2 sound from the first letter (case-folded with OR 20h) of VIDEO=, LOCATOR=, SOUND=. Roland: loads S00.BIN + R00.BIN and uploads the MT-32 timbres. Exit code always 0. HASH= is never read.
+f	0196	find_config_tag		Find a length-prefixed tag in the config buffer. IN: SI=tag record in DS 1024 (byte length, then text). OUT: CF=0, ES:DI=first char of the value; CF=1 not found. Start positions/scan only cover the first 64h bytes of the file. Trashes AX BX CX DX SI.
+f	01cd	load_file		Open (3D00h), read up to 4E20h bytes to ES:0000, close. IN: DX=ASCIIZ name offset in DS 1024, ES=destination segment. OUT: CF=1 on DOS error; DS=ES buffer segment on the success path.
+f	01ef	print_message		Print a control-coded string via BIOS. IN: DS:SI=string (FC col row = move cursor, FF = end). Loops over print_message_char.
+f	01f9	print_message_char		IN: AL=byte from the string, DS:SI=rest. If AL>=80h consumes col,row (into text_cursor_col/row) and the next char; then INT10 AH=02 set cursor, col++, AH=09 write char attr 7.
+f	104a:0000	machine_fingerprint_crc		far, dual purpose. (a) If fingerprint_busy!=0 it is running as the INT 24h handler: AL=0 (ignore) + IRET. (b) Normal call (stack arg pushed by caller is not used): builds the 12-byte MachineFingerprint at DS(107f):0028 (INT15h/AH=C0 model/submodel/BIOS rev/features, ROM BIOS date FFFF:0005, first fixed disk found among drives named in the environment SHELL=/COMSPEC=/PATH= and in the program path behind the environment via DOS 1Ch, removable drives rejected with IOCTL 4408h) and returns AX=CRC-16 (reflected poly A001h, init 0) over those 12 bytes. Same algorithm as SETUP.EXE, which stores it as decimal in LEGEND.CFG ROUTE=. Bug: it saves the INT 10h vector (AX=3510h) but later restores it into INT 24h; harmless as DOS restores INT 24h from the PSP at exit.
+l	0049	parse_route_digits		Shifts up to 5 digits right-aligned into route_digits, stops at first non-digit.
+l	007f	route_digits_to_word		AX = AX*10 + digit for the 5 digits (mod 65536).
+l	0091	check_route_matches		JZ = fingerprint equals ROUTE value; otherwise falls to hardware_changed_fail. This is the only protection/hash comparison in INTRO.
+l	0096	parse_video_option		VIDEO= first letter: t(andy)->2, v(ga)->7, e(ga)->6, anything else (cga)->0. Value stored at 0000:04F0.
+l	00c0	parse_locator_option		INT 33h reset: AX low byte 0 (no mouse) -> 04F1=0; otherwise LOCATOR= first letter k(eyboard)->0, else 1 (mouse).
+l	00dd	store_locator_type		Writes AL to 0000:04F1.
+l	0107	store_sound_type		SOUND= first letter: n(one)->4, a(dlib/asbfm)->0, r(oland)->1, else (pcspkr/source/sbpfm/pasfm/tandy)->3. Writes AL to 0000:04F2.
+l	0112	init_roland_card		Only when 04F2==1: allocates 2 x 0x500 paragraphs, loads S00.BIN and R00.BIN, driver AH=0 AL=4 DX:CX=R00 bank (resets MPU-401, uploads MT-32 sysex data), then AH=0Ah shutdown.
+l	015a	roland_init_failed		Driver returned CF=1: 04F2 is changed to 3 (PC speaker music path).
+l	016d	print_loading_and_exit		Prints "Loading... " and exits to TRAZERE.BAT, which then runs LBOOT.
+l	017d	hardware_changed_fail		Prints msg_hardware_changed, sets 0000:04F0=FFh (LBOOT refuses to run when the byte is negative), exits with code 0.
+l	104a:00cc	clear_invalid_bios_date		Date outside month 1-12 / day 1-31 / year 46h-63h (70-99) -> all three bytes 0.
+l	104a:015c	match_environment_names		Runs three incremental prefix matchers (SHELL=, COMSPEC=, PATH=) over the environment text, restarted for each variable.
+l	104a:01bb	add_shell_drive_bit		For SHELL=/COMSPEC=: value "X:" sets bit (X-'A') in drive_mask_lo (A-P) or drive_mask_hi (Q-Z).
+l	104a:01fe	add_path_drive_bits		Same for every "X:" occurrence in PATH=.
+l	104a:0294	scan_candidate_drives		Shifts the drive mask right from A: upward; for each set bit calls DOS 1Ch.
+l	104a:02d6	test_fixed_drive		DOS AH=1Ch DL=drive: media byte must be F8h; stores sectors/cluster, cluster count, bytes/sector; IOCTL 4408h AX=0 (removable) discards it and continues.
+l	104a:030f	crc16_fingerprint		CRC-16/ARC over 12 bytes at machine_fingerprint, result to fingerprint_crc and AX.
+d	1000:022a	sound_driver_entry	fp	Far pointer to S00.BIN entry (offset word 0, segment word = sound_driver_segment).
+d	1000:022c	sound_driver_segment	w	Segment of the loaded S00.BIN (high half of sound_driver_entry).
+d	1000:022e	timbre_bank_segment	w	Segment of the loaded R00.BIN (MT-32 timbre/sysex bank).
+d	1000:0230	config_buffer_segment	w	Segment holding LEGEND.CFG text.
+d	0000	text_cursor_col	b	BIOS cursor column used by print_message_char, incremented per char.
+d	0001	text_cursor_row	b	BIOS cursor row.
+d	0002	msg_loading		"Loading... " (col 0 row 4), FF terminated.
+d	0011	msg_init_roland		"Initialising Roland Card" / "Please wait... ".
+d	003f	msg_hardware_changed		"Hardware configuration changed." / "Please reinstall.".
+d	007a	route_digits	b[5]	Decimal digits of ROUTE=, right aligned, initially 0.
+d	007f	tag_video		Length byte 6 + "VIDEO=".
+d	0086	tag_sound		Length byte 6 + "SOUND=".
+d	008d	tag_locator		Length byte 8 + "LOCATOR=".
+d	0096	tag_route		Length byte 6 + "ROUTE=". (There is no HASH= tag: SETUP writes the constant HASH=8 and INTRO ignores it.)
+d	009d	fname_sound_driver	c[13]	"PACS\S00.BIN"
+d	00aa	fname_timbre_bank	c[13]	"PACS\R00.BIN"
+d	00b7	fname_config	c[11]	"LEGEND.CFG"
+d	107f:0004	fingerprint_version_string	c[7]	"YG1.0.2" - version tag of the fingerprint module (not referenced by code).
+d	107f:000b	fingerprint_busy	b	0 = normal call, 1 = fingerprint running, entry then acts as the INT 24h handler.
+d	107f:000c	env_name_shell	c[6]	"SHELL="
+d	107f:0012	env_name_comspec	c[8]	"COMSPEC="
+d	107f:001a	env_name_path	c[5]	"PATH="
+d	107f:001f	dos_version_marker	c[8]	"SETVERXX" - not referenced by code.
+d	107f:0028	machine_fingerprint	b[12]	MachineFingerprint record hashed by the CRC (struct below).
+d	107f:0034	fingerprint_crc	w	CRC-16 result.
+d	107f:0036	saved_int10_offset	w	INT 10h vector offset (then written to INT 24h).
+d	107f:0038	saved_int10_segment	w	INT 10h vector segment.
+d	107f:003a	drive_mask_lo	w	Bit n = drive 'A'+n mentioned in SHELL/COMSPEC/PATH/program path.
+d	107f:003c	drive_mask_hi	w	Bit n = drive 'Q'+n.
+d	107f:003e	scan_drive_number	w	Current 1-based drive number during the scan.
+d	107f:0040	shell_match_index	w	Chars of "SHELL=" matched so far.
+d	107f:0042	comspec_match_index	w	Chars of "COMSPEC=" matched so far.
+d	107f:0044	path_match_index	w	Chars of "PATH=" matched so far.

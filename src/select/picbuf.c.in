@@ -1,0 +1,27 @@
+/* SELECT data: background picture and the CGA and Tandy conversion tables.
+   The order and sizes give every variable its original offset. */
+#include "program.h"
+
+uint8_t far picture_buffer[32000] = {0};  /* 0000 background picture, 4 planes x 200 rows of 40 bytes; back buffer on CGA and Tandy */
+/* 7d00 Plane 1 byte -> CGA pixels. */
+uint16_t far cga_plane1_table[256] = {GAME_DATA};
+/* 7f00 Plane 0 byte -> CGA pixels. */
+uint16_t far cga_plane0_table[256] = {GAME_DATA};
+/* 8100 Tandy pixel pair recolour. */
+uint8_t far tandy_color_remap[256] = {GAME_DATA};
+/* 8200 Plane 3 byte -> its left 4 pixels as one bit per Tandy pixel (2 bytes, 4 bits per pixel). */
+uint16_t far tandy_plane3_left[256] = {GAME_DATA};
+/* 8400 Plane 3 byte -> its right 4 pixels as one bit per Tandy pixel (2 bytes, 4 bits per pixel). */
+uint16_t far tandy_plane3_right[256] = {GAME_DATA};
+/* 8600 Plane 2 byte -> its left 4 pixels as one bit per Tandy pixel (2 bytes, 4 bits per pixel). */
+uint16_t far tandy_plane2_left[256] = {GAME_DATA};
+/* 8800 Plane 2 byte -> its right 4 pixels as one bit per Tandy pixel (2 bytes, 4 bits per pixel). */
+uint16_t far tandy_plane2_right[256] = {GAME_DATA};
+/* 8a00 Plane 1 byte -> its left 4 pixels as one bit per Tandy pixel (2 bytes, 4 bits per pixel). */
+uint16_t far tandy_plane1_left[256] = {GAME_DATA};
+/* 8c00 Plane 1 byte -> its right 4 pixels as one bit per Tandy pixel (2 bytes, 4 bits per pixel). */
+uint16_t far tandy_plane1_right[256] = {GAME_DATA};
+/* 8e00 Plane 0 byte -> its left 4 pixels as one bit per Tandy pixel (2 bytes, 4 bits per pixel). */
+uint16_t far tandy_plane0_left[256] = {GAME_DATA};
+/* 9000 Plane 0 byte -> its right 4 pixels as one bit per Tandy pixel (2 bytes, 4 bits per pixel). */
+uint16_t far tandy_plane0_right[256] = {GAME_DATA};

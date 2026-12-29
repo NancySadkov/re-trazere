@@ -1,0 +1,6 @@
+# from 3.5" disks to 5.25" ones: the source drive cannot be chosen again
+full
+disk a 720 dist1
+disk a 720 dist2
+disk b 1200
+keys enter y enter y up*2 enter altx y

@@ -1,0 +1,29 @@
+# Start with the save with a dead hero, play on, save again
+# written by gen_save.py
+set load dead_hero
+wait idle
+shot inventory
+click inventory_hot_areas[4]
+wait 6
+wait 10
+shot town
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 60
+shot map
+town 2
+until screen_mode_flags & 0x40 max 60
+wait 6
+click town_regions[4]
+wait idle
+key numlock
+wait idle
+key f10
+wait idle
+key 4
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+savefile LEGEND04.SAV

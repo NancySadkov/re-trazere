@@ -1,0 +1,259 @@
+# rare cases: teleport click, quest items and dead heroes in the inventory, things ahead on the far half of furniture, the last gold, attack without a weapon. Written by gen_dun.py
+wait 3
+
+# click with an armed teleport
+poke level_room_bitmaps+0x1520 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # no monsters
+dungeon 0 0 0x80 0x50
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke occupancy_map[15] = 0
+poke heroes[0].cell = 0x505
+poke heroes[0].target = 0x505
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[55] = 0xf0
+poke heroes[0].order.action_mode = 0x0
+poke heroes[0].flags = 8
+poke heroes[0].misc_flags = 0x0
+click 96 79
+wait 1
+expect heroes[0].cell == 0x602
+wait 2
+poke heroes[0].flags = 8
+poke heroes[0].misc_flags = 0x80
+click 224 79
+wait 1
+expect heroes[0].cell == 0x206
+wait 2
+poke heroes[0].flags = 8
+poke heroes[0].misc_flags = 0x0
+click 160 47
+wait 1
+expect heroes[0].cell == 0x202
+wait 2
+poke heroes[0].flags = 8
+click 240 55
+wait 3
+poke heroes[0].flags = 0
+
+# inventory: drop and give
+poke level_room_bitmaps+0x1520 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # no monsters
+dungeon 0 0 0x80 0x50
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke occupancy_map[15] = 0
+poke heroes[0].cell = 0x505
+poke heroes[0].target = 0x505
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[55] = 0xf0
+poke heroes[0].order.action_mode = 0x0
+poke heroes[0].inventory = 0x42 0x86 0x95 0x5a 0x99 0x28 0 0 0 0 0 0 0 0 0 0
+poke heroes[0].equipment[4] = 5
+poke heroes[0].equipment[6] = 0
+poke heroes[0].selected_slot = 6
+click dungeon_hot_areas[2]
+wait idle
+click inventory_hot_areas[0] 36 10
+wait idle
+click inventory_hot_areas[2]
+wait idle
+click inventory_hot_areas[0] 60 10
+wait idle
+click inventory_hot_areas[2]
+wait idle
+click inventory_hot_areas[0] 84 10
+wait idle
+click inventory_hot_areas[2]
+wait idle
+click inventory_hot_areas[0] 108 10
+wait idle
+click inventory_hot_areas[2]
+wait idle
+click inventory_hot_areas[0] 132 10
+wait idle
+click inventory_hot_areas[2]
+wait idle
+shot dropped
+expect heroes[0].inventory[1] == 0
+expect heroes[0].inventory[5] == 0x28
+click inventory_hot_areas[0] 12 10
+wait idle
+click inventory_hot_areas[6]
+wait idle
+click inventory_hot_areas[0] 132 10
+wait idle
+click inventory_hot_areas[6]
+wait idle
+expect heroes[0].equipment[6] == 0xff
+expect heroes[0].selected_slot == 0xff
+click inventory_hot_areas[4]
+wait 5
+
+# level 00 room f: furniture of two cells at 76
+poke level_room_bitmaps+0x1520 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # no monsters
+dungeon 0 0 0xc5 0x4
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke occupancy_map[41] = 0
+poke heroes[0].cell = 0x400
+poke heroes[0].target = 0x400
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[40] = 0xf0
+poke heroes[0].order.action_mode = 0x0
+poke occupancy_map[40] = 0
+poke heroes[0].cell = 0x407
+poke heroes[0].target = 0x407
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 2
+poke heroes[0].sprite_frame = 2
+poke occupancy_map[47] = 0xf0
+wait 1
+call floor_add_item cell_xy=0x76 item=0x43 count=1
+wait 1
+poke heroes[0].target = 0x407
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x4
+wait 3
+poke heroes[0].target = 0x407
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x2
+wait 6
+shot far_half
+
+# level 00 room 6: furniture of two cells at 54
+poke level_room_bitmaps+0x1520 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # no monsters
+dungeon 0 0 0x85 0x39
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke heroes[0].cell = 0x903
+poke heroes[0].target = 0x903
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[93] = 0xf0
+poke heroes[0].order.action_mode = 0x0
+poke occupancy_map[93] = 0
+poke heroes[0].cell = 0x504
+poke heroes[0].target = 0x504
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[54] = 0xf0
+wait 1
+call floor_add_item cell_xy=0x54 item=0x43 count=1
+wait 1
+poke heroes[0].target = 0x504
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x4
+wait 3
+poke heroes[0].target = 0x504
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x2
+wait 6
+shot far_half
+
+# the last gold of a pile: on to other gold
+poke level_room_bitmaps+0x1520 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # no monsters
+call click_exit_inventory        # empties the stack: every entry by a call leaves something there
+wait 1
+dungeon 0 0 0x80 0x50
+wait 1
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke occupancy_map[15] = 0
+poke heroes[0].cell = 0x505
+poke heroes[0].target = 0x505
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[55] = 0xf0
+poke heroes[0].order.action_mode = 0x0
+call floor_add_item cell_xy=0x55 item=0x5d count=1
+wait 1
+call floor_add_item cell_xy=0x46 item=0x5d count=1
+wait 1
+poke heroes[0].target = 0x505
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x2
+wait 30
+shot gold
+
+# looks and takes at the border, at a friend, with a full baggage
+poke occupancy_map[77] = 0
+poke heroes[0].cell = 0x505
+poke heroes[0].target = 0x505
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[55] = 0xf0
+poke heroes[1].cell = 0x405
+poke heroes[1].target = 0x405
+poke heroes[1].action = 0xff
+poke heroes[1].path_steps_left = 0xff
+poke heroes[1].delay = 0
+poke heroes[1].facing = 2
+poke heroes[1].sprite_frame = 2
+poke occupancy_map[45] = 0xf1
+poke heroes[1].delay = 0xf0
+poke heroes[0].target = 0x505
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0x4
+wait 3
+
+# attack with a key in the hand, in a rage; gathering and class ability in an exit
+poke heroes[0].inventory[0] = 0x86
+poke heroes[0].equipment[6] = 0
+poke heroes[0].flags = 0x21
+poke heroes[0].target = 0x505
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].order.action_mode = 0xa0
+wait 3
+expect heroes[0].order.action_mode !& 0x80
+poke occupancy_map[55] = 0
+poke heroes[0].cell = 0x400
+poke heroes[0].target = 0x400
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].delay = 0
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[40] = 0xf0
+key enter
+wait 2
+key f10
+wait 2
+key esc
+wait 2
+key f2
+wait 2
+expect selected_hero == 0

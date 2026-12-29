@@ -1,0 +1,338 @@
+# items 78-b2 in the inventory: picture, name, equip (or "can not use"), one row taken off again, attributes at the end
+# written by gen_items.py
+wait 3
+dungeon 0
+wait 22
+poke heroes[0].inventory = 0x78 0x7c 0x80 0x84 0x88 0x8c 0x90 0x94 0x98 0x9c 0xa0 0xa4 0xa8 0xb1 0xb0 0
+poke heroes[0].equipment = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke heroes[0].selected_slot = 0xff
+poke heroes[0].held_index = 0xff
+poke heroes[1].inventory = 0x79 0x7d 0x81 0x85 0x89 0x8d 0x91 0x95 0x99 0x9d 0xa1 0xa5 0xa9 0xaa 0xab 0
+poke heroes[1].equipment = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke heroes[1].selected_slot = 0xff
+poke heroes[1].held_index = 0xff
+poke heroes[2].inventory = 0x7a 0x7e 0x82 0x86 0x8a 0x8e 0x92 0x96 0x9a 0x9e 0xa2 0xa6 0xaf 0xae 0xad 0
+poke heroes[2].equipment = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke heroes[2].selected_slot = 0xff
+poke heroes[2].held_index = 0xff
+poke heroes[3].inventory = 0x7b 0x7f 0x83 0x87 0x8b 0x8f 0x93 0x97 0x9b 0x9f 0xa3 0xa7 0xb2 0xac 0 0
+poke heroes[3].equipment = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+poke heroes[3].selected_slot = 0xff
+poke heroes[3].held_index = 0xff
+click dungeon_hot_areas[2]
+wait idle
+# hero 0: Scroll , Scroll , Scroll , Holy Relic, Bronze Key, Azure Key, Ornate Key, Permit, Chaos Crystal, Zothen's Corpse, Moon Potion, Golden Potion, Dragon Potion, Angel Harp, Arcane Mandolin
+click inventory_hot_areas[5]
+wait idle
+shot hero0
+click inventory_hot_areas[0] 10 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 34 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 58 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 82 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 106 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 106 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 130 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 154 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 178 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[7] != 0x7
+click inventory_hot_areas[0] 10 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[7] != 0x8
+click inventory_hot_areas[0] 34 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[0].equipment[7] != 0x9
+click inventory_hot_areas[0] 34 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 58 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 82 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 106 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 130 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 154 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 154 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+shot hero0_equipped
+# hero 1: Scroll , Scroll , Scroll , Skull Key, Gold Key, Emerald Key, Dark Key, Serpent Crystal, Bert's Corpse, Serpent Potion, Amber Potion, Serpent Potion, Horn, Lyre, Mandolin
+click inventory_hot_areas[6]
+wait idle
+shot hero1
+click inventory_hot_areas[0] 10 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 34 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 58 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 82 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 106 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 106 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 130 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 154 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 178 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[7] != 0x7
+click inventory_hot_areas[0] 10 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[7] != 0x8
+click inventory_hot_areas[0] 34 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 34 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 58 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 82 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 106 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[8] == 0xc
+click inventory_hot_areas[0] 130 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[8] == 0xd
+click inventory_hot_areas[0] 154 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[1].equipment[8] == 0xe
+click inventory_hot_areas[0] 154 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+shot hero1_equipped
+# hero 2: Scroll , Scroll , Scroll , Iron Key, Diamond Key, Ruby Key, Moon Key, Moon Crystal, James's Corpse, Power Potion, Serpent Potion, Bronze Potion, Battle Horn, Diamond Horn, Crystal Mandolin
+click inventory_hot_areas[7]
+wait idle
+shot hero2
+click inventory_hot_areas[0] 10 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 34 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 58 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 82 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 106 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 106 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 130 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 154 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 178 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[2].equipment[7] != 0x7
+click inventory_hot_areas[0] 10 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[2].equipment[7] != 0x8
+click inventory_hot_areas[0] 34 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 34 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 58 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 82 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 106 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 130 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 154 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 154 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+shot hero2_equipped
+# hero 3: Hero Scroll, Scroll , Craven Image, Silver Key, Crystal Key, Topaz Key, UnKey, Dragon Crystal, Thai-Chang's Corpse, Cloud Potion, Hero Potion, Serpent Potion, Mixing Bowl, Harmonic Lyre
+click inventory_hot_areas[8]
+wait idle
+shot hero3
+click inventory_hot_areas[0] 10 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 34 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 58 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 82 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 106 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 106 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 130 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 154 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 178 10
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[3].equipment[7] != 0x7
+click inventory_hot_areas[0] 10 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[3].equipment[7] != 0x8
+click inventory_hot_areas[0] 34 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 34 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 58 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 82 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+click inventory_hot_areas[0] 106 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+expect heroes[3].equipment[8] == 0xc
+click inventory_hot_areas[0] 130 34
+wait idle
+click inventory_hot_areas[1]
+wait idle
+shot hero3_equipped
+click inventory_hot_areas[4]
+wait 6

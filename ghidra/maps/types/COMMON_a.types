@@ -1,0 +1,118 @@
+c	CHAR_0	0x30
+c	CHAR_AFTER_9	0x3a	first code after the digits
+c	CHAR_COLON	0x3a
+c	CHAR_EQUALS	0x3d
+c	CHAR_SPACE	0x20
+c	CHAR_MINUS	0x2d
+c	CHAR_BEFORE_0	0x2f	digit loop starts one below
+c	CHAR_UPPER_Z	0x5a
+c	CHAR_AFTER_Z	0x5b	first code after the capitals
+c	CHAR_UPPER_A	0x41
+c	CHAR_A	0x61	lower case
+c	CHAR_E	0x65
+c	CHAR_K	0x6b
+c	CHAR_N	0x6e
+c	CHAR_R	0x72
+c	CHAR_T	0x74
+c	CHAR_V	0x76
+# used by several programs (video, keyboard, lowmem); owner: small/a
+c	VIDEO_FIRST_PLANAR	0x4	video types from here on are EGA/VGA planar; below: CGA (0) and Tandy (1-3)
+c	SCREEN_ROW_BYTES	0x28	320 pixels, one plane
+c	SCREEN_ROWS	0xc8
+c	SCREEN_PLANES	0x4
+c	PLANE_BYTES	0x1f40	320x200, one plane
+c	PLANE_WORDS	0xfa0
+c	PLANE1_OFFSET	0x1f40	plane n of a buffer in memory starts at n*1F40h
+c	PLANE2_OFFSET	0x3e80
+c	PLANE3_OFFSET	0x5dc0
+c	FRAME_BYTES	0x7d00	four planes
+c	FRAME_WORDS	0x3e80
+c	SEG_CGA_VIDEO	0xb800	CGA and Tandy video memory
+c	CGA_BANK_BYTES	0x2000	offset between interlaced banks (CGA 2, Tandy 4)
+c	CGA_ROW_BYTES	0x50
+c	TANDY_BANKS_BYTES	0x8000	end of the fourth bank
+c	TANDY_BANKS_REWIND	0x7f60	four banks minus one 160-byte row
+c	TANDY_BANK_STEP	0x1f60	one bank minus one 160-byte row
+c	EGA_PAGE_TOGGLE	0x8	in the high byte of the page segment: A000h <-> A800h
+c	EGA_PAGE1_START	0x80	CRTC start address high byte of page A800h
+c	SEG_BIOS_DATA	0x40
+c	CRTC_REG_START_HIGH	0xc
+c	CRTC_TO_STATUS_PORT	0x6	CRTC index port + 6 = input status register 1
+c	STATUS_VERTICAL_RETRACE	0x8	input status register 1 bit
+c	SEQ_REG_MAP_MASK	0x2
+c	SEQ_MAP_MASK_PLANE0	0x102	index 2, value 1
+c	SEQ_MAP_MASK_PLANE3	0x802	index 2, value 8
+c	SEQ_MAP_MASK_ALL	0xf02	index 2, value 0Fh
+c	GC_REG_FUNCTION	0x3
+c	GC_FUNCTION_REPLACE	0x3	index 3, value 0
+c	GC_FUNCTION_AND	0x803	index 3, value 8
+c	GC_FUNCTION_OR	0x1003	index 3, value 10h
+c	GC_READ_PLANE0	0x4	index 4, value 0
+c	GC_READ_PLANE3	0x304	index 4, value 3
+c	GC_FUNCTION_VALUE_AND	0x8
+c	GC_FUNCTION_VALUE_OR	0x10
+c	GC_MODE_WRITE2	0x205	index 5, write mode 2
+c	GC_MODE_WRITE0	0x5	index 5, write mode 0
+c	GC_BIT_MASK_ALL	0xff08	index 8, value FFh
+c	GC_SET_RESET_ZERO	0x0	index 0, value 0
+c	GC_ENABLE_SET_RESET_OFF	0x1	index 1, value 0
+c	SEQ_PORT_LOW	0xc4	low byte of 3C4h
+c	GC_PORT_LOW	0xce	low byte of 3CEh
+c	VIDEO_MODE_CGA_320	0x4	BIOS mode 4
+c	VIDEO_MODE_EGA_320	0xd	BIOS mode 0Dh
+c	VIDEO_PALETTE_FN	0x10	INT 10h AH: palette functions
+c	VIDEO_PALETTE_ALL_REGS	0x2	INT 10h AH=10h AL: 16 registers + overscan
+c	DAC_GAME_COLOURS	0x8	DAC registers per block
+c	DAC_HIGH_BLOCK	0x10	first DAC register of colours 8-15
+c	KBD_EXTENDED_PREFIX	0xe0
+c	KBD_ACK_BIT	0x80	port 61h
+c	PIC_EOI	0x20
+c	SCANCODE_MASK	0x7f
+c	GLYPH_ROWS	0x8
+c	PAC_MORE_BLOCKS	0x8000	bit of the first header word
+c	PAC_PAIR_COUNT_MASK	0x7fff
+c	PAC_LOOKUP_WORDS	0x80
+c	PAC_LOOKUP_PAIR	0x80	lookup value 80h+n = pair n
+c	PAC_LOOKUP_SEARCH	0xff	lookup value: search the pair list
+c	DOS_READ_MAX	0xffff
+c	SAVE_BLOCK_NEW	0xabcd	first word written by LBOOT: LEGPIC shows its menu
+c	SAVE_MAGIC_LOW	0x2e1f	first word of a saved game
+c	SAVE_MAGIC_HIGH	0x4c3d	second word of a saved game
+s	0x4	FarVector		real-mode far pointer or interrupt vector whose halves are used one by one | +00 w offset | +02 w segment
+# numbers that only the decompiler shows, named in out/*.c by maps/KEY.expr and tools/constnames.py
+c	KEEP_HIGH_BYTE	0xff00	mask of an instruction on a low byte register (AND AL,n), shown for the whole word
+c	KEEP_LOW_BYTE	0xff	the same for a high byte register (AND AH,n)
+c	KEEP_LOW_WORD	0xffff	mask of a word inside a packed 32 bit value
+c	KEEP_HIGH_WORD	0xffff0000	the low word of a packed 32 bit value is replaced
+c	SHIFT_COUNT_MASK	0x1f	the decompiler's model of a shift count in CL; the code only uses small counts
+c	ROTATE_COUNT_MASK	0xf	the same for a rotation of 16 bits
+c	DECIMAL_BASE	0xa
+c	PORT_VGA_SEQ_DATA	0x3c5	sequencer data port
+c	PORT_VGA_GC_DATA	0x3cf	graphics controller data port
+c	GC_REG_SET_RESET	0x0
+c	GC_REG_ENABLE_SET_RESET	0x1
+c	GC_REG_READ_MAP	0x4
+c	GC_REG_MODE	0x5
+c	GC_REG_BIT_MASK	0x8
+c	GC_MODE_VALUE_WRITE2	0x2
+c	PLANE0_BIT	0x1	map mask and colour bit of a plane
+c	PLANE1_BIT	0x2
+c	PLANE2_BIT	0x4
+c	PLANE3_BIT	0x8
+c	ALL_PLANES	0xf
+c	CRTC_REG_START_LOW	0xd
+c	SCREEN_ROW_WORDS	0x14	320 pixels, one plane
+c	TEXT_ROW_BYTES	0x140	8 pixel rows of one plane
+c	TANDY_GROUP_BYTES	0x4	8 pixels in Tandy video memory
+c	TANDY_BANK_MASK	0x3	y: number of the interlaced bank
+c	VIDEO_CGA_PALETTE_0	0x100	BX of INT 10h AH=0Bh: palette (BH=1) 0 (BL=0), green red brown
+c	TEXT_OPAQUE	0xff	text_opaque: the background colour is drawn as well
+c	PAGE_FLIP_REQUESTED	0xff	page_flip_pending
+c	PIXELS_PER_BYTE	0x8
+c	PARAGRAPH_OFFSET_MASK	0xf	offset within a paragraph of 16 bytes
+c	ATTACK_PER_LEVEL	0xa	Af, formulas of SELECT and LEGGO
+c	ATTACK_PER_STRENGTH_BONUS	0x6	Af
+c	ATTACK_PER_DEXTERITY_BONUS_X2	0x5	Af: 2.5 per point, rounded up
+c	DEFENCE_PER_LEVEL	0x5	Df
+c	DEFENCE_PER_DEXTERITY_BONUS	0x9	Df
+c	INT8_VECTOR	0x8	timer

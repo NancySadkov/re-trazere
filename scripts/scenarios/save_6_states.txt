@@ -1,0 +1,66 @@
+# Saves of a new game, with armies on the way, with a dead hero
+# written by gen_save.py
+wait 3
+town 1
+until screen_mode_flags & 0x40 max 60
+wait 6
+click town_regions[4]
+wait idle
+key numlock
+wait idle
+key f10
+wait idle
+key 0
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+savefile LEGEND00.SAV new_game
+click inventory_hot_areas[4]
+wait 6
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+poke game_hour = 23
+poke game_minute = 50
+poke site_garrison[0] = 0x80ff
+poke site_garrison[8] = 0x8100
+until game_hour == 1 max 60
+wait 40
+town 1
+until screen_mode_flags & 0x40 max 60
+wait 6
+click town_regions[4]
+wait idle
+key numlock
+wait idle
+key f10
+wait idle
+key 1
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+click inventory_hot_areas[4]
+wait 6
+poke heroes[1].cell = 0x8080
+poke heroes[1].hp = 0
+poke heroes[0].inventory[14] = 0x9a
+poke dead_heroes_mask = 2
+click town_regions[4]
+wait idle
+shot dead
+key numlock
+wait idle
+key f10
+wait idle
+key 2
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+savefile LEGEND01.SAV armies
+savefile LEGEND02.SAV dead_hero

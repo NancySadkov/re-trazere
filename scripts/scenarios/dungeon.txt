@@ -1,0 +1,39 @@
+# start of the guild cellar: walk, change hero, look, open a door, map, retreat
+wait 3
+dungeon 0
+wait 25
+shot start
+expect dungeon_level == 0
+expect heroes[0].cell == 0x206
+click 160 80
+wait 15
+shot walk
+key f2
+click 200 90
+wait 15
+shot hero2
+key f7
+wait 6
+shot look
+click dungeon_hot_areas[1]
+wait 6
+shot map
+key space
+wait 5
+key f1
+wait 2
+click 106 114
+wait 30
+click 98 108
+wait 40
+key f8
+wait 10
+shot open
+click 98 108
+wait 40
+shot door
+print room_map_x room_map_y heroes[0].cell
+key enter
+wait 40
+shot rally
+print room_map_x room_map_y heroes[0].cell

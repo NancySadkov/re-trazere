@@ -1,0 +1,24 @@
+# Critical errors of DOS (drive not ready) while a town, a dungeon and a save file are read or written: the handler 0504 answers "ignore"
+wait 6
+fail open critical times 2
+fail read critical
+town 1
+until screen_mode_flags & 0x40 max 60
+wait 12
+shot town
+click town_regions[4]
+wait idle
+fail create critical
+fail write critical
+fail close critical
+key numlock
+wait idle
+key f10
+wait idle
+key 1
+wait idle
+key enter
+wait idle
+shot saved
+savefile LEGEND01.SAV
+expect screen_mode_flags & 0x40

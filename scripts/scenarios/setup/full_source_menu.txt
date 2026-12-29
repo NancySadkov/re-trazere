@@ -1,0 +1,4 @@
+# no DI1.QPZ on the source disk: the question which disks
+full
+disk a 720 LEGEND01.TZF
+keys enter y down*3 enter y y up*2 enter down enter altx y

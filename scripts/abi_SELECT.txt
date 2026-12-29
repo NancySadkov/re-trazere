@@ -1,0 +1,28 @@
+# C prototypes (addr proto PROTOTYPE) and the structs they return (struct DECLARATION)
+struct typedef struct TextCodeResult { byte *next; word text_pos; bool8 end; } TextCodeResult;   /* text behind the code; screen offset of the next character; the code ends the text */
+struct typedef struct TextPlace { byte *next; word text_pos; } TextPlace;   /* where printing has stopped, in the text and on the screen */
+struct typedef struct EditResult { bool8 cancelled; word length; } EditResult;
+struct typedef struct HotAreaHit { int16 index; bool8 none; } HotAreaHit;
+01f1 proto bool8 exit_select(void)
+03df proto void seek_and_draw_portrait(byte frame)
+03f8 proto void step_portrait_delta(bool8 backward)
+0442 proto byte far *apply_portrait_delta(void)
+0483 proto void blit_planar_rect(byte far *source, word screen_offset, word size)
+0554 proto void load_portrait_animation(word class_index)
+06d5 proto void grab_portrait_window(word dest_offset)
+0803 proto EditResult edit_text_field(EditField *field, word max_length, int extra_fields)
+08b8 proto void draw_rename_panel(int extra_fields)
+0aca proto byte stat_bonus(byte stat)
+0cd2 proto void interrupt far keyboard_isr(void)
+0eba proto void write_cursor_background_ega(word page_segment, CursorBackground *saved)
+1141 proto HotAreaHit find_hotspot(HotArea *areas, int last_index)
+13a0 proto TextPlace print_text(byte *text, word text_pos)
+13a5 proto TextPlace print_text_ds(byte *text, word text_pos)
+13b5 proto TextCodeResult text_control_code(TextCode code, byte *args, word text_pos)
+146c proto word draw_text_char(byte ch, word text_pos)
+150d proto word print_number(word value_high, word value_low, word text_pos)
+11df proto void depack_pac(byte far *packed, byte far *dest)
+1227 proto word depack_expand_byte(word symbol, word last_pair, byte far *dest)
+124a proto word depack_expand_next(word symbol, word pair_limit, byte far *dest)
+125c proto void depack_build_lookup(byte far *codes, word last_pair)
+0000 proto void select_main(word psp_segment)

@@ -1,0 +1,166 @@
+# elements of every class with the statistics, first on, then off; the choice stays with the class
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[6]
+wait 5
+wait 20
+click hotspot_rects[7]
+wait 5
+wait 20
+click hotspot_rects[8]
+wait 5
+wait 20
+click hotspot_rects[9]
+wait 5
+wait 20
+shot elements0
+click hotspot_rects[7]
+wait 5
+click hotspot_rects[9]
+wait 5
+click hotspot_rects[3]
+wait 5
+until ui_flags !& UI_SCROLLING max 400
+wait 2
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[6]
+wait 5
+wait 20
+click hotspot_rects[7]
+wait 5
+wait 20
+click hotspot_rects[8]
+wait 5
+wait 20
+click hotspot_rects[9]
+wait 5
+wait 20
+shot elements1
+click hotspot_rects[7]
+wait 5
+click hotspot_rects[9]
+wait 5
+click hotspot_rects[1]
+wait 5
+click hotspot_rects[3]
+wait 5
+until ui_flags !& UI_SCROLLING max 400
+wait 2
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[6]
+wait 5
+wait 20
+click hotspot_rects[7]
+wait 5
+wait 20
+click hotspot_rects[8]
+wait 5
+wait 20
+click hotspot_rects[9]
+wait 5
+wait 20
+shot elements2
+click hotspot_rects[7]
+wait 5
+click hotspot_rects[9]
+wait 5
+click hotspot_rects[3]
+wait 5
+until ui_flags !& UI_SCROLLING max 400
+wait 2
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[6]
+wait 5
+wait 20
+click hotspot_rects[7]
+wait 5
+wait 20
+click hotspot_rects[8]
+wait 5
+wait 20
+click hotspot_rects[9]
+wait 5
+wait 20
+shot elements3
+click hotspot_rects[7]
+wait 5
+click hotspot_rects[9]
+wait 5
+click hotspot_rects[1]
+wait 5
+click hotspot_rects[3]
+wait 5
+until ui_flags !& UI_SCROLLING max 400
+wait 2
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[6]
+wait 5
+click hotspot_rects[7]
+wait 5
+click hotspot_rects[8]
+wait 5
+click hotspot_rects[9]
+wait 5
+click hotspot_rects[7]
+wait 5
+click hotspot_rects[2]
+wait 5
+until ui_flags !& UI_SCROLLING max 400
+wait 2
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[6]
+wait 5
+click hotspot_rects[7]
+wait 5
+click hotspot_rects[8]
+wait 5
+click hotspot_rects[9]
+wait 5
+click hotspot_rects[7]
+wait 5
+click hotspot_rects[2]
+wait 5
+until ui_flags !& UI_SCROLLING max 400
+wait 2
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[6]
+wait 5
+click hotspot_rects[7]
+wait 5
+click hotspot_rects[8]
+wait 5
+click hotspot_rects[9]
+wait 5
+click hotspot_rects[7]
+wait 5
+click hotspot_rects[2]
+wait 5
+until ui_flags !& UI_SCROLLING max 400
+wait 2
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[6]
+wait 5
+click hotspot_rects[7]
+wait 5
+click hotspot_rects[8]
+wait 5
+click hotspot_rects[9]
+wait 5
+click hotspot_rects[7]
+wait 5
+click hotspot_rects[2]
+wait 5
+until ui_flags !& UI_SCROLLING max 400
+wait 2
+until anim_state & ANIM_IDLE max 400
+wait 3
+click hotspot_rects[5]
+wait 5
+wait exit

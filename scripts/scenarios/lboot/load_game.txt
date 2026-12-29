@@ -1,0 +1,24 @@
+# LEGPIC loads a game: SELECT and the story are left out
+file LEGEND01.SAV saves/story_05.sav
+wait 1
+key space
+until bios_comm.tick_countdown == 0x96
+key f1
+wait idle
+key 1
+wait idle
+key space
+wait idle
+key space
+repeat 30
+wait 4
+end
+shot leggo
+wait idle
+key numlock
+wait idle
+shot quit
+key f5
+wait idle
+key y
+wait exit

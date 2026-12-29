@@ -1,0 +1,9 @@
+# program  key  codeSeg codeEnd dsSeg [asm]   (Ghidra segments = file segment + 1000h)
+LEGGO.unp.exe LEGGO 1000 ca30 34bf asm
+SELECT.unp.exe SELECT 1000 1580 1afd asm
+LEGPIC.unp.exe LEGPIC 1000 9b0 10fb asm
+INTRO.unp.exe INTRO 1000 240 1024 asm
+LBOOT.exe LBOOT 1000 240 1024 asm
+S00.BIN S00 1000 2f80 1000 asm
+R42.BIN R42 1000 18ce 1000 asm
+SETUP.unp.exe SETUP 1000 a970 1bb0

@@ -1,0 +1,5 @@
+# configure_options_brief: the questions without the disks
+full
+disk a 720 dist1
+disk a 720 dist2
+keys enter call:configure_options_brief() y enter enter n enter y y altx y

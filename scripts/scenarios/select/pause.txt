@@ -1,0 +1,15 @@
+# keypad minus holds everything until the next key
+until anim_state & ANIM_IDLE max 400
+wait 3
+key kpminus
+wait 10
+key a
+wait 10
+key kpminus
+wait 3
+key kpminus
+wait 3
+click hotspot_rects[3]
+wait 3
+key esc
+wait exit

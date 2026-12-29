@@ -1,0 +1,36 @@
+# The UnShrine comes at midnight of Beamday, is visited, fades at 7 o'clock; all four places
+set every 2
+wait 3
+poke weekday = 5
+poke game_hour = 23
+poke game_minute = 56
+wait 12
+shot manifests
+expect unshrine_node != 0
+expect unshrine_phase == 8
+town 23
+until current_scene != 0xff max 60
+wait 5
+expect current_site == SITE_UNSHRINE
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+poke game_hour = 6
+poke game_minute = 56
+wait 20
+shot gone
+expect unshrine_node == 0
+poke day_of_month = 2
+poke unshrine_phase = 0
+wait 10
+shot second
+poke day_of_month = 5
+poke unshrine_phase = 0
+wait 10
+poke day_of_month = 9
+poke unshrine_phase = 0
+wait 10
+poke day_of_month = 14
+poke unshrine_phase = 0
+wait 10
+shot fifth

@@ -1,0 +1,13286 @@
+{
+"funcs": {
+"0000": {
+"name": "entry",
+"ret": [],
+"args": [
+[
+"ES",
+"psp_segment",
+2,
+"word psp_segment"
+]
+]
+},
+"0179": {
+"name": "wait_three_ticks_and_seed",
+"ret": [],
+"args": []
+},
+"017f": {
+"name": "wait_ticks_and_seed_shop_rng",
+"ret": [],
+"args": []
+},
+"01a1": {
+"name": "import_select_characters",
+"ret": [],
+"args": []
+},
+"02a9": {
+"name": "play_music",
+"ret": [],
+"args": [
+[
+"AL",
+"tune",
+1,
+"byte tune"
+]
+]
+},
+"02f2": {
+"name": "play_sound_effect",
+"ret": [],
+"args": [
+[
+"AL",
+"effect",
+1,
+"SoundEffect effect"
+]
+]
+},
+"033e": {
+"name": "shutdown_sound_driver",
+"ret": [],
+"args": []
+},
+"036f": {
+"name": "stop_all_sound",
+"ret": [],
+"args": []
+},
+"0395": {
+"name": "load_dungeon_music",
+"ret": [],
+"args": []
+},
+"0399": {
+"name": "load_overworld_music",
+"ret": [],
+"args": []
+},
+"0419": {
+"name": "check_quit_key",
+"ret": [],
+"args": []
+},
+"0443": {
+"name": "quit_to_dos",
+"ret": [],
+"args": []
+},
+"049d": {
+"name": "install_timer_interrupt",
+"ret": [],
+"args": []
+},
+"04c5": {
+"name": "int8_timer_handler",
+"ret": [],
+"args": []
+},
+"0504": {
+"name": "int24_critical_error_handler",
+"ret": [
+[
+"AL",
+"",
+1
+]
+],
+"args": []
+},
+"0507": {
+"name": "poll_pointer_input",
+"ret": [],
+"args": []
+},
+"0611": {
+"name": "int9_keyboard_handler",
+"ret": [],
+"args": []
+},
+"069a": {
+"name": "draw_mouse_pointer",
+"ret": [],
+"args": []
+},
+"06b0": {
+"name": "draw_pointer_tandy",
+"ret": [],
+"args": []
+},
+"073b": {
+"name": "erase_mouse_pointer",
+"ret": [],
+"args": []
+},
+"0751": {
+"name": "erase_pointer_tandy",
+"ret": [],
+"args": []
+},
+"077b": {
+"name": "draw_pointer_cga",
+"ret": [],
+"args": []
+},
+"07f3": {
+"name": "erase_pointer_cga",
+"ret": [],
+"args": []
+},
+"081e": {
+"name": "erase_pointer_ega",
+"ret": [],
+"args": []
+},
+"0852": {
+"name": "draw_pointer_ega",
+"ret": [],
+"args": []
+},
+"092d": {
+"name": "draw_ornate_window",
+"ret": [],
+"args": [
+[
+"CX",
+"x",
+2,
+"word x"
+],
+[
+"BL",
+"y",
+1,
+"byte y"
+],
+[
+"DX",
+"width",
+2,
+"word width"
+],
+[
+"AX",
+"height",
+2,
+"word height"
+]
+]
+},
+"0930": {
+"name": "draw_ornate_window_with_palette",
+"ret": [],
+"args": [
+[
+"CX",
+"x",
+2,
+"word x"
+],
+[
+"BL",
+"y",
+1,
+"byte y"
+],
+[
+"DX",
+"width",
+2,
+"word width"
+],
+[
+"AX",
+"height",
+2,
+"word height"
+],
+[
+"SI",
+"colour_map",
+2,
+"ColourMap *colour_map"
+]
+]
+},
+"09c2": {
+"name": "draw_vertical_window_edge",
+"ret": [],
+"args": [
+[
+"CX",
+"x",
+2,
+"word x"
+],
+[
+"BL",
+"y",
+1,
+"byte y"
+],
+[
+"AL",
+"height",
+1,
+"byte height"
+],
+[
+"AH",
+"last_piece",
+1,
+"byte last_piece"
+],
+[
+"DI",
+"blitter",
+2,
+"handler blitter"
+]
+]
+},
+"0a01": {
+"name": "draw_horizontal_window_edge",
+"ret": [],
+"args": [
+[
+"CX",
+"x",
+2,
+"word x"
+],
+[
+"BL",
+"y",
+1,
+"byte y"
+],
+[
+"DX",
+"width",
+2,
+"word width"
+],
+[
+"BH",
+"last_piece",
+1,
+"byte last_piece"
+],
+[
+"DI",
+"blitter",
+2,
+"handler blitter"
+]
+]
+},
+"0a34": {
+"name": "draw_inventory_screen",
+"ret": [],
+"args": []
+},
+"0bbd": {
+"name": "refresh_inventory_contents",
+"ret": [],
+"args": []
+},
+"0c85": {
+"name": "draw_inventory_header",
+"ret": [],
+"args": []
+},
+"0d39": {
+"name": "calc_selected_character_stats",
+"ret": [
+[
+"DI",
+"",
+2
+]
+],
+"args": []
+},
+"0d3c": {
+"name": "compute_effective_stats",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroStatView *hero"
+]
+]
+},
+"0dc7": {
+"name": "draw_item_slot_grid",
+"ret": [],
+"args": [
+[
+"SI",
+"corner_image",
+2,
+"byte *corner_image"
+],
+[
+"CX",
+"x",
+2,
+"word x"
+],
+[
+"BL",
+"y",
+1,
+"byte y"
+],
+[
+"DI",
+"columns",
+2,
+"word columns"
+],
+[
+"AX",
+"mirror_dx",
+2,
+"word mirror_dx"
+],
+[
+"BH",
+"mirror_dy",
+1,
+"byte mirror_dy"
+],
+[
+"DX",
+"dims",
+2,
+"word dims"
+]
+]
+},
+"0de2": {
+"name": "draw_inventory_items",
+"ret": [],
+"args": []
+},
+"0eec": {
+"name": "draw_icon_with_outline",
+"ret": [],
+"args": [
+[
+"SI",
+"image",
+2,
+"word image"
+],
+[
+"CX",
+"x",
+2,
+"word x"
+],
+[
+"BL",
+"y",
+1,
+"byte y"
+],
+[
+"DX",
+"outline_colour",
+2,
+"word outline_colour"
+]
+]
+},
+"0f3a": {
+"name": "draw_portrait_frames",
+"ret": [],
+"args": []
+},
+"0fb2": {
+"name": "clear_portrait_oval",
+"ret": [],
+"args": [
+[
+"CX",
+"x",
+2,
+"word x"
+],
+[
+"BL",
+"y",
+1,
+"byte y"
+],
+[
+"BH",
+"colour",
+1,
+"byte colour"
+]
+]
+},
+"0feb": {
+"name": "draw_floor_items",
+"ret": [],
+"args": []
+},
+"109a": {
+"name": "draw_actor_sprite",
+"ret": [],
+"args": [
+[
+"BX",
+"object_code",
+2,
+"word object_code"
+]
+]
+},
+"1182": {
+"name": "advance_burst_effects",
+"ret": [],
+"args": []
+},
+"11b3": {
+"name": "draw_burst_effect",
+"ret": [],
+"args": [
+[
+"BX",
+"object_code",
+2,
+"word object_code"
+]
+]
+},
+"1215": {
+"name": "draw_stationary_spell",
+"ret": [],
+"args": [
+[
+"BX",
+"object_code",
+2,
+"word object_code"
+],
+[
+"DI",
+"screen_offset",
+2,
+"word screen_offset"
+]
+]
+},
+"125c": {
+"name": "draw_spell_missile",
+"ret": [],
+"args": [
+[
+"BX",
+"object_code",
+2,
+"word object_code"
+]
+]
+},
+"12ed": {
+"name": "load_party_sprites",
+"ret": [],
+"args": []
+},
+"1316": {
+"name": "load_monster_sprites",
+"ret": [],
+"args": []
+},
+"1350": {
+"name": "animate_retreat_icon",
+"ret": [],
+"args": []
+},
+"13a0": {
+"name": "run_dungeon",
+"ret": [],
+"args": []
+},
+"13c7": {
+"name": "dungeon_frame_loop",
+"ret": [],
+"args": []
+},
+"1466": {
+"name": "handle_dungeon_key",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"14bd": {
+"name": "unused_key_command",
+"ret": [],
+"args": []
+},
+"150b": {
+"name": "party_defeated",
+"ret": [],
+"args": []
+},
+"152a": {
+"name": "click_room_view",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"16d8": {
+"name": "require_world_disk",
+"ret": [],
+"args": []
+},
+"1700": {
+"name": "require_dungeon_disk",
+"ret": [],
+"args": []
+},
+"1721": {
+"name": "require_game_disk",
+"ret": [],
+"args": []
+},
+"1742": {
+"name": "leave_dungeon",
+"ret": [],
+"args": []
+},
+"1806": {
+"name": "show_dungeon_map",
+"ret": [],
+"args": []
+},
+"18ae": {
+"name": "draw_dungeon_map_rooms",
+"ret": [],
+"args": []
+},
+"18fd": {
+"name": "draw_dungeon_map_row",
+"ret": [],
+"args": [
+[
+"BP",
+"row",
+2,
+"word row"
+]
+]
+},
+"197b": {
+"name": "run_inventory_screen",
+"ret": [],
+"args": []
+},
+"1997": {
+"name": "inventory_poll_loop",
+"ret": [],
+"args": []
+},
+"19d2": {
+"name": "inventory_refresh_and_poll",
+"ret": [],
+"args": []
+},
+"19da": {
+"name": "click_inventory_slot",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"1a38": {
+"name": "get_item_category",
+"ret": [
+[
+"BP",
+"",
+2
+]
+],
+"args": [
+[
+"AL",
+"item",
+1,
+"Item item"
+]
+]
+},
+"1a47": {
+"name": "click_equip_icon",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"1b54": {
+"name": "open_disk_menu_from_town",
+"ret": [],
+"args": []
+},
+"1b6c": {
+"name": "click_disk_icon",
+"ret": [],
+"args": []
+},
+"1b76": {
+"name": "disk_menu_then_inventory",
+"ret": [],
+"args": []
+},
+"1b79": {
+"name": "enter_inventory_screen",
+"ret": [],
+"args": []
+},
+"1b7f": {
+"name": "run_disk_menu",
+"ret": [],
+"args": []
+},
+"1c56": {
+"name": "disk_menu_finish",
+"ret": [],
+"args": []
+},
+"1ce7": {
+"name": "resume_loaded_game",
+"ret": [],
+"args": []
+},
+"1d34": {
+"name": "click_drop_icon",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"1dca": {
+"name": "click_exit_inventory",
+"ret": [],
+"args": []
+},
+"1df9": {
+"name": "recompute_party_stats",
+"ret": [],
+"args": []
+},
+"1e28": {
+"name": "play_song_music",
+"ret": [],
+"args": [
+[
+"AL",
+"song",
+1,
+"byte song"
+]
+]
+},
+"1e41": {
+"name": "click_portrait_hero0",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"1e45": {
+"name": "click_portrait_hero1",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"1e49": {
+"name": "click_portrait_hero2",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"1e4d": {
+"name": "click_portrait_hero3",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"1e4f": {
+"name": "select_or_give_to_hero",
+"ret": [],
+"args": [
+[
+"AL",
+"target_index",
+1,
+"HeroIndex target_index"
+],
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"1eac": {
+"name": "order_party_retreat",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"1ede": {
+"name": "use_offhand_item",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"1ee7": {
+"name": "use_weapon_item",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"1f0b": {
+"name": "use_equipped_magic_item",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"1f3c": {
+"name": "resume_dungeon_view",
+"ret": [],
+"args": []
+},
+"1f74": {
+"name": "check_cheat_name",
+"ret": [],
+"args": []
+},
+"2016": {
+"name": "load_dungeon_fixture_gfx",
+"ret": [],
+"args": []
+},
+"207f": {
+"name": "copy_fixture_variant_block",
+"ret": [
+[
+"ES:DI",
+"",
+4
+]
+],
+"args": [
+[
+"AL",
+"variant",
+1,
+"byte variant"
+],
+[
+"DS:SI",
+"src",
+4,
+"byte far *src"
+],
+[
+"CX",
+"word_count",
+2,
+"word word_count"
+],
+[
+"ES:DI",
+"dst",
+4,
+"word far *dst"
+]
+]
+},
+"20a3": {
+"name": "load_dungeon_tile_gfx",
+"ret": [],
+"args": []
+},
+"20fa": {
+"name": "cmd_gather_and_attack",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"2160": {
+"name": "select_berserker",
+"ret": [],
+"args": []
+},
+"2165": {
+"name": "select_troubadour",
+"ret": [],
+"args": []
+},
+"216a": {
+"name": "select_assassin",
+"ret": [],
+"args": []
+},
+"216f": {
+"name": "select_runemaster",
+"ret": [],
+"args": []
+},
+"2172": {
+"name": "select_active_hero",
+"ret": [],
+"args": [
+[
+"DL",
+"hero_index",
+1,
+"HeroIndex hero_index"
+]
+]
+},
+"21ba": {
+"name": "set_active_hero_redraw",
+"ret": [],
+"args": [
+[
+"DL",
+"hero_index",
+1,
+"HeroIndex hero_index"
+]
+]
+},
+"21e8": {
+"name": "order_push",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"21ee": {
+"name": "order_take",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"21f4": {
+"name": "order_look",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"21fa": {
+"name": "order_open",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"2200": {
+"name": "order_shut",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"2206": {
+"name": "order_class_ability",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"2418": {
+"name": "roll_three_d6",
+"ret": [
+[
+"AX",
+"",
+2
+]
+],
+"args": []
+},
+"241b": {
+"name": "roll_n_plus_one_d6",
+"ret": [
+[
+"AX",
+"",
+2
+]
+],
+"args": [
+[
+"AX",
+"dice_minus_1",
+2,
+"word dice_minus_1"
+]
+]
+},
+"2430": {
+"name": "roll_n_plus_one_d8",
+"ret": [
+[
+"AX",
+"",
+2
+]
+],
+"args": [
+[
+"AX",
+"dice_minus_1",
+2,
+"word dice_minus_1"
+]
+]
+},
+"2447": {
+"name": "random_percent",
+"ret": [
+[
+"AX",
+"",
+2
+]
+],
+"args": []
+},
+"244b": {
+"name": "random_below_six",
+"ret": [
+[
+"AX",
+"",
+2
+]
+],
+"args": []
+},
+"244d": {
+"name": "random_below",
+"ret": [
+[
+"AX",
+"",
+2
+]
+],
+"args": [
+[
+"DL",
+"limit",
+1,
+"byte limit"
+]
+]
+},
+"2457": {
+"name": "random_byte",
+"ret": [
+[
+"AL",
+"",
+1
+]
+],
+"args": []
+},
+"2474": {
+"name": "seed_room_random",
+"ret": [
+[
+"DX",
+"",
+2
+]
+],
+"args": []
+},
+"24cd": {
+"name": "seeded_random_byte",
+"ret": [
+[
+"AL",
+"",
+1
+]
+],
+"args": []
+},
+"255e": {
+"name": "timer_tick_update",
+"ret": [],
+"args": []
+},
+"2634": {
+"name": "hit_test_rects",
+"ret": [
+[
+"DX",
+"index",
+2
+],
+[
+"SF",
+"none",
+1
+]
+],
+"args": [
+[
+"DX",
+"last_index",
+2,
+"int16 last_index"
+],
+[
+"SI",
+"areas",
+2,
+"HotArea *areas"
+]
+]
+},
+"2664": {
+"name": "get_active_hero",
+"ret": [
+[
+"DI",
+"",
+2
+]
+],
+"args": []
+},
+"2679": {
+"name": "get_hero_by_index",
+"ret": [
+[
+"DI",
+"",
+2
+]
+],
+"args": [
+[
+"AL",
+"hero_index",
+1,
+"byte hero_index"
+]
+]
+},
+"268b": {
+"name": "init_dungeon_session",
+"ret": [],
+"args": []
+},
+"26f4": {
+"name": "reset_hero_action_state",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"2708": {
+"name": "build_room_draw_list",
+"ret": [],
+"args": []
+},
+"27a5": {
+"name": "add_actor_to_draw_list",
+"ret": [
+[
+"DI",
+"",
+2
+]
+],
+"args": [
+[
+"AH",
+"draw_id",
+1,
+"byte draw_id"
+],
+[
+"BH",
+"zero",
+1,
+"byte zero"
+],
+[
+"SI",
+"actor",
+2,
+"Actor *actor"
+],
+[
+"DI",
+"entry",
+2,
+"DrawEntry *entry"
+]
+]
+},
+"27cc": {
+"name": "try_leave_room",
+"ret": [
+[
+"ZF",
+"",
+1
+]
+],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"28ff": {
+"name": "collect_pursuing_monsters",
+"ret": [],
+"args": [
+[
+"CX",
+"exit_cell",
+2,
+"Cell exit_cell"
+]
+]
+},
+"297a": {
+"name": "find_nearest_visible_hero",
+"ret": [
+[
+"AL",
+"hero_index",
+1
+],
+[
+"SF",
+"none",
+1
+]
+],
+"args": [
+[
+"DI",
+"monster",
+2,
+"Monster *monster"
+]
+]
+},
+"29ad": {
+"name": "target_nearest_enemy_monster",
+"ret": [
+[
+"SF",
+"",
+1
+]
+],
+"args": [
+[
+"DI",
+"actor",
+2,
+"Actor *actor"
+]
+]
+},
+"29d8": {
+"name": "find_nearest_uncharmed_monster",
+"ret": [
+[
+"SI",
+"monster",
+2
+],
+[
+"AH",
+"distance",
+1
+],
+[
+"SF",
+"none",
+1
+]
+],
+"args": [
+[
+"CX",
+"own_cell",
+2,
+"Cell own_cell"
+]
+]
+},
+"2a10": {
+"name": "manhattan_distance",
+"ret": [
+[
+"DL",
+"distance",
+1
+],
+[
+"DH",
+"signs",
+1
+],
+[
+"BL",
+"columns",
+1
+],
+[
+"BH",
+"rows",
+1
+]
+],
+"args": [
+[
+"CX",
+"from",
+2,
+"Cell from"
+],
+[
+"BX",
+"to",
+2,
+"Cell to"
+]
+]
+},
+"2a29": {
+"name": "regenerate_hero_hp",
+"ret": [],
+"args": []
+},
+"2a9f": {
+"name": "update_all_heroes",
+"ret": [],
+"args": []
+},
+"2ac4": {
+"name": "update_all_monsters",
+"ret": [],
+"args": []
+},
+"2c0a": {
+"name": "monster_cast_spell",
+"ret": [],
+"args": [
+[
+"DI",
+"monster",
+2,
+"Monster *monster"
+]
+]
+},
+"2d79": {
+"name": "monster_teleport_along_path",
+"ret": [],
+"args": [
+[
+"AX",
+"target",
+2,
+"Cell target"
+],
+[
+"BL",
+"axis_order",
+1,
+"byte axis_order"
+],
+[
+"DI",
+"monster",
+2,
+"Monster *monster"
+]
+]
+},
+"2dec": {
+"name": "spawn_reinforcements",
+"ret": [],
+"args": []
+},
+"2f1e": {
+"name": "update_actor",
+"ret": [],
+"args": [
+[
+"DI",
+"actor",
+2,
+"Actor *actor"
+]
+]
+},
+"3332": {
+"name": "repath_around_blocker",
+"ret": [],
+"args": [
+[
+"DI",
+"actor",
+2,
+"Actor *actor"
+]
+]
+},
+"338f": {
+"name": "turn_toward_step",
+"ret": [],
+"args": [
+[
+"AL",
+"wanted_facing",
+1,
+"Facing wanted_facing"
+],
+[
+"DI",
+"actor",
+2,
+"Actor *actor"
+]
+]
+},
+"33b6": {
+"name": "find_actor_at_cell",
+"ret": [
+[
+"DL",
+"index",
+1
+],
+[
+"SI",
+"actor",
+2
+],
+[
+"SF",
+"none",
+1
+],
+[
+"BL",
+"occupancy",
+1
+]
+],
+"args": [
+[
+"CX",
+"cell",
+2,
+"Cell cell"
+]
+]
+},
+"33f3": {
+"name": "run_pending_hero_command",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"3492": {
+"name": "do_push",
+"ret": [
+[
+"AH",
+"",
+1
+]
+],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"34ea": {
+"name": "do_take",
+"ret": [
+[
+"AH",
+"",
+1
+]
+],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"35fe": {
+"name": "show_hero_message",
+"ret": [
+[
+"AH",
+"",
+1
+]
+],
+"args": [
+[
+"SI",
+"message",
+2,
+"byte *message"
+]
+]
+},
+"360d": {
+"name": "say_hero_finds_treasure",
+"ret": [
+[
+"AH",
+"",
+1
+]
+],
+"args": []
+},
+"3612": {
+"name": "do_look",
+"ret": [
+[
+"AH",
+"",
+1
+]
+],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"3742": {
+"name": "do_open",
+"ret": [
+[
+"AH",
+"",
+1
+]
+],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"3746": {
+"name": "do_shut",
+"ret": [
+[
+"AH",
+"",
+1
+]
+],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"38de": {
+"name": "operate_container_ahead",
+"ret": [
+[
+"AH",
+"",
+1
+]
+],
+"args": [
+[
+"DL",
+"open_or_shut",
+1,
+"byte open_or_shut"
+],
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"392c": {
+"name": "do_attack_nearest",
+"ret": [
+[
+"AH",
+"",
+1
+]
+],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"3937": {
+"name": "append_item_name",
+"ret": [],
+"args": [
+[
+"CH",
+"item",
+1,
+"Item item"
+],
+[
+"BP",
+"offset",
+2,
+"word offset"
+],
+[
+"SI",
+"message",
+2,
+"byte *message"
+]
+]
+},
+"39c5": {
+"name": "get_cell_ahead",
+"ret": [
+[
+"CX",
+"cell",
+2
+],
+[
+"BX",
+"facing",
+2
+],
+[
+"CF",
+"inside",
+1
+]
+],
+"args": [
+[
+"DI",
+"actor",
+2,
+"Actor *actor"
+]
+]
+},
+"39dd": {
+"name": "show_window_wait_key",
+"ret": [
+[
+"AL",
+"",
+1
+]
+],
+"args": [
+[
+"SI",
+"window",
+2,
+"TextWindow *window"
+]
+]
+},
+"39f5": {
+"name": "show_window_on_blank",
+"ret": [
+[
+"AL",
+"key",
+1
+],
+[
+"AH",
+"zero",
+1
+]
+],
+"args": [
+[
+"SI",
+"window",
+2,
+"TextWindow *window"
+]
+]
+},
+"39fa": {
+"name": "show_inscription",
+"ret": [
+[
+"AH",
+"",
+1
+]
+],
+"args": [
+[
+"SI",
+"window",
+2,
+"TextWindow *window"
+],
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"3a02": {
+"name": "show_window_wait_input",
+"ret": [
+[
+"AL",
+"key",
+1
+],
+[
+"AH",
+"zero",
+1
+]
+],
+"args": [
+[
+"SI",
+"window",
+2,
+"TextWindow *window"
+]
+]
+},
+"3a17": {
+"name": "draw_text_window",
+"ret": [],
+"args": [
+[
+"SI",
+"window",
+2,
+"TextWindow *window"
+]
+]
+},
+"3a6b": {
+"name": "wait_key_or_click",
+"ret": [
+[
+"AL",
+"",
+1
+]
+],
+"args": []
+},
+"3a8c": {
+"name": "wait_key_press",
+"ret": [
+[
+"AL",
+"",
+1
+]
+],
+"args": []
+},
+"3a9d": {
+"name": "get_door_key_item",
+"ret": [
+[
+"AL",
+"key_item",
+1
+],
+[
+"BX",
+"lock",
+2
+],
+[
+"BP",
+"template_door",
+2
+]
+],
+"args": [
+[
+"SI",
+"door",
+2,
+"RoomObject *door"
+]
+]
+},
+"3aca": {
+"name": "find_locked_door_entry",
+"ret": [
+[
+"AL",
+"key_item",
+1
+],
+[
+"BX",
+"lock",
+2
+]
+],
+"args": [
+[
+"CL",
+"level_code",
+1,
+"byte level_code"
+],
+[
+"CH",
+"room",
+1,
+"byte room"
+],
+[
+"AH",
+"cell_xy",
+1,
+"byte cell_xy"
+]
+]
+},
+"3af1": {
+"name": "fire_cell_trigger",
+"ret": [],
+"args": [
+[
+"BL",
+"cell_xy",
+1,
+"byte cell_xy"
+],
+[
+"CL",
+"spell_range",
+1,
+"byte spell_range"
+],
+[
+"CH",
+"spell_effect",
+1,
+"Rune spell_effect"
+],
+[
+"DI",
+"actor",
+2,
+"Actor *actor"
+]
+]
+},
+"3b2e": {
+"name": "find_room_trigger",
+"ret": [
+[
+"SI",
+"trigger",
+2
+],
+[
+"ZF",
+"found",
+1
+]
+],
+"args": [
+[
+"DL",
+"level_code",
+1,
+"byte level_code"
+],
+[
+"DH",
+"room",
+1,
+"byte room"
+],
+[
+"BL",
+"cell_xy",
+1,
+"byte cell_xy"
+]
+]
+},
+"3d1c": {
+"name": "set_room_tile",
+"ret": [],
+"args": [
+[
+"CL",
+"cell_xy",
+1,
+"byte cell_xy"
+],
+[
+"DL",
+"tile",
+1,
+"byte tile"
+],
+[
+"DH",
+"room",
+1,
+"byte room"
+],
+[
+"SI",
+"trigger",
+2,
+"RoomTrigger *trigger"
+]
+]
+},
+"3ec3": {
+"name": "teleport_actor_between_cells",
+"ret": [
+[
+"ZF",
+"",
+1
+]
+],
+"args": [
+[
+"AL",
+"dest_xy",
+1,
+"byte dest_xy"
+],
+[
+"CL",
+"source_xy",
+1,
+"byte source_xy"
+]
+]
+},
+"3fa0": {
+"name": "locate_level_map_bit",
+"ret": [
+[
+"AX",
+"row_bits",
+2
+],
+[
+"BX",
+"mask_offset",
+2
+],
+[
+"DL",
+"target_level",
+1
+],
+[
+"DH",
+"own_level",
+1
+],
+[
+"SI",
+"level_map",
+2
+],
+[
+"BP",
+"row_offset",
+2
+],
+[
+"SF",
+"no_map",
+1
+]
+],
+"args": [
+[
+"SI",
+"trigger",
+2,
+"RoomTrigger *trigger"
+]
+]
+},
+"412e": {
+"name": "show_victory_picture",
+"ret": [],
+"args": []
+},
+"4205": {
+"name": "aim_fixture_at_param",
+"ret": [
+[
+"CX",
+"cell",
+2
+],
+[
+"DL",
+"direction",
+1
+],
+[
+"DH",
+"effect",
+1
+],
+[
+"AL",
+"range",
+1
+],
+[
+"BX",
+"fixture_offset",
+2
+],
+[
+"SI",
+"program",
+2
+]
+],
+"args": [
+[
+"CL",
+"range",
+1,
+"byte range"
+],
+[
+"CH",
+"effect",
+1,
+"Rune effect"
+],
+[
+"SI",
+"trigger",
+2,
+"RoomTrigger *trigger"
+]
+]
+},
+"4208": {
+"name": "aim_fixture_at_cell",
+"ret": [
+[
+"CX",
+"cell",
+2
+],
+[
+"DL",
+"direction",
+1
+],
+[
+"DH",
+"effect",
+1
+],
+[
+"AL",
+"range",
+1
+],
+[
+"BX",
+"fixture_offset",
+2
+],
+[
+"SI",
+"program",
+2
+]
+],
+"args": [
+[
+"CL",
+"range",
+1,
+"byte range"
+],
+[
+"CH",
+"effect",
+1,
+"Rune effect"
+],
+[
+"DL",
+"cell_xy",
+1,
+"byte cell_xy"
+]
+]
+},
+"426b": {
+"name": "find_template_object",
+"ret": [
+[
+"BX",
+"object",
+2
+],
+[
+"ZF",
+"found",
+1
+]
+],
+"args": [
+[
+"AL",
+"cell_xy",
+1,
+"byte cell_xy"
+],
+[
+"BH",
+"room",
+1,
+"byte room"
+]
+]
+},
+"4282": {
+"name": "find_live_door",
+"ret": [
+[
+"BX",
+"object",
+2
+],
+[
+"ZF",
+"found",
+1
+]
+],
+"args": [
+[
+"AL",
+"cell_xy",
+1,
+"byte cell_xy"
+]
+]
+},
+"4287": {
+"name": "find_live_fixture",
+"ret": [
+[
+"BX",
+"object",
+2
+],
+[
+"ZF",
+"found",
+1
+]
+],
+"args": [
+[
+"AL",
+"cell_xy",
+1,
+"byte cell_xy"
+]
+]
+},
+"429c": {
+"name": "melee_attack",
+"ret": [],
+"args": [
+[
+"DL",
+"target_index",
+1,
+"byte target_index"
+],
+[
+"DH",
+"attacker_index",
+1,
+"byte attacker_index"
+],
+[
+"SI",
+"target",
+2,
+"HeroRecord *target"
+],
+[
+"DI",
+"attacker",
+2,
+"HeroRecord *attacker"
+]
+]
+},
+"42db": {
+"name": "start_anim_if_idle",
+"ret": [],
+"args": [
+[
+"AL",
+"action_minus_1",
+1,
+"byte action_minus_1"
+],
+[
+"DI",
+"figure",
+2,
+"HeroRecord *figure"
+]
+]
+},
+"42e9": {
+"name": "calc_backstab_flag",
+"ret": [],
+"args": [
+[
+"DH",
+"attacker_index",
+1,
+"byte attacker_index"
+],
+[
+"SI",
+"target",
+2,
+"HeroRecord *target"
+],
+[
+"DI",
+"attacker",
+2,
+"HeroRecord *attacker"
+]
+]
+},
+"4303": {
+"name": "calc_guard_flag",
+"ret": [],
+"args": [
+[
+"DI",
+"attacker",
+2,
+"HeroRecord *attacker"
+],
+[
+"SI",
+"target",
+2,
+"HeroRecord *target"
+]
+]
+},
+"432b": {
+"name": "roll_attack_damage",
+"ret": [],
+"args": [
+[
+"DI",
+"attacker",
+2,
+"HeroRecord *attacker"
+],
+[
+"SI",
+"defender",
+2,
+"HeroRecord *defender"
+],
+[
+"DH",
+"attacker_index",
+1,
+"byte attacker_index"
+],
+[
+"DL",
+"defender_index",
+1,
+"byte defender_index"
+]
+]
+},
+"43fb": {
+"name": "calc_attack_and_defence",
+"ret": [
+[
+"BP",
+"",
+2
+]
+],
+"args": [
+[
+"DI",
+"attacker",
+2,
+"HeroRecord *attacker"
+],
+[
+"SI",
+"defender",
+2,
+"HeroRecord *defender"
+],
+[
+"DH",
+"attacker_index",
+1,
+"byte attacker_index"
+],
+[
+"DL",
+"defender_index",
+1,
+"byte defender_index"
+]
+]
+},
+"444e": {
+"name": "calc_attack_score",
+"ret": [],
+"args": [
+[
+"DI",
+"attacker",
+2,
+"HeroRecord *attacker"
+],
+[
+"AL",
+"attacker_index",
+1,
+"byte attacker_index"
+],
+[
+"BP",
+"combat",
+2,
+"CombatScratch *combat"
+]
+]
+},
+"44af": {
+"name": "get_combat_stats",
+"ret": [
+[
+"AL",
+"to_hit",
+1
+],
+[
+"AH",
+"parry",
+1
+],
+[
+"BL",
+"damage_die",
+1
+],
+[
+"BH",
+"flat_damage",
+1
+],
+[
+"CL",
+"strength",
+1
+],
+[
+"CH",
+"dexterity",
+1
+],
+[
+"DL",
+"level_term",
+1
+],
+[
+"DH",
+"armour",
+1
+]
+],
+"args": [
+[
+"DI",
+"figure",
+2,
+"HeroRecord *figure"
+],
+[
+"AL",
+"figure_index",
+1,
+"byte figure_index"
+]
+]
+},
+"4516": {
+"name": "stat_bonus",
+"ret": [
+[
+"AL",
+"",
+1
+]
+],
+"args": [
+[
+"AH",
+"stat",
+1,
+"byte stat"
+]
+]
+},
+"4524": {
+"name": "get_level_term",
+"ret": [
+[
+"DL",
+"",
+1
+]
+],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"4530": {
+"name": "get_weapon_stats",
+"ret": [
+[
+"BL",
+"die",
+1
+],
+[
+"BH",
+"flat",
+1
+],
+[
+"AL",
+"to_hit",
+1
+],
+[
+"AH",
+"parry",
+1
+]
+],
+"args": [
+[
+"BX",
+"zero",
+2,
+"word zero"
+],
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"4562": {
+"name": "apply_damage",
+"ret": [],
+"args": []
+},
+"47b9": {
+"name": "kill_hero",
+"ret": [],
+"args": [
+[
+"AL",
+"hero_index",
+1,
+"byte hero_index"
+],
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"481c": {
+"name": "drop_item_and_redraw_tile",
+"ret": [],
+"args": [
+[
+"CX",
+"cell",
+2,
+"Cell cell"
+],
+[
+"DL",
+"item",
+1,
+"Item item"
+]
+]
+},
+"487d": {
+"name": "draw_damage_popups",
+"ret": [],
+"args": []
+},
+"4901": {
+"name": "print_message_line",
+"ret": [],
+"args": [
+[
+"SI",
+"message",
+2,
+"byte *message"
+]
+]
+},
+"4974": {
+"name": "path_mark_actors",
+"ret": [],
+"args": [
+[
+"CH",
+"code",
+1,
+"byte code"
+]
+]
+},
+"49a6": {
+"name": "path_mark_one_actor",
+"ret": [],
+"args": [
+[
+"BH",
+"code",
+1,
+"byte code"
+],
+[
+"SI",
+"grid",
+2,
+"byte *grid"
+],
+[
+"DI",
+"actor",
+2,
+"Actor *actor"
+]
+]
+},
+"49bd": {
+"name": "find_path_through_actors",
+"ret": [
+[
+"DH",
+"status",
+1
+],
+[
+"ZF",
+"found",
+1
+]
+],
+"args": [
+[
+"CX",
+"goal",
+2,
+"Cell goal"
+],
+[
+"BL",
+"axis_order",
+1,
+"byte axis_order"
+],
+[
+"DI",
+"actor",
+2,
+"Actor *actor"
+]
+]
+},
+"49bf": {
+"name": "find_path",
+"ret": [
+[
+"DH",
+"status",
+1
+],
+[
+"ZF",
+"found",
+1
+]
+],
+"args": [
+[
+"CX",
+"goal",
+2,
+"Cell goal"
+],
+[
+"DL",
+"actors_block",
+1,
+"byte actors_block"
+],
+[
+"BL",
+"axis_order",
+1,
+"byte axis_order"
+],
+[
+"DI",
+"actor",
+2,
+"Actor *actor"
+]
+]
+},
+"49d6": {
+"name": "flood_from_cell",
+"ret": [
+[
+"DH",
+"status",
+1
+],
+[
+"SI",
+"wave",
+2
+],
+[
+"BX",
+"wave_end",
+2
+]
+],
+"args": [
+[
+"CX",
+"start",
+2,
+"Cell start"
+],
+[
+"BP",
+"second_start",
+2,
+"Cell second_start"
+],
+[
+"DH",
+"max_waves",
+1,
+"byte max_waves"
+],
+[
+"BL",
+"axis_order",
+1,
+"byte axis_order"
+],
+[
+"DI",
+"actor",
+2,
+"Actor *actor"
+]
+]
+},
+"49da": {
+"name": "flood_fill_path",
+"ret": [
+[
+"CH",
+"status",
+1
+],
+[
+"DH",
+"waves_left",
+1
+],
+[
+"SI",
+"wave",
+2
+],
+[
+"BX",
+"wave_end",
+2
+]
+],
+"args": [
+[
+"AX",
+"actor_cell",
+2,
+"Cell actor_cell"
+],
+[
+"CX",
+"start",
+2,
+"Cell start"
+],
+[
+"BP",
+"second_start",
+2,
+"Cell second_start"
+],
+[
+"DH",
+"max_waves",
+1,
+"byte max_waves"
+],
+[
+"DL",
+"actors_block",
+1,
+"byte actors_block"
+],
+[
+"BL",
+"axis_order",
+1,
+"byte axis_order"
+],
+[
+"DI",
+"actor",
+2,
+"Actor *actor"
+]
+]
+},
+"4aed": {
+"name": "path_visit_cell",
+"ret": [
+[
+"DI",
+"queue",
+2
+],
+[
+"ZF",
+"goal_found",
+1
+]
+],
+"args": [
+[
+"AX",
+"cell",
+2,
+"Cell cell"
+],
+[
+"CL",
+"goal_index",
+1,
+"byte goal_index"
+],
+[
+"CH",
+"direction",
+1,
+"byte direction"
+],
+[
+"BH",
+"zero",
+1,
+"byte zero"
+],
+[
+"DI",
+"queue",
+2,
+"Cell *queue"
+]
+]
+},
+"4b1b": {
+"name": "path_expand_cell",
+"ret": [
+[
+"DI",
+"queue",
+2
+],
+[
+"ZF",
+"goal_found",
+1
+]
+],
+"args": [
+[
+"AX",
+"cell",
+2,
+"Cell cell"
+],
+[
+"CL",
+"goal_index",
+1,
+"byte goal_index"
+],
+[
+"DL",
+"wave",
+1,
+"byte wave"
+],
+[
+"BH",
+"zero",
+1,
+"byte zero"
+],
+[
+"DI",
+"queue",
+2,
+"Cell *queue"
+]
+]
+},
+"4b24": {
+"name": "path_expand_y",
+"ret": [
+[
+"DI",
+"queue",
+2
+],
+[
+"ZF",
+"goal_found",
+1
+]
+],
+"args": [
+[
+"AX",
+"cell",
+2,
+"Cell cell"
+],
+[
+"CL",
+"goal_index",
+1,
+"byte goal_index"
+],
+[
+"BH",
+"zero",
+1,
+"byte zero"
+],
+[
+"DI",
+"queue",
+2,
+"Cell *queue"
+]
+]
+},
+"4b49": {
+"name": "path_expand_x",
+"ret": [
+[
+"DI",
+"queue",
+2
+],
+[
+"ZF",
+"goal_found",
+1
+]
+],
+"args": [
+[
+"AX",
+"cell",
+2,
+"Cell cell"
+],
+[
+"CL",
+"goal_index",
+1,
+"byte goal_index"
+],
+[
+"BH",
+"zero",
+1,
+"byte zero"
+],
+[
+"DI",
+"queue",
+2,
+"Cell *queue"
+]
+]
+},
+"4b67": {
+"name": "tile_to_occupancy",
+"ret": [
+[
+"AL",
+"",
+1
+]
+],
+"args": [
+[
+"AL",
+"tile",
+1,
+"byte tile"
+]
+]
+},
+"4b98": {
+"name": "rebuild_occupancy_grid",
+"ret": [],
+"args": []
+},
+"4c26": {
+"name": "occupancy_mark_actor",
+"ret": [],
+"args": [
+[
+"DL",
+"code",
+1,
+"OccupancyCode code"
+],
+[
+"BH",
+"zero",
+1,
+"byte zero"
+],
+[
+"DI",
+"actor",
+2,
+"Actor *actor"
+]
+]
+},
+"4c3f": {
+"name": "alloc_monster",
+"ret": [
+[
+"DI",
+"monster",
+2
+],
+[
+"SF",
+"full",
+1
+]
+],
+"args": []
+},
+"4c72": {
+"name": "place_monster_group",
+"ret": [],
+"args": []
+},
+"4d15": {
+"name": "pick_random_exit_cell",
+"ret": [
+[
+"DX",
+"cell",
+2
+],
+[
+"BX",
+"side",
+2
+],
+[
+"ZF",
+"found",
+1
+]
+],
+"args": []
+},
+"4da2": {
+"name": "calc_monster_upgrade_points",
+"ret": [
+[
+"DL",
+"",
+1
+]
+],
+"args": []
+},
+"4dbf": {
+"name": "give_monster_loot",
+"ret": [],
+"args": [
+[
+"AX",
+"category_list",
+2,
+"byte *category_list"
+],
+[
+"SI",
+"stats",
+2,
+"MonsterStats *stats"
+]
+]
+},
+"4dde": {
+"name": "populate_room_monsters",
+"ret": [],
+"args": []
+},
+"4e7e": {
+"name": "set_monster_rank_sprite",
+"ret": [],
+"args": [
+[
+"DI",
+"monster",
+2,
+"Monster *monster"
+]
+]
+},
+"4ef6": {
+"name": "create_boss_encounter",
+"ret": [],
+"args": []
+},
+"4f2d": {
+"name": "create_boss_monster",
+"ret": [],
+"args": [
+[
+"CX",
+"boss_index",
+2,
+"word boss_index"
+],
+[
+"DX",
+"hp",
+2,
+"word hp"
+],
+[
+"AL",
+"level",
+1,
+"byte level"
+]
+]
+},
+"4f98": {
+"name": "distribute_monster_upgrades",
+"ret": [],
+"args": [
+[
+"DL",
+"points",
+1,
+"byte points"
+]
+]
+},
+"5025": {
+"name": "upgrade_monster_stat",
+"ret": [
+[
+"DX",
+"",
+2
+]
+],
+"args": [
+[
+"DX",
+"points",
+2,
+"int16 points"
+],
+[
+"DI",
+"monster",
+2,
+"Monster *monster"
+]
+]
+},
+"5043": {
+"name": "upgrade_add_hp",
+"ret": [],
+"args": [
+[
+"BX",
+"stats",
+2,
+"MonsterStats *stats"
+]
+]
+},
+"504b": {
+"name": "upgrade_add_level",
+"ret": [],
+"args": [
+[
+"BX",
+"stats",
+2,
+"MonsterStats *stats"
+]
+]
+},
+"5056": {
+"name": "upgrade_add_speed",
+"ret": [],
+"args": [
+[
+"BX",
+"stats",
+2,
+"MonsterStats *stats"
+]
+]
+},
+"505b": {
+"name": "init_room_monsters",
+"ret": [],
+"args": []
+},
+"5077": {
+"name": "init_monster",
+"ret": [],
+"args": [
+[
+"DI",
+"monster",
+2,
+"Monster *monster"
+]
+]
+},
+"50ce": {
+"name": "carry_monsters_to_next_room",
+"ret": [],
+"args": []
+},
+"5144": {
+"name": "dismiss_all_monsters",
+"ret": [],
+"args": []
+},
+"5199": {
+"name": "make_monster_follower",
+"ret": [
+[
+"BH",
+"next_delay",
+1
+],
+[
+"BL",
+"leader_facing",
+1
+]
+],
+"args": [
+[
+"DX",
+"cell",
+2,
+"Cell cell"
+],
+[
+"BL",
+"leader_facing",
+1,
+"Facing leader_facing"
+],
+[
+"BH",
+"delay",
+1,
+"byte delay"
+],
+[
+"DI",
+"monster",
+2,
+"Monster *monster"
+]
+]
+},
+"51c7": {
+"name": "clear_missile_spells",
+"ret": [],
+"args": []
+},
+"51d2": {
+"name": "clear_area_spells",
+"ret": [],
+"args": []
+},
+"51f2": {
+"name": "place_container_loot",
+"ret": [],
+"args": []
+},
+"5260": {
+"name": "pick_item_by_price_tier",
+"ret": [
+[
+"DL",
+"item",
+1
+],
+[
+"DH",
+"count",
+1
+],
+[
+"SF",
+"none",
+1
+]
+],
+"args": [
+[
+"BX",
+"tier",
+2,
+"word tier"
+],
+[
+"SI",
+"category_list",
+2,
+"byte *category_list"
+]
+]
+},
+"52ea": {
+"name": "place_party_at_entry",
+"ret": [],
+"args": []
+},
+"5396": {
+"name": "open_entry_door",
+"ret": [],
+"args": []
+},
+"53e1": {
+"name": "enter_room",
+"ret": [],
+"args": []
+},
+"551f": {
+"name": "build_fixed_room",
+"ret": [],
+"args": [
+[
+"BX",
+"room_word",
+2,
+"word room_word"
+]
+]
+},
+"5522": {
+"name": "shape_wall_tiles",
+"ret": [],
+"args": []
+},
+"55d3": {
+"name": "load_room_template",
+"ret": [],
+"args": [
+[
+"BX",
+"room_word",
+2,
+"word room_word"
+]
+]
+},
+"56a4": {
+"name": "randomise_furniture",
+"ret": [
+[
+"AL",
+"cell_xy",
+1
+],
+[
+"AH",
+"gfx",
+1
+],
+[
+"ZF",
+"dropped",
+1
+]
+],
+"args": [
+[
+"AL",
+"cell_xy",
+1,
+"byte cell_xy"
+],
+[
+"AH",
+"gfx",
+1,
+"byte gfx"
+]
+]
+},
+"5765": {
+"name": "build_draw_list",
+"ret": [],
+"args": []
+},
+"582c": {
+"name": "sort_draw_list",
+"ret": [],
+"args": []
+},
+"5888": {
+"name": "transform_object",
+"ret": [
+[
+"AL",
+"cell_xy",
+1
+],
+[
+"AH",
+"gfx",
+1
+]
+],
+"args": [
+[
+"AL",
+"cell_xy",
+1,
+"byte cell_xy"
+],
+[
+"AH",
+"gfx",
+1,
+"byte gfx"
+],
+[
+"DL",
+"transform",
+1,
+"byte transform"
+]
+]
+},
+"58f0": {
+"name": "get_corridor_exits_here",
+"ret": [],
+"args": []
+},
+"58f8": {
+"name": "get_corridor_exits",
+"ret": [],
+"args": [
+[
+"CX",
+"map_x",
+2,
+"int16 map_x"
+],
+[
+"BP",
+"map_y",
+2,
+"int16 map_y"
+]
+]
+},
+"5929": {
+"name": "get_neighbour_exit_mask",
+"ret": [
+[
+"DL",
+"",
+1
+]
+],
+"args": [
+[
+"CX",
+"map_x",
+2,
+"word map_x"
+],
+[
+"DI",
+"side",
+2,
+"Side side"
+],
+[
+"BP",
+"map_y",
+2,
+"word map_y"
+]
+]
+},
+"59aa": {
+"name": "build_wilderness_battlefield",
+"ret": [],
+"args": []
+},
+"5adc": {
+"name": "build_corridor_room",
+"ret": [],
+"args": []
+},
+"5c87": {
+"name": "find_adjoining_door_record",
+"ret": [
+[
+"BX",
+"object",
+2
+],
+[
+"AL",
+"template_no",
+1
+],
+[
+"SF",
+"not_found",
+1
+]
+],
+"args": [
+[
+"SI",
+"door",
+2,
+"RoomObject *door"
+]
+]
+},
+"5cc5": {
+"name": "pick_up_floor_item",
+"ret": [
+[
+"AL",
+"",
+1
+]
+],
+"args": [
+[
+"CL",
+"cell_xy",
+1,
+"byte cell_xy"
+],
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"5d0d": {
+"name": "floor_pile_take_one",
+"ret": [],
+"args": [
+[
+"BX",
+"pile_offset",
+2,
+"word pile_offset"
+],
+[
+"SI",
+"piles",
+2,
+"byte *piles"
+],
+[
+"DI",
+"items",
+2,
+"byte *items"
+],
+[
+"BP",
+"entry_offset",
+2,
+"word entry_offset"
+]
+]
+},
+"5d13": {
+"name": "floor_pile_remove_entry",
+"ret": [],
+"args": [
+[
+"BX",
+"pile_offset",
+2,
+"word pile_offset"
+],
+[
+"SI",
+"piles",
+2,
+"byte *piles"
+],
+[
+"DI",
+"items",
+2,
+"byte *items"
+],
+[
+"BP",
+"entry_offset",
+2,
+"word entry_offset"
+]
+]
+},
+"5d41": {
+"name": "floor_store_make_space",
+"ret": [],
+"args": []
+},
+"5d93": {
+"name": "floor_record_find_item",
+"ret": [
+[
+"DH",
+"cell_xy",
+1
+],
+[
+"ZF",
+"found",
+1
+],
+[
+"SF",
+"not_found",
+1
+]
+],
+"args": [
+[
+"AL",
+"first_item",
+1,
+"byte first_item"
+],
+[
+"AH",
+"end_item",
+1,
+"byte end_item"
+],
+[
+"BX",
+"record_offset",
+2,
+"word record_offset"
+],
+[
+"SI",
+"store",
+2,
+"byte *store"
+]
+]
+},
+"5dc4": {
+"name": "floor_add_item",
+"ret": [],
+"args": [
+[
+"CL",
+"cell_xy",
+1,
+"byte cell_xy"
+],
+[
+"DL",
+"item",
+1,
+"byte item"
+],
+[
+"DH",
+"count",
+1,
+"byte count"
+]
+]
+},
+"5e3b": {
+"name": "floor_find_pile",
+"ret": [
+[
+"SI",
+"piles",
+2
+],
+[
+"BX",
+"pile_offset",
+2
+],
+[
+"ZF",
+"found",
+1
+]
+],
+"args": [
+[
+"CL",
+"cell_xy",
+1,
+"byte cell_xy"
+]
+]
+},
+"5e6b": {
+"name": "floor_open_room_record",
+"ret": [],
+"args": []
+},
+"5ee8": {
+"name": "floor_purge_wilderness",
+"ret": [],
+"args": []
+},
+"5f2f": {
+"name": "compose_frame",
+"ret": [],
+"args": []
+},
+"603c": {
+"name": "copy_message_rows",
+"ret": [
+[
+"DI",
+"",
+2
+]
+],
+"args": [
+[
+"DL",
+"rows",
+1,
+"byte rows"
+],
+[
+"DS:SI",
+"src",
+4,
+"byte far *src"
+],
+[
+"ES:DI",
+"dst",
+4,
+"byte far *dst"
+]
+]
+},
+"606f": {
+"name": "copy_work_to_compose",
+"ret": [],
+"args": []
+},
+"6097": {
+"name": "copy_compose_to_work",
+"ret": [],
+"args": []
+},
+"60ab": {
+"name": "present_full_screen",
+"ret": [],
+"args": []
+},
+"60b1": {
+"name": "present_screen",
+"ret": [],
+"args": []
+},
+"61f9": {
+"name": "present_cga",
+"ret": [],
+"args": [
+[
+"CH",
+"zero",
+1,
+"byte zero"
+],
+[
+"DS:SI",
+"src",
+4,
+"PlanarBytes far *src"
+],
+[
+"ES:DI",
+"dst",
+4,
+"byte far *dst"
+]
+]
+},
+"6276": {
+"name": "present_tandy",
+"ret": [],
+"args": [
+[
+"DS:SI",
+"src",
+4,
+"PlanarBytes far *src"
+],
+[
+"ES:DI",
+"dst",
+4,
+"byte far *dst"
+]
+]
+},
+"6303": {
+"name": "clear_status_and_cancel_actions",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"630f": {
+"name": "highlight_action",
+"ret": [],
+"args": [
+[
+"AX",
+"action",
+2,
+"ActionIndex action"
+],
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"632d": {
+"name": "toggle_hand_action",
+"ret": [],
+"args": [
+[
+"AX",
+"action",
+2,
+"ActionIndex action"
+],
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"6384": {
+"name": "restore_mascot_corner",
+"ret": [],
+"args": []
+},
+"63b2": {
+"name": "animate_corner_mascot",
+"ret": [],
+"args": []
+},
+"643a": {
+"name": "draw_dungeon_hud",
+"ret": [],
+"args": []
+},
+"64a4": {
+"name": "save_quick_tile_areas",
+"ret": [],
+"args": []
+},
+"64e7": {
+"name": "restore_quick_tile_areas",
+"ret": [],
+"args": []
+},
+"652f": {
+"name": "draw_quick_item_tiles",
+"ret": [],
+"args": []
+},
+"656b": {
+"name": "save_health_columns",
+"ret": [],
+"args": []
+},
+"65a3": {
+"name": "restore_health_columns",
+"ret": [],
+"args": []
+},
+"65dd": {
+"name": "redraw_party_panel",
+"ret": [],
+"args": []
+},
+"6605": {
+"name": "restore_and_draw_party_panel",
+"ret": [],
+"args": []
+},
+"6608": {
+"name": "draw_party_panel",
+"ret": [],
+"args": []
+},
+"6625": {
+"name": "update_health_column",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"66d4": {
+"name": "draw_health_head",
+"ret": [],
+"args": [
+[
+"BX",
+"y",
+2,
+"int16 y"
+],
+[
+"CX",
+"x",
+2,
+"int16 x"
+],
+[
+"DX",
+"head_index",
+2,
+"int16 head_index"
+],
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+],
+[
+"ES",
+"dst_segment",
+2,
+"word dst_segment"
+]
+]
+},
+"670e": {
+"name": "draw_health_heads_upward",
+"ret": [],
+"args": [
+[
+"CX",
+"level",
+2,
+"word level"
+],
+[
+"DL",
+"column_x",
+1,
+"byte column_x"
+],
+[
+"DH",
+"column_y",
+1,
+"byte column_y"
+],
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+],
+[
+"ES",
+"dst_segment",
+2,
+"word dst_segment"
+]
+]
+},
+"672c": {
+"name": "draw_portraits",
+"ret": [],
+"args": []
+},
+"679e": {
+"name": "draw_quick_items",
+"ret": [],
+"args": []
+},
+"6802": {
+"name": "draw_hud_object",
+"ret": [],
+"args": [
+[
+"BX",
+"object",
+2,
+"word object"
+]
+]
+},
+"683b": {
+"name": "blit3_optional_mirror",
+"ret": [],
+"args": [
+[
+"AH",
+"mirror_flag",
+1,
+"byte mirror_flag"
+],
+[
+"BL",
+"y",
+1,
+"byte y"
+],
+[
+"CX",
+"x",
+2,
+"int16 x"
+],
+[
+"DL",
+"width_words",
+1,
+"byte width_words"
+],
+[
+"DH",
+"rows",
+1,
+"byte rows"
+],
+[
+"DS:SI",
+"image",
+4,
+"byte far *image"
+]
+]
+},
+"6845": {
+"name": "draw_action_bar",
+"ret": [],
+"args": []
+},
+"6913": {
+"name": "draw_status_strip",
+"ret": [],
+"args": []
+},
+"6967": {
+"name": "draw_status_icon",
+"ret": [
+[
+"BX",
+"",
+2
+]
+],
+"args": [
+[
+"BX",
+"y",
+2,
+"int16 y"
+],
+[
+"CX",
+"icon",
+2,
+"word icon"
+]
+]
+},
+"6983": {
+"name": "print_number_left_aligned",
+"ret": [
+[
+"DI",
+"",
+2
+]
+],
+"args": [
+[
+"AX",
+"number",
+2,
+"word number"
+],
+[
+"DI",
+"text_pos",
+2,
+"word text_pos"
+]
+]
+},
+"6997": {
+"name": "print_number_3_digits",
+"ret": [
+[
+"DI",
+"",
+2
+]
+],
+"args": [
+[
+"AX",
+"number",
+2,
+"word number"
+],
+[
+"DI",
+"text_pos",
+2,
+"word text_pos"
+]
+]
+},
+"69ab": {
+"name": "number_to_digits_blank_zeros",
+"ret": [
+[
+"DH",
+"thousands",
+1
+],
+[
+"DL",
+"hundreds",
+1
+],
+[
+"AH",
+"tens",
+1
+],
+[
+"AL",
+"units",
+1
+]
+],
+"args": [
+[
+"AX",
+"number",
+2,
+"word number"
+]
+]
+},
+"69bd": {
+"name": "number_to_digits",
+"ret": [
+[
+"DH",
+"thousands",
+1
+],
+[
+"DL",
+"hundreds",
+1
+],
+[
+"AH",
+"tens",
+1
+],
+[
+"AL",
+"units",
+1
+]
+],
+"args": [
+[
+"AX",
+"number",
+2,
+"word number"
+]
+]
+},
+"69da": {
+"name": "extract_decimal_digit",
+"ret": [
+[
+"DL",
+"digit",
+1
+],
+[
+"AX",
+"remainder",
+2
+]
+],
+"args": [
+[
+"AX",
+"value",
+2,
+"word value"
+],
+[
+"BX",
+"weight",
+2,
+"word weight"
+]
+]
+},
+"69e8": {
+"name": "print_long_number",
+"ret": [
+[
+"DI",
+"text_pos",
+2
+],
+[
+"BP",
+"width_left",
+2
+]
+],
+"args": [
+[
+"AX",
+"value_lo",
+2,
+"word value_lo"
+],
+[
+"DX",
+"value_hi",
+2,
+"word value_hi"
+],
+[
+"DI",
+"text_pos",
+2,
+"word text_pos"
+],
+[
+"BP",
+"width_left",
+2,
+"word width_left"
+]
+]
+},
+"6a4f": {
+"name": "byte_to_hex",
+"ret": [
+[
+"DX",
+"text",
+2
+],
+[
+"AL",
+"low_digit",
+1
+]
+],
+"args": [
+[
+"AL",
+"value",
+1,
+"byte value"
+]
+]
+},
+"6a60": {
+"name": "nibble_to_hex",
+"ret": [
+[
+"AL",
+"digit",
+1
+],
+[
+"DH",
+"digit_copy",
+1
+]
+],
+"args": [
+[
+"AL",
+"value",
+1,
+"byte value"
+]
+]
+},
+"6a6d": {
+"name": "init_tables_and_spell_pools",
+"ret": [],
+"args": []
+},
+"6cd0": {
+"name": "reverse_word_bits",
+"ret": [
+[
+"AX",
+"",
+2
+]
+],
+"args": [
+[
+"AX",
+"bits",
+2,
+"word bits"
+]
+]
+},
+"6cd7": {
+"name": "find_word",
+"ret": [
+[
+"BX",
+"text",
+2
+],
+[
+"CX",
+"length",
+2
+],
+[
+"AX",
+"all_ones",
+2
+]
+],
+"args": [
+[
+"AL",
+"word",
+1,
+"Word word"
+]
+]
+},
+"6cda": {
+"name": "find_counted_string",
+"ret": [
+[
+"BX",
+"text",
+2
+],
+[
+"CX",
+"length",
+2
+],
+[
+"AX",
+"all_ones",
+2
+]
+],
+"args": [
+[
+"AL",
+"index",
+1,
+"byte index"
+],
+[
+"BX",
+"list",
+2,
+"byte *list"
+]
+]
+},
+"6ce7": {
+"name": "print_item_word",
+"ret": [
+[
+"DI",
+"text_pos",
+2
+],
+[
+"DX",
+"width_left",
+2
+]
+],
+"args": [
+[
+"AL",
+"item_word",
+1,
+"byte item_word"
+],
+[
+"DX",
+"width_left",
+2,
+"word width_left"
+],
+[
+"DI",
+"text_pos",
+2,
+"word text_pos"
+]
+]
+},
+"6cf7": {
+"name": "print_counted_string",
+"ret": [
+[
+"DI",
+"text_pos",
+2
+],
+[
+"DX",
+"width_left",
+2
+]
+],
+"args": [
+[
+"AL",
+"index",
+1,
+"byte index"
+],
+[
+"BX",
+"list",
+2,
+"byte *list"
+],
+[
+"DX",
+"width_left",
+2,
+"word width_left"
+],
+[
+"DI",
+"text_pos",
+2,
+"word text_pos"
+]
+]
+},
+"6cfc": {
+"name": "print_word",
+"ret": [
+[
+"DI",
+"text_pos",
+2
+],
+[
+"DX",
+"width_left",
+2
+]
+],
+"args": [
+[
+"AL",
+"word",
+1,
+"Word word"
+],
+[
+"DX",
+"width_left",
+2,
+"word width_left"
+],
+[
+"DI",
+"text_pos",
+2,
+"word text_pos"
+]
+]
+},
+"6d09": {
+"name": "print_word_ds",
+"ret": [
+[
+"DI",
+"text_pos",
+2
+],
+[
+"DX",
+"width_left",
+2
+]
+],
+"args": [
+[
+"AL",
+"word",
+1,
+"Word word"
+],
+[
+"DX",
+"width_left",
+2,
+"word width_left"
+],
+[
+"DI",
+"text_pos",
+2,
+"word text_pos"
+]
+]
+},
+"6d0c": {
+"name": "print_chars_counted",
+"ret": [
+[
+"DI",
+"text_pos",
+2
+],
+[
+"DX",
+"width_left",
+2
+]
+],
+"args": [
+[
+"BX",
+"text",
+2,
+"byte *text"
+],
+[
+"CX",
+"length",
+2,
+"word length"
+],
+[
+"DX",
+"width_left",
+2,
+"word width_left"
+],
+[
+"DI",
+"text_pos",
+2,
+"word text_pos"
+]
+]
+},
+"6d1a": {
+"name": "print_message",
+"ret": [
+[
+"DI",
+"text_pos",
+2
+],
+[
+"DX",
+"width_left",
+2
+]
+],
+"args": [
+[
+"DX",
+"width_left",
+2,
+"int16 width_left"
+],
+[
+"SI",
+"message",
+2,
+"byte *message"
+],
+[
+"DI",
+"text_pos",
+2,
+"word text_pos"
+]
+]
+},
+"6d3a": {
+"name": "handle_message_code",
+"ret": [
+[
+"DI",
+"text_pos",
+2
+],
+[
+"DX",
+"width_left",
+2
+],
+[
+"SI",
+"next",
+2
+],
+[
+"CF",
+"word_printed",
+1
+]
+],
+"args": [
+[
+"AL",
+"code",
+1,
+"byte code"
+],
+[
+"DX",
+"width_left",
+2,
+"word width_left"
+],
+[
+"SI",
+"args",
+2,
+"byte *args"
+],
+[
+"DI",
+"text_pos",
+2,
+"word text_pos"
+]
+]
+},
+"6d5b": {
+"name": "print_two_digits_no_zero",
+"ret": [
+[
+"DI",
+"text_pos",
+2
+],
+[
+"DX",
+"width_left",
+2
+],
+[
+"CL",
+"printed",
+1
+]
+],
+"args": [
+[
+"AL",
+"units",
+1,
+"byte units"
+],
+[
+"AH",
+"tens",
+1,
+"byte tens"
+],
+[
+"CL",
+"printed",
+1,
+"sbyte printed"
+],
+[
+"DX",
+"width_left",
+2,
+"word width_left"
+],
+[
+"DI",
+"text_pos",
+2,
+"word text_pos"
+]
+]
+},
+"6d62": {
+"name": "print_digit_suppress_zero",
+"ret": [
+[
+"DI",
+"text_pos",
+2
+],
+[
+"DX",
+"width_left",
+2
+],
+[
+"CL",
+"printed",
+1
+]
+],
+"args": [
+[
+"AL",
+"digit",
+1,
+"byte digit"
+],
+[
+"CL",
+"printed",
+1,
+"sbyte printed"
+],
+[
+"DX",
+"width_left",
+2,
+"word width_left"
+],
+[
+"DI",
+"text_pos",
+2,
+"word text_pos"
+]
+]
+},
+"6d82": {
+"name": "print_raw_n",
+"ret": [
+[
+"DI",
+"text_pos",
+2
+],
+[
+"DX",
+"width_left",
+2
+]
+],
+"args": [
+[
+"DX",
+"chars_left",
+2,
+"int16 chars_left"
+],
+[
+"SI",
+"text",
+2,
+"byte *text"
+],
+[
+"DI",
+"text_pos",
+2,
+"word text_pos"
+]
+]
+},
+"6d8c": {
+"name": "pad_with_spaces",
+"ret": [
+[
+"DI",
+"text_pos",
+2
+],
+[
+"DX",
+"width_left",
+2
+]
+],
+"args": [
+[
+"DX",
+"blanks_left",
+2,
+"int16 blanks_left"
+],
+[
+"DI",
+"text_pos",
+2,
+"word text_pos"
+]
+]
+},
+"6da1": {
+"name": "print_control_string_set_ds",
+"ret": [
+[
+"DI",
+"",
+2
+]
+],
+"args": [
+[
+"SI",
+"text",
+2,
+"byte *text"
+],
+[
+"DI",
+"text_pos",
+2,
+"word text_pos"
+]
+]
+},
+"6da6": {
+"name": "print_control_string",
+"ret": [
+[
+"DI",
+"",
+2
+]
+],
+"args": [
+[
+"SI",
+"text",
+2,
+"byte *text"
+],
+[
+"DI",
+"text_pos",
+2,
+"word text_pos"
+]
+]
+},
+"6db6": {
+"name": "handle_text_code",
+"ret": [
+[
+"DI",
+"text_pos",
+2
+],
+[
+"SI",
+"next",
+2
+],
+[
+"CF",
+"not_handled",
+1
+]
+],
+"args": [
+[
+"AL",
+"code",
+1,
+"TextCode code"
+],
+[
+"SI",
+"args",
+2,
+"byte *args"
+],
+[
+"DI",
+"text_pos",
+2,
+"word text_pos"
+]
+]
+},
+"6e06": {
+"name": "draw_char",
+"ret": [
+[
+"DI",
+"",
+2
+]
+],
+"args": [
+[
+"AL",
+"ch",
+1,
+"byte ch"
+],
+[
+"DI",
+"text_pos",
+2,
+"word text_pos"
+]
+]
+},
+"6e6f": {
+"name": "print_big_text",
+"ret": [],
+"args": [
+[
+"BX",
+"y",
+2,
+"int16 y"
+],
+[
+"CX",
+"x",
+2,
+"int16 x"
+],
+[
+"SI",
+"text",
+2,
+"byte *text"
+]
+]
+},
+"6e81": {
+"name": "draw_big_char",
+"ret": [],
+"args": [
+[
+"AL",
+"ch",
+1,
+"byte ch"
+],
+[
+"BX",
+"y",
+2,
+"int16 y"
+],
+[
+"CX",
+"x",
+2,
+"int16 x"
+]
+]
+},
+"6ebb": {
+"name": "draw_corner_walls",
+"ret": [],
+"args": []
+},
+"6f3b": {
+"name": "draw_wall_triangle",
+"ret": [],
+"args": [
+[
+"BX",
+"last_tile",
+2,
+"int16 last_tile"
+],
+[
+"DX",
+"row_bytes",
+2,
+"word row_bytes"
+],
+[
+"DS:SI",
+"tile",
+4,
+"word far *tile"
+],
+[
+"ES:DI",
+"dst",
+4,
+"PlanarWords far *dst"
+],
+[
+"BP",
+"row_step",
+2,
+"int16 row_step"
+]
+]
+},
+"6f76": {
+"name": "draw_inventory_wallpaper",
+"ret": [],
+"args": []
+},
+"6fb6": {
+"name": "draw_wallpaper_cell",
+"ret": [
+[
+"DI",
+"",
+2
+]
+],
+"args": [
+[
+"BX",
+"line_step",
+2,
+"int16 line_step"
+],
+[
+"ES:DI",
+"cell",
+4,
+"byte far *cell"
+],
+[
+"BP",
+"start_offset",
+2,
+"word start_offset"
+]
+]
+},
+"6ff6": {
+"name": "blit3_four_way_mirror",
+"ret": [],
+"args": [
+[
+"AX",
+"x_distance",
+2,
+"int16 x_distance"
+],
+[
+"BL",
+"y",
+1,
+"byte y"
+],
+[
+"BH",
+"y_distance",
+1,
+"byte y_distance"
+],
+[
+"CX",
+"x",
+2,
+"int16 x"
+],
+[
+"DL",
+"width_words",
+1,
+"byte width_words"
+],
+[
+"DH",
+"rows",
+1,
+"byte rows"
+],
+[
+"DS:SI",
+"image",
+4,
+"byte far *image"
+]
+]
+},
+"7048": {
+"name": "blit4_opaque",
+"ret": [],
+"args": [
+[
+"DL",
+"width_words",
+1,
+"byte width_words"
+],
+[
+"DH",
+"rows",
+1,
+"byte rows"
+],
+[
+"DS:SI",
+"image",
+4,
+"byte far *image"
+],
+[
+"DI",
+"dst",
+2,
+"word dst"
+]
+]
+},
+"704d": {
+"name": "blit4_opaque_es",
+"ret": [],
+"args": [
+[
+"DL",
+"width_words",
+1,
+"byte width_words"
+],
+[
+"DH",
+"rows",
+1,
+"byte rows"
+],
+[
+"DS:SI",
+"image",
+4,
+"Pixels4 far *image"
+],
+[
+"ES:DI",
+"dst",
+4,
+"PlanarWords far *dst"
+]
+]
+},
+"707c": {
+"name": "blit4_masked",
+"ret": [],
+"args": [
+[
+"BL",
+"y",
+1,
+"byte y"
+],
+[
+"CX",
+"x",
+2,
+"int16 x"
+],
+[
+"DL",
+"width_words",
+1,
+"byte width_words"
+],
+[
+"DH",
+"rows",
+1,
+"byte rows"
+],
+[
+"DS:SI",
+"image",
+4,
+"byte far *image"
+]
+]
+},
+"718f": {
+"name": "draw_item_icon",
+"ret": [],
+"args": [
+[
+"BL",
+"y",
+1,
+"byte y"
+],
+[
+"CX",
+"x",
+2,
+"int16 x"
+],
+[
+"SI",
+"icon",
+2,
+"word icon"
+]
+]
+},
+"71b2": {
+"name": "draw_hero_sprite",
+"ret": [],
+"args": [
+[
+"BL",
+"y",
+1,
+"byte y"
+],
+[
+"CX",
+"x",
+2,
+"int16 x"
+],
+[
+"SI",
+"image",
+2,
+"ImageOffset image"
+]
+]
+},
+"71b7": {
+"name": "draw_sprite32",
+"ret": [],
+"args": [
+[
+"BL",
+"y",
+1,
+"byte y"
+],
+[
+"CX",
+"x",
+2,
+"int16 x"
+],
+[
+"SI",
+"image",
+2,
+"ImageOffset image"
+],
+[
+"ES",
+"image_segment",
+2,
+"word image_segment"
+]
+]
+},
+"71c0": {
+"name": "blit3_flip_v",
+"ret": [],
+"args": [
+[
+"BL",
+"y",
+1,
+"byte y"
+],
+[
+"CX",
+"x",
+2,
+"int16 x"
+],
+[
+"DL",
+"width_words",
+1,
+"byte width_words"
+],
+[
+"DH",
+"rows",
+1,
+"byte rows"
+],
+[
+"DS:SI",
+"image",
+4,
+"byte far *image"
+]
+]
+},
+"71c8": {
+"name": "blit3_aligned",
+"ret": [],
+"args": [
+[
+"DL",
+"width_words",
+1,
+"byte width_words"
+],
+[
+"DH",
+"rows",
+1,
+"byte rows"
+],
+[
+"DS:SI",
+"image",
+4,
+"byte far *image"
+],
+[
+"ES:DI",
+"dst",
+4,
+"PlanarWords far *dst"
+]
+]
+},
+"71d3": {
+"name": "blit3",
+"ret": [
+[
+"SI",
+"",
+2
+]
+],
+"args": [
+[
+"BL",
+"y",
+1,
+"byte y"
+],
+[
+"CX",
+"x",
+2,
+"int16 x"
+],
+[
+"DL",
+"width_words",
+1,
+"byte width_words"
+],
+[
+"DH",
+"rows",
+1,
+"byte rows"
+],
+[
+"DS:SI",
+"image",
+4,
+"byte far *image"
+]
+]
+},
+"71d5": {
+"name": "blit3_dir",
+"ret": [],
+"args": [
+[
+"BL",
+"y",
+1,
+"byte y"
+],
+[
+"BH",
+"upward",
+1,
+"byte upward"
+],
+[
+"CX",
+"x",
+2,
+"int16 x"
+],
+[
+"DL",
+"width_words",
+1,
+"byte width_words"
+],
+[
+"DH",
+"rows",
+1,
+"byte rows"
+],
+[
+"DS:SI",
+"image",
+4,
+"byte far *image"
+]
+]
+},
+"71da": {
+"name": "blit3_es",
+"ret": [],
+"args": [
+[
+"BL",
+"y",
+1,
+"byte y"
+],
+[
+"BH",
+"upward",
+1,
+"byte upward"
+],
+[
+"CX",
+"x",
+2,
+"int16 x"
+],
+[
+"DL",
+"width_words",
+1,
+"byte width_words"
+],
+[
+"DH",
+"rows",
+1,
+"byte rows"
+],
+[
+"DS:SI",
+"image",
+4,
+"byte far *image"
+],
+[
+"ES",
+"dst_segment",
+2,
+"word dst_segment"
+]
+]
+},
+"72e4": {
+"name": "blit3_flip_hv",
+"ret": [],
+"args": [
+[
+"BL",
+"y",
+1,
+"byte y"
+],
+[
+"CX",
+"x",
+2,
+"int16 x"
+],
+[
+"DL",
+"width_words",
+1,
+"byte width_words"
+],
+[
+"DH",
+"rows",
+1,
+"byte rows"
+],
+[
+"DS:SI",
+"image",
+4,
+"byte far *image"
+]
+]
+},
+"72ec": {
+"name": "blit3_mirror_h",
+"ret": [],
+"args": [
+[
+"BL",
+"y",
+1,
+"byte y"
+],
+[
+"CX",
+"x",
+2,
+"int16 x"
+],
+[
+"DL",
+"width_words",
+1,
+"byte width_words"
+],
+[
+"DH",
+"rows",
+1,
+"byte rows"
+],
+[
+"DS:SI",
+"image",
+4,
+"byte far *image"
+]
+]
+},
+"7449": {
+"name": "expand_3plane_word",
+"ret": [
+[
+"BX",
+"plane0",
+2
+],
+[
+"CX",
+"plane1",
+2
+],
+[
+"DX",
+"plane2",
+2
+],
+[
+"BP",
+"plane3",
+2
+]
+],
+"args": [
+[
+"DS:SI",
+"src",
+4,
+"Pixels3 far *src"
+]
+]
+},
+"74b1": {
+"name": "recolour_outline",
+"ret": [
+[
+"BX",
+"plane0",
+2
+],
+[
+"CX",
+"plane1",
+2
+],
+[
+"DX",
+"plane2",
+2
+],
+[
+"BP",
+"plane3",
+2
+]
+],
+"args": [
+[
+"BX",
+"plane0",
+2,
+"word plane0"
+],
+[
+"CX",
+"plane1",
+2,
+"word plane1"
+],
+[
+"DX",
+"plane2",
+2,
+"word plane2"
+],
+[
+"BP",
+"plane3",
+2,
+"word plane3"
+]
+]
+},
+"74e3": {
+"name": "or_planes_1_0",
+"ret": [
+[
+"BX",
+"plane0",
+2
+],
+[
+"CX",
+"plane1",
+2
+]
+],
+"args": [
+[
+"AX",
+"mask",
+2,
+"word mask"
+],
+[
+"BX",
+"plane0",
+2,
+"word plane0"
+],
+[
+"CX",
+"plane1",
+2,
+"word plane1"
+]
+]
+},
+"74e8": {
+"name": "or_planes_0_2_1",
+"ret": [
+[
+"BX",
+"plane0",
+2
+],
+[
+"CX",
+"plane1",
+2
+],
+[
+"DX",
+"plane2",
+2
+]
+],
+"args": [
+[
+"AX",
+"mask",
+2,
+"word mask"
+],
+[
+"BX",
+"plane0",
+2,
+"word plane0"
+],
+[
+"CX",
+"plane1",
+2,
+"word plane1"
+],
+[
+"DX",
+"plane2",
+2,
+"word plane2"
+]
+]
+},
+"74ea": {
+"name": "or_planes_2_1",
+"ret": [
+[
+"CX",
+"plane1",
+2
+],
+[
+"DX",
+"plane2",
+2
+]
+],
+"args": [
+[
+"AX",
+"mask",
+2,
+"word mask"
+],
+[
+"CX",
+"plane1",
+2,
+"word plane1"
+],
+[
+"DX",
+"plane2",
+2,
+"word plane2"
+]
+]
+},
+"74ec": {
+"name": "or_plane_1",
+"ret": [
+[
+"CX",
+"",
+2
+]
+],
+"args": [
+[
+"AX",
+"mask",
+2,
+"word mask"
+],
+[
+"CX",
+"plane1",
+2,
+"word plane1"
+]
+]
+},
+"74ef": {
+"name": "or_planes_0_2",
+"ret": [
+[
+"BX",
+"plane0",
+2
+],
+[
+"DX",
+"plane2",
+2
+]
+],
+"args": [
+[
+"AX",
+"mask",
+2,
+"word mask"
+],
+[
+"BX",
+"plane0",
+2,
+"word plane0"
+],
+[
+"DX",
+"plane2",
+2,
+"word plane2"
+]
+]
+},
+"74f1": {
+"name": "or_plane_2",
+"ret": [
+[
+"DX",
+"",
+2
+]
+],
+"args": [
+[
+"AX",
+"pixels",
+2,
+"word pixels"
+],
+[
+"DX",
+"plane2",
+2,
+"word plane2"
+]
+]
+},
+"7510": {
+"name": "select_colour_map",
+"ret": [],
+"args": [
+[
+"AL",
+"map_index",
+1,
+"byte map_index"
+]
+]
+},
+"7513": {
+"name": "select_colour_map_from",
+"ret": [],
+"args": [
+[
+"AL",
+"map_index",
+1,
+"byte map_index"
+],
+[
+"SI",
+"table",
+2,
+"ColourMap *table"
+]
+]
+},
+"751d": {
+"name": "set_colour_map",
+"ret": [],
+"args": [
+[
+"DS:SI",
+"colour_map",
+4,
+"ColourMap far *colour_map"
+]
+]
+},
+"7569": {
+"name": "animate_room_objects",
+"ret": [],
+"args": []
+},
+"760a": {
+"name": "draw_room",
+"ret": [],
+"args": []
+},
+"7634": {
+"name": "draw_display_object",
+"ret": [],
+"args": [
+[
+"BX",
+"object_code",
+2,
+"word object_code"
+],
+[
+"DI",
+"cell_offset",
+2,
+"word cell_offset"
+]
+]
+},
+"768f": {
+"name": "draw_object_image",
+"ret": [
+[
+"DL",
+"",
+1
+]
+],
+"args": [
+[
+"BL",
+"image",
+1,
+"byte image"
+],
+[
+"AL",
+"mirror_flag",
+1,
+"sbyte mirror_flag"
+],
+[
+"CL",
+"previous_width",
+1,
+"sbyte previous_width"
+],
+[
+"DI",
+"cell_offset",
+2,
+"word cell_offset"
+]
+]
+},
+"7757": {
+"name": "blit4_masked_aligned",
+"ret": [],
+"args": [
+[
+"DL",
+"width_words",
+1,
+"byte width_words"
+],
+[
+"DH",
+"rows",
+1,
+"byte rows"
+],
+[
+"DS:SI",
+"src",
+4,
+"Pixels4 far *src"
+],
+[
+"ES:DI",
+"dst",
+4,
+"PlanarWords far *dst"
+]
+]
+},
+"77a3": {
+"name": "draw_room_floor",
+"ret": [],
+"args": []
+},
+"77ee": {
+"name": "draw_floor_cell",
+"ret": [],
+"args": [
+[
+"BX",
+"row",
+2,
+"word row"
+],
+[
+"CX",
+"col",
+2,
+"word col"
+]
+]
+},
+"7912": {
+"name": "clear_back_buffer",
+"ret": [],
+"args": []
+},
+"7921": {
+"name": "set_game_palette",
+"ret": [],
+"args": []
+},
+"798d": {
+"name": "alloc_node16",
+"ret": [
+[
+"DI",
+"",
+2
+]
+],
+"args": []
+},
+"79be": {
+"name": "free_node16",
+"ret": [],
+"args": [
+[
+"DI",
+"node",
+2,
+"word *node"
+]
+]
+},
+"79c8": {
+"name": "pixel_to_offset",
+"ret": [
+[
+"AX",
+"offset",
+2
+],
+[
+"CX",
+"bit",
+2
+]
+],
+"args": [
+[
+"CX",
+"x",
+2,
+"word x"
+],
+[
+"BX",
+"y",
+2,
+"word y"
+]
+]
+},
+"79e4": {
+"name": "fill_rect",
+"ret": [],
+"args": [
+[
+"CX",
+"x",
+2,
+"word x"
+],
+[
+"BL",
+"y",
+1,
+"byte y"
+],
+[
+"DX",
+"width",
+2,
+"word width"
+],
+[
+"AX",
+"height",
+2,
+"word height"
+],
+[
+"BH",
+"colour",
+1,
+"byte colour"
+]
+]
+},
+"79ef": {
+"name": "draw_rect_outline",
+"ret": [],
+"args": [
+[
+"CX",
+"x",
+2,
+"word x"
+],
+[
+"BL",
+"y",
+1,
+"byte y"
+],
+[
+"DX",
+"width",
+2,
+"word width"
+],
+[
+"AX",
+"height",
+2,
+"word height"
+],
+[
+"BH",
+"colour",
+1,
+"byte colour"
+]
+]
+},
+"7a09": {
+"name": "draw_vline",
+"ret": [],
+"args": [
+[
+"CX",
+"x",
+2,
+"word x"
+],
+[
+"BL",
+"y",
+1,
+"byte y"
+],
+[
+"DX",
+"height",
+2,
+"word height"
+],
+[
+"BH",
+"colour",
+1,
+"byte colour"
+]
+]
+},
+"7a57": {
+"name": "draw_hline",
+"ret": [],
+"args": [
+[
+"CX",
+"x",
+2,
+"word x"
+],
+[
+"BL",
+"y",
+1,
+"byte y"
+],
+[
+"DX",
+"width",
+2,
+"word width"
+],
+[
+"BH",
+"colour",
+1,
+"byte colour"
+]
+]
+},
+"7a89": {
+"name": "plot_masked_byte_shifted",
+"ret": [],
+"args": [
+[
+"AL",
+"mask",
+1,
+"byte mask"
+],
+[
+"CL",
+"first_bit",
+1,
+"byte first_bit"
+],
+[
+"BH",
+"colour",
+1,
+"byte colour"
+],
+[
+"DS:DI",
+"dst",
+4,
+"byte far *dst"
+]
+]
+},
+"7a8b": {
+"name": "plot_masked_byte",
+"ret": [],
+"args": [
+[
+"AL",
+"mask",
+1,
+"byte mask"
+],
+[
+"BH",
+"colour",
+1,
+"byte colour"
+],
+[
+"DS:DI",
+"dst",
+4,
+"byte far *dst"
+]
+]
+},
+"7b14": {
+"name": "run_spell_triggered",
+"ret": [],
+"args": [
+[
+"SI",
+"runes",
+2,
+"Rune *runes"
+],
+[
+"CL",
+"cell_x",
+1,
+"byte cell_x"
+],
+[
+"CH",
+"cell_y",
+1,
+"byte cell_y"
+],
+[
+"DL",
+"direction",
+1,
+"byte direction"
+]
+]
+},
+"7b1c": {
+"name": "run_spell_program",
+"ret": [],
+"args": [
+[
+"SI",
+"runes",
+2,
+"Rune *runes"
+],
+[
+"CL",
+"cell_x",
+1,
+"byte cell_x"
+],
+[
+"CH",
+"cell_y",
+1,
+"byte cell_y"
+],
+[
+"DL",
+"direction",
+1,
+"byte direction"
+],
+[
+"BX",
+"target_cell",
+2,
+"word target_cell"
+]
+]
+},
+"7cd1": {
+"name": "free_unused_spell_programs",
+"ret": [],
+"args": [
+[
+"SI",
+"table",
+2,
+"SpellProgram **table"
+]
+]
+},
+"7ced": {
+"name": "store_missile_program",
+"ret": [
+[
+"AL",
+"slot",
+1
+],
+[
+"DI",
+"node",
+2
+],
+[
+"SF",
+"full",
+1
+]
+],
+"args": [
+[
+"SI",
+"runes",
+2,
+"Rune *runes"
+],
+[
+"BP",
+"runes_minus_1",
+2,
+"int16 runes_minus_1"
+],
+[
+"BX",
+"target_cell",
+2,
+"word target_cell"
+],
+[
+"ES",
+"data_segment",
+2,
+"word data_segment"
+]
+]
+},
+"7d24": {
+"name": "store_persistent_program",
+"ret": [
+[
+"AL",
+"slot",
+1
+],
+[
+"SF",
+"full",
+1
+],
+[
+"SI",
+"next_rune",
+2
+],
+[
+"BP",
+"runes_left",
+2
+],
+[
+"DI",
+"node_end",
+2
+]
+],
+"args": [
+[
+"SI",
+"runes",
+2,
+"Rune *runes"
+],
+[
+"BP",
+"runes_minus_1",
+2,
+"int16 runes_minus_1"
+]
+]
+},
+"7d61": {
+"name": "alloc_persistent_slot",
+"ret": [
+[
+"AX",
+"slot",
+2
+],
+[
+"DI",
+"node",
+2
+],
+[
+"SF",
+"full",
+1
+]
+],
+"args": []
+},
+"7d64": {
+"name": "alloc_program_slot",
+"ret": [
+[
+"AX",
+"slot",
+2
+],
+[
+"DI",
+"node",
+2
+],
+[
+"SF",
+"full",
+1
+]
+],
+"args": [
+[
+"SI",
+"table",
+2,
+"SpellProgram **table"
+]
+]
+},
+"7d80": {
+"name": "apply_effects_at_cell",
+"ret": [],
+"args": [
+[
+"CL",
+"cell_x",
+1,
+"byte cell_x"
+],
+[
+"CH",
+"cell_y",
+1,
+"byte cell_y"
+],
+[
+"DI",
+"runes_end",
+2,
+"Rune *runes_end"
+]
+]
+},
+"7e2e": {
+"name": "rune_skill_bonus",
+"ret": [
+[
+"AX",
+"",
+2
+]
+],
+"args": [
+[
+"BX",
+"effect",
+2,
+"word effect"
+]
+]
+},
+"7e65": {
+"name": "apply_spell_effect",
+"ret": [],
+"args": [
+[
+"BX",
+"effect",
+2,
+"word effect"
+],
+[
+"DL",
+"occupant",
+1,
+"byte occupant"
+],
+[
+"SI",
+"target",
+2,
+"HeroRecord *target"
+],
+[
+"CL",
+"cell_x",
+1,
+"byte cell_x"
+],
+[
+"CH",
+"cell_y",
+1,
+"byte cell_y"
+],
+[
+"s2",
+"caller_target",
+2,
+"HeroRecord *caller_target"
+]
+]
+},
+"7f4f": {
+"name": "remove_persistent_at_cell",
+"ret": [],
+"args": [
+[
+"CL",
+"cell_xy",
+1,
+"byte cell_xy"
+]
+]
+},
+"7f8f": {
+"name": "redraw_status_if_selected",
+"ret": [],
+"args": [
+[
+"DL",
+"hero_index",
+1,
+"byte hero_index"
+]
+]
+},
+"7f99": {
+"name": "strip_spell_status",
+"ret": [],
+"args": [
+[
+"SI",
+"target",
+2,
+"HeroRecord *target"
+],
+[
+"DL",
+"target_index",
+1,
+"byte target_index"
+]
+]
+},
+"82a4": {
+"name": "roll_spell_power",
+"ret": [
+[
+"BH",
+"power",
+1
+],
+[
+"BL",
+"spell_slot",
+1
+]
+],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+],
+[
+"BL",
+"spell_slot",
+1,
+"byte spell_slot"
+]
+]
+},
+"82b9": {
+"name": "cast_prepared_spell",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+],
+[
+"BL",
+"spell_slot",
+1,
+"byte spell_slot"
+]
+]
+},
+"837b": {
+"name": "face_target_cell",
+"ret": [
+[
+"DL",
+"",
+1
+]
+],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+],
+[
+"CX",
+"target_cell",
+2,
+"word target_cell"
+]
+]
+},
+"83a6": {
+"name": "use_equipped_item",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+],
+[
+"BP",
+"equip_slot",
+2,
+"word equip_slot"
+],
+[
+"AX",
+"action",
+2,
+"ActionBits action"
+]
+]
+},
+"8475": {
+"name": "item_effect_hide_user",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"847a": {
+"name": "item_effect_berserk_user",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"847f": {
+"name": "item_effect_full_heal",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"8496": {
+"name": "item_effect_full_heal_entry",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"8499": {
+"name": "item_effect_nothing",
+"ret": [],
+"args": []
+},
+"849a": {
+"name": "item_effect_luck_plus_one",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"84a0": {
+"name": "item_effect_unused_six",
+"ret": [],
+"args": []
+},
+"84a1": {
+"name": "item_effect_unused_seven",
+"ret": [],
+"args": []
+},
+"84a2": {
+"name": "item_effect_luck_plus_three",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+]
+]
+},
+"84a8": {
+"name": "consume_item_charge",
+"ret": [],
+"args": [
+[
+"DI",
+"hero",
+2,
+"HeroRecord *hero"
+],
+[
+"BP",
+"equip_slot",
+2,
+"word equip_slot"
+]
+]
+},
+"8520": {
+"name": "add_missile_spell",
+"ret": [],
+"args": [
+[
+"CL",
+"cell_xy",
+1,
+"byte cell_xy"
+],
+[
+"CH",
+"slot",
+1,
+"byte slot"
+],
+[
+"DL",
+"direction",
+1,
+"byte direction"
+]
+]
+},
+"8574": {
+"name": "update_missile_spells",
+"ret": [],
+"args": []
+},
+"86c8": {
+"name": "direction_to_target",
+"ret": [
+[
+"DL",
+"direction",
+1
+],
+[
+"SF",
+"same_cell",
+1
+]
+],
+"args": [
+[
+"CX",
+"from_cell",
+2,
+"word from_cell"
+],
+[
+"BX",
+"to_cell",
+2,
+"word to_cell"
+]
+]
+},
+"8709": {
+"name": "add_tile_effect",
+"ret": [],
+"args": [
+[
+"CL",
+"cell_xy",
+1,
+"byte cell_xy"
+],
+[
+"CH",
+"kind",
+1,
+"byte kind"
+]
+]
+},
+"8765": {
+"name": "add_continuous_spell",
+"ret": [],
+"args": [
+[
+"CL",
+"cell_xy",
+1,
+"byte cell_xy"
+],
+[
+"CH",
+"slot",
+1,
+"byte slot"
+]
+]
+},
+"87af": {
+"name": "update_continuous_spells",
+"ret": [],
+"args": []
+},
+"880b": {
+"name": "set_mixing_screen_palette",
+"ret": [],
+"args": []
+},
+"886d": {
+"name": "restore_cauldron_background",
+"ret": [],
+"args": []
+},
+"889e": {
+"name": "animate_mixing_idle_creature",
+"ret": [],
+"args": []
+},
+"8909": {
+"name": "draw_mixing_flask",
+"ret": [],
+"args": [
+[
+"BL",
+"pose",
+1,
+"byte pose"
+]
+]
+},
+"8976": {
+"name": "overlay_mixing_foreground",
+"ret": [],
+"args": []
+},
+"89dc": {
+"name": "animate_runemaster_mixing",
+"ret": [],
+"args": []
+},
+"8a31": {
+"name": "draw_mixing_sprite_group",
+"ret": [],
+"args": [
+[
+"BX",
+"group",
+2,
+"word group"
+],
+[
+"SI",
+"groups",
+2,
+"byte *groups"
+],
+[
+"DI",
+"parts",
+2,
+"MixingPart *parts"
+]
+]
+},
+"8a72": {
+"name": "draw_selected_reagents",
+"ret": [],
+"args": []
+},
+"8ab4": {
+"name": "draw_reagent_stock_counts",
+"ret": [],
+"args": []
+},
+"8ae1": {
+"name": "draw_reagent_icons",
+"ret": [
+[
+"DX",
+"",
+2
+]
+],
+"args": []
+},
+"8b03": {
+"name": "draw_rune_panel",
+"ret": [],
+"args": []
+},
+"8b28": {
+"name": "draw_rune_button",
+"ret": [],
+"args": [
+[
+"AL",
+"rune",
+1,
+"Rune rune"
+]
+]
+},
+"8baf": {
+"name": "draw_mixing_screen",
+"ret": [],
+"args": []
+},
+"8c1b": {
+"name": "draw_selected_rune_large",
+"ret": [],
+"args": []
+},
+"8c4c": {
+"name": "draw_mixing_status_line",
+"ret": [],
+"args": []
+},
+"8cf9": {
+"name": "print_mixing_spell_number",
+"ret": [],
+"args": []
+},
+"8d2a": {
+"name": "run_spell_mixing_screen",
+"ret": [],
+"args": []
+},
+"8dc1": {
+"name": "mix_click_shape_rune",
+"ret": [],
+"args": []
+},
+"8dfb": {
+"name": "mix_click_effect_rune",
+"ret": [],
+"args": []
+},
+"8e35": {
+"name": "mix_click_exit",
+"ret": [],
+"args": []
+},
+"8e43": {
+"name": "mix_click_store_spell",
+"ret": [],
+"args": []
+},
+"8e8d": {
+"name": "mix_click_reset_spell",
+"ret": [],
+"args": []
+},
+"8ebe": {
+"name": "find_free_spell_slot",
+"ret": [
+[
+"CL",
+"",
+1
+]
+],
+"args": []
+},
+"8ed2": {
+"name": "mix_click_add_reagent",
+"ret": [],
+"args": []
+},
+"8f16": {
+"name": "mix_click_remove_reagent_first",
+"ret": [],
+"args": []
+},
+"8f1b": {
+"name": "mix_click_remove_reagent_middle",
+"ret": [],
+"args": []
+},
+"8f20": {
+"name": "mix_click_remove_reagent_last",
+"ret": [],
+"args": []
+},
+"8f4f": {
+"name": "mix_click_mix_rune",
+"ret": [],
+"args": []
+},
+"8fda": {
+"name": "show_rune_recipe_chart",
+"ret": [],
+"args": []
+},
+"901a": {
+"name": "draw_rune_recipe_chart",
+"ret": [],
+"args": []
+},
+"90c9": {
+"name": "run_spell_list_dialog",
+"ret": [],
+"args": []
+},
+"9178": {
+"name": "spell_list_abort_action",
+"ret": [],
+"args": []
+},
+"9185": {
+"name": "spell_list_click_slot",
+"ret": [],
+"args": [
+[
+"CH",
+"clicked_slot_rev",
+1,
+"byte clicked_slot_rev"
+],
+[
+"SI",
+"spells",
+2,
+"word *spells"
+]
+]
+},
+"91cb": {
+"name": "spell_list_delete_spell",
+"ret": [],
+"args": []
+},
+"91f5": {
+"name": "spell_list_mix_another",
+"ret": [],
+"args": []
+},
+"92a4": {
+"name": "spell_list_show_recipe",
+"ret": [],
+"args": [
+[
+"SI",
+"spells",
+2,
+"word *spells"
+]
+]
+},
+"9390": {
+"name": "count_spell_reagents",
+"ret": [
+[
+"BP",
+"",
+2
+]
+],
+"args": [
+[
+"SI",
+"runes",
+2,
+"Rune *runes"
+]
+]
+},
+"93c0": {
+"name": "draw_spell_list_panel",
+"ret": [],
+"args": []
+},
+"9454": {
+"name": "draw_spell_slot_numbers_plain",
+"ret": [],
+"args": []
+},
+"9457": {
+"name": "draw_spell_slot_numbers",
+"ret": [],
+"args": [
+[
+"CL",
+"selected_slot_rev",
+1,
+"sbyte selected_slot_rev"
+],
+[
+"CH",
+"hovered_slot_rev",
+1,
+"sbyte hovered_slot_rev"
+]
+]
+},
+"945d": {
+"name": "draw_spell_slot_number_range",
+"ret": [],
+"args": [
+[
+"CL",
+"selected_slot_rev",
+1,
+"sbyte selected_slot_rev"
+],
+[
+"CH",
+"hovered_slot_rev",
+1,
+"sbyte hovered_slot_rev"
+],
+[
+"DI",
+"text_position",
+2,
+"word text_position"
+],
+[
+"SI",
+"last_slot_rev",
+2,
+"int16 last_slot_rev"
+]
+]
+},
+"94a0": {
+"name": "draw_spell_list_buttons",
+"ret": [],
+"args": [
+[
+"DX",
+"hovered_button",
+2,
+"int16 hovered_button"
+]
+]
+},
+"9500": {
+"name": "enter_town",
+"ret": [],
+"args": [
+[
+"SI",
+"site",
+2,
+"word site"
+]
+]
+},
+"9511": {
+"name": "run_town_screen",
+"ret": [],
+"args": []
+},
+"951f": {
+"name": "town_input_loop",
+"ret": [],
+"args": []
+},
+"9590": {
+"name": "show_hovered_item_price",
+"ret": [],
+"args": []
+},
+"95f9": {
+"name": "town_click_leave",
+"ret": [],
+"args": []
+},
+"9611": {
+"name": "leave_town_to_overland",
+"ret": [],
+"args": []
+},
+"9614": {
+"name": "town_select_portrait_first",
+"ret": [],
+"args": []
+},
+"9618": {
+"name": "town_select_portrait_second",
+"ret": [],
+"args": []
+},
+"961c": {
+"name": "town_select_portrait_third",
+"ret": [],
+"args": []
+},
+"964f": {
+"name": "town_split_gold",
+"ret": [],
+"args": []
+},
+"9697": {
+"name": "town_pool_gold",
+"ret": [],
+"args": []
+},
+"969d": {
+"name": "collect_party_gold",
+"ret": [
+[
+"AX",
+"gold_lo",
+2
+],
+[
+"DX",
+"gold_hi",
+2
+],
+[
+"DI",
+"hero",
+2
+]
+],
+"args": []
+},
+"96c5": {
+"name": "town_open_inventory",
+"ret": [],
+"args": []
+},
+"96c8": {
+"name": "town_open_spell_mixing",
+"ret": [],
+"args": []
+},
+"96d2": {
+"name": "town_reenter_after_modal",
+"ret": [],
+"args": []
+},
+"96fc": {
+"name": "town_click_inventory_slot",
+"ret": [],
+"args": []
+},
+"9720": {
+"name": "translate_town_key",
+"ret": [
+[
+"AL",
+"command",
+1
+],
+[
+"SF",
+"unknown",
+1
+]
+],
+"args": [
+[
+"AL",
+"key",
+1,
+"ScanCode key"
+]
+]
+},
+"9732": {
+"name": "town_click_mix",
+"ret": [],
+"args": []
+},
+"9736": {
+"name": "town_click_cancel",
+"ret": [],
+"args": []
+},
+"973a": {
+"name": "town_click_page_up",
+"ret": [],
+"args": []
+},
+"973e": {
+"name": "town_click_page_down",
+"ret": [],
+"args": []
+},
+"9742": {
+"name": "town_click_menu_line",
+"ret": [],
+"args": []
+},
+"9754": {
+"name": "town_dispatch_command",
+"ret": [],
+"args": [
+[
+"AL",
+"command",
+1,
+"TownCommand command"
+]
+]
+},
+"9758": {
+"name": "town_handle_command",
+"ret": [],
+"args": [
+[
+"AL",
+"key",
+1,
+"ScanCode key"
+]
+]
+},
+"975b": {
+"name": "town_run_command",
+"ret": [],
+"args": [
+[
+"AL",
+"command",
+1,
+"TownCommand command"
+],
+[
+"SF",
+"no_command",
+1,
+"bool8 no_command"
+]
+]
+},
+"9770": {
+"name": "calc_party_level",
+"ret": [
+[
+"AL",
+"monster_level",
+1
+],
+[
+"AH",
+"average",
+1
+]
+],
+"args": []
+},
+"97e8": {
+"name": "load_dungeon_monster_gfx",
+"ret": [],
+"args": []
+},
+"9805": {
+"name": "start_dungeon",
+"ret": [],
+"args": [
+[
+"CX",
+"last_level",
+2,
+"word last_level"
+],
+[
+"DL",
+"level_bonus",
+1,
+"byte level_bonus"
+],
+[
+"BX",
+"dungeon",
+2,
+"DungeonId dungeon"
+],
+[
+"SI",
+"tilesets",
+2,
+"byte *tilesets"
+]
+]
+},
+"986f": {
+"name": "return_to_town_after_dungeon",
+"ret": [],
+"args": []
+},
+"9875": {
+"name": "change_dungeon_level",
+"ret": [],
+"args": [
+[
+"BX",
+"exit_side",
+2,
+"word exit_side"
+]
+]
+},
+"9890": {
+"name": "load_dungeon_level",
+"ret": [],
+"args": []
+},
+"997d": {
+"name": "save_dungeon_level",
+"ret": [],
+"args": []
+},
+"9a28": {
+"name": "resolve_field_battle",
+"ret": [],
+"args": []
+},
+"9a40": {
+"name": "after_field_battle",
+"ret": [],
+"args": []
+},
+"9aaa": {
+"name": "wait_key_with_town_animation",
+"ret": [],
+"args": []
+},
+"9bf3": {
+"name": "ask_riddle",
+"ret": [
+[
+"ZF",
+"cancelled",
+1
+],
+[
+"SF",
+"correct",
+1
+],
+[
+"SI",
+"typed",
+2
+]
+],
+"args": [
+[
+"SI",
+"question",
+2,
+"char *question"
+],
+[
+"DI",
+"answer",
+2,
+"char *answer"
+]
+]
+},
+"9c41": {
+"name": "match_answer_word",
+"ret": [
+[
+"ZF",
+"",
+1
+]
+],
+"args": [
+[
+"SI",
+"typed",
+2,
+"char *typed"
+],
+[
+"DI",
+"word",
+2,
+"char *word"
+]
+]
+},
+"9e32": {
+"name": "show_castle_page",
+"ret": [],
+"args": [
+[
+"AX",
+"state",
+2,
+"word state"
+],
+[
+"SI",
+"text",
+2,
+"char *text"
+]
+]
+},
+"9e3b": {
+"name": "handle_castle_subpage",
+"ret": [],
+"args": [
+[
+"AL",
+"command",
+1,
+"TownCommand command"
+],
+[
+"CX",
+"state",
+2,
+"word state"
+]
+]
+},
+"9f8a": {
+"name": "show_rune_purchase_page",
+"ret": [],
+"args": [
+[
+"DX",
+"page",
+2,
+"word page"
+]
+]
+},
+"9ff9": {
+"name": "find_rune_purchase_page",
+"ret": [
+[
+"AL",
+"first_rune",
+1
+],
+[
+"CF",
+"more_pages",
+1
+]
+],
+"args": [
+[
+"DX",
+"page",
+2,
+"word page"
+]
+]
+},
+"a033": {
+"name": "handle_rune_purchase",
+"ret": [],
+"args": [
+[
+"AX",
+"command",
+2,
+"word command"
+],
+[
+"CX",
+"state",
+2,
+"word state"
+]
+]
+},
+"a2b2": {
+"name": "input_text_field",
+"ret": [
+[
+"BP",
+"length",
+2
+],
+[
+"ZF",
+"cancelled",
+1
+]
+],
+"args": [
+[
+"CX",
+"max_length",
+2,
+"word max_length"
+],
+[
+"SI",
+"field",
+2,
+"TextField *field"
+]
+]
+},
+"a36f": {
+"name": "show_reclothe_page",
+"ret": [],
+"args": []
+},
+"a3b9": {
+"name": "handle_guild_subpage",
+"ret": [],
+"args": [
+[
+"AL",
+"command",
+1,
+"TownCommand command"
+],
+[
+"CX",
+"state",
+2,
+"word state"
+]
+]
+},
+"a61a": {
+"name": "calc_item_sell_price",
+"ret": [
+[
+"AX",
+"price",
+2
+],
+[
+"BX",
+"slot",
+2
+],
+[
+"DI",
+"hero",
+2
+]
+],
+"args": []
+},
+"a669": {
+"name": "calc_item_buy_price",
+"ret": [
+[
+"AX",
+"",
+2
+]
+],
+"args": [
+[
+"BX",
+"item",
+2,
+"word item"
+]
+]
+},
+"a6aa": {
+"name": "handle_item_shop_subpage",
+"ret": [],
+"args": [
+[
+"AL",
+"command",
+1,
+"TownCommand command"
+],
+[
+"CX",
+"state",
+2,
+"word state"
+]
+]
+},
+"a775": {
+"name": "show_item_buy_list",
+"ret": [],
+"args": []
+},
+"a844": {
+"name": "build_blacksmith_stock",
+"ret": [],
+"args": []
+},
+"a8d5": {
+"name": "build_artificer_stock",
+"ret": [],
+"args": []
+},
+"a9ea": {
+"name": "calc_reagent_price",
+"ret": [
+[
+"AX",
+"",
+2
+]
+],
+"args": []
+},
+"ae40": {
+"name": "enter_scene_slot",
+"ret": [],
+"args": [
+[
+"BX",
+"slot",
+2,
+"word slot"
+]
+]
+},
+"ae73": {
+"name": "draw_location_bottom_panel",
+"ret": [],
+"args": []
+},
+"af14": {
+"name": "draw_party_status_panel",
+"ret": [],
+"args": []
+},
+"b00d": {
+"name": "draw_party_portrait",
+"ret": [
+[
+"CX",
+"",
+2
+]
+],
+"args": [
+[
+"AL",
+"hero_index",
+1,
+"byte hero_index"
+],
+[
+"CX",
+"x",
+2,
+"word x"
+]
+]
+},
+"b05b": {
+"name": "draw_equipped_item_name",
+"ret": [],
+"args": []
+},
+"b097": {
+"name": "redraw_location_menu",
+"ret": [],
+"args": []
+},
+"b09a": {
+"name": "draw_location_menu",
+"ret": [],
+"args": []
+},
+"b2c5": {
+"name": "find_any_power_crystal",
+"ret": [
+[
+"AX",
+"item",
+2
+],
+[
+"BX",
+"slot",
+2
+],
+[
+"BP",
+"hero",
+2
+],
+[
+"SF",
+"missing",
+1
+]
+],
+"args": []
+},
+"b2da": {
+"name": "find_party_item",
+"ret": [
+[
+"CX",
+"hero_index",
+2
+],
+[
+"BX",
+"slot",
+2
+],
+[
+"BP",
+"hero",
+2
+],
+[
+"SF",
+"missing",
+1
+]
+],
+"args": [
+[
+"AL",
+"item",
+1,
+"Item item"
+]
+]
+},
+"b2fa": {
+"name": "set_panel_palette",
+"ret": [],
+"args": [
+[
+"ES:DI",
+"colours",
+4,
+"byte far *colours"
+]
+]
+},
+"b312": {
+"name": "clear_menu_text_panel",
+"ret": [],
+"args": []
+},
+"b329": {
+"name": "seed_rng_by_place_day",
+"ret": [
+[
+"AX",
+"",
+2
+]
+],
+"args": []
+},
+"b352": {
+"name": "print_no_credit",
+"ret": [],
+"args": []
+},
+"b358": {
+"name": "print_centred_word",
+"ret": [],
+"args": [
+[
+"AL",
+"word",
+1,
+"Word word"
+],
+[
+"CL",
+"row",
+1,
+"byte row"
+],
+[
+"CH",
+"colour",
+1,
+"byte colour"
+]
+]
+},
+"b37e": {
+"name": "print_centred_item_word",
+"ret": [],
+"args": [
+[
+"AL",
+"word",
+1,
+"byte word"
+],
+[
+"CL",
+"row",
+1,
+"byte row"
+],
+[
+"CH",
+"colour",
+1,
+"byte colour"
+]
+]
+},
+"b3a0": {
+"name": "draw_scene_frame",
+"ret": [],
+"args": [
+[
+"BX",
+"scene",
+2,
+"SceneId scene"
+]
+]
+},
+"b3b3": {
+"name": "draw_scene_frame_layer",
+"ret": [],
+"args": [
+[
+"BX",
+"scene",
+2,
+"SceneId scene"
+],
+[
+"SI",
+"border_offset",
+2,
+"word border_offset"
+],
+[
+"DI",
+"colour_index_base",
+2,
+"word colour_index_base"
+]
+]
+},
+"b455": {
+"name": "open_scene",
+"ret": [],
+"args": [
+[
+"BX",
+"scene",
+2,
+"SceneId scene"
+],
+[
+"SI",
+"packed_offset",
+2,
+"word packed_offset"
+]
+]
+},
+"b4a0": {
+"name": "start_scene_anim",
+"ret": [],
+"args": [
+[
+"AX",
+"animation",
+2,
+"word animation"
+]
+]
+},
+"b522": {
+"name": "tick_scene_animation",
+"ret": [],
+"args": []
+},
+"b63b": {
+"name": "init_overland_new_game",
+"ret": [],
+"args": []
+},
+"b68c": {
+"name": "init_site_shops",
+"ret": [],
+"args": []
+},
+"b6f7": {
+"name": "load_overland_graphics",
+"ret": [],
+"args": []
+},
+"b765": {
+"name": "setup_overland_screen",
+"ret": [],
+"args": []
+},
+"b860": {
+"name": "build_no_road_mask",
+"ret": [],
+"args": []
+},
+"b882": {
+"name": "overland_main_loop",
+"ret": [],
+"args": []
+},
+"b88e": {
+"name": "overland_frame_loop",
+"ret": [],
+"args": []
+},
+"b956": {
+"name": "show_version_on_v",
+"ret": [],
+"args": []
+},
+"b969": {
+"name": "check_kingdom_fallen",
+"ret": [],
+"args": []
+},
+"b9b2": {
+"name": "post_map_message_raw",
+"ret": [],
+"args": [
+[
+"SI",
+"text",
+2,
+"char *text"
+]
+]
+},
+"b9b6": {
+"name": "post_map_message",
+"ret": [],
+"args": [
+[
+"SI",
+"message",
+2,
+"byte *message"
+]
+]
+},
+"ba54": {
+"name": "expire_map_messages",
+"ret": [],
+"args": []
+},
+"ba8b": {
+"name": "resolve_site_arrivals",
+"ret": [],
+"args": []
+},
+"bc04": {
+"name": "fight_siege_round",
+"ret": [
+[
+"BX",
+"garrison",
+2
+],
+[
+"DX",
+"attackers",
+2
+],
+[
+"SF",
+"attackers_destroyed",
+1
+]
+],
+"args": [
+[
+"BX",
+"garrison",
+2,
+"int16 garrison"
+],
+[
+"DX",
+"attackers",
+2,
+"int16 attackers"
+],
+[
+"DI",
+"mob",
+2,
+"MapMob *mob"
+]
+]
+},
+"bc2b": {
+"name": "roll_unshrine_direction",
+"ret": [
+[
+"AX",
+"",
+2
+]
+],
+"args": []
+},
+"bc2e": {
+"name": "roll_unshrine_for_day",
+"ret": [
+[
+"AX",
+"",
+2
+]
+],
+"args": [
+[
+"AL",
+"day",
+1,
+"byte day"
+]
+]
+},
+"bc4f": {
+"name": "update_unshrine",
+"ret": [],
+"args": []
+},
+"bccb": {
+"name": "grow_garrisons",
+"ret": [],
+"args": []
+},
+"bd58": {
+"name": "dispatch_keep_patrols",
+"ret": [],
+"args": []
+},
+"be8e": {
+"name": "find_free_army_slot",
+"ret": [
+[
+"CX",
+"slot",
+2
+],
+[
+"DI",
+"army",
+2
+],
+[
+"ZF",
+"is_first",
+1
+],
+[
+"SF",
+"none_free",
+1
+]
+],
+"args": []
+},
+"bea4": {
+"name": "spawn_midnight_armies",
+"ret": [],
+"args": []
+},
+"bee5": {
+"name": "spawn_evil_armies",
+"ret": [
+[
+"DH",
+"",
+1
+]
+],
+"args": [
+[
+"DH",
+"nothing_spawned",
+1,
+"byte nothing_spawned"
+],
+[
+"ES",
+"work_segment",
+2,
+"word work_segment"
+]
+]
+},
+"bfea": {
+"name": "choose_mob_orders",
+"ret": [],
+"args": []
+},
+"c084": {
+"name": "step_mob_route",
+"ret": [],
+"args": [
+[
+"DI",
+"mob",
+2,
+"MapMob *mob"
+]
+]
+},
+"c26f": {
+"name": "find_mob_route",
+"ret": [
+[
+"CH",
+"",
+1
+]
+],
+"args": [
+[
+"DI",
+"mob",
+2,
+"MapMob *mob"
+]
+]
+},
+"c271": {
+"name": "find_mob_route_avoiding",
+"ret": [
+[
+"CH",
+"",
+1
+]
+],
+"args": [
+[
+"BL",
+"avoid_cell",
+1,
+"byte avoid_cell"
+],
+[
+"DI",
+"mob",
+2,
+"MapMob *mob"
+]
+]
+},
+"c359": {
+"name": "expand_route_node",
+"ret": [
+[
+"DI",
+"queue_tail",
+2
+],
+[
+"ZF",
+"goal_reached",
+1
+]
+],
+"args": [
+[
+"AX",
+"cell",
+2,
+"word cell"
+],
+[
+"CL",
+"goal_cell",
+1,
+"byte goal_cell"
+],
+[
+"DL",
+"first_direction",
+1,
+"byte first_direction"
+],
+[
+"BH",
+"zero",
+1,
+"byte zero"
+],
+[
+"ES:DI",
+"queue_tail",
+4,
+"word far *queue_tail"
+]
+]
+},
+"c3dd": {
+"name": "move_overland_mobs",
+"ret": [],
+"args": []
+},
+"c43e": {
+"name": "check_army_encounter",
+"ret": [],
+"args": []
+},
+"c4e7": {
+"name": "find_nearby_army",
+"ret": [
+[
+"SI",
+"army",
+2
+],
+[
+"CX",
+"slots_left",
+2
+],
+[
+"DI",
+"party",
+2
+],
+[
+"SF",
+"found",
+1
+]
+],
+"args": []
+},
+"c52c": {
+"name": "draw_site_markers",
+"ret": [],
+"args": []
+},
+"c5a8": {
+"name": "draw_map_status_line",
+"ret": [],
+"args": [
+[
+"DX",
+"node",
+2,
+"word node"
+]
+]
+},
+"c618": {
+"name": "pick_map_node",
+"ret": [
+[
+"DX",
+"",
+2
+]
+],
+"args": []
+},
+"c667": {
+"name": "read_hitmap_pixel",
+"ret": [
+[
+"AL",
+"",
+1
+]
+],
+"args": [
+[
+"BX",
+"pixel_mask",
+2,
+"word pixel_mask"
+],
+[
+"ES:SI",
+"planes",
+4,
+"word far *planes"
+]
+]
+},
+"c68d": {
+"name": "draw_overland_mobs",
+"ret": [],
+"args": []
+},
+"c712": {
+"name": "update_clock_and_sky",
+"ret": [],
+"args": []
+},
+"c752": {
+"name": "draw_sky_body",
+"ret": [],
+"args": [
+[
+"AL",
+"flicker_frame",
+1,
+"byte flicker_frame"
+],
+[
+"CL",
+"column",
+1,
+"byte column"
+]
+]
+},
+"c785": {
+"name": "advance_clock",
+"ret": [],
+"args": [
+[
+"AX",
+"minutes",
+2,
+"word minutes"
+]
+]
+},
+"c7a5": {
+"name": "advance_hour",
+"ret": [],
+"args": []
+},
+"c82b": {
+"name": "dos_open_read",
+"ret": [
+[
+"BX",
+"handle",
+2
+],
+[
+"CF",
+"failed",
+1
+]
+],
+"args": [
+[
+"DX",
+"name",
+2,
+"char *name"
+]
+]
+},
+"c833": {
+"name": "dos_read_file",
+"ret": [
+[
+"CF",
+"",
+1
+]
+],
+"args": [
+[
+"BX",
+"handle",
+2,
+"word handle"
+],
+[
+"CX",
+"byte_count",
+2,
+"word byte_count"
+],
+[
+"DS:DX",
+"buffer",
+4,
+"byte far *buffer"
+]
+]
+},
+"c838": {
+"name": "dos_close_file",
+"ret": [
+[
+"CF",
+"",
+1
+]
+],
+"args": [
+[
+"BX",
+"handle",
+2,
+"word handle"
+]
+]
+},
+"c840": {
+"name": "load_file_to_scene_buffer",
+"ret": [
+[
+"CF",
+"",
+1
+]
+],
+"args": [
+[
+"DX",
+"name",
+2,
+"char *name"
+],
+[
+"BP",
+"dest_offset",
+2,
+"word dest_offset"
+]
+]
+},
+"c84c": {
+"name": "load_file_to_screen_buffer",
+"ret": [
+[
+"CF",
+"",
+1
+]
+],
+"args": [
+[
+"DX",
+"name",
+2,
+"char *name"
+]
+]
+},
+"c84f": {
+"name": "load_file_to_segment",
+"ret": [
+[
+"CF",
+"",
+1
+]
+],
+"args": [
+[
+"AX",
+"dest_segment",
+2,
+"word dest_segment"
+],
+[
+"DX",
+"name",
+2,
+"char *name"
+]
+]
+},
+"c853": {
+"name": "load_file",
+"ret": [
+[
+"CF",
+"",
+1
+]
+],
+"args": [
+[
+"DX",
+"name",
+2,
+"char *name"
+],
+[
+"ES:BP",
+"dest",
+4,
+"byte far *dest"
+]
+]
+},
+"c8c6": {
+"name": "load_enemy_banner_scene",
+"ret": [
+[
+"CF",
+"",
+1
+]
+],
+"args": []
+},
+"c8d7": {
+"name": "load_scene_slot_zero",
+"ret": [
+[
+"BP",
+"next_offset",
+2
+],
+[
+"CF",
+"failed",
+1
+]
+],
+"args": [
+[
+"BL",
+"scene_file",
+1,
+"byte scene_file"
+]
+]
+},
+"c8da": {
+"name": "load_scene_file",
+"ret": [
+[
+"BP",
+"next_offset",
+2
+],
+[
+"CF",
+"failed",
+1
+]
+],
+"args": [
+[
+"BL",
+"scene_file",
+1,
+"byte scene_file"
+],
+[
+"BP",
+"dest_offset",
+2,
+"word dest_offset"
+]
+]
+},
+"c8f8": {
+"name": "load_site_scenes",
+"ret": [
+[
+"CF",
+"",
+1
+]
+],
+"args": []
+},
+"c95e": {
+"name": "load_packed_file",
+"ret": [],
+"args": [
+[
+"DX",
+"name",
+2,
+"char *name"
+],
+[
+"ES:DI",
+"dest",
+4,
+"byte far *dest"
+]
+]
+},
+"c96f": {
+"name": "unpack_from_scene_buffer",
+"ret": [],
+"args": [
+[
+"SI",
+"packed_offset",
+2,
+"word packed_offset"
+],
+[
+"ES:DI",
+"dest",
+4,
+"byte far *dest"
+]
+]
+},
+"c976": {
+"name": "unpack_from_screen_buffer",
+"ret": [],
+"args": [
+[
+"ES:DI",
+"dest",
+4,
+"byte far *dest"
+]
+]
+},
+"c97d": {
+"name": "unpack_pac",
+"ret": [],
+"args": [
+[
+"DS:SI",
+"packed",
+4,
+"byte far *packed"
+],
+[
+"ES:DI",
+"dest",
+4,
+"byte far *dest"
+]
+]
+},
+"c9c5": {
+"name": "expand_pac_byte",
+"ret": [
+[
+"DI",
+"",
+2
+]
+],
+"args": [
+[
+"AX",
+"symbol",
+2,
+"word symbol"
+],
+[
+"DX",
+"last_pair",
+2,
+"word last_pair"
+],
+[
+"ES:DI",
+"dest",
+4,
+"byte far *dest"
+]
+]
+},
+"c9e8": {
+"name": "expand_pac_symbol",
+"ret": [
+[
+"DI",
+"",
+2
+]
+],
+"args": [
+[
+"AX",
+"symbol",
+2,
+"word symbol"
+],
+[
+"BP",
+"pair_limit",
+2,
+"word pair_limit"
+],
+[
+"ES:DI",
+"dest",
+4,
+"byte far *dest"
+]
+]
+},
+"c9fa": {
+"name": "build_pac_lookup",
+"ret": [],
+"args": [
+[
+"BX",
+"last_code",
+2,
+"word last_code"
+],
+[
+"DS:SI",
+"codes",
+4,
+"byte far *codes"
+]
+]
+}
+},
+"symbols": {
+"ivt_int9_offset": [
+0,
+36,
+"w",
+2
+],
+"ivt_int9_segment": [
+0,
+38,
+"w",
+2
+],
+"ivt_int24_offset": [
+0,
+144,
+"w",
+2
+],
+"ivt_int24_segment": [
+0,
+146,
+"w",
+2
+],
+"ivt_int80_offset": [
+0,
+512,
+"w",
+2
+],
+"ivt_int80_segment": [
+0,
+514,
+"w",
+2
+],
+"bios_crtc_port": [
+0,
+1123,
+"w",
+2
+],
+"bios_video_type": [
+0,
+1264,
+"VideoType",
+1
+],
+"bios_locator_type": [
+0,
+1265,
+"LocatorType",
+1
+],
+"bios_sound_type": [
+0,
+1266,
+"SoundType",
+1
+],
+"bios_saved_video_mode": [
+0,
+1267,
+"b",
+1
+],
+"bios_save_segment": [
+0,
+1268,
+"w",
+2
+],
+"saved_int9_segment": [
+4096,
+1168,
+"w",
+2
+],
+"saved_int9_offset": [
+4096,
+1170,
+"w",
+2
+],
+"saved_int24_segment": [
+4096,
+1172,
+"w",
+2
+],
+"saved_int24_offset": [
+4096,
+1174,
+"w",
+2
+],
+"saved_int8_vector": [
+4096,
+1176,
+"fp",
+4
+],
+"bios_tick_divider": [
+4096,
+1180,
+"b",
+1
+],
+"sound_driver": [
+4096,
+1639,
+"DriverPointer",
+4
+],
+"music_data_segment": [
+4096,
+1643,
+"w",
+2
+],
+"sound_tick_enabled": [
+4096,
+1645,
+"b",
+1
+],
+"sound_type": [
+4096,
+1646,
+"SoundType",
+1
+],
+"last_item_taken": [
+4096,
+1647,
+"b",
+1
+],
+"last_scancode": [
+4096,
+1648,
+"ScanCode",
+1
+],
+"locator_type": [
+4096,
+1649,
+"LocatorType",
+1
+],
+"pointer_button_state": [
+4096,
+1650,
+"PointerButtons",
+1
+],
+"pointer_key_state": [
+4096,
+1651,
+"PointerKeyState",
+2
+],
+"pointer_key_bits_previous": [
+4096,
+1652,
+"b",
+1
+],
+"pointer_key_speed": [
+4096,
+1653,
+"b",
+1
+],
+"pointer_key_accel_count": [
+4096,
+1654,
+"b",
+1
+],
+"pointer_x": [
+4096,
+1655,
+"w",
+2
+],
+"pointer_y": [
+4096,
+1657,
+"w",
+2
+],
+"drawn_pointer_x": [
+4096,
+1659,
+"w",
+2
+],
+"drawn_pointer_y": [
+4096,
+1661,
+"w",
+2
+],
+"tick_countdown": [
+4096,
+1663,
+"b",
+1
+],
+"video_type": [
+4096,
+1664,
+"VideoType",
+1
+],
+"playing_song": [
+4096,
+1665,
+"b",
+1
+],
+"frame_counter": [
+4096,
+1666,
+"b",
+1
+],
+"text_background_opaque": [
+4096,
+1667,
+"b",
+1
+],
+"page_flip_pending": [
+4096,
+1668,
+"b",
+1
+],
+"sequencer_mask_shadow": [
+4096,
+1669,
+"w",
+2
+],
+"ega_draw_page_segment": [
+4096,
+1671,
+"w",
+2
+],
+"visible_page_toggle": [
+4096,
+1672,
+"b",
+1
+],
+"draw_target_segment": [
+4096,
+1673,
+"w",
+2
+],
+"save_block_segment": [
+4096,
+1675,
+"w",
+2
+],
+"work_buffer_segment": [
+4096,
+1677,
+"w",
+2
+],
+"message_timer": [
+4096,
+1679,
+"b",
+1
+],
+"message_ring_top": [
+4096,
+1680,
+"b",
+1
+],
+"message_rows_pending": [
+4096,
+1681,
+"b",
+1
+],
+"message_ring_write": [
+4096,
+1682,
+"b",
+1
+],
+"present_flags": [
+4096,
+1683,
+"PresentFlags",
+1
+],
+"pointer_key_scancodes": [
+4096,
+1684,
+"b[6]",
+6
+],
+"portrait_oval_insets": [
+4096,
+4000,
+"b[18]",
+18
+],
+"dungeon_fixture_file_digit": [
+4096,
+8331,
+"b[8]",
+8
+],
+"fixture_variant_block_a": [
+4096,
+8339,
+"b[8]",
+8
+],
+"fixture_variant_block_b": [
+4096,
+8347,
+"b[8]",
+8
+],
+"rng_state": [
+4096,
+9331,
+"b",
+1
+],
+"room_rng_state": [
+4096,
+9459,
+"b",
+1
+],
+"session_random_seed": [
+4096,
+9460,
+"b",
+1
+],
+"timer_tick_busy": [
+4096,
+9565,
+"b",
+1
+],
+"bit_reverse_table": [
+4096,
+27597,
+"b[256]",
+256
+],
+"colour_2_call_operand": [
+4096,
+29800,
+"b",
+1
+],
+"colour_3_call_operand": [
+4096,
+29809,
+"b",
+1
+],
+"colour_4_call_operand": [
+4096,
+29830,
+"b",
+1
+],
+"colour_5_call_operand": [
+4096,
+29844,
+"b",
+1
+],
+"colour_6_call_operand": [
+4096,
+29858,
+"b",
+1
+],
+"colour_7_call_operand": [
+4096,
+29870,
+"b",
+1
+],
+"expand_end_or_outline_hook": [
+4096,
+29872,
+"b",
+1
+],
+"outline_colour_bits": [
+4096,
+29922,
+"b",
+1
+],
+"ega_overland_palette": [
+4096,
+47183,
+"b[17]",
+17
+],
+"route_mob_offset": [
+4096,
+49773,
+"w",
+2
+],
+"load_name_segment": [
+4096,
+51390,
+"w",
+2
+],
+"load_name_offset": [
+4096,
+51392,
+"w",
+2
+],
+"load_dest_segment": [
+4096,
+51394,
+"w",
+2
+],
+"load_dest_offset": [
+4096,
+51396,
+"w",
+2
+],
+"combat": [
+7331,
+0,
+"CombatScratch",
+16
+],
+"outline_offsets": [
+7331,
+16,
+"sb[16]",
+16
+],
+"item_category_thresholds": [
+7331,
+32,
+"b[9]",
+9
+],
+"actor_offset_tables": [
+7331,
+42,
+"w[4]",
+8
+],
+"pointer_sprite_tandy_cga": [
+7331,
+690,
+"b[96]",
+96
+],
+"pointer_planes_ega": [
+7331,
+786,
+"w[64]",
+128
+],
+"pointer_mask_ega": [
+7331,
+914,
+"w[16]",
+32
+],
+"pointer_sprite_tandy_src": [
+7331,
+946,
+"w",
+2
+],
+"unpac_key": [
+7331,
+1074,
+"b[256]",
+256
+],
+"unpac_second": [
+7331,
+1330,
+"b[256]",
+256
+],
+"unpac_first": [
+7331,
+1586,
+"b[256]",
+256
+],
+"unpac_lookup": [
+7331,
+1842,
+"b[256]",
+256
+],
+"main_stack_top_word": [
+7331,
+2608,
+"w",
+2
+],
+"fixed_icon_colours": [
+7495,
+0,
+"b[3]",
+3
+],
+"floor_colour_groups": [
+7495,
+3,
+"b[40]",
+40
+],
+"missile_sprites": [
+7495,
+48,
+"b[2208]",
+2208
+],
+"burst_sprites": [
+7495,
+2256,
+"b[3228]",
+3228
+],
+"stationary_spell_sprites": [
+7495,
+5484,
+"b[1392]",
+1392
+],
+"floor_diamond_mask": [
+7495,
+6876,
+"w[32]",
+64
+],
+"floor_shapes": [
+7495,
+6940,
+"b[832]",
+832
+],
+"packed_world_sprites": [
+7495,
+7772,
+"b[4296]",
+4296
+],
+"packed_world_hitmap": [
+7495,
+12068,
+"b[5448]",
+5448
+],
+"packed_world_picture": [
+7495,
+17516,
+"b[12080]",
+12080
+],
+"tile_colour_sets": [
+7495,
+29596,
+"b[1536]",
+1536
+],
+"tile_property_table": [
+7495,
+31132,
+"TileProperty[256]",
+512
+],
+"floor_item_sprites": [
+7495,
+31644,
+"b[2322]",
+2322
+],
+"item_icon_sprites": [
+7495,
+33966,
+"b[4860]",
+4860
+],
+"fixed_icon_pos": [
+7495,
+38826,
+"ScreenXY[3]",
+12
+],
+"item_icon_offsets": [
+7495,
+38838,
+"w[27]",
+54
+],
+"item_icon_y_adjust": [
+7495,
+38892,
+"b[26]",
+26
+],
+"hud_image_dims": [
+7495,
+38918,
+"w[14]",
+28
+],
+"hud_image_offsets": [
+7495,
+38946,
+"w[14]",
+28
+],
+"hud_object_parts": [
+7495,
+38974,
+"w[16]",
+32
+],
+"hud_object_part_count": [
+7495,
+39006,
+"b[16]",
+16
+],
+"wallpaper_tile": [
+7495,
+39206,
+"w[128]",
+256
+],
+"action_bar_masks": [
+7495,
+39462,
+"b[8]",
+8
+],
+"hud_images": [
+7495,
+39470,
+"b[1656]",
+1656
+],
+"corner_wall_top": [
+7495,
+41126,
+"b[264]",
+264
+],
+"corner_wall_bottom": [
+7495,
+41390,
+"b[264]",
+264
+],
+"action_slab": [
+7495,
+41654,
+"b[216]",
+216
+],
+"action_slab_joint": [
+7495,
+41870,
+"b[72]",
+72
+],
+"health_heads": [
+7495,
+41942,
+"b[288]",
+288
+],
+"status_icons": [
+7495,
+42230,
+"b[144]",
+144
+],
+"retreat_icon_overlay_a": [
+7495,
+42374,
+"b[96]",
+96
+],
+"retreat_icon_overlay_b": [
+7495,
+42470,
+"b[80]",
+80
+],
+"mascot_part_offsets": [
+7495,
+42550,
+"w[4]",
+8
+],
+"mascot_part_dims": [
+7495,
+42558,
+"w[4]",
+8
+],
+"mascot_part_base_image": [
+7495,
+42566,
+"b[4]",
+4
+],
+"mascot_image_offsets": [
+7495,
+42570,
+"w[15]",
+30
+],
+"mascot_frames": [
+7495,
+42600,
+"b[156]",
+156
+],
+"mascot_sequences": [
+7495,
+42756,
+"w[20]",
+40
+],
+"mascot_images": [
+7495,
+42924,
+"b[3168]",
+3168
+],
+"item_icons": [
+7495,
+46092,
+"b[5828]",
+5828
+],
+"object_frames": [
+10740,
+0,
+"ObjectFrame[124]",
+496
+],
+"object_cycle_frames": [
+10740,
+496,
+"b[88]",
+88
+],
+"object_image_dims": [
+10740,
+584,
+"b[508]",
+508
+],
+"object_image_offsets": [
+10740,
+1092,
+"b[254]",
+254
+],
+"object_image_data": [
+10740,
+1346,
+"b[35654]",
+35654
+],
+"border_gfx": [
+10740,
+37000,
+"b[480]",
+480
+],
+"border_gfx_overlay": [
+10740,
+37480,
+"b[816]",
+816
+],
+"border_colour_maps": [
+10740,
+38296,
+"ColourMap[9]",
+54
+],
+"border_colour_index": [
+10740,
+38350,
+"SceneBorderColours[17]",
+34
+],
+"hero_clothes_maps": [
+10740,
+38384,
+"ColourMap[64]",
+384
+],
+"uinv_gfx": [
+10740,
+39000,
+"b[384]",
+384
+],
+"border_corner_gfx": [
+10740,
+39384,
+"b[256]",
+256
+],
+"portrait_gfx": [
+10740,
+39640,
+"b[4568]",
+4568
+],
+"save_magic": [
+13503,
+0,
+"w[2]",
+4
+],
+"heroes": [
+13503,
+4,
+"HeroRecord[4]",
+512
+],
+"hero0_cheat_flags": [
+13503,
+80,
+"b[373]",
+373
+],
+"runemaster_level": [
+13503,
+453,
+"b[63]",
+63
+],
+"reagent_stock": [
+13503,
+516,
+"w[8]",
+16
+],
+"selected_hero": [
+13503,
+532,
+"HeroIndex",
+1
+],
+"room_state_flags": [
+13503,
+533,
+"RoomStateFlags",
+1
+],
+"current_actor_index": [
+13503,
+534,
+"w",
+2
+],
+"room_entry_cell": [
+13503,
+536,
+"Cell",
+2
+],
+"disk_operation": [
+13503,
+538,
+"DiskOperation",
+1
+],
+"ambient_anim_frame": [
+13503,
+539,
+"b",
+1
+],
+"ambient_anim_sequence": [
+13503,
+540,
+"w",
+2
+],
+"room_map_x": [
+13503,
+542,
+"w",
+2
+],
+"room_map_y": [
+13503,
+544,
+"w",
+2
+],
+"dungeon_level": [
+13503,
+546,
+"w",
+2
+],
+"dungeon_index": [
+13503,
+548,
+"DungeonId",
+2
+],
+"field_battle_flag": [
+13503,
+550,
+"FieldBattle",
+1
+],
+"mix_selected_rune": [
+13503,
+551,
+"Rune",
+1
+],
+"missile_back_direction": [
+13503,
+552,
+"b",
+1
+],
+"spell_slot_rev": [
+13503,
+553,
+"b",
+1
+],
+"spell_node_free_list": [
+13503,
+554,
+"w",
+2
+],
+"spell_node_heap_top": [
+13503,
+556,
+"w",
+2
+],
+"effect_flash_count": [
+13503,
+558,
+"w",
+2
+],
+"missile_count": [
+13503,
+560,
+"w",
+2
+],
+"continuous_spell_count": [
+13503,
+562,
+"w",
+2
+],
+"monster_reserve": [
+13503,
+564,
+"w",
+2
+],
+"current_room_id": [
+13503,
+566,
+"w",
+2
+],
+"runes_known": [
+13503,
+570,
+"w",
+2
+],
+"songs_known": [
+13503,
+572,
+"b",
+1
+],
+"active_song": [
+13503,
+573,
+"b",
+1
+],
+"mix_anim_id": [
+13503,
+574,
+"b",
+1
+],
+"mix_anim_frame": [
+13503,
+575,
+"b",
+1
+],
+"backstab_flag": [
+13503,
+576,
+"b",
+1
+],
+"guard_flag": [
+13503,
+577,
+"b",
+1
+],
+"spell_power": [
+13503,
+578,
+"b",
+1
+],
+"spell_caster": [
+13503,
+579,
+"b",
+1
+],
+"steed_type": [
+13503,
+580,
+"SteedType",
+1
+],
+"dead_heroes_mask": [
+13503,
+581,
+"b",
+1
+],
+"game_over_countdown": [
+13503,
+582,
+"b",
+1
+],
+"screen_mode_flags": [
+13503,
+583,
+"ScreenModeFlags",
+1
+],
+"selected_character_saved": [
+13503,
+584,
+"HeroIndex",
+1
+],
+"current_site": [
+13503,
+585,
+"SiteId",
+2
+],
+"current_scene": [
+13503,
+587,
+"SceneId",
+2
+],
+"quest_stage": [
+13503,
+589,
+"QuestStage",
+2
+],
+"menu_state": [
+13503,
+591,
+"w",
+2
+],
+"unshrine_phase": [
+13503,
+593,
+"w",
+2
+],
+"monster_level": [
+13503,
+595,
+"b",
+1
+],
+"game_minute": [
+13503,
+596,
+"b",
+1
+],
+"game_hour": [
+13503,
+597,
+"b",
+1
+],
+"day_of_month": [
+13503,
+598,
+"b",
+1
+],
+"game_month": [
+13503,
+599,
+"b",
+1
+],
+"game_year": [
+13503,
+600,
+"w",
+2
+],
+"weekday": [
+13503,
+602,
+"Weekday",
+1
+],
+"evil_level": [
+13503,
+603,
+"b",
+1
+],
+"evil_base": [
+13503,
+604,
+"b",
+1
+],
+"reinforcements_enabled": [
+13503,
+605,
+"b",
+1
+],
+"damage_popups": [
+13503,
+606,
+"DamagePopup[4]",
+16
+],
+"party_sprite_files": [
+13503,
+622,
+"b[4]",
+4
+],
+"monster_sprite_files": [
+13503,
+626,
+"b[4]",
+4
+],
+"visible_inventory_slots": [
+13503,
+630,
+"b[16]",
+16
+],
+"site_shops": [
+13503,
+683,
+"SiteShops[24]",
+96
+],
+"site_aid_requested": [
+13503,
+779,
+"b[19]",
+19
+],
+"site_reagent_stock": [
+13503,
+798,
+"b[18]",
+18
+],
+"site_node": [
+13503,
+816,
+"b[23]",
+23
+],
+"unshrine_node": [
+13503,
+839,
+"b",
+1
+],
+"site_garrison": [
+13503,
+840,
+"sw[18]",
+36
+],
+"king_garrison": [
+13503,
+876,
+"sw",
+2
+],
+"party_mob": [
+13503,
+888,
+"MapMob",
+24
+],
+"patrol_mobs": [
+13503,
+912,
+"MapMob[8]",
+192
+],
+"army_mobs": [
+13503,
+1104,
+"MapMob[8]",
+192
+],
+"locked_door_table": [
+13503,
+1296,
+"LockedDoor[271]",
+1084
+],
+"random_room_door_locks": [
+13503,
+2382,
+"b[4]",
+4
+],
+"direction_variables": [
+13503,
+2386,
+"b[16]",
+16
+],
+"room_triggers": [
+13503,
+2402,
+"RoomTrigger[294]",
+2352
+],
+"trigger_spell_table": [
+13503,
+4788,
+"Rune*[10]",
+20
+],
+"floor_items_size": [
+13503,
+4852,
+"w",
+2
+],
+"floor_items_db": [
+13503,
+4854,
+"b[4096]",
+4096
+],
+"level_map_offsets": [
+13503,
+8950,
+"w[64]",
+128
+],
+"level_room_bitmaps": [
+13503,
+9078,
+"b[6144]",
+6144
+],
+"room_templates": [
+13503,
+15222,
+"RoomTemplate[16]",
+2048
+],
+"room_template_objects": [
+13503,
+15322,
+"b[1948]",
+1948
+],
+"level_room_map": [
+13503,
+17270,
+"w[256]",
+512
+],
+"empty_squares": [
+13503,
+17782,
+"w[16]",
+32
+],
+"visited_rooms": [
+13503,
+17814,
+"w[16]",
+32
+],
+"template_exit_masks": [
+13503,
+17846,
+"b[56]",
+56
+],
+"figure_pointers": [
+13503,
+17902,
+"Monster*[4]",
+8
+],
+"monster_actors": [
+13503,
+17910,
+"Monster*[8]",
+16
+],
+"shadow_palette": [
+13503,
+17926,
+"b[6]",
+6
+],
+"hero_colour_maps": [
+13503,
+17932,
+"b[24]",
+24
+],
+"dungeon_level_tilesets": [
+13503,
+17956,
+"b[32]",
+32
+],
+"effect_flashes": [
+13503,
+17988,
+"EffectFlash[48]",
+96
+],
+"missile_slot_params": [
+13503,
+18084,
+"MissilePayload[16]",
+64
+],
+"missile_spell_nodes": [
+13503,
+18148,
+"SpellProgram*[16]",
+32
+],
+"missile_list": [
+13503,
+18180,
+"MissileEntry[48]",
+96
+],
+"continuous_spell_nodes": [
+13503,
+18276,
+"SpellProgram*[16]",
+32
+],
+"continuous_spell_params": [
+13503,
+18308,
+"SpellPower[16]",
+32
+],
+"continuous_spell_list": [
+13503,
+18340,
+"ContinuousSpell[48]",
+96
+],
+"item_spell_runes": [
+13503,
+18436,
+"Rune[16]",
+16
+],
+"prepared_spells": [
+13503,
+18452,
+"Rune*[10]",
+20
+],
+"prepared_spell_charges": [
+13503,
+18472,
+"b[10]",
+10
+],
+"rune_use_counters": [
+13503,
+18482,
+"b[12]",
+12
+],
+"node_pool": [
+13503,
+18494,
+"b[1536]",
+1536
+],
+"room_tiles": [
+13503,
+20030,
+"b[100]",
+100
+],
+"trigger_cell_map": [
+13503,
+20130,
+"b[100]",
+100
+],
+"path_grid": [
+13503,
+20230,
+"b[100]",
+100
+],
+"occupancy_map": [
+13503,
+20330,
+"OccupancyCode[100]",
+100
+],
+"fixture_count": [
+13503,
+20430,
+"w",
+2
+],
+"room_fixtures": [
+13503,
+20432,
+"RoomObject[14]",
+56
+],
+"door_count": [
+13503,
+20488,
+"w",
+2
+],
+"room_doors": [
+13503,
+20490,
+"RoomObject[14]",
+56
+],
+"inscription_offsets": [
+13503,
+20546,
+"w[16]",
+32
+],
+"room_inscriptions": [
+13503,
+20578,
+"Inscription[16]",
+64
+],
+"path_queue": [
+13503,
+21570,
+"Cell[128]",
+256
+],
+"path_queue_next": [
+13503,
+21826,
+"Cell[128]",
+256
+],
+"draw_list_count": [
+13503,
+22082,
+"w",
+2
+],
+"shop_stock": [
+13503,
+22084,
+"w[64]",
+128
+],
+"word_list": [
+13503,
+22596,
+"b[1620]",
+1620
+],
+"item_word_list": [
+13503,
+24216,
+"b[808]",
+808
+],
+"item_types": [
+13503,
+25024,
+"ItemType[179]",
+1432
+],
+"weapon_stats": [
+13503,
+26456,
+"WeaponStats[27]",
+108
+],
+"text_victory_window": [
+13503,
+26564,
+"b[224]",
+224
+],
+"msg_party_defeated": [
+13503,
+26788,
+"b[73]",
+73
+],
+"save_file_name": [
+13503,
+26861,
+"b[13]",
+13
+],
+"msg_disk_menu": [
+13503,
+26874,
+"b[81]",
+81
+],
+"msg_disk_menu_no_save": [
+13503,
+26955,
+"b[61]",
+61
+],
+"msg_confirm_quit": [
+13503,
+27016,
+"b[157]",
+157
+],
+"msg_choose_load_slot": [
+13503,
+27173,
+"b[71]",
+71
+],
+"msg_choose_save_slot": [
+13503,
+27244,
+"b[69]",
+69
+],
+"msg_confirm_save": [
+13503,
+27313,
+"b[27]",
+27
+],
+"confirm_save_slot_digits": [
+13503,
+27340,
+"w",
+2
+],
+"msg_confirm_load": [
+13503,
+27389,
+"b[27]",
+27
+],
+"confirm_load_slot_digits": [
+13503,
+27416,
+"w",
+2
+],
+"msg_return_to_game": [
+13503,
+27465,
+"b[42]",
+42
+],
+"msg_disk_write_error": [
+13503,
+27507,
+"b[147]",
+147
+],
+"msg_disk_full": [
+13503,
+27654,
+"b[185]",
+185
+],
+"txt_character_name_line": [
+13503,
+27839,
+"CharacterNameLine",
+12
+],
+"txt_level_line": [
+13503,
+27851,
+"LevelLine",
+20
+],
+"txt_steed_line": [
+13503,
+27871,
+"b[41]",
+41
+],
+"txt_experience_gold_line": [
+13503,
+27912,
+"ExperienceGoldLine",
+44
+],
+"arrow_tile_by_direction": [
+13503,
+27955,
+"b[4]",
+4
+],
+"health_level_y": [
+13503,
+27959,
+"b[5]",
+5
+],
+"health_column_pos": [
+13503,
+27964,
+"w[4]",
+8
+],
+"class_to_portrait": [
+13503,
+27972,
+"b[4]",
+4
+],
+"damage_popup_positions": [
+13503,
+27976,
+"ScreenXY[4]",
+16
+],
+"damage_popup_colours": [
+13503,
+27992,
+"b[16]",
+16
+],
+"song_stat_offsets": [
+13503,
+28008,
+"b[8]",
+8
+],
+"song_icon_colours": [
+13503,
+28016,
+"b[8]",
+8
+],
+"teleport_outline_cycle": [
+13503,
+28024,
+"b[8]",
+8
+],
+"hidden_outline_cycle": [
+13503,
+28032,
+"b[8]",
+8
+],
+"hero_command_table": [
+13503,
+28040,
+"cp[6]",
+12
+],
+"msg_door_will_not_budge": [
+13503,
+28052,
+"b[5]",
+5
+],
+"msg_door_locked_with": [
+13503,
+28057,
+"b[13]",
+13
+],
+"msg_hits_for": [
+13503,
+28070,
+"HitMessage",
+7
+],
+"msg_luck_save": [
+13503,
+28077,
+"LuckMessage",
+8
+],
+"msg_out_of_luck": [
+13503,
+28085,
+"OutOfLuckMessage",
+9
+],
+"msg_hero_takes_item": [
+13503,
+28094,
+"b[10]",
+10
+],
+"msg_hero_sees_nothing_there": [
+13503,
+28104,
+"b[5]",
+5
+],
+"msg_hero_cannot_carry_more": [
+13503,
+28109,
+"b[5]",
+5
+],
+"msg_hero_finds_treasure": [
+13503,
+28114,
+"b[4]",
+4
+],
+"msg_hero_finds_no_treasure": [
+13503,
+28118,
+"b[5]",
+5
+],
+"msg_hero_sees_actor": [
+13503,
+28123,
+"b[4]",
+4
+],
+"quick_tile_offsets": [
+13503,
+28128,
+"w[3]",
+6
+],
+"quick_item_pos": [
+13503,
+28134,
+"ScreenXY[3]",
+12
+],
+"quick_item_fields": [
+13503,
+28146,
+"w[3]",
+6
+],
+"powers_of_ten": [
+13503,
+28152,
+"ulong[8]",
+32
+],
+"bit_masks_byte": [
+13503,
+28184,
+"b[8]",
+8
+],
+"bit_masks_word": [
+13503,
+28192,
+"w[16]",
+32
+],
+"boss_ranks": [
+13503,
+28224,
+"b[5]",
+5
+],
+"boss_positions": [
+13503,
+28229,
+"b[5]",
+5
+],
+"boss_sprites": [
+13503,
+28234,
+"b[5]",
+5
+],
+"boss_flags": [
+13503,
+28239,
+"MonsterFlags[5]",
+5
+],
+"boss_drops": [
+13503,
+28244,
+"Item[5]",
+5
+],
+"boss_delays": [
+13503,
+28249,
+"b[5]",
+5
+],
+"monster_hp_per_level": [
+13503,
+28254,
+"b[16]",
+16
+],
+"spawn_flags_minor": [
+13503,
+28270,
+"MonsterFlags[8]",
+8
+],
+"spawn_flags_major": [
+13503,
+28278,
+"MonsterFlags[16]",
+16
+],
+"monster_flags_first": [
+13503,
+28294,
+"MonsterFlags[8]",
+8
+],
+"monster_flags_second": [
+13503,
+28302,
+"MonsterFlags[16]",
+16
+],
+"monster_upgrade_choice": [
+13503,
+28318,
+"b[16]",
+16
+],
+"monster_upgrade_handlers": [
+13503,
+28334,
+"cp[3]",
+6
+],
+"monster_buff_runes": [
+13503,
+28340,
+"Rune[4]",
+4
+],
+"monster_first_runes": [
+13503,
+28344,
+"Rune[16]",
+16
+],
+"monster_effect_runes": [
+13503,
+28360,
+"Rune[16]",
+16
+],
+"monster_combo_spells": [
+13503,
+28376,
+"Rune[128]",
+128
+],
+"spell_scratch": [
+13503,
+28504,
+"Rune[16]",
+16
+],
+"room_rotation_table": [
+13503,
+28520,
+"b[16]",
+16
+],
+"exit_side_fixed_coord": [
+13503,
+28536,
+"b[4]",
+4
+],
+"exit_side_scan_order": [
+13503,
+28540,
+"b[10]",
+10
+],
+"stat_display_layout": [
+13503,
+28550,
+"b[18]",
+18
+],
+"diagonal_start": [
+13503,
+28568,
+"b[19]",
+19
+],
+"cell_screen_offsets": [
+13503,
+28588,
+"w[100]",
+200
+],
+"furniture_small_by_dungeon": [
+13503,
+28788,
+"b[112]",
+112
+],
+"furniture_large_by_dungeon": [
+13503,
+28900,
+"b[112]",
+112
+],
+"wilderness_scenery": [
+13503,
+29012,
+"b[16]",
+16
+],
+"corridor_furniture_by_dungeon": [
+13503,
+29028,
+"b[56]",
+56
+],
+"loot_class_lists": [
+13503,
+29084,
+"byte*[12]",
+24
+],
+"captain_loot_list": [
+13503,
+29171,
+"b[8]",
+8
+],
+"mage_loot_list": [
+13503,
+29179,
+"b[4]",
+4
+],
+"item_category_ranges": [
+13503,
+29183,
+"ItemCategoryRange[13]",
+26
+],
+"trigger_type_table": [
+13503,
+29210,
+"cp[26]",
+52
+],
+"object_anim_frames": [
+13503,
+29262,
+"b[64]",
+64
+],
+"room_exit_shapes": [
+13503,
+29310,
+"b[16]",
+16
+],
+"corridor_centre_cells": [
+13503,
+29326,
+"b[16]",
+16
+],
+"corridor_exits": [
+13503,
+29342,
+"b[4]",
+4
+],
+"corridor_arm_cells": [
+13503,
+29346,
+"b[32]",
+32
+],
+"corridor_edge_start": [
+13503,
+29378,
+"b[4]",
+4
+],
+"corridor_door_start": [
+13503,
+29382,
+"w[4]",
+8
+],
+"corridor_corner_cells": [
+13503,
+29390,
+"b[32]",
+32
+],
+"transform_side_map": [
+13503,
+29422,
+"b[32]",
+32
+],
+"floor_item_image_offsets": [
+13503,
+29454,
+"w[55]",
+110
+],
+"item_prices": [
+13503,
+29564,
+"w[179]",
+358
+],
+"inventory_hot_areas": [
+13503,
+29922,
+"HotArea[9]",
+72
+],
+"inventory_click_handlers": [
+13503,
+29994,
+"cp[9]",
+18
+],
+"dungeon_hot_areas": [
+13503,
+30012,
+"HotArea[18]",
+144
+],
+"dungeon_click_handlers": [
+13503,
+30156,
+"cp[18]",
+36
+],
+"dungeon_key_handlers": [
+13503,
+30192,
+"cp[10]",
+20
+],
+"entry_x_after_exit": [
+13503,
+30212,
+"b[4]",
+4
+],
+"entry_y_after_exit": [
+13503,
+30216,
+"b[4]",
+4
+],
+"door_back_directions": [
+13503,
+30220,
+"b[4]",
+4
+],
+"door_other_side_xor": [
+13503,
+30224,
+"b[4]",
+4
+],
+"dir_cell_delta": [
+13503,
+30228,
+"sb[4]",
+4
+],
+"dir_packed_delta": [
+13503,
+30232,
+"sb[8]",
+8
+],
+"dir_dx": [
+13503,
+30240,
+"sb[8]",
+8
+],
+"dir_dy": [
+13503,
+30248,
+"sb[8]",
+8
+],
+"screen_colour_table": [
+13503,
+30256,
+"b[16]",
+16
+],
+"action_anim_offsets": [
+13503,
+30272,
+"b[12]",
+12
+],
+"action_anim_frames": [
+13503,
+30284,
+"b[39]",
+39
+],
+"burst_frame_offsets": [
+13503,
+30324,
+"w[12]",
+24
+],
+"burst_frame_heights": [
+13503,
+30348,
+"b[12]",
+12
+],
+"stationary_spell_heights": [
+13503,
+30360,
+"w[4]",
+8
+],
+"missile_half_step_x": [
+13503,
+30368,
+"w[16]",
+32
+],
+"missile_half_step_y": [
+13503,
+30400,
+"w[16]",
+32
+],
+"health_column_steps": [
+13503,
+30432,
+"w[3]",
+6
+],
+"health_column_save": [
+13503,
+30438,
+"b[864]",
+864
+],
+"quick_tile_save": [
+13503,
+31302,
+"b[960]",
+960
+],
+"sprite_file_name": [
+13503,
+32262,
+"b[13]",
+13
+],
+"path_fixture_pac": [
+13503,
+32275,
+"b[12]",
+12
+],
+"path_tiles_pac": [
+13503,
+32287,
+"b[16]",
+16
+],
+"path_tiles_extra_pac": [
+13503,
+32303,
+"b[16]",
+16
+],
+"path_victory_pac": [
+13503,
+32319,
+"c[19]",
+19
+],
+"colour_stub_offsets": [
+13503,
+32338,
+"b[16]",
+16
+],
+"text_colour": [
+13503,
+32354,
+"b",
+1
+],
+"text_background_colour": [
+13503,
+32355,
+"b",
+1
+],
+"popup_text_buffer": [
+13503,
+32356,
+"b[4]",
+4
+],
+"action_words": [
+13503,
+32360,
+"c[25]",
+25
+],
+"class_action_names": [
+13503,
+32385,
+"w[4]",
+8
+],
+"text_known_songs": [
+13503,
+32451,
+"b[17]",
+17
+],
+"txt_statistics": [
+13503,
+32470,
+"StatisticsText",
+169
+],
+"txt_cannot_use": [
+13503,
+32639,
+"b[16]",
+16
+],
+"txt_held_item_line": [
+13503,
+32655,
+"b[16]",
+16
+],
+"txt_map_town_name": [
+13503,
+32690,
+"MapTownLine",
+10
+],
+"txt_map_level": [
+13503,
+32700,
+"MapLevelLine",
+11
+],
+"big_char_image": [
+13503,
+32712,
+"b[48]",
+48
+],
+"pointer_save_under": [
+13503,
+32760,
+"PointerSaveUnder",
+130
+],
+"world_disk_probe_name": [
+13503,
+32890,
+"b[13]",
+13
+],
+"msg_insert_world_disk": [
+13503,
+32903,
+"b[57]",
+57
+],
+"dungeon_disk_probe_name": [
+13503,
+32960,
+"b[13]",
+13
+],
+"msg_insert_dungeon_disk": [
+13503,
+32973,
+"b[59]",
+59
+],
+"game_disk_probe_name": [
+13503,
+33032,
+"b[12]",
+12
+],
+"msg_insert_game_disk": [
+13503,
+33044,
+"b[56]",
+56
+],
+"sound_driver_file_name": [
+13503,
+33100,
+"b[13]",
+13
+],
+"music_file_name": [
+13503,
+33113,
+"b[13]",
+13
+],
+"sound_effect_map": [
+13503,
+33126,
+"DriverSound[16]",
+16
+],
+"song_tune_map": [
+13503,
+33142,
+"DriverTune[8]",
+8
+],
+"palette_dac": [
+13503,
+33150,
+"b[24]",
+24
+],
+"vga_palette_high": [
+13503,
+33174,
+"b[24]",
+24
+],
+"palette_ega": [
+13503,
+33198,
+"b[17]",
+17
+],
+"spell_effect_handlers": [
+13503,
+33216,
+"cp[12]",
+24
+],
+"item_power_handlers": [
+13503,
+33240,
+"cp[9]",
+18
+],
+"rune_reagent_masks": [
+13503,
+33258,
+"b[16]",
+16
+],
+"reagent_need_counts": [
+13503,
+33274,
+"b[8]",
+8
+],
+"txt_limit_of_99": [
+13503,
+33282,
+"b[21]",
+21
+],
+"txt_ingredients_low": [
+13503,
+33303,
+"b[19]",
+19
+],
+"txt_listing_of_spell": [
+13503,
+33322,
+"b[24]",
+24
+],
+"txt_listing_spell_digit": [
+13503,
+33346,
+"b",
+1
+],
+"txt_listing_runes_column": [
+13503,
+33350,
+"b",
+1
+],
+"txt_ingredients": [
+13503,
+33353,
+"b[22]",
+22
+],
+"txt_mixing_hero_name": [
+13503,
+33375,
+"b[7]",
+7
+],
+"txt_mixing_hero_name_word": [
+13503,
+33382,
+"b",
+1
+],
+"txt_chart_rune_name": [
+13503,
+33384,
+"b[1]",
+1
+],
+"txt_chart_rune_column": [
+13503,
+33385,
+"b",
+1
+],
+"txt_chart_rune_row": [
+13503,
+33386,
+"b",
+1
+],
+"txt_chart_rune_word": [
+13503,
+33389,
+"Rune",
+1
+],
+"spell_list_button_icons": [
+13503,
+33391,
+"IconButton[3]",
+6
+],
+"mixing_regions": [
+13503,
+33397,
+"HotArea[12]",
+96
+],
+"mixing_click_handlers": [
+13503,
+33493,
+"w[12]",
+24
+],
+"spell_list_regions": [
+13503,
+33517,
+"HotArea[5]",
+40
+],
+"spell_list_handlers": [
+13503,
+33557,
+"w[4]",
+8
+],
+"mix_spell_length": [
+13503,
+33565,
+"w",
+2
+],
+"mix_reagent_count": [
+13503,
+33567,
+"b",
+1
+],
+"mix_reagent_ids": [
+13503,
+33568,
+"Reagent[3]",
+3
+],
+"txt_mixing_spell_number": [
+13503,
+33571,
+"b[10]",
+10
+],
+"txt_mixing_spell_digits": [
+13503,
+33581,
+"b[2]",
+2
+],
+"txt_mixing_spell_runes": [
+13503,
+33583,
+"b[4]",
+4
+],
+"current_spell_runes": [
+13503,
+33587,
+"Rune[16]",
+16
+],
+"idle_frame_offsets": [
+13503,
+33604,
+"w[3]",
+6
+],
+"idle_frame_heights": [
+13503,
+33610,
+"b[3]",
+3
+],
+"idle_anim_scripts": [
+13503,
+33613,
+"b*[8]",
+16
+],
+"mixing_sprite_sizes": [
+13503,
+33678,
+"w[12]",
+24
+],
+"mixing_sprite_offsets": [
+13503,
+33702,
+"w[12]",
+24
+],
+"mix_anim_scripts": [
+13503,
+33726,
+"b*[5]",
+10
+],
+"mixing_body_groups": [
+13503,
+33789,
+"b[16]",
+16
+],
+"mixing_arm_groups": [
+13503,
+33805,
+"b[44]",
+44
+],
+"mixing_body_parts": [
+13503,
+33849,
+"MixingPart[11]",
+33
+],
+"mixing_arm_parts": [
+13503,
+33882,
+"MixingPart[21]",
+63
+],
+"flask_frame_offsets": [
+13503,
+33945,
+"w[12]",
+24
+],
+"flask_positions": [
+13503,
+33969,
+"b[6]",
+6
+],
+"flask_heights": [
+13503,
+33975,
+"b[3]",
+3
+],
+"item_spell_ptrs": [
+13503,
+33978,
+"Rune*[32]",
+64
+],
+"direction_nibble_table": [
+13503,
+34198,
+"b[12]",
+12
+],
+"effect_start_frame": [
+13503,
+34210,
+"b[16]",
+16
+],
+"path_spelbits_pac": [
+13503,
+34226,
+"c[18]",
+18
+],
+"txt_spells_in_use": [
+13503,
+34261,
+"b[21]",
+21
+],
+"mixing_palette_vga": [
+13503,
+34282,
+"b[48]",
+48
+],
+"mixing_palette_ega": [
+13503,
+34330,
+"b[17]",
+17
+],
+"tilesets_sewer": [
+13503,
+34352,
+"b[4]",
+4
+],
+"tilesets_king": [
+13503,
+34356,
+"b[12]",
+12
+],
+"tilesets_unshrine": [
+13503,
+34368,
+"b[8]",
+8
+],
+"tilesets_moonhenge": [
+13503,
+34376,
+"b[8]",
+8
+],
+"tilesets_dark_tower": [
+13503,
+34384,
+"b[20]",
+20
+],
+"tilesets_fagranc": [
+13503,
+34404,
+"b[32]",
+32
+],
+"tilesets_guild_cellar": [
+13503,
+34436,
+"b[8]",
+8
+],
+"dungeon_entry_table": [
+13503,
+34444,
+"DungeonEntry[7]",
+28
+],
+"stair_level_delta": [
+13503,
+34472,
+"sb[4]",
+4
+],
+"days_in_month": [
+13503,
+34476,
+"b[12]",
+12
+],
+"reagent_quantities": [
+13503,
+34488,
+"b[4]",
+4
+],
+"loot_price_tiers": [
+13503,
+34492,
+"w",
+2
+],
+"shop_price_caps": [
+13503,
+34494,
+"w[15]",
+30
+],
+"town_regions": [
+13503,
+34524,
+"HotArea[13]",
+104
+],
+"town_click_handlers": [
+13503,
+34628,
+"w[13]",
+26
+],
+"town_menu_handlers": [
+13503,
+34654,
+"w[16]",
+32
+],
+"menu_line_command_sets": [
+13503,
+34686,
+"TownCommand[96]",
+96
+],
+"menu_line_commands": [
+13503,
+34788,
+"TownCommand[6]",
+6
+],
+"vga_overland_palette": [
+13503,
+34794,
+"b[48]",
+48
+],
+"grid_step_x": [
+13503,
+34842,
+"sb[8]",
+8
+],
+"grid_step_y": [
+13503,
+34850,
+"sb[8]",
+8
+],
+"grid_step_index": [
+13503,
+34858,
+"sb[8]",
+8
+],
+"keep_sites": [
+13503,
+34866,
+"SiteByte[4]",
+4
+],
+"keep_aid_priority": [
+13503,
+34870,
+"SiteByte[32]",
+32
+],
+"donation_costs": [
+13503,
+34902,
+"w[3]",
+6
+],
+"donation_men": [
+13503,
+34908,
+"w[3]",
+6
+],
+"horse_prices": [
+13503,
+34914,
+"b[4]",
+4
+],
+"msg_under_siege": [
+13503,
+34918,
+"b[5]",
+5
+],
+"msg_approaching": [
+13503,
+34923,
+"b[3]",
+3
+],
+"msg_men_reach": [
+13503,
+34926,
+"b[6]",
+6
+],
+"msg_site_status": [
+13503,
+34932,
+"b[7]",
+7
+],
+"status_line_site": [
+13503,
+34939,
+"Word",
+1
+],
+"status_line_dash": [
+13503,
+34940,
+"b",
+1
+],
+"status_line_word1": [
+13503,
+34941,
+"Word",
+1
+],
+"status_line_word2": [
+13503,
+34942,
+"Word",
+1
+],
+"msg_date": [
+13503,
+34944,
+"b[7]",
+7
+],
+"date_line_weekday": [
+13503,
+34951,
+"Word",
+1
+],
+"date_line_day": [
+13503,
+34954,
+"b",
+1
+],
+"date_line_suffix": [
+13503,
+34957,
+"Word",
+1
+],
+"date_line_month": [
+13503,
+34959,
+"Word",
+1
+],
+"date_line_year": [
+13503,
+34961,
+"w",
+2
+],
+"msg_repels_attack": [
+13503,
+34964,
+"b[6]",
+6
+],
+"msg_site_falls": [
+13503,
+34970,
+"b[6]",
+6
+],
+"msg_destroys_hordes": [
+13503,
+34976,
+"b[6]",
+6
+],
+"msg_men_repulsed": [
+13503,
+34982,
+"b[6]",
+6
+],
+"msg_liberated": [
+13503,
+34988,
+"b[4]",
+4
+],
+"msg_reinforced": [
+13503,
+34992,
+"b[4]",
+4
+],
+"msg_midnight_evil": [
+13503,
+34996,
+"b[39]",
+39
+],
+"txt_centered_word_a": [
+13503,
+35035,
+"b[1]",
+1
+],
+"centred_word_column": [
+13503,
+35036,
+"b",
+1
+],
+"centred_word_row": [
+13503,
+35037,
+"b",
+1
+],
+"centred_word_colour": [
+13503,
+35039,
+"b",
+1
+],
+"centred_word_index": [
+13503,
+35042,
+"Word",
+1
+],
+"fmt_centred_item_word": [
+13503,
+35044,
+"b[1]",
+1
+],
+"centred_item_word_column": [
+13503,
+35045,
+"b",
+1
+],
+"centred_item_word_row": [
+13503,
+35046,
+"b",
+1
+],
+"centred_item_word_colour": [
+13503,
+35048,
+"b",
+1
+],
+"centred_item_word_index": [
+13503,
+35052,
+"b",
+1
+],
+"fmt_equipped_item": [
+13503,
+35054,
+"b[4]",
+4
+],
+"equipped_item_text_code": [
+13503,
+35058,
+"b",
+1
+],
+"equipped_item_word1": [
+13503,
+35059,
+"b",
+1
+],
+"equipped_item_word2_code": [
+13503,
+35060,
+"b",
+1
+],
+"equipped_item_word2": [
+13503,
+35061,
+"b",
+1
+],
+"fmt_character_name": [
+13503,
+35063,
+"b[7]",
+7
+],
+"hero_name_word1": [
+13503,
+35070,
+"Word",
+1
+],
+"hero_name_word2": [
+13503,
+35071,
+"Word",
+1
+],
+"str_gold_label": [
+13503,
+35073,
+"b[14]",
+14
+],
+"town_intro_handlers": [
+13503,
+35087,
+"w[7]",
+14
+],
+"txt_king_no_permit": [
+13503,
+35101,
+"b[84]",
+84
+],
+"txt_king_unbidden": [
+13503,
+35185,
+"b[73]",
+73
+],
+"txt_king_insane_visit": [
+13503,
+35258,
+"b[92]",
+92
+],
+"txt_king_fool": [
+13503,
+35350,
+"b[109]",
+109
+],
+"txt_king_has_permit": [
+13503,
+35459,
+"b[68]",
+68
+],
+"txt_king_gives_key": [
+13503,
+35527,
+"b[129]",
+129
+],
+"txt_king_guards": [
+13503,
+35656,
+"c",
+1
+],
+"txt_ancient_ask": [
+13503,
+35776,
+"b[52]",
+52
+],
+"txt_ancient_wants_staff": [
+13503,
+35828,
+"b[127]",
+127
+],
+"txt_ancient_thanks": [
+13503,
+35955,
+"b[131]",
+131
+],
+"txt_fagranc_gate": [
+13503,
+36086,
+"b[61]",
+61
+],
+"txt_gates_locked": [
+13503,
+36147,
+"c",
+1
+],
+"txt_gate_opened": [
+13503,
+36178,
+"c",
+1
+],
+"txt_dark_tower_voice": [
+13503,
+36294,
+"b[64]",
+64
+],
+"txt_dark_tower_question": [
+13503,
+36358,
+"c",
+1
+],
+"answer_dark_tower": [
+13503,
+36380,
+"b[8]",
+8
+],
+"txt_moonhenge_stones": [
+13503,
+36388,
+"b[86]",
+86
+],
+"txt_moonhenge_question": [
+13503,
+36474,
+"c",
+1
+],
+"answer_moonhenge": [
+13503,
+36535,
+"b[16]",
+16
+],
+"txt_unshrine_portents": [
+13503,
+36551,
+"c",
+1
+],
+"unshrine_direction_texts": [
+13503,
+36629,
+"b[4]",
+4
+],
+"txt_unshrine_riddles": [
+13503,
+36659,
+"b[90]",
+90
+],
+"txt_riddle_1": [
+13503,
+36749,
+"c",
+1
+],
+"txt_riddle_2": [
+13503,
+36827,
+"c",
+1
+],
+"txt_riddle_3": [
+13503,
+36906,
+"c",
+1
+],
+"answer_unshrine_first": [
+13503,
+36989,
+"b[12]",
+12
+],
+"answer_unshrine_second": [
+13503,
+37001,
+"b[11]",
+11
+],
+"answer_unshrine_third": [
+13503,
+37012,
+"b[7]",
+7
+],
+"unshrine_corner_nodes": [
+13503,
+37019,
+"b[4]",
+4
+],
+"txt_unshrine_manifests": [
+13503,
+37023,
+"b[38]",
+38
+],
+"txt_keep_menu": [
+13503,
+37061,
+"b[6]",
+6
+],
+"keep_menu_garrison": [
+13503,
+37067,
+"sw",
+2
+],
+"txt_keep_give_crystal": [
+13503,
+37127,
+"b[18]",
+18
+],
+"txt_crystal_given": [
+13503,
+37145,
+"c",
+1
+],
+"txt_last_crystal": [
+13503,
+37251,
+"c",
+1
+],
+"txt_horse_menu": [
+13503,
+37364,
+"c",
+1
+],
+"txt_horse_offer": [
+13503,
+37453,
+"c",
+1
+],
+"horse_offer_price": [
+13503,
+37459,
+"b",
+1
+],
+"txt_donate_menu": [
+13503,
+37540,
+"c",
+1
+],
+"scene_menu_texts": [
+13503,
+37665,
+"w[7]",
+14
+],
+"txt_hide_success": [
+13503,
+38051,
+"c",
+1
+],
+"txt_hide_failed": [
+13503,
+38146,
+"c",
+1
+],
+"txt_army_destroyed": [
+13503,
+38243,
+"c",
+1
+],
+"txt_army_moves_on": [
+13503,
+38331,
+"c",
+1
+],
+"txt_horses_eaten": [
+13503,
+38404,
+"c",
+1
+],
+"txt_enter_sewer": [
+13503,
+38448,
+"b[12]",
+12
+],
+"txt_ratmen_in_sewers": [
+13503,
+38460,
+"b[78]",
+78
+],
+"txt_you_may_visit": [
+13503,
+38538,
+"b[18]",
+18
+],
+"txt_numbered_line": [
+13503,
+38556,
+"b[2]",
+2
+],
+"numbered_line_row": [
+13503,
+38558,
+"b",
+1
+],
+"numbered_line_digit": [
+13503,
+38559,
+"b",
+1
+],
+"txt_no_runes_on_item": [
+13503,
+38562,
+"c",
+1
+],
+"txt_runes_on_item": [
+13503,
+38613,
+"c",
+1
+],
+"txt_present_item": [
+13503,
+38665,
+"c",
+1
+],
+"txt_all_runes_known": [
+13503,
+38702,
+"c",
+1
+],
+"txt_choose_rune": [
+13503,
+38739,
+"c",
+1
+],
+"txt_rune_offer": [
+13503,
+38761,
+"c",
+1
+],
+"rune_offer_glyph": [
+13503,
+38768,
+"b",
+1
+],
+"txt_rune_price": [
+13503,
+38770,
+"c",
+1
+],
+"rune_offer_price": [
+13503,
+38776,
+"w",
+2
+],
+"rune_prices": [
+13503,
+38819,
+"w[16]",
+32
+],
+"rune_description_texts": [
+13503,
+38851,
+"w[16]",
+32
+],
+"txt_reagent_offer": [
+13503,
+39481,
+"c",
+1
+],
+"reagent_offer_price": [
+13503,
+39490,
+"b",
+1
+],
+"txt_prayer_luck": [
+13503,
+39574,
+"c",
+1
+],
+"prayer_new_luck": [
+13503,
+39594,
+"w",
+2
+],
+"txt_prayer_menu": [
+13503,
+39646,
+"c",
+1
+],
+"txt_prayer_no_luck": [
+13503,
+39763,
+"c",
+1
+],
+"txt_prayer_maximum": [
+13503,
+39833,
+"c",
+1
+],
+"prayer_tries": [
+13503,
+39889,
+"b[3]",
+3
+],
+"prayer_costs": [
+13503,
+39892,
+"w[3]",
+6
+],
+"txt_sell_offer": [
+13503,
+39898,
+"c",
+1
+],
+"sell_offer_price": [
+13503,
+39908,
+"w",
+2
+],
+"txt_no_trade": [
+13503,
+39980,
+"c",
+1
+],
+"txt_what_selling": [
+13503,
+40017,
+"c",
+1
+],
+"txt_buy_arms": [
+13503,
+40054,
+"c",
+1
+],
+"txt_buy_items": [
+13503,
+40086,
+"c",
+1
+],
+"txt_item_price": [
+13503,
+40119,
+"b[10]",
+10
+],
+"txt_item_price_value": [
+13503,
+40129,
+"w",
+2
+],
+"txt_item_price_blank": [
+13503,
+40139,
+"b[15]",
+15
+],
+"barkeep_joke_texts": [
+13503,
+40154,
+"w[8]",
+16
+],
+"txt_all_songs_known": [
+13503,
+40670,
+"c",
+1
+],
+"txt_barkeep_offer": [
+13503,
+40707,
+"c",
+1
+],
+"txt_barkeep": [
+13503,
+40782,
+"c",
+1
+],
+"txt_barkeep_rips_off": [
+13503,
+40797,
+"c",
+1
+],
+"txt_barkeep_colleague": [
+13503,
+40815,
+"c",
+1
+],
+"barkeep_rumour_texts": [
+13503,
+40881,
+"w[14]",
+28
+],
+"txt_minstrel_elsewhere": [
+13503,
+42060,
+"c",
+1
+],
+"txt_song_list": [
+13503,
+42128,
+"c",
+1
+],
+"txt_song_line_2": [
+13503,
+42165,
+"c",
+1
+],
+"txt_song_offer": [
+13503,
+42171,
+"c",
+1
+],
+"txt_training_offer": [
+13503,
+42237,
+"c",
+1
+],
+"training_price_high": [
+13503,
+42249,
+"w",
+2
+],
+"training_price_low": [
+13503,
+42251,
+"w",
+2
+],
+"txt_training_not_yet": [
+13503,
+42345,
+"c",
+1
+],
+"training_missing_high": [
+13503,
+42353,
+"w",
+2
+],
+"training_missing_low": [
+13503,
+42355,
+"w",
+2
+],
+"txt_reclothe": [
+13503,
+42429,
+"c",
+1
+],
+"txt_level_gained": [
+13503,
+42480,
+"c",
+1
+],
+"txt_rename": [
+13503,
+42531,
+"c",
+1
+],
+"field_common_name": [
+13503,
+42579,
+"TextField",
+4
+],
+"txt_rename_rest": [
+13503,
+42594,
+"c",
+1
+],
+"field_rest_of_name": [
+13503,
+42615,
+"TextField",
+4
+],
+"txt_rename_from": [
+13503,
+42635,
+"c",
+1
+],
+"field_home_place": [
+13503,
+42648,
+"TextField",
+4
+],
+"txt_incorrect": [
+13503,
+42664,
+"c",
+1
+],
+"txt_escape_to_quit": [
+13503,
+42686,
+"c",
+1
+],
+"txt_answer_field": [
+13503,
+42708,
+"c",
+1
+],
+"field_answer": [
+13503,
+42712,
+"TextField",
+4
+],
+"text_input_buffer": [
+13503,
+42715,
+"c[14]",
+14
+],
+"train_attribute_pick": [
+13503,
+42730,
+"b[8]",
+8
+],
+"train_attribute_words": [
+13503,
+42738,
+"b[8]",
+8
+],
+"level_exp_table": [
+13503,
+42746,
+"ulong[29]",
+116
+],
+"scancode_to_char": [
+13503,
+42862,
+"b[60]",
+60
+],
+"txt_kingdom_fallen": [
+13503,
+42990,
+"b[246]",
+246
+],
+"day_suffix_index": [
+13503,
+43236,
+"b[31]",
+31
+],
+"village_shop_pairs": [
+13503,
+43267,
+"b[16]",
+16
+],
+"town_shop_sets": [
+13503,
+43283,
+"b[16]",
+16
+],
+"site_type": [
+13503,
+43299,
+"b[24]",
+24
+],
+"garrison_cap": [
+13503,
+43323,
+"w[9]",
+18
+],
+"site_marker_xy": [
+13503,
+43341,
+"ScreenXY[19]",
+76
+],
+"anim_active_bits": [
+13503,
+43417,
+"b[4]",
+4
+],
+"loaded_town_pages": [
+13503,
+43421,
+"SceneByte[5]",
+5
+],
+"name_scene_pac": [
+13503,
+43426,
+"c[13]",
+13
+],
+"name_abordpc_pac": [
+13503,
+43439,
+"c[17]",
+17
+],
+"name_uinv_pac": [
+13503,
+43456,
+"c[14]",
+14
+],
+"army_monster_sets": [
+13503,
+43470,
+"b[32]",
+32
+],
+"name_world_pac": [
+13503,
+43502,
+"c[15]",
+15
+],
+"town_scancodes": [
+13503,
+43517,
+"ScanCode[16]",
+16
+],
+"town_key_commands": [
+13503,
+43533,
+"TownCommand[16]",
+16
+],
+"path_rooms_pac": [
+13503,
+43549,
+"c[14]",
+14
+],
+"overland_frame_colours": [
+13503,
+43564,
+"b[4]",
+4
+],
+"scene_colour_map": [
+13503,
+43568,
+"b[6]",
+6
+],
+"command_icon_ptrs": [
+13503,
+43574,
+"fp[4]",
+16
+],
+"txt_error_loading": [
+13503,
+43590,
+"b[116]",
+116
+],
+"txt_version": [
+13503,
+43706,
+"b[54]",
+54
+],
+"portrait_frame_corner": [
+13503,
+43760,
+"b[126]",
+126
+],
+"portrait_frame_end": [
+13503,
+43886,
+"b[30]",
+30
+],
+"portrait_frame_joint": [
+13503,
+43916,
+"b[42]",
+42
+],
+"item_slot_corner": [
+13503,
+43958,
+"b[72]",
+72
+],
+"button_slot_corner": [
+13503,
+44030,
+"b[72]",
+72
+],
+"inventory_button_images": [
+13503,
+44102,
+"uint[192]",
+384
+],
+"border_top_left_image": [
+13503,
+44486,
+"b[180]",
+180
+],
+"border_top_image": [
+13503,
+44666,
+"b[84]",
+84
+],
+"border_top_right_image": [
+13503,
+44750,
+"b[252]",
+252
+],
+"border_bottom_left_image": [
+13503,
+45002,
+"b[192]",
+192
+],
+"border_bottom_image": [
+13503,
+45194,
+"b[84]",
+84
+],
+"border_bottom_right_image": [
+13503,
+45278,
+"b[252]",
+252
+],
+"border_left_image": [
+13503,
+45530,
+"b[66]",
+66
+],
+"window_corner_image": [
+13503,
+45596,
+"b[42]",
+42
+],
+"window_edge_h_images": [
+13503,
+45638,
+"b[336]",
+336
+],
+"window_edge_v_images": [
+13503,
+45974,
+"b[768]",
+768
+],
+"monster_colour_maps": [
+13503,
+46742,
+"ColourMap[208]",
+1248
+],
+"burst_colour_maps": [
+13503,
+47990,
+"ColourMap[16]",
+96
+],
+"stationary_spell_colour_maps": [
+13503,
+48086,
+"ColourMap[16]",
+96
+],
+"missile_colour_maps": [
+13503,
+48182,
+"ColourMap[16]",
+96
+],
+"colour_maps": [
+13503,
+48278,
+"ColourMap[112]",
+672
+],
+"window_palette": [
+13503,
+48950,
+"ColourMap",
+6
+],
+"mixing_panel_colour_map": [
+13503,
+48956,
+"ColourMap",
+6
+],
+"large_rune_colour_map": [
+13503,
+48962,
+"ColourMap",
+6
+],
+"inventory_button_colours": [
+13503,
+48966,
+"b[4]",
+4
+],
+"hud_tile_colours_normal": [
+13503,
+48970,
+"b[6]",
+6
+],
+"hud_tile_colours_lit": [
+13503,
+48976,
+"b[6]",
+6
+],
+"slab_colours_normal": [
+13503,
+48982,
+"b[4]",
+4
+],
+"slab_colours_lit": [
+13503,
+48986,
+"b[4]",
+4
+],
+"action_text_colours_normal": [
+13503,
+48990,
+"b[4]",
+4
+],
+"action_text_colours_lit": [
+13503,
+48994,
+"b[2]",
+2
+],
+"font8x8": [
+13503,
+48996,
+"b[1024]",
+1024
+],
+"font8x8_two_plane": [
+13503,
+50020,
+"b[2048]",
+2048
+],
+"loaded_magic_low": [
+16758,
+0,
+"w",
+2
+],
+"loaded_magic_high": [
+16758,
+2,
+"w",
+2
+],
+"back_buffer_plane_1": [
+16758,
+8000,
+"w",
+2
+],
+"pointer_none": [
+16758,
+13455,
+"b",
+1
+],
+"back_buffer_plane2": [
+16758,
+16000,
+"w",
+2
+],
+"video_convert_table": [
+16758,
+32000,
+"b",
+1
+],
+"hero_sprites": [
+19030,
+0,
+"b[61440]",
+61440
+],
+"portrait_x": [
+19030,
+61440,
+"b[4]",
+4
+],
+"portrait_y": [
+19030,
+61444,
+"b[4]",
+4
+],
+"iret_stub": [
+22871,
+0,
+"b[7139]",
+7139
+]
+},
+"segs": {
+"1000": 51760,
+"1ca3": 2624,
+"1d47": 51920,
+"29f4": 44208,
+"34bf": 52080,
+"4176": 36352,
+"4a56": 61456,
+"5957": 7139
+}
+}

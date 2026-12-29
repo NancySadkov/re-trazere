@@ -1,0 +1,3 @@
+remove LEGEND.CFG
+dir LEGEND.CFG
+keys enter y enter enter y enter enter enter

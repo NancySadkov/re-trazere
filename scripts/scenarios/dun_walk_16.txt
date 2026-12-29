@@ -1,0 +1,67 @@
+# the party walks through level 16 from room to room. Written by gen_dun.py
+set every 2
+wait 3
+dungeon 1 6 0xdc 0x3
+wait 1
+poke heroes[0].hp = 900
+poke heroes[0].hp_max = 900
+poke heroes[1].hp = 900
+poke heroes[1].hp_max = 900
+poke heroes[2].hp = 900
+poke heroes[2].hp_max = 900
+poke heroes[3].hp = 900
+poke heroes[3].hp_max = 900
+wait 14
+click 112 39
+wait 13
+expect room_map_x == 12
+expect room_map_y == 12
+wait 10
+click 208 39
+wait 40
+expect room_map_x == 12
+expect room_map_y == 11
+wait 10
+click 208 39
+wait 40
+# not reached: something is in the way
+click 208 39
+wait 15
+expect room_map_x == 12
+expect room_map_y == 10
+wait 10
+shot walk
+click 256 111
+wait 40
+# not reached: something is in the way
+click 96 47
+wait 39
+expect room_map_x == 11
+expect room_map_y == 10
+wait 10
+click 112 39
+wait 40
+# not reached: something is in the way
+# no open way on
+dungeon 1 6 0x9c 0x3
+wait 1
+poke heroes[0].hp = 900
+poke heroes[0].hp_max = 900
+poke heroes[1].hp = 900
+poke heroes[1].hp_max = 900
+poke heroes[2].hp = 900
+poke heroes[2].hp_max = 900
+poke heroes[3].hp = 900
+poke heroes[3].hp_max = 900
+wait 14
+click 112 39
+wait 9
+expect room_map_x == 8
+expect room_map_y == 12
+wait 10
+click 208 39
+wait 37
+expect room_map_x == 8
+expect room_map_y == 11
+wait 10
+shot end

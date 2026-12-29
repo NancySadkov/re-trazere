@@ -1,0 +1,7 @@
+# other functions that nobody calls
+full
+disk a 720 dist1
+disk a 720 dist2
+file SUB/DEEP.TXT "1"
+poke text_automagic_done 616263ff,00,0a000a001e000f000010001700ffff
+keys enter call:find_ff_terminator(@text_automagic_done) call:benchmark_cpu_class() call:open_plain_window(@text_automagic_done+5) call:show_copy_progress(1,"C:\A_LONG_DIRECTORY_NAME\ANOTHER_LONG_ONE\AND_MORE\FILE.EXT",50,100) call:show_copy_progress(0,"C:\A_LONG_DIRECTORY_NAME\ANOTHER_LONG_ONE\AND_MORE\FILE.EXT",100,150) call:show_copy_progress(3,"",0,0) n altx y

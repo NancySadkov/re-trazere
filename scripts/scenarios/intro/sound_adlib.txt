@@ -1,0 +1,5 @@
+# sound card
+set config VIDEO=VGA SOUND=adlib LOCATOR=Mouse HASH=8 ROUTE=ok
+set sound 0
+wait exit
+expect bios_comm.video_type != 0xff

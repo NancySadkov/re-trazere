@@ -1,0 +1,150 @@
+# numbers in out/SETUP.c without a constant in Ghidra; format: tools/constnames.py
+09cd,1f12,1fe9	(FILE *)(_streams + 1)	&_streams[1]
+0f6b	0x176f <	CPU_LOOPS_CLASS_1 - 1 <
+0f6b	0x1b57 <	CPU_LOOPS_CLASS_2 - 1 <
+0f6b	0x1f3f <	CPU_LOOPS_CLASS_3 - 1 <
+0f6b	0x270f <	CPU_LOOPS_CLASS_4 - 1 <
+10a0	(int)machine < 8	(int)machine < MACHINE_TANDY_1000
+10a0	(int)machine < 5	(int)machine < MACHINE_TANDY_AT
+1493	leftover_ah = 0x15	leftover_ah = NULL_HANDLER_OFFSET_HIGH
+1653	*((char **)(menu_drives + 1))[source_drive]	*menu_drives[source_drive + 1]
+# far call of the decrypted routine: the pushed CS shows as an argument
+1961	(0x1000)	(CODE_SEG)
+2ba0,3880,42f2	0x1bb0	DATA_SEG
+3998	(char *)output_path + 0x23 + loaded_entry_count * ARCHIVE_ENTRY_SIZE	(char *)archive_entries + (loaded_entry_count - 1) * ARCHIVE_ENTRY_SIZE
+3998	(short *)(entry_rule + 1)	&entry_rule[1]
+3998	(ArchiveEntry *)(archive_entries + 1)	&archive_entries[1]
+4471	0x8000	LONG_SIGN_WORD
+# "* 10" is printed as "* '\\n'"
+49f4	* '\n'	* DECIMAL_BASE
+49f4	'\x1f' <	DAY_MAX <
+49f4	< 'F'	< BIOS_YEAR_MIN
+49f4	'c' <	BIOS_YEAR_MAX <
+# int 24h entry: AL = 0 (ignore the error), AH is left from MOV AX,SEG_DGROUP
+49f4	return 0x1b00	return (DATA_SEG >> 8) << 8
+49f4	0x6200	DOS_GET_PSP_AX
+49f4	(char *)rtl_copyright + 0x28	(char *)PSP_ENVIRONMENT
+49f4	& 0x1f	& SHIFT_COUNT_MASK
+4d97	== '\x1a'	== VIDEO_DISPLAY_CODE_00H >> 8
+8b17	progress_window.x2 = 0x41	progress_window.x2 = PROGRESS_WINDOW_RIGHT
+a40a	wait_box_window.x2 = 0x41	wait_box_window.x2 = WAIT_BOX_RIGHT
+96d5	0xed0	PANEL_SAVE_RIGHT * PANEL_SAVE_BOTTOM * SCREEN_CELL_SIZE
+96d5	0x4f,0x18	PANEL_SAVE_RIGHT,PANEL_SAVE_BOTTOM
+99eb	0xfffe < counter_lo	counter_lo == 0xffff
+# a pushed return address (9D5Bh), not a write to the record: see the comment of the function
+9ca8	~found_file.ff_reserved[0] = 0x5b;	
+9ca8	~found_file.ff_reserved[1] = 0x9d;	
+# PKWARE: the pushed CS of far calls shows as an argument
+1a97:059a,1a97:0c15,1a97:0df5,1a97:1066	(0x1a97	(PKWARE_SEG
+*	& 0x1f)	& SHIFT_COUNT_MASK)
+1a97:0452	!= 0x1000)	!= CMP_DICT_4K)
+1a97:0452	| 0x20;	| CMP_DSIZE_MASK_BIT_4K;
+1a97:0452,1a97:0858,1a97:111f	& 0x7fff	& CMP_WORD_INDEX_MASK
+# tables of the PKWARE code segment 1a97, which the decompiler takes for 1000
+1a97:0452	~(void *)0x100000c2	pkware_dist_codes
+1a97:0452	~(void *)0x10000082	pkware_dist_bits
+1a97:0ca2	(byte *)((char *)install_path + 0x26)	(byte *)CS_LEN_CODES
+# members of the work areas, which the decompiler takes for texts at these addresses: not checked, because
+# constnames.py does not know the texts. Address of the text (last digits of its name) + number + offset of the array = offset of the member
+1a97:059a	~work->dist_bits + (int)((char *)s_Oops__Your_computer_does_not_hav_1bb0_257c + work->dsize_bytes + 0x26)	&work->work_buff[work->dsize_bytes + CMP_MAX_REPEAT]
+1a97:059a	~work->dist_bits + (int)((char *)s_Oops__Your_computer_does_not_hav_1bb0_257c + bytes_read + 0x26)	&work->work_buff[bytes_read + CMP_MAX_REPEAT]
+1a97:059a	~work->dist_bits + (int)(char **)(menu_modify_brief + 1) + bytes_read + -0xe	&work->work_buff[bytes_read]
+1a97:059a	length + 0xfe	length + CMP_LENGTH_BIAS
+1a97:059a	[0x305]	[CMP_LITERAL_END]
+1a97:059a	work_buff + 0x1000	work_buff + CMP_IMPLODE_INPUT
+1a97:0ac6	~work->dist_bits[(int)((char *)s_This_program_will_delete_all_fil_1bb0_1b64 + out_position + 0x38)]	work->out_buff[out_position]
+1a97:0c15	~work->dist_bits[(int)((char *)s_This_program_will_delete_all_fil_1bb0_1b64 + work->out_bytes + 0x38)]	work->out_buff[work->out_bytes]
+1a97:0ec0	~work->out_buff[(int)((char *)s_Copy_to_Hard_disk__recommended__1bb0_2b1d + (work->bit_buff & 0xff) + -0x19)]	work->length_codes[work->bit_buff & 0xff]
+1a97:0ec0	~work->out_buff[(int)((char *)s_Disney_Sound_Source_1bb0_30eb + symbol + -0x17)]	work->ex_len_bits[symbol]
+1a97:0ffe	~work->out_buff[(int)((char *)s_pasfm_1bb0_309a + distance + -0x16)]	work->dist_bits[distance]
+1a97:10e9	< 0x100	< CMP_LITERAL_COUNT
+1a97:0ec0	~*(int *)(work->out_buff + (int)((char *)s_Disney_Sound_Source_1bb0_30eb + symbol * 2 + -7))	work->len_base[symbol]
+1a97:0ec0	~(int)((char *)s_Explorer_Graphics_Adapter__XGA__1bb0_2e80 + (((ExplodeWork *)explode_work)->bit_buff & 0xff) + 4)	(int)EXPLODE_LITERAL_TABLE_8 - EXPLODE_OUT_BUFF + (((ExplodeWork *)explode_work)->bit_buff & 0xff)
+1a97:0ec0	~(int)((char *)s_Enhanced_Graphics_Adapter__EGA__1bb0_2e0c + (((ExplodeWork *)explode_work)->bit_buff & 0x7f) + -8)	(int)EXPLODE_LITERAL_TABLE_6 - EXPLODE_OUT_BUFF + (((ExplodeWork *)explode_work)->bit_buff & 0x7f)
+1a97:0ec0	~(int)((char *)s_Disk_Drive_B_1bb0_2d16 + (((ExplodeWork *)explode_work)->bit_buff & 0xff) + -0x12)	(int)EXPLODE_LITERAL_TABLE_4 - EXPLODE_OUT_BUFF + (((ExplodeWork *)explode_work)->bit_buff & 0xff)
+1a97:0ec0	~work->out_buff[(int)((char *)s_To_run_your_installed_copy_of____1bb0_2bfe + symbol + 6)]	work->literal_table[symbol]
+1a97:0ec0	~((ExplodeWork *)explode_work)->out_buff[(int)((char *)s_Modify_which_item__1bb0_2f8f + symbol + -0xb)]	((ExplodeWork *)explode_work)->ch_bits_asc[symbol]
+1a97:111f	~work->out_buff[(int)((char *)s_Modify_which_item__1bb0_2f8f + char_code + -0xb)]	work->ch_bits_asc[char_code]
+1a97:111f	~work->out_buff[(int)((char *)s_To_run_your_installed_copy_of____1bb0_2bfe + (code & 0xff) + 6)]	work->literal_table[code & 0xff]
+1a97:111f	(code - 0x1a)	(code - EXPLODE_OUT_BUFF)
+1a97:0ffe	~work->out_buff[(int)((char *)s_LEGEND04_TZF_1bb0_2a13 + (byte)work->bit_buff + -0xf)]	work->dist_pos_codes[(byte)work->bit_buff]
+1a97:1066	~work->out_buff[(int)((char *)s_With_your_video_adapter__you_may_1bb0_2207 + input_index + -3)]	work->in_buff[input_index]
+# ---- Borland's library
+# stored return addresses of CALL
+0000	~  startup_stack_word = 0x28;	
+010f	~  pushed_status_low = 0x12e;	
+010f	~  call_return_slot = 0x136;	
+010f	~    call_return_slot = 0x153;	
+7a64	~            caller_es = (char *)0x7cda;	
+# pushed CS of far calls
+01d5,71f0	(0x1000)	(CODE_SEG)
+7858	0x1000	CODE_SEG
+0000	bytes_left | 0x8000	bytes_left | LONG_SIGN_WORD
+0000	0xa2e6	-(uint)&bss_end
+0000	0x1730	BSS_BYTES
+4fb5	(byte *)(s + 1)	(byte *)&s[1]
+513c	0x10005115	((ulong)CODE_SEG << 0x10 | CTRLBRK_ISR)
+5258	+ 0x40 >>	+ FAR_BRK_ROUNDING >>
+5258	* 0x40	* PARAGRAPHS_PER_KB
+53fa	& 0xfffffff0	& ~(ulong)0xf
+# the jump tables of fnsplit are code: the decompiler takes their addresses for data of DGROUP
+5611	~(short *)((int)archive_entries[0x4c].name + 8)	(short *)FNSPLIT_DOT_CASE_TABLE
+5611	case 0x15642:	case (CODE_SEG << 4) + FNSPLIT_DOT_CASE_COLON:
+5666	~(short *)((int)&archive_entries[0x58].loaded_size + 3)	(short *)FNSPLIT_CASE_TABLE
+5666	case 0x156fd:	case (CODE_SEG << 4) + FNSPLIT_CASE_DOT:
+5666	case 0x1572d:	case (CODE_SEG << 4) + FNSPLIT_CASE_COLON:
+5666	case 0x15756:	case (CODE_SEG << 4) + FNSPLIT_CASE_SLASH:
+5666	case 0x15790:	case (CODE_SEG << 4) + FNSPLIT_CASE_WILDCARD:
+5ae2,5c43	(total < 0x20000)	(total >> 0x10 < 2)
+5fcd,6121,63e4,644d	(FILE *)(_streams + 1)	&_streams[1]
+6ad5	0xfe00	NEAR_HEAP_TOP_MAX
+6c2c	!= '\x1a'	!= VIDEO_DISPLAY_CODE_OK
+6c2c	0x1240	VIDEO_ALT_SELECT << 8 | C4350
+6c2c	& 0xff00	& KEEP_HIGH_BYTE
+6ccd	0xf000ffea	((ulong)ROM_COMPAQ_SEG << 0x10 | COMPAQ_ROM_TEXT)
+719a	+ 0x2e	+ HARDERR_FRAME_SIZE + HARDERR_FLAGS_OFFSET
+71f0	0x68f36	OPCODES_POP_SS_MEM
+71f0,72ae	* 0x4000	* CPU_FLAG_NESTED
+71f0,72ae	* 0x800	* CPU_FLAG_OVERFLOW
+71f0,72ae	* 0x200	* CPU_FLAG_INTERRUPT
+71f0,72ae	* 0x100	* CPU_FLAG_TRAP
+71f0,72ae	* 0x80	* CPU_FLAG_SIGN
+71f0,72ae	* 0x40	* CPU_FLAG_ZERO
+71f0,72ae	* 0x10	* CPU_FLAG_AUX
+# the arguments outregs and segregs, read through BP
+72ae	(frame_base + 8)	((word *)frame_base + 4)
+72ae	(frame_base + 6)	((word *)frame_base + 3)
+73b5	+ 0x30	+ '0'
+# AL is left from MOV AX,DS
+7823	0x56b0	DOS_RENAME << 8 | (DATA_SEG & 0xff)
+794b,79d1	0x60 <	'a' - 1 <
+794b,79d1	< 0x7b	< 'z' + 1
+7a16	+ -0x20	- ASCII_CASE_BIT
+7a4c,7a53,7a5c	+ 0x90	+ HEX_DIGIT_BIAS
+7a4c,7a53,7a5c	+ 0x40	+ HEX_DIGIT_ADD
+7a4c,7a53,7a5c	0x99 <	BCD_MAX <
+7a4c,7a53,7a5c	0x6f <	0xff - HEX_DIGIT_BIAS <
+7a4c,7a53,7a5c	0xbf <	0xff - HEX_DIGIT_ADD <
+7a64	* 10	* DECIMAL_RADIX
+7a64	ch + -0x17	ch - ('X' - 'A')
+7a64	(args + 1)	&args[1]
+7a64	(args + 2)	&args[2]
+7a8b	(short *)(out + 1)	(short *)&out[1]
+7a8b,7a94	frame + -0x4b	frame - PRINTF_BUFFER_WORDS
+7a8b	frame + -10	frame - PRINTF_LEFT_WORDS
+7a8b,7a94	frame[-10]	frame[-PRINTF_LEFT_WORDS]
+822d,8383	0xffec <	0xffff - FAR_HEAP_ROUNDING <
+822d	& 0xfff00000	& (ulong)FAR_HEAP_LIMIT_MASK << 0x10
+83ef,83f2,83f6,83f9,83fe,8401,8406,8409	& 0x10000	& CARRY_OUT_OF_WORD
+84be,84c1,8502,8505,8546,8549,8575,8578	0xfffe <	NOT_ZERO_LIMIT <
+84be,84c1,8502,8505,8546,8549,8575,8578	* -0x100	* -SEG_HIGH_BYTE
+84be,84c1,8502,8505	* 0x100	* SEG_HIGH_BYTE
+8546,8549,8575,8578	& 0xffff000f	& FAR_PTR_NORMAL_MASK
+85a6,85a9	>> 0x1c	>> SEG_TOP_DIGIT_SHIFT
+86bc	0xfffb	NEAR_HEAP_REQUEST_LIMIT
+871c	& 0xffff0001	& (KEEP_HIGH_WORD | 1)
+8a09	0x1bb0	DATA_SEG
+8a09	(char *)rtl_copyright + 0x2a	(char *)PSP_SAVED_SP
+8a09	(undefined2 *)(spawn_saved_sp + 2)	&((undefined2 *)spawn_saved_sp)[1]
+# the pushed error number: argument of __IOERROR
+8a09	(result + 6)	((word *)result + 3)

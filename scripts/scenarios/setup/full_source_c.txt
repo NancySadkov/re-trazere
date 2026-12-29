@@ -1,0 +1,3 @@
+# the distribution files are on the hard disk itself; without DI1.QPZ the type of the disks is asked
+full
+keys enter y down*3 enter y y enter down enter enter enter y altx y

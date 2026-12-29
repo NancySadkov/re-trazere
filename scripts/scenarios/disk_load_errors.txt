@@ -1,0 +1,65 @@
+# Loading a game: open, read and close errors, a file that is too short; then it works
+set load town1.sav
+file LEGEND01.SAV story_05.sav
+wait idle
+fail open LEGEND01.SAV
+key numlock
+wait idle
+key f1
+wait idle
+key 1
+wait idle
+key enter
+wait idle
+key space
+wait idle
+shot not_found
+expect current_site == 1
+fail read
+key numlock
+wait idle
+key f1
+wait idle
+key 1
+wait idle
+key enter
+wait idle
+key space
+wait idle
+expect current_site == 1
+fail close
+key numlock
+wait idle
+key f1
+wait idle
+key 1
+wait idle
+key enter
+wait idle
+key space
+wait idle
+expect current_site == 1
+fail read short 3
+key numlock
+wait idle
+key f1
+wait idle
+key 1
+wait idle
+key enter
+wait idle
+key space
+wait idle
+shot short
+key numlock
+wait idle
+key f1
+wait idle
+key 1
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+shot loaded
+expect quest_stage == QUEST_DARK_TOWER

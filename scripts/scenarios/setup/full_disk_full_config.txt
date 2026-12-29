@@ -1,0 +1,6 @@
+# the disk is full when LEGEND.CFG is written the first time: not noticed; the file is written again after each file of LEGEND01
+full
+disk a 720 dist1
+disk a 720 dist2
+fail 40 skip 7 short 0
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 enter

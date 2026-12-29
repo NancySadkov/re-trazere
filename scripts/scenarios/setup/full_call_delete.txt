@@ -1,0 +1,5 @@
+# delete_dest_file, delete_rule_files
+full
+disk a 720 dist1
+disk a 720 dist2
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 call:delete_dest_file("README.TXT") call:delete_rule_files(@file_rules+24) call:delete_rule_files(@file_rules+72) altx y

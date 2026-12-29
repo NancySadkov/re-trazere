@@ -1,0 +1,124 @@
+# R42 - functions, labels, data (tag SM)
+f	0000	player_tick_far		Far entry 0: call once per timer tick (54.6 Hz from LBOOT). No register inputs; control is by writing request bytes 0008-000B. All registers preserved.
+f	0004	player_init_far		Far entry 4: player_init. Also called at shutdown by LBOOT/LEGGO.
+f	006a	player_tick		Handles music and sfx requests, advances the 4 music voices at song tempo, then either outputs one music voice (output_music_voice) or, while a sound effect plays, advances the 2 effect voices and puts them alternately on the speaker.
+f	013e	player_init		PIT control B6h (channel 2, square wave), AL=1. Does not switch the speaker off.
+f	0145	sfx_voice_tick		IN: DI=effect voice. Counts the note; on expiry runs sfx opcodes, else applies pitch slides. The switch value is opcode * 2 without bit 8: case 2n = opcode 80h+n of MusicOpcode. The music opcodes appear here because opcode 91h jumps into the music handlers; that handler continues in the music interpreter.
+f	01ac	sfx_note_slide		Adds note_slide (+-1) to the note and falls into sfx_set_period. Shared exit 01ab (RET) and pitch slide 019c belong to sfx_voice_tick.
+f	01b9	sfx_set_period		IN: AL=note, DI=voice. period = note_periods[note+transpose].
+f	0209	output_music_voice		Round-robin over the 4 voices (one per tick) looking for a sounding one; programs PIT channel 2 with its period AND 1FFFh and turns the speaker on. All silent = speaker off. This gives the arpeggio-like polyphony.
+f	026a	start_requested_song		When no song plays, takes music_request; song 1-9: stops all, loads tempo and 4 order lists from song_table. Values >=0Ah only stop.
+f	02c4	init_music_voice		IN: DI=voice, SI=song_table entry (advanced by 2). Clears state; loads the first pattern pointer; enabled=1 if the order pointer is non-zero.
+f	02f6	music_voice_tick		IN: DI=voice. On tempo expiry counts the note and runs opcodes; every tick runs envelope, slides, vibrato and arpeggio. The switch value is opcode * 2 without bit 8: case 2n = opcode 80h+n of MusicOpcode.
+f	04a6	music_note_slide		note += note_slide, then music_set_period; returns if no slide.
+f	04b6	music_arpeggio		If flag bit 0: note + next offset of the arpeggio table (bit 7 = last entry).
+f	04da	music_set_period		IN: AL=note. period = note_periods[note+transpose+22] + detune; marks the output changed.
+f	0528	music_envelope		Volume envelope: attack (count, step, speed), then decay, or release once releasing=1. Volume below 6 ends the note (sounding=0). Volume only gates the note: the speaker has no level.
+f	05a0	check_release_point		When ticks_left == release_point and the next opcode is not a tie (8Dh): starts release, stops slides.
+f	05bb	start_requested_sfx		sfx_request 1-21h: loads the two effect voice pointers from sfx_table; larger values stop the effect; 0 = nothing.
+f	060e	stop_requested_sfx		If sfx_stop_request equals current_sfx, jumps to sfx_op_end.
+f	06cc	read_noise_params		4 opcode bytes -> noise_param_b/a, noise_param_c/d. The PC speaker version never uses them.
+f	071a	stop_everything		Clears requests and all music voice enabled/sounding/volume values, speaker off. Also opcode 90h.
+f	0753	music_detune_slide		Adds detune_step to the period for detune_count ticks after each note.
+f	076e	music_pitch_slide		After pitch_slide_delay ticks adds pitch_slide_step to the period, pitch_slide_count times.
+f	078f	music_vibrato		IN: BX=next opcode. Active after vibrato_delay ticks of the note: +-vibrato_depth, direction flips every vibrato_period calls, depth grows every vibrato_growth.
+l	0152	sfx_next_opcode		Effect opcode fetch: <80h note; 80-DFh command via sfx_opcode_table; E0-FFh note length 1-32.
+l	0163	sfx_op_hold		8Dh: keep the tone for another note length.
+l	016d	sfx_op_rest		8Eh: voice silent; speaker off if both are silent.
+l	019c	sfx_pitch_slide		Per-tick period slide.
+l	01cb	sfx_op_end		92h: current_sfx=0, both voices silent, speaker off.
+l	01dd	sfx_op_slide_down		82h: note -1 per tick.
+l	01e4	sfx_op_slide_up		81h: note +1 per tick.
+l	01eb	sfx_op_pitch_slide		85h w n: add signed w to the period per tick, n ticks.
+l	01fb	sfx_op_jump		98h w: continue at w.
+l	0200	sfx_op_transpose		8Fh n.
+l	0321	music_next_opcode		Music opcode fetch: 00-7F note, 80-9F command via music_opcode_table, A0-AF arpeggio, B0-BF volume, C0-DF instrument, E0-FF length 1-32.
+l	0379	music_op_tie		8Dh: note continues for one more length.
+l	0383	music_op_rest		8Eh: volume 0, not sounding.
+l	03bb	music_op_instrument		C0-DFh: loads instrument_table[n].
+f	045c	music_op_set_envelope		Unreferenced: volume, attack, decay, speeds from 3 bytes. The switch value is opcode * 2 without bit 8: case 2n = opcode 80h+n of MusicOpcode.
+l	048b	music_op_arpeggio		A0-AFh: selects arpeggio_ptrs[n].
+l	04ff	music_op_jump_order		91h w: order list continues at w.
+l	0510	music_op_next_pattern		80h: next pattern from the order list; 0000 entry = the following word is the new order list address.
+l	0624	music_op_slide_up		81h.
+l	062b	music_op_slide_down		82h.
+l	0632	music_op_set_release		83h n b: release point, speed/step nibbles.
+l	0653	music_op_noise_off		8Ah: clears the voice in noise_voice_mask and turns the arpeggio off.
+l	065c	music_op_arpeggio_off		84h.
+l	0663	music_op_pitch_slide		85h step(w) delay count.
+l	0674	music_op_detune		86h offset(w) step(w) count.
+l	068b	music_op_detune_off		87h.
+l	0696	music_op_vibrato		88h delay depth half-period.
+l	06b7	music_op_vibrato_off		89h: clears flag 08h, which no code tests.
+l	06be	music_op_noise_params		8Bh/8Ch: 4 noise bytes and noise_voice_mask.
+l	06e5	music_op_transpose		8Fh n.
+l	06ee	music_op_nop		95h.
+l	06f1	music_op_set_marker		96h n -> song_marker.
+l	06fa	music_op_set_tempo		97h n: ticks per step.
+l	0703	music_op_nop_alt		94h.
+l	0706	music_op_jump		98h w: jump in the pattern data (loop) and copy music_request to pending_song.
+l	0711	music_op_request_song		99h n: music_request=n with current_song=0, starts song n next tick.
+d	0008	music_request	b	Write as a word: 1-9 start song (clears current_song so it starts at once), 00FFh = stop.
+d	0009	current_song	b	0 = none.
+d	000a	sfx_request	b	1-21h start effect; larger stops it. Cleared when taken.
+d	000b	sfx_stop_request	b	Effect number to stop, only if it is the current one. Cleared.
+d	000c	song_tempo	b	Ticks per step.
+d	000d	tempo_counter	b	Counts song_tempo.
+d	0012	driver_id_text		"Type : Beeper / File : Legend$Date : 06.03.92$Music & driver by Sound Images (c) 1992".
+d	0067	current_sfx	b	0 = none. While non-zero the music advances silently.
+d	0068	pending_song	b	Latched music_request.
+d	0069	song_marker	b	Set by opcode 96h, cleared at song start.
+d	07fd	noise_level	b	Set to 10h at the start of a song (also its value in the file); no instruction of the driver reads it, the same holds for R41. The other noise variables are only written, too: the speaker has no noise.
+d	07fe	noise_param_c	b	Written by opcodes 8Bh/8Ch only.
+d	07ff	noise_param_d	b	Written by opcodes 8Bh/8Ch only.
+d	0800	noise_param_a	b	Written by opcodes 8Bh/8Ch only.
+d	0801	noise_param_b	b	Written by opcodes 8Bh/8Ch only.
+d	0803	noise_voice_mask	b	Voices with noise; never used for output.
+d	0804	output_voice_mask	b	voice_mask on the speaker now; FFh = period changed, reprogram.
+d	0805	output_voice_index	b	Round-robin index 0-3.
+d	0806	music_voice_ptrs	w[4]	097F 09B3 09E7 0A1B.
+d	080e	sfx_voice_toggle	b	Alternates the two effect voices each tick.
+d	080f	music_opcode_table	cp[26]	Opcodes 80h-99h: next pattern, slide up, slide down, release, arpeggio off, pitch slide, detune, detune off, vibrato, vibrato off, noise off, noise, noise, tie, rest, transpose, stop all, jump order, end sfx, nop, nop, nop, marker, tempo, jump, request song.
+d	0843	sfx_opcode_table	cp[26]	Opcodes 80h-99h: 81 up, 82 down, 85 pitch slide, 8D hold, 8E rest, 8F transpose, 90 stop all, 91 jump order, 92 end, 98 jump, 99 request song, others nop.
+d	0877	arpeggio_ptrs	w[10]	Arpeggio tables.
+d	088b	arpeggio_data	b[52]	Semitone offsets, bit 7 = last (loop).
+d	08bf	note_periods	w[96]	PIT divisors from C1 (8E86h = 32.7 Hz) in semitones. Output masks to 13 bits, so notes with a divisor above 1FFFh sound wrong.
+d	097f	music_voice_a		VoiceState, mask 4.
+d	09b3	music_voice_b		VoiceState, mask 2.
+d	09e7	music_voice_c		VoiceState, mask 1.
+d	0a1b	music_voice_d		VoiceState, mask 8.
+d	0a4f	sfx_voice_a		VoiceState, mask 4.
+d	0a83	sfx_voice_b		VoiceState, mask 2.
+d	0ab7	instrument_table		9 x InstrumentDef selected by C0h+n.
+d	0b47	song_table	b[81]	9 x (tempo b, 4 order list pointers w); all 9 entries are the same song (03, 1503, 1505, 1507, 0).
+d	0b98	song_pattern_data		Order lists (words, 0 = jump to next word) and opcode streams of the music.
+d	16b0	sfx_table	w[68]	Effects 1-34 (code indexes 16AC+4*n; 34 is unreachable, requests above 21h are rejected) x 2 stream pointers.
+d	1738	sfx_stream_data		Opcode streams of the sound effects.
+d	0987	music_voice_a_volume	b	Field +08h of music_voice_a (VoiceState).
+d	09af	music_voice_a_transpose	b	Field +30h of music_voice_a (VoiceState).
+d	09b0	music_voice_a_enabled	b	Field +31h of music_voice_a (VoiceState).
+d	09b1	music_voice_a_sounding	b	Field +32h of music_voice_a (VoiceState).
+d	09bb	music_voice_b_volume	b	Field +08h of music_voice_b (VoiceState).
+d	09e3	music_voice_b_transpose	b	Field +30h of music_voice_b (VoiceState).
+d	09e4	music_voice_b_enabled	b	Field +31h of music_voice_b (VoiceState).
+d	09e5	music_voice_b_sounding	b	Field +32h of music_voice_b (VoiceState).
+d	09ef	music_voice_c_volume	b	Field +08h of music_voice_c (VoiceState).
+d	0a17	music_voice_c_transpose	b	Field +30h of music_voice_c (VoiceState).
+d	0a18	music_voice_c_enabled	b	Field +31h of music_voice_c (VoiceState).
+d	0a19	music_voice_c_sounding	b	Field +32h of music_voice_c (VoiceState).
+d	0a23	music_voice_d_volume	b	Field +08h of music_voice_d (VoiceState).
+d	0a4b	music_voice_d_transpose	b	Field +30h of music_voice_d (VoiceState).
+d	0a4c	music_voice_d_enabled	b	Field +31h of music_voice_d (VoiceState).
+d	0a4d	music_voice_d_sounding	b	Field +32h of music_voice_d (VoiceState).
+d	0a51	sfx_voice_a_data_ptr	w	Field +02h of sfx_voice_a (VoiceState).
+d	0a54	sfx_voice_a_ticks_left	b	Field +05h of sfx_voice_a (VoiceState).
+d	0a61	sfx_voice_a_note_slide	b	Field +12h of sfx_voice_a (VoiceState).
+d	0a71	sfx_voice_a_pitch_slide_count	b	Field +22h of sfx_voice_a (VoiceState).
+d	0a7f	sfx_voice_a_transpose	b	Field +30h of sfx_voice_a (VoiceState).
+d	0a81	sfx_voice_a_sounding	b	Field +32h of sfx_voice_a (VoiceState).
+d	0a85	sfx_voice_b_data_ptr	w	Field +02h of sfx_voice_b (VoiceState).
+d	0a88	sfx_voice_b_ticks_left	b	Field +05h of sfx_voice_b (VoiceState).
+d	0a95	sfx_voice_b_note_slide	b	Field +12h of sfx_voice_b (VoiceState).
+d	0aa5	sfx_voice_b_pitch_slide_count	b	Field +22h of sfx_voice_b (VoiceState).
+d	0ab3	sfx_voice_b_transpose	b	Field +30h of sfx_voice_b (VoiceState).
+d	0ab5	sfx_voice_b_sounding	b	Field +32h of sfx_voice_b (VoiceState).

@@ -1,0 +1,74 @@
+/* LEGGO data: dungeon entries, calendar, prices, town commands, overland map.
+   The order and sizes give every variable its original offset. */
+#include "leg.h"
+
+uint8_t tilesets_sewer[4] = {0xc, 0xd, 0xe, 0xf};  /* 8630 1 level */
+uint8_t tilesets_king[12] = {8, 0, 0x17, 0x18, 0, 0x17, 2, 0x19, 0x17, 4, 3, 2};  /* 8634 3 levels */
+uint8_t tilesets_unshrine[8] = {0x15, 0x14, 2, 9, 4, 4, 4, 4};  /* 8640 2 levels */
+uint8_t tilesets_moonhenge[8] = {0x15, 0x14, 0xa, 0xb, 0xa, 0xb, 5, 5};  /* 8648 2 levels */
+/* 8650 5 levels */
+uint8_t tilesets_dark_tower[20] = {GAME_DATA};
+/* 8664 8 levels */
+uint8_t tilesets_fagranc[32] = {GAME_DATA};
+uint8_t tilesets_guild_cellar[8] = {0xc, 0x11, 6, 9, 0xa, 0xd, 0x15, 5};  /* 8684 2 levels */
+/* 868c Entry level, room and cell per dungeon */
+DungeonEntry dungeon_entry_table[7] = {
+    {0, 0x80, 0x50, 0}, {0, 0x90, 0x50, 0}, {0, 0x50, 0x40, 0xfe}, {0, 0x70, 0x40, 0},
+    {0, 0x80, 0x40, 0}, {0, 0x80, 0x40, 0}, {0, 0x88, 0x40, 0xfe}};
+int8_t stair_level_delta[4] = {-1, 1, 1, -1};  /* 86a8 -1,1,1,-1 by exit side */
+uint8_t days_in_month[12] = {0x1f, 0x1c, 0x1f, 0x1e, 0x1f, 0x1e, 0x1f, 0x1f, 0x1e, 0x1f, 0x1e, 0x1f};  /* 86ac 1f 1c 1f 1e 1f 1e 1f 1f 1e 1f 1e 1f */
+uint8_t reagent_quantities[4] = {0, 1, 0xa, 0x64};  /* 86b8 0,1,10,100 */
+uint16_t loot_price_tiers = 0;  /* 86bc ascending price limits by story chapter */
+uint16_t shop_price_caps[15] = {0x4b, 0x7d, 0xfa, 0xfa, 0x1f4, 0x2ee, 0x3e8, 0x3e8, 0x5dc, 0x6d6, 0x7d0, 0x9c4, 0xbb8, 0xbb8, 0xbb8};  /* 86be Highest base price stocked per quest stage: 75,125,250,250,500,750,1000,1000,1500,1750,2000,2500,3000,3000,3000 */
+/* 86dc mouse rectangles of the town screen */
+HotArea town_regions[13] = {
+    {0xc4, 0xdc, 0x94, 0xac},
+    {0xdc, 0xf4, 0x94, 0xac},
+    {0xf4, 0x10c, 0x94, 0xac},
+    {0x10c, 0x124, 0x94, 0xac},
+    {0x124, 0x140, 0x94, 0xac},
+    {0x10c, 0x124, 0xac, 0xc8},
+    {0x124, 0x140, 0xac, 0xc8},
+    {8, 0x108, 0xac, 0xc8},
+    {0xb0, 0x130, 0x10, 0x70},
+    {0x130, 0x140, 0x30, 0x40},
+    {0x130, 0x140, 0x40, 0x50},
+    {0xb8, 0x128, 0x38, 0x68},
+    {7, 0x1a, 0x97, 0xaa}};
+uint16_t town_click_handlers[13] = {0x9614, 0x9618, 0x961c, 0x964f, 0x96c5, 0x9697, 0x95f9, 0x96fc, 0x9736, 0x973a, 0x973e, 0x9742, 0x9732};  /* 8744 3 portraits, split gold, inventory, pool gold, leave, item strip, cancel, page up, page down, menu line, mix */
+uint16_t town_menu_handlers[16] = {0x9af2, 0x9f1b, 0x9d16, 0x9ce7, 0x9c64, 0x9ba8, 0x9d72, 0x979b, 0x979b, 0xa119, 0xa524, 0xa993, 0xaa54, 0xab8c, 0xa58d, 0x9a03};  /* 875e Jump table by town_page_type */
+/* 877e 6 bytes per scene: commands of the 6 clickable text lines */
+TownCommand menu_line_command_sets[96] = {
+    CMD_OTHER_KEY, CMD_OTHER_KEY, CMD_OTHER_KEY, CMD_1, CMD_1, CMD_1, CMD_1, CMD_OTHER_KEY,
+    CMD_2, CMD_OTHER_KEY, CMD_ESCAPE, CMD_ESCAPE, CMD_OTHER_KEY, CMD_OTHER_KEY, CMD_1, CMD_OTHER_KEY,
+    CMD_OTHER_KEY, CMD_OTHER_KEY, CMD_OTHER_KEY, CMD_OTHER_KEY, CMD_OTHER_KEY, CMD_1, CMD_OTHER_KEY, CMD_OTHER_KEY,
+    CMD_OTHER_KEY, CMD_OTHER_KEY, CMD_OTHER_KEY, CMD_OTHER_KEY, CMD_1, CMD_OTHER_KEY, CMD_OTHER_KEY, CMD_OTHER_KEY,
+    CMD_OTHER_KEY, CMD_OTHER_KEY, CMD_1, CMD_OTHER_KEY, CMD_OTHER_KEY, CMD_1, CMD_1, CMD_2,
+    CMD_3, CMD_ESCAPE, CMD_1, CMD_2, CMD_3, CMD_4, CMD_5, CMD_ESCAPE,
+    CMD_1, CMD_2, CMD_3, CMD_4, CMD_5, CMD_ESCAPE, CMD_1, CMD_2,
+    CMD_3, CMD_4, CMD_5, CMD_ESCAPE, CMD_1, CMD_OTHER_KEY, CMD_2, CMD_ESCAPE,
+    CMD_ESCAPE, CMD_ESCAPE, CMD_1, CMD_2, CMD_3, CMD_4, CMD_5, CMD_ESCAPE,
+    CMD_1, CMD_2, CMD_3, CMD_3, CMD_ESCAPE, CMD_ESCAPE, CMD_1, CMD_1,
+    CMD_OTHER_KEY, CMD_2, CMD_2, CMD_ESCAPE, CMD_1, CMD_OTHER_KEY, CMD_2, CMD_ESCAPE,
+    CMD_ESCAPE, CMD_ESCAPE, CMD_1, CMD_2, CMD_OTHER_KEY, CMD_OTHER_KEY, CMD_OTHER_KEY, CMD_OTHER_KEY};
+uint8_t gap_34bf_87de[6] = {0x10, 0x10, 0x10, 1, 1, 1};  /* 87de  */
+TownCommand menu_line_commands[6] = {0};  /* 87e4 Commands of the 6 clickable text lines of the current page */
+/* 87ea 16 RGB DAC triples */
+uint8_t vga_overland_palette[48] = {GAME_DATA};
+int8_t grid_step_x[8] = {0, 1, 1, 1, 0, -1, -1, -1};  /* 881a N NE E SE S SW W NW */
+int8_t grid_step_y[8] = {-1, -1, 0, 1, 1, 1, 0, -1};  /* 8822  */
+int8_t grid_step_index[8] = {-16, -15, 1, 0x11, 0x10, 0xf, -1, -17};  /* 882a y*16+x delta per direction */
+SiteByte keep_sites[4] = {SITE_DELMORTIS, SITE_EBS_PASS, SITE_BOOT_HILL, SITE_HIGHTOWER};  /* 8832 Delmortis, Eb's Pass, Boot Hill, Hightower */
+/* 8836 8 sites per keep in order of priority, SITE_LIST_END ends; The King first */
+SiteByte keep_aid_priority[32] = {
+    SITE_THE_KING, SITE_EBS_PASS, SITE_BOOT_HILL, SITE_HIGHTOWER,
+    SITE_ZORENDORF, SITE_CREYNDOR, SITE_LEERCOTE, SITE_LIST_END,
+    SITE_THE_KING, SITE_DELMORTIS, SITE_BOOT_HILL, SITE_HIGHTOWER,
+    SITE_BALENHALM, SITE_GORIAH, SITE_BRODFIRD, SITE_PONGBARN,
+    SITE_THE_KING, SITE_HIGHTOWER, SITE_EBS_PASS, SITE_DELMORTIS,
+    SITE_HILLS_END, SITE_TITANSHAL, SITE_DAKS_POND, SITE_GROGHURST,
+    SITE_THE_KING, SITE_BOOT_HILL, SITE_EBS_PASS, SITE_DELMORTIS,
+    SITE_TREIHADWYL, SITE_MARTINDALE, SITE_SMATHOST, SITE_LIST_END};
+uint16_t donation_costs[3] = {0x64, 0x3e8, 0x2710};  /* 8856 100, 1000, 10000 gold */
+uint16_t donation_men[3] = {5, 0x32, 0x1f4};  /* 885c 5, 50, 500 men */
+uint8_t horse_prices[4] = {0, 0xa, 0x32, 0x64};  /* 8862 0, 10, 50, 100 gold */

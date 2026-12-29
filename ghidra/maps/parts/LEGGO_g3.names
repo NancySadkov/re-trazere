@@ -1,0 +1,30 @@
+# names for LEGGO 5396-74f0
+d	1000:0693	present_flags	PresentFlags	bit7 action bar dirty (176 rows), bit6 message area dirty (200 rows), bit0 message area cleared
+d	34bf:0215	room_state_flags	RoomStateFlags	80 room untouched since entry, 40 first visit: generate contents, 20 previous room was untouched, 10 party fleeing/retreating to entrance, 08 boss requested by trigger 14h
+d	34bf:0510	locked_door_table	LockedDoor[271]	LockedDoor records; an entry with bit7 in dungeon_level ends the list
+d	34bf:094e	random_room_door_locks	b[4]	Template number of the adjoining fixed room per side N,E,S,W of a generated room, bit7 none. Its door objects are shared with that room
+d	34bf:4fd0	room_fixtures	RoomObject[14]	furniture of the room
+d	34bf:500a	room_doors	RoomObject[14]	doors of the room
+d	34bf:7610	door_other_side_xor	b[4]	per side N,E,S,W: XOR that turns the packed cell of a door into the cell seen from the neighbouring room (y 0<->8, x 0<->8)
+d	34bf:12f6	floor_items_db	b[4096]	FloorRecord store: header, then piles {cell, entries-1, (item, count)...}; the current room is the last record
+d	34bf:6df8	powers_of_ten	ulong[8]	1..10000000
+d	1d47:799c	tile_property_table	TileProperty[256]	2 bytes per tile: +0 graphic, bit7 solid; +1 colour map, ff = drawn from the room seed
+f	1000:5929	get_neighbour_exit_mask		IN: CX,BP=neighbour square (x,y), DI=side. OUT: DL=mask of 6 exit positions in bits 7-2, door type in bits 1-0; 78h for a neighbouring corridor that is revealed, 0 if outside the map or hidden. If the neighbour is an untransformed fixed room its template number is stored in random_room_door_locks[side] (34bf:094e), so that door state is shared with it
+f	1000:5cc5	pick_up_floor_item		IN: CL=cell position, DI=hero. Takes the last item of the pile into the highest-numbered empty inventory slot (scan from 0fh down) and makes it the held slot; gold 5dh takes no slot. OUT: AL=0 taken (code in cs:066f), 1 no pile, ff inventory full
+d	1d47:0000	fixed_icon_colours	b[3]	colour map of the pack, map and flee icons (draw_dungeon_hud)
+d	4176:1f40	back_buffer_plane1	w	4000 words; the number 1f40h is also used as distance between planes (603c)
+d	4176:3e80	back_buffer_plane2	w	4000 words; the number 3e80h is also the word count of the whole buffer (60a5)
+d	4176:7d00	video_convert_table	b	conversion tables behind the four planes: Tandy colour remap b[256], or CGA word tables of planes 1 and 0
+d	1ca3:03b2	pointer_sprite_tandy_src	w	Tandy pointer pictures (140h bytes), copied to 02b2 at startup
+d	1d47:97aa	fixed_icon_pos	ScreenXY[3]	pack, map and flee icons
+d	34bf:6de6	quick_item_pos	ScreenXY[3]	icons of the selected item, weapon and off-hand item
+d	34bf:7a46	quick_tile_save	b[960]	Background under the 3 quick item icons: 20 rows x 16 bytes each (two words of planes 3,2,1,0). In animated scenes (b47f): {animation id, script position} pairs of the active animations, ffff ends
+f	1000:2016	load_dungeon_fixture_gfx		Loads PACS\F<n>.PAC (digit from cs:208b[dungeon], clamp 7) to seg 29f4:0000 and PACS\F2.PAC to work buffer; copies common 0x888 words to 29f4:8bea, then the per-dungeon variant blocks chosen by cs:2093 / cs:209b (0xfa8 bytes each). The three CS tables are shown as floor_items_db + 0d95h, 0d9dh and 0da5h: same offset in the wrong segment; they are dungeon_fixture_file_digit, fixture_variant_block_a and fixture_variant_block_b
+f	1000:5522	shape_wall_tiles		Replaces every solid wall c0 by c1-cb according to the open tiles to the left, above and diagonally (c1 = only the diagonal tile is void with a closed colour map, c2 = the diagonal tile is open). Shown oddly: cell + 4e3dh is room_tiles[cell - 1], cell + 4e33h is room_tiles[cell - 11], and health_column_save + 2b7h is 1d47:799d, the colour map bytes of tile_property_table (ES = 1d47)
+f	1000:5e3b	floor_find_pile		IN: CL=cell position. OUT: ZF=1 found, SI=first pile of the current room, BX=offset of the pile. 12fah is floor_items_db + the 4 byte record header
+f	1000:63b2	animate_corner_mascot		Per tick: if no animation runs, 1/32 chance to start sequence (tick&0f)+4; otherwise steps one frame and blits the 4 moving parts (table 1d47:a668) of the top-left demon into the background buffer. Purely decorative. level_exp_table + 10 is 1d47:a704 MASCOT_SEQUENCES (offsets of the frame lists), same offset in the wrong segment
+f	1000:656b	save_health_columns		Saves the 16x27 health-head columns beside the 4 portraits from the background buffer to DS:76e6 (d8h bytes each). floor_items_db + 22ch is the screen offset HEALTH_COLUMN_OFFSET; missile_half_step_y + 0fh is health_column_steps - 1, indexed 6, 4, 2 (the step read with index 0 is not used)
+f	1000:65a3	restore_health_columns		Inverse of save_health_columns, same odd addresses
+f	1000:66d4	draw_health_head		IN DI=hero CX=x BX=y DX=0 for the topmost head. 16x9 head from 1d47:a3d6: grey when Luck(+1c)>=5, +48h (a41e) green when 1..4, +90h (a466) red when 0; with DX=0 and even level the gold half-step head (+d8h, a4ae) is used
+f	1000:5f2f	compose_frame		copies the play area of the work screen to the compose screen 4176 and advances/draws the scrolling message panel (rows 176-199, 38 columns). Offsets shown as data of the wrong segment: floor_items_db + 88ah is MSG_PANEL_OFFSET, room_templates[6].tiles + 10 is PLANE2, quick_tile_save + 2bah is PLANES_END
+f	1000:5c87	find_adjoining_door_record		IN: SI=door object. OUT: SF=0 and BX=object word in the neighbouring fixed room template for the same door (so the state is shared), AL=template; SF=1 if that room is not fixed. AL=ff none. BX is first the side of the door (0 north, 1 east, 2 south, 3 west), then the object

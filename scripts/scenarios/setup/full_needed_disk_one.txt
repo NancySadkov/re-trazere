@@ -1,0 +1,5 @@
+# one 1.44 MB disk is needed: the text
+full
+disk a 720 dist1
+disk a 720 dist2
+keys enter y down*2 enter n enter

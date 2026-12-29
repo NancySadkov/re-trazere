@@ -1,0 +1,6 @@
+# a wrong dictionary size: explode refuses
+full
+disk a 720 dist1
+disk a 720 dist2
+damage LEGEND01.TZF 41 09
+keys enter y down*3 enter y y up*2 enter enter enter y enter enter

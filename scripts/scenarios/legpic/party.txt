@@ -1,0 +1,4 @@
+# after SELECT there is a party in the save block: only the first picture
+set load saves/new_game.sav
+shot start
+wait exit

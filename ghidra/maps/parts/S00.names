@@ -1,0 +1,252 @@
+# S00 - functions, labels, data (tag SM)
+f	0000	sound_driver_dispatch		Far entry. IN: AH=function 0-0Dh, other registers per function. Switches to a private 256-byte stack and calls sound_function_table[AH]. AH=2 (tick) is special: if the driver is busy only sets tick_pending, else runs driver_tick. Other functions poll the busy flag 10 times (CF=1 if still busy). AH>=0Eh returns CF=1. OUT: AX=driver_result, CF=1 on error/not available; all other registers preserved. No function returns a value outside AX/CF. The bit arithmetic with 0x4000..4 in the C is PUSHF/POPF and register restore, not driver logic. The RETURN_FROM_ values are the return addresses on the private stack (top 0C9Ah).
+f	00f4	api_unavailable		AH=2 table slot (never reached through the dispatcher, AH=2 is handled before): STC.
+f	00fc	api_init		AH=0. IN: AL=device bits 1 AdLib, 2 Sound Blaster samples, 4 Roland MT-32 (1 and 4 together are rejected); AL bit 80h = only change data banks of the devices already active; DX:CX=music bank (devices 1/4), ES:BX=sample/effect bank (device 2). Probes the devices. OUT: AL=devices that work, CF=1 if none. The game uses AL=1 (LBOOT/LEGGO, sound 0) and AL=4 (sound 1).
+f	01c6	api_play		AH=1. IN: AL=song number in the bank, bit 80h=loop; BL=first voice (MIDI channel offset; LBOOT 0, LEGGO music 1, effects 7). With device 2 active first tries sb_start_effect(AL); if the effect entry flag byte is 0 no music part is started. OUT: CF=0 started.
+f	0206	driver_tick		AH=2. No inputs. Runs sb_sequencer_tick (device 2) and music_tick (devices 1/4). Songs are timed for 50 calls per second (5D38h PIT clocks per call); LBOOT calls it at 54.6 Hz.
+f	0225	api_stop_all		AH=3. No inputs. Stops samples and all songs, silences all voices.
+f	024a	api_stop_song		AH=4. IN: AL=song number to stop, or bit 80h + first-voice value to stop songs started with that BL. OUT: CF=0 if something was stopped. For the sample player AL bit 80h always stops it.
+f	0295	api_is_playing		AH=5. IN: AL as in AH=4. OUT: CF=0 playing, CF=1 not playing.
+f	02de	api_set_voice_volume		AH=6 (devices 1/4). IN: AL=voice 0-8 (0-10 in rhythm mode), BL=volume 0-FFh, 80h = 100%. Used at the next level update.
+f	02eb	api_set_voice_pitch		AH=7. IN: AL=9 with device 2: BX=sample pitch scale; otherwise AdLib AL=voice, BX=pitch scale 8.8 fixed (0100h = 1.0). CF=1 on Roland only.
+f	0310	api_silence_voices		AH=8. IN: BX=mask bits 0-8 = voices, bit 9 = sample channel. Volume 0 + key off (AdLib) or all-notes-off (Roland). 0x200 = bit 9 = SONG_VOICES_SAMPLE_BIT in the high byte.
+f	0342	api_get_song_voices		AH=9. IN: AL=song number, BL=first voice used to start it. OUT: AX=mask of voices the song touched (bit 9 = sample playing), CF=1 not found. Quirk: 0 is stored when only the sample part matches. 0x200 = bit 9 = SONG_VOICES_SAMPLE_BIT in the high byte.
+f	0397	api_shutdown		AH=0Ah. No inputs. api_stop_all, unhooks the SB interrupt, forgets the banks, active_devices=0.
+f	03d3	api_set_roland_pan		AH=0Bh, Roland only. IN: AL=voice 0-8, BL=pan 0-7Fh (MIDI controller 0Ah).
+f	03e0	api_set_roland_reverb		AH=0Ch, Roland only. IN: AL bits 4-5 = reverb mode 0-3, bits 0-2 = time; BL=level 0-7. Sends sysex to system area 10 00 01.
+f	03ee	api_set_pitch_bend		AH=0Dh, devices 1/4. IN: AL=voice, BX=14-bit pitch bend (2000h = centre).
+f	0408	stop_all_songs		Silences all voices of the music device and clears active/voice mask in all 9 song slots.
+f	0453	stop_matching_songs		IN: AL=song number (must be < bank count) or 80h+first voice. Clears the slot, silences its voices. OUT: CF=0 if any matched.
+f	050b	find_playing_song		IN: AL as stop_matching_songs. OUT: CF=0 if a slot matches.
+f	056d	store_voice_volume		IN: AL=voice, BL=volume -> channel_volumes. CF=1 if voice out of range (9, or 11 in rhythm mode).
+f	058a	store_voice_pitch		IN: AL=voice, BX=8.8 scale -> voice_pitch_scale.
+f	05a9	adlib_silence_voices		IN: BX=voice mask. Volume 0 + key off for each set bit.
+f	05ce	get_song_voice_mask		IN: AL=song, BL=first voice. OUT: driver_result=voice mask, CF=1 not found.
+f	0cb0	music_tick		Calls tick_song_slot for slots 0-8 (last by fall-through).
+f	0ce2	tick_song_slot		IN: BP=slot index. If active, decrements ticks_to_event and at 0 runs song_process_events.
+f	0cfc	song_process_events		IN: BP=SongSlot. Executes due MIDI events; restarts the song when finished with the loop flag; converts the next delta (MIDI ticks x tick_clocks / 5D38h) to 16.16 driver ticks.
+f	0d3d	song_step_events		Executes events of the current track until one has a non-zero delta. OUT: AX=delta to wait (DX high word). Handles running status, sysex F0/F7 (skipped), meta FF and channel events.
+f	0da9	skip_sysex_event		Skips a variable-length sysex.
+f	0db2	handle_meta_event		FF 2F end of track; FF 51 tempo -> set_tempo; FF 7F with id 00 00 3F (AdLib) -> adlib_custom_event; all others skipped.
+f	0e4f	adlib_custom_event		IN: AX=code, BX=data. 1 = set voice timbre (voice byte + 28 parameters), 2 = melodic/rhythm mode (byte), 3 = pitch bend range (byte). OPL calls even for Roland.
+f	0ea1	adlib_channel_event		IN: AX=status byte. Voice = low nibble + first voice, ignored if >=11. 8x note off, 9x note on, Ax volume (byte 2), Dx volume (byte 1), Ex pitch bend; Bx and Cx ignored. Advances by midi_event_data_sizes.
+f	0f68	adlib_pitch_bend_call		IN: AL=voice, BX=bend. C-style call of opl_set_voice_pitch.
+f	0f73	adlib_note_on_event		IN: AX=voice, CX=note, DX=velocity. Velocity 0 = key off; else set volume, key off, key on.
+f	0fbf	song_schedule_next_track		Reads the next delta, adds it to the track event time and picks the track with the smallest time; when all tracks are finished sets finished=1, active=0. OUT: DX:AX=delta to that event (0 when finished). Note: current_track (+12h) is read but never updated, so timing is only right for single-track (format 0) songs - all bank songs seen are format 0. Driver bug: the end-of-track test at 0fc2 reads the low byte of status_ptr itself, not the status byte it points to.
+f	10a1	set_tempo		IN: DX:AX=microseconds per quarter note, BX=ticks per quarter. tick_clocks = usec/1000*1194 / division (PIT clocks per MIDI tick; 1 if BX=0).
+f	10dc	song_start_playback		Resets track 0, default tempo 7A120h (120 BPM), runs the first events, sets active=1. 500000 = DEFAULT_TEMPO_HI:DEFAULT_TEMPO_LO, microseconds per quarter note.
+f	1113	adlib_init		IN: DX:CX=music bank, AL=0 full init / non-zero bank only. Normalizes the bank pointer, reads the optional default volume byte after the offset table into the 9 channel volumes, probes OPL at 388h (CF=1 none), silences 11 voices and frees the song slots.
+f	11a5	parse_midi_file		IN: AX=0 or 1 (skip the 'c' pack byte), BP=SongSlot. Reads MThd (length, track count, division), builds track pointers and first deltas/status.
+f	1251	find_track_chunks		IN: AX=track count, BX=first MTrk offset. Fills track_pos[] (chunk start + 8).
+f	127b	read_varlen		IN: BP=slot (track_pos_ptr). Reads a MIDI variable-length value and advances the track. OUT: DX:AX=value, BX=new position.
+f	12b3	read_be_dword		IN: BX=song offset. OUT: DX:AX=big-endian dword.
+f	12cf	read_be_word		IN: BX=song offset. OUT: AX=big-endian word.
+f	12df	read_song_byte_si		IN: SI=song offset. OUT: AL. Handles packed songs.
+f	12f7	read_song_byte_di		IN: DI=song offset. OUT: AL.
+f	130f	read_song_byte_bx		IN: BX=song offset, ES=song segment, BP=slot. OUT: AL. Packed songs ('C'/'c' first byte): 256 byte-pair words at +1, one code byte per 2 output bytes from +201h.
+f	1348	start_song		IN: AL=song number + 80h loop, BL=first voice. Looks up the dword offset in the bank (word count, then dwords), takes a free slot of 9, clears it and starts it. OUT: CF=1 bad number or no slot.
+f	13ec	open_song_slot		IN: AX=slot index, BL=first voice. parse_midi_file + song_start_playback.
+f	1666	opl_write_slot_level		C args (slot). KSL/total level register 40h+slot from slot params, voice volume and channel volume (channel_volumes*level >>7 , max 3Fh). Like AdLib SDK SndSKslLevel.
+f	1755	opl_write_slot_waveform		C args (slot). Register E0h: wave select 0-3 if wave_select_enable.
+f	1795	opl_write_slot_am_vib_multi		C args (slot). Register 20h: AM, vibrato, sustain type, KSR, multiple.
+f	17ec	opl_write_slot_sustain_release		C args (slot). Register 80h.
+f	182d	opl_write_slot_attack_decay		C args (slot). Register 60h.
+f	186e	opl_write_feedback		C args (slot). Register C0h for modulator slots: feedback*2 + connection (inverted FM flag).
+f	18b7	opl_write_slot_all		C args (slot). Writes every register of a slot.
+f	18f8	opl_write_slot_param		C args (slot, param 0-17). Writes the register that contains one parameter.
+f	19ba	opl_set_slot_param		C args (slot, param, value). Stores in slot_params and writes it. No caller found.
+f	19e1	opl_note_off		C args (voice). Clears the key-on bit (B0h+voice) or the rhythm bit; marks the voice in the slot's voice mask.
+f	1a59	opl_note_on		C args (voice, note). note-12 (min 0); melodic: key-on via opl_update_frequency; rhythm voices 6-10: tom/snare tuning and rhythm bit in BDh.
+f	1b16	opl_set_voice_pitch		C args (voice, bend 0-3FFFh) -> voice_pitch_bend, updates the frequency.
+f	1b6d	opl_set_voice_volume		C args (voice, volume 0-7Fh) -> voice_volume, rewrites the level of its slots.
+f	1bfb	opl_set_voice_timbre		C args (voice, ptr to 28 words: 13 modulator, 13 carrier, 2 wave selects).
+f	1ca1	opl_detect_and_reset		IN: AX=port (388h). Probes and resets the chip. OUT: CF=1 not found.
+f	1cad	opl_reset		Clears registers 01-F5h, resets bend/note/volume tables, melodic mode, bend range 1, wave select on.
+f	1d13	opl_set_rhythm_mode		IN: AL=0 melodic (9 voices), else rhythm (11 voices).
+f	1d2d	opl_init_mode		C args (mode). Sets mode, default tom (18h) and snare (1Fh) notes for rhythm, reloads default timbres.
+f	1d8d	opl_load_default_timbres		Default modulator/carrier parameters for all 18 slots plus percussion slots in rhythm mode.
+f	1e34	opl_set_slot_params_bytes		C args (slot, ptr to 13 bytes, wave). Widens to words, calls opl_set_slot_params.
+f	1e64	opl_set_slot_params		C args (slot, ptr to 13 words, wave). Stores 14 bytes in slot_params and writes all registers.
+f	1e9a	opl_set_global_params		IN: AL=AM depth, BL=vibrato depth, CL=note select.
+f	1eac	opl_write_note_select		Register 08h.
+f	1ec0	opl_write_rhythm_reg		Register BDh: AM/vibrato depth, rhythm enable, percussion key bits.
+f	1eea	opl_set_bend_range		IN: AX=semitones, clamped to 1-12.
+f	1f01	opl_enable_wave_select		IN: AL. Register 01h bit 20h; clears E0h registers.
+f	1f33	opl_update_frequency		IN: AX=voice. Recomputes A0h/B0h from note, bend and key bit; saves the B0h shadow.
+f	1f67	opl_probe		Timer-1 test on status register. OUT: CF=0 AdLib present. Register/value pairs are the OPL_WRITE_TIMER_... constants of the listing (60h = mask both timers, 21h = start timer 1 with timer 2 masked).
+f	1fae	add_event_delay		IN: DX:AX 16.16 ticks added to [BP+74h].
+f	220c	opl_set_frequency		C args (voice, note, bend, key bit). F-number from bend*voice_pitch_scale*bend_range and f_number_table, 16 steps per semitone. OUT: AX=B0h value. The switch is a computed jump into 11 ADD instructions: OPL_BEND_JUMP_BASE - 2*n adds the bend step n times in total, i.e. it is a multiplication by opl_bend_range (1-12).
+f	22e3	opl_write		IN: AH=register, AL=value. With the standard 6 + 17+ read delays.
+f	2319	opl_read_status		OUT: AL=status.
+f	231f	sb_start_effect		IN: AL=effect number. Reads EffectEntry (AL+1)*4 in the sample bank: +0 script offset, +2 flags (returned in driver_result: non-zero = also start a music song), +3 signed pitch offset. Resets the script state. OUT: CF=1 bad number.
+f	2384	sb_sequencer_tick		Once per tick: jumps through effect_mode_table[effect_mode]. 20h (SCRIPT_FIRST_NOTE) and up are notes.
+f	23e6	sb_script_run		effect_mode=0; executes script bytes: >=20h = play a note, <20h = command via effect_command_table (0-8). Commands: 0 n note length, 1 rest, 2 n ticks per unit, 3 restart current pattern, 4 n call sequence n, 5 return/stop, 6 w n s slide, 7 n select sample, 8 stop sample.
+f	240d	effect_cmd_random_base		Orphan handler (no table entry): byte -> effect_random_base. 20h (SCRIPT_FIRST_NOTE) and up are notes.
+f	2429	effect_cmd_random_note		Orphan handler: random value 0-3FFFh + effect_random_base*100h, then waits. The value is not used further (result dropped, speaker version removed). The listing also shows cases 1-8 inside this function. 20h (SCRIPT_FIRST_NOTE) and up are notes.
+f	251c	effect_cmd_note_glide		Orphan handler: glide between two note codes over the note length (effect_glide_value/step).
+f	256b	effect_play_note		IN: AL=note code 20h+. Looks up note_sample_rates and starts the selected sample; loads the wait counters.
+f	2591	random_next		32-bit shift register with XOR 1D872B45h when bit 31 was 0. OUT: DX:AX=random_state.
+f	25ad	speaker_on		Port 61h OR 3. No caller (speaker back end removed).
+f	25b4	speaker_off		Port 61h AND FCh. No caller.
+f	25bb	speaker_set_frequency		IN: AX=divisor of the PIT clock 1193182 Hz (not a frequency). speaker_divisor = AX*256 / speaker_clock_scale goes to PIT channel 2; the scale is a pitch factor like voice_pitch_scale, 100h = 1.0 is its only value, so the divisor is AX itself. Scale 0: AX*256, low word. No caller.
+f	25ea	sb_init		IN: ES:BX=sample bank, AL=0 full init. Resets the DSP at 220h, turns the speaker on (D1h), hooks IRQ7. OUT: CF=1 no card.
+f	261d	sb_shutdown		Halts DMA, restores the IRQ7 vector.
+f	2634	sb_stop_sample		DSP D0h (halt DMA) if a sample is playing. OUT: CF=1 nothing was playing.
+f	264b	sb_is_sample_playing		OUT: CF=0 playing. No caller.
+f	2657	sb_set_pitch_scale		IN: BX=8.8 scale; shares word 0 of voice_pitch_scale.
+f	265c	sb_reset_dsp		Reset pulse on 226h, waits for AAh on 22Ah. OUT: CF=1 no DSP.
+f	268d	sb_play_sample		IN: AL=sample number (AND 7Fh), BX=rate in Hz. SampleEntry = 6 bytes at [bank+2]+6*n: offset, segment, length. rate = BX*(pitch scale + signed effect pitch)>>8. DSP 40h time constant, DMA channel 1, DSP 14h 8-bit output, split at 64K pages. Pops ES pushed at its entry. CF=1 error. 1000000 = USEC_PER_SEC_HI:USEC_PER_SEC_LO.
+f	27da	sb_set_sample_rate		IN: AX=rate Hz. DSP 40h, constant = -(1000000/rate). 1000000 = USEC_PER_SEC_HI:USEC_PER_SEC_LO.
+f	27f2	sb_write_dsp		IN: AL=byte to 22Ch after waiting for ready. OUT: CF=1 timeout.
+f	2811	sb_read_dsp		OUT: AL=byte from 22Ah, CF=1 timeout. No caller.
+f	282c	sb_hook_irq		Saves INT 0Fh (IRQ7) once and installs sb_irq_handler.
+f	285e	sb_irq_handler		IRQ7: acknowledges DSP, queues the next DMA block or ends the sample and masks IRQ7.
+f	292a	sb_unhook_irq		Restores INT 0Fh if it was hooked.
+f	293d	dma_program_channel1		IN: AX=offset, DL=page, CX=length-1. Single transfer, memory to device.
+f	2a03	roland_init		IN: DX:CX=music bank, AL=0 full init / non-zero bank only. Resets the MPU-401 (330h/331h), UART mode, all notes off on 16 channels; if the bank has a sysex block (dword offset 2 bytes after the offset table; only R00.BIN) uploads system area, 8 patch-temp parts, 64 timbres, 128 patches and 85 rhythm keys. OUT: CF=1 no interface. The offsets +4/+6 count from 2 bytes before the end of the offset table: the sysex block pointer is the dword 2 bytes behind the table.
+f	2abb	delay_65536		Busy loop.
+f	2ac4	mpu_reset		Drain input, wait ready, commands FFh and B9h. OUT: CF=1 failure.
+f	2ae4	roland_channel_event		IN: AX=status byte. MIDI channel = low nibble + first voice, ignored if >=11. Note off/on here; 2 (aftertouch) is skipped by a patched jump; others continue in roland_control_change.
+f	2b35	roland_aftertouch_dead		Unreachable: Ax -> voice_velocity. 0xc0 = MIDI_PROGRAM_CHANGE in the shared tail.
+f	2b4e	roland_control_change		Bx: sends status and 2 data bytes; Cx: program change with 1 data byte; marks the voice mask. Jumps to roland_pitch_wheel_event otherwise.
+f	2bac	roland_channel_pressure_dead		Unreachable: Dx -> voice_velocity.
+f	2bc3	roland_pitch_wheel_event		Ex: sends status and 2 data bytes; common exit advancing the track pointer.
+f	2bff	roland_send_pitch_bend		IN: AL=voice 0-based, BX=14-bit bend.
+f	2c19	roland_note_on		IN: AX=MIDI channel, CX=note, DX=velocity. Velocity 0 = note off; else sends note off, then note on with velocity*channel_volumes[channel-1]/128 (max 7Fh).
+f	2cb2	roland_note_off		IN: AL=channel, BL=note. Sends 8x note 0. Quirk: tests BX>=9 after DEC BL.
+f	2ce3	roland_silence_voices		IN: BX=voice mask. Controller 7Bh (all notes off) on channels 1-9.
+f	2d07	roland_set_pan		IN: AL=voice (max 8), BL=pan (clamped 7Fh). Controller 0Ah on channel voice+1.
+f	2d29	roland_set_reverb		IN: AL packed mode/time, BL level (clamped 7). Uses roland_send_reverb.
+f	2d55	roland_send_timbres		IN: BL=first, CX=count. Loop.
+f	2d61	roland_send_timbre		Address 08 (2n) 00, F6h bytes from ES:DI.
+f	2d73	roland_send_patches		IN: BL=first, CX=count. Loop.
+f	2d7f	roland_send_patch		Address 05 + n*8, 8 bytes.
+f	2d98	roland_send_patch_temps		IN: BL=first, CX=count. Loop.
+f	2da4	roland_send_patch_temp		Address 03 00 + n*10h, 16 bytes.
+f	2dc3	roland_send_rhythm_keys		IN: BL=first, CX=count. Loop.
+f	2dcf	roland_send_rhythm_key		Address 03 01 10 + n*4, 4 bytes.
+f	2ded	roland_send_system_area		Sends the 5 system area pieces (23 bytes from ES:DI).
+f	2dfd	roland_send_master_tune		10 00 00, 1 byte.
+f	2e08	roland_send_reverb		10 00 01, 3 bytes (mode, time, level).
+f	2e14	roland_send_partial_reserve		10 00 04, 9 bytes.
+f	2e20	roland_send_midi_channels		10 00 0D, 9 bytes.
+f	2e2c	roland_send_master_volume		10 00 16, 1 byte.
+f	2e38	mpu_leave_uart		Sends FFh twice. No caller.
+f	2e43	mpu_clear_and_reset		Commands B9h, FFh, B9h. No caller.
+f	2e53	mpu_enter_uart		Command 3Fh. OUT: AX=0 on failure.
+f	2e59	roland_send_sysex		IN: ES:DI=data, CX=length, DL:AH:AL=address. Sends F0 41 10 16 12, address, data, checksum, F7. DI advances. Quirk: first sends command DFh.
+f	2eae	mpu_send_command		IN: AH=command to 331h, waits for ACK FEh. OUT: AX=0 on timeout/no ACK. Port 330h = PORT_MPU_COMMAND - 1, the data port.
+f	2ede	mpu_send_byte_far		Far wrapper of mpu_send_byte. No caller.
+f	2ee2	mpu_send_byte		IN: AL=byte to 330h after waiting for DSR; dropped on timeout. Port 330h = PORT_MPU_COMMAND - 1, the data port.
+f	2efc	mpu_drain_input		Reads one byte once available. OUT: CF=1 timeout. Port 330h = PORT_MPU_COMMAND - 1, the data port.
+f	2f0f	mpu_wait_ready		OUT: CF=0 ready to accept output.
+l	23a0	effect_wait_step		Mode 0-5/7/8: counts down effect_unit_counter, then effect_length_counter; script_run when both are 0.
+l	2403	effect_cmd_note_length		Command 0 n.
+f	2414	effect_store_mode_wait		Unreferenced: saves script pointer and mode, reloads the counters.
+l	243b	effect_cmd_rest		Command 1: wait one note length.
+l	244d	effect_cmd_tempo		Command 2 n: ticks per length unit (n+1).
+l	2457	effect_cmd_loop_pattern		Command 3: restart the current sequence.
+l	2483	effect_cmd_call		Command 4 n: push position, run sequence n.
+l	2462	effect_cmd_return		Command 5: return; at the top level stop the effect.
+l	24b8	effect_cmd_slide		Command 6: word rate, count, signed step; plays the sample and enters mode 6.
+l	24d8	effect_mode_slide		Mode 6 tick: re-programs the sample rate, adds effect_slide_step.
+l	250e	effect_cmd_select_sample		Command 7 n.
+l	2516	effect_cmd_stop_sample		Command 8.
+d	00d8	sound_function_table	cp[14]	AH 0-0Dh: init, play, (tick), stop all, stop song, is playing, voice volume, voice pitch, silence voices, get voices, shutdown, Roland pan, Roland reverb, pitch bend.
+d	00fa	active_devices	b	bit0 AdLib, bit1 Sound Blaster, bit2 Roland.
+d	00fb	effect_result	b	0 = the sample player handled the request, FFh = not.
+d	0604	current_slot_index	w	Song slot being processed (used to credit voice masks).
+d	0606	song_slot_ptrs	w[9]	Pointers to the 9 SongSlot records.
+d	0618	song_slots	b[1296]	9 x SongSlot (90h bytes).
+d	0b28	midi_event_data_sizes	w[7]	2,2,2,2,1,1,2 data bytes for 8x..Ex.
+d	0b36	timbre_event_words	w[28]	Timbre parameters collected from a meta event.
+d	0b6e	voice_velocity	w[11]	Last velocity/volume per voice.
+d	0b84	music_bank_offset	w	Normalized bank pointer. Bank at music_bank_segment:here: +0 word song count (byte used), +2 n x dword offset:segment.
+d	0b86	music_bank_segment	w	Normalized bank pointer.
+d	0b88	driver_result	w	Returned in AX. AL=device bits after init.
+d	0b8a	scratch_delta_lo	w	Delta low word, also song offset during parsing.
+d	0b8c	scratch_loop_index	w	Voice/track loop counter.
+d	0b8e	earliest_track	w	Track selected by song_schedule_next_track.
+d	0b90	scratch_tempo_lo	w	set_tempo temporary.
+d	0b92	scratch_tempo_hi	w	set_tempo / delay temporary.
+d	0b94	scratch_byte	b	Song number / saved AH.
+d	0b96	caller_ss	w	SS of the caller.
+d	0b98	caller_sp	w	SP of the caller.
+d	0b9a	roland_reverb_bytes	b[3]	Mode, time, level for sysex (bottom of the private stack).
+d	0c9a	saved_flags	w	Flags across the stack switch; the private stack grows down from here.
+d	0c9c	driver_busy	b	FFh while a function runs.
+d	0c9d	tick_pending	b	A tick arrived while busy.
+d	0c9e	voice_bit_masks	w[9]	1,2,4..100h.
+d	1419	rhythm_key_bits	b[5]	BDh bits of voices 6-10: 10 08 04 02 01.
+d	141e	opl_slot_offsets	b[18]	Register offset of each operator slot.
+d	1430	opl_slot_is_carrier	b[18]	1 = carrier.
+d	1442	slot_voice_melodic	b[18]	Voice of each slot, melodic mode.
+d	1454	slot_voice_rhythm	b[18]	Voice of each slot, rhythm mode.
+d	1466	opl_port	w	388h.
+d	1468	opl_bend_range	w	1-12 semitones.
+d	146a	voice_pitch_bend	w[9]	2000h = centre.
+d	147c	opl_voice_count	w	9 or 11.
+d	147e	slot_param_words	w[14]	Temporary widened parameters.
+d	149a	wave_select_enable	b	20h or 0.
+d	149b	rhythm_keys_down	b	Percussion bits currently on.
+d	149c	voice_note	b[9]	Note per voice (12 lower than MIDI).
+d	14a5	voice_key_on	b[9]	20h if key on.
+d	14ae	voice_b0_shadow	b[9]	Last B0h+voice value.
+d	14b7	voice_volume	b[11]	0-7Fh.
+d	14c2	default_modulator_params	b[14]	OplSlotParams.
+d	14d0	default_carrier_params	b[14]	OplSlotParams.
+d	14de	default_bass_modulator_params	b[14]	Slot 0Ch in rhythm mode.
+d	14ec	default_bass_carrier_params	b[14]	Slot 0Fh.
+d	14fa	default_snare_params	b[14]	Slot 10h.
+d	1508	default_tom_params	b[14]	Slot 0Eh.
+d	1516	default_cymbal_params	b[14]	Slot 11h.
+d	1524	default_hihat_params	b[14]	Slot 0Dh.
+d	1532	slot_params	b[252]	18 x OplSlotParams.
+d	162e	opl_am_depth	b	BDh bit 80h.
+d	162f	opl_vibrato_depth	b	BDh bit 40h.
+d	1630	opl_note_select	b	08h bit 40h.
+d	1631	rhythm_mode	b	0 melodic, else percussion.
+d	1632	voice_slots_melodic	b[18]	9 x (modulator, carrier) slot numbers.
+d	1644	voice_slots_rhythm	b[22]	11 x (modulator, carrier or FFh).
+d	165a	channel_volumes	b[11]	80h = 100%; first 9 replaced by the volume byte of the AdLib bank.
+d	1fb6	voice_pitch_scale	w[11]	8.8 scale per voice; entry 0 also scales Sound Blaster samples.
+d	1fcc	f_number_table	w[192]	12 semitones x 16 fine steps.
+d	214c	note_octave_table	b[96]	note / 12.
+d	21ac	note_semitone_table	b[96]	note mod 12.
+d	23c2	effect_command_table	cp[9]	Script commands 0-8.
+d	23d4	effect_mode_table	cp[9]	All effect_wait_step except mode 6 = effect_mode_slide.
+d	2964	old_irq7_vector	fp	Previous INT 0Fh.
+d	2968	sb_sample_active	b	FFh while DMA output runs.
+d	296a	sample_segment	w	Current DMA source segment.
+d	296c	sample_offset	w	Current DMA source offset.
+d	296e	sample_remaining_lo	w	Bytes left.
+d	2970	sample_remaining_hi	w	Bytes left, high word.
+d	2972	sample_rate	w	Hz.
+d	2974	dma_block_length	w	Bytes in the block - 1.
+d	2976	effect_pitch_offset	sb	Signed 1/256 added to the pitch scale.
+d	2978	speaker_divisor	w	Unused speaker back end.
+d	297a	random_state_lo	w	Seed CDEFh.
+d	297c	random_state_hi	w	Seed 89ABh.
+d	297e	effect_script_ptr	w	Position in the script (sample bank segment).
+d	2980	effect_note_rate	w	Rate of the last note.
+d	2982	effect_slide_rate	w	Rate during a slide.
+d	2984	speaker_clock_scale	w	0100h; unused back end.
+d	2986	effect_glide_value	w	Glide position.
+d	2988	effect_glide_step	w	Glide step per tick.
+d	298a	effect_unit_ticks	b	Ticks per length unit - 1.
+d	298b	effect_unit_counter	b	Counts effect_unit_ticks.
+d	298c	effect_note_length	b	Length units.
+d	298d	effect_length_counter	b	Counts effect_note_length.
+d	298e	effect_random_base	b	Initially 64h.
+d	298f	effect_slide_count	b	Steps left.
+d	2990	effect_slide_step	sb	Added to the rate per tick.
+d	2991	effect_mode	b	Index into effect_mode_table.
+d	2992	effect_active	b	FFh while a script runs.
+d	2993	effect_sample	b	Selected sample number.
+d	2994	effect_number	b	Effect being played.
+d	2996	effect_call_stack	w[16]	Sequence start/return offsets.
+d	29b6	effect_call_stack_ptr	w	Top of effect_call_stack.
+d	29b8	note_sample_rates	w[33]	Hz for note codes 20h.. in semitones: 3951, 4186, ... 25088.
+d	29fa	sample_bank_offset	w	Normalized ES:BX of api_init. Bank: +0 byte effect count, +2 word offset of the SampleEntry table, +4 EffectEntry[].
+d	29fc	sample_bank_segment	w	Normalized ES:BX of api_init.
+d	29fe	roland_sysex_header	b[5]	F0 41 10 16 12.

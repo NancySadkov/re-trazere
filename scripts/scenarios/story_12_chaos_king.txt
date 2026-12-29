@@ -1,0 +1,70 @@
+# The Chaos Crystal goes to a keep; the King is mad: his guards, the first level of the castle
+# written by gen_story.py
+set load story_12
+wait idle
+click inventory_hot_areas[4]
+wait 10
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+town 15
+until current_scene != 0xff max 60
+wait 5
+key 3
+wait 3
+shot miracle
+expect quest_stage == QUEST_KILL_KING
+key space
+wait 3
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+town 18
+until current_scene != 0xff max 60
+wait 5
+shot mad
+key 1
+wait 3
+shot fool
+key 1
+wait 3
+shot guards
+key space
+until screen_mode_flags & 0x80 max 60
+wait 2
+expect dungeon_index == 6
+poke heroes[0].misc_flags = MISC_INVULNERABLE
+poke heroes[1].misc_flags = MISC_INVULNERABLE
+poke heroes[2].misc_flags = MISC_INVULNERABLE
+poke heroes[3].misc_flags = MISC_INVULNERABLE
+wait 12
+shot castle
+poke heroes[0].misc_flags = 0
+poke heroes[1].misc_flags = 0
+poke heroes[2].misc_flags = 0
+poke heroes[3].misc_flags = 0
+call leave_dungeon
+wait 10
+click town_regions[6]
+wait 8
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+wait 3
+print current_site screen_mode_flags
+town 7
+until current_scene != 0xff max 60
+wait 5
+click town_regions[4]
+wait idle
+key numlock
+wait idle
+key f10
+wait idle
+key 3
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+savefile LEGEND03.SAV story_13

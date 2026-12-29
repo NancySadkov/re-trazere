@@ -1,0 +1,2 @@
+machine mda
+keys enter n enter enter enter

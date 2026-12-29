@@ -1,0 +1,13 @@
+# no such file
+wait 1
+key space
+until bios_comm.tick_countdown == 0x96
+key f1
+wait idle
+key 3
+wait idle
+key space
+wait idle
+shot failed
+key space
+wait exit

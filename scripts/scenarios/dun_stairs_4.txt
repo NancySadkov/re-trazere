@@ -1,0 +1,242 @@
+# all stairs of dungeon 4, there and back. Written by gen_dun.py
+set every 3
+wait 3
+poke level_room_bitmaps+0x20 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # no monsters
+poke level_room_bitmaps+0xd20 = 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff        # no monsters
+
+# level 0 room 86: stairs south to level 1
+dungeon 4 0 0x86 0x39
+wait 1
+wait 1
+wait 6
+click 64 111
+wait 9
+expect dungeon_level == 1
+expect room_map_x == 8
+expect room_map_y == 7
+wait 6
+wait 4
+shot level_1
+click 208 39
+wait 7
+expect dungeon_level == 0
+expect room_map_y == 6
+
+# level 0 room 86: stairs east to level 1
+dungeon 4 0 0x86 0x95
+wait 1
+wait 6
+click 224 127
+wait 9
+expect dungeon_level == 1
+expect room_map_x == 9
+expect room_map_y == 6
+wait 6
+wait 4
+click 80 55
+wait 7
+expect dungeon_level == 0
+expect room_map_y == 6
+
+# level 0 room c4: stairs south to level 1
+dungeon 4 0 0xc4 0x49
+wait 1
+wait 1
+wait 6
+click 80 119
+wait 9
+expect dungeon_level == 1
+expect room_map_x == 12
+expect room_map_y == 5
+wait 6
+wait 4
+click 224 47
+wait 7
+expect dungeon_level == 0
+expect room_map_y == 4
+
+# level 0 room c2: stairs south to level 1
+dungeon 4 0 0xc2 0x49
+wait 1
+wait 1
+wait 6
+click 80 119
+wait 9
+expect dungeon_level == 1
+expect room_map_x == 12
+expect room_map_y == 3
+wait 6
+wait 4
+click 224 47
+wait 7
+expect dungeon_level == 0
+expect room_map_y == 2
+
+# level 0 room c2: stairs east to level 1
+call click_exit_inventory        # empties the stack: every entry by a call leaves something there
+wait 1
+dungeon 4 0 0xc2 0x96
+wait 1
+wait 6
+click 208 135
+wait 9
+expect dungeon_level == 1
+expect room_map_x == 13
+expect room_map_y == 2
+wait 6
+wait 4
+click 64 63
+wait 7
+expect dungeon_level == 0
+expect room_map_y == 2
+
+# level 0 room 51: stairs south to level 1
+dungeon 4 0 0x51 0x39
+wait 1
+wait 1
+wait 6
+click 64 111
+wait 9
+expect dungeon_level == 1
+expect room_map_x == 5
+expect room_map_y == 2
+wait 6
+wait 4
+shot level_1
+click 208 39
+wait 7
+expect dungeon_level == 0
+expect room_map_y == 1
+
+# level 0 room 51: stairs east to level 1
+dungeon 4 0 0x51 0x95
+wait 1
+wait 6
+click 224 127
+wait 9
+expect dungeon_level == 1
+expect room_map_x == 6
+expect room_map_y == 1
+wait 6
+wait 4
+click 80 55
+wait 7
+expect dungeon_level == 0
+expect room_map_y == 1
+
+# level 1 room 87: stairs north to level 0
+dungeon 4 1 0x87 0x30
+wait 1
+wait 6
+click 208 39
+wait 8
+expect dungeon_level == 0
+expect room_map_x == 8
+expect room_map_y == 6
+wait 6
+wait 4
+click 64 111
+wait 7
+expect dungeon_level == 1
+expect room_map_y == 7
+
+# level 1 room 96: stairs west to level 0
+call click_exit_inventory        # empties the stack: every entry by a call leaves something there
+wait 1
+dungeon 4 1 0x96 0x5
+wait 1
+wait 6
+click 80 55
+wait 9
+expect dungeon_level == 0
+expect room_map_x == 8
+expect room_map_y == 6
+wait 6
+wait 4
+click 224 127
+wait 7
+expect dungeon_level == 1
+expect room_map_y == 6
+
+# level 1 room c5: stairs north to level 0
+dungeon 4 1 0xc5 0x40
+wait 1
+wait 6
+click 224 47
+wait 8
+expect dungeon_level == 0
+expect room_map_x == 12
+expect room_map_y == 4
+wait 6
+wait 4
+click 80 119
+wait 7
+expect dungeon_level == 1
+expect room_map_y == 5
+
+# level 1 room c3: stairs north to level 0
+dungeon 4 1 0xc3 0x40
+wait 1
+wait 6
+click 224 47
+wait 8
+expect dungeon_level == 0
+expect room_map_x == 12
+expect room_map_y == 2
+wait 6
+wait 4
+shot level_0
+click 80 119
+wait 7
+expect dungeon_level == 1
+expect room_map_y == 3
+
+# level 1 room d2: stairs west to level 0
+dungeon 4 1 0xd2 0x6
+wait 1
+wait 6
+click 64 63
+wait 9
+expect dungeon_level == 0
+expect room_map_x == 12
+expect room_map_y == 2
+wait 6
+wait 4
+click 208 135
+wait 7
+expect dungeon_level == 1
+expect room_map_y == 2
+
+# level 1 room 52: stairs north to level 0
+call click_exit_inventory        # empties the stack: every entry by a call leaves something there
+wait 1
+dungeon 4 1 0x52 0x30
+wait 1
+wait 6
+click 208 39
+wait 8
+expect dungeon_level == 0
+expect room_map_x == 5
+expect room_map_y == 1
+wait 6
+wait 4
+click 64 111
+wait 7
+expect dungeon_level == 1
+expect room_map_y == 2
+
+# level 1 room 61: stairs west to level 0
+dungeon 4 1 0x61 0x5
+wait 1
+wait 6
+click 80 55
+wait 9
+expect dungeon_level == 0
+expect room_map_x == 5
+expect room_map_y == 1
+wait 6
+wait 4
+click 224 127
+wait 7
+expect dungeon_level == 1
+expect room_map_y == 1

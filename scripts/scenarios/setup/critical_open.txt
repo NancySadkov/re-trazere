@@ -1,0 +1,3 @@
+# write-protected disk while the file is written: the wrong handler is called (compute_route_fingerprint)
+fail 3d critical 19
+keys enter y enter enter y enter enter enter enter

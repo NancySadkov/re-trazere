@@ -1,0 +1,72 @@
+# The staff goes back to the Ancient for 2000 gold; Fagranc level 5
+# written by gen_story.py
+set load story_06
+wait idle
+click inventory_hot_areas[4]
+wait 10
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+town 22
+until current_scene != 0xff max 60
+wait 5
+shot thanks
+expect heroes[0].gold_lo >= 2000
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+town 19
+until current_scene != 0xff max 60
+wait 5
+poke dungeon_entry_table+4 = 0x4
+poke dungeon_entry_table+5 = 0xe5
+poke dungeon_entry_table+6 = 0x51
+key 1
+until screen_mode_flags & 0x80 max 60
+wait 2
+expect dungeon_index == 1
+poke heroes[0].misc_flags = MISC_INVULNERABLE
+poke heroes[1].misc_flags = MISC_INVULNERABLE
+poke heroes[2].misc_flags = MISC_INVULNERABLE
+poke heroes[3].misc_flags = MISC_INVULNERABLE
+poke heroes[1].delay = 0xf0
+poke heroes[2].delay = 0xf0
+poke heroes[3].delay = 0xf0
+poke selected_hero = 0
+poke heroes[0].cell = 0x104
+poke heroes[0].target = 0x104
+poke heroes[0].action = 0xff
+poke heroes[0].path_steps_left = 0xff
+poke heroes[0].facing = 0
+poke heroes[0].sprite_frame = 0
+poke occupancy_map[14] = 0xf0
+poke heroes[0].delay = 1
+wait 10
+expect quest_stage == QUEST_SEWER
+poke heroes[0].misc_flags = 0
+poke heroes[1].misc_flags = 0
+poke heroes[2].misc_flags = 0
+poke heroes[3].misc_flags = 0
+call leave_dungeon
+wait 10
+click town_regions[6]
+wait 8
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+town 7
+until current_scene != 0xff max 60
+wait 5
+click town_regions[4]
+wait idle
+key numlock
+wait idle
+key f10
+wait idle
+key 7
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+savefile LEGEND07.SAV story_07

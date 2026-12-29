@@ -1,0 +1,13 @@
+# LEGEND02.SAV
+file LEGEND02.SAV saves/story_02.sav
+wait 1
+key space
+until bios_comm.tick_countdown == 0x96
+key f1
+wait idle
+key 2
+wait idle
+key space
+wait idle
+key space
+wait exit

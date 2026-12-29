@@ -1,0 +1,50 @@
+# C prototypes that differ from the register signature in ghidra/maps/sigs
+# addr  far PARAM SEGREG   pointer becomes a far pointer, its segment is SEGREG (DS/ES) at entry
+# addr  drop PARAM         argument not needed in C (always the same value)
+# addr  ret TYPE REG         C returns this register too: a leftover the caller relies on
+# addr  word PARAM         offset into a fixed segment, not a pointer
+0eec far image DS
+207f far src DS
+603c far src DS
+603c far dst ES
+603c drop dst_segment
+61f9 far src DS
+61f9 far dst ES
+61f9 drop dst_segment
+6276 far src DS
+6276 far dst ES
+6276 drop dst_segment
+683b far image DS
+6ff6 far image DS
+7048 far image DS
+7048 word dst
+704d far image DS
+704d far dst ES
+704d drop dst_segment
+707c far image DS
+71c0 far image DS
+71c8 far image DS
+71c8 far dst ES
+71d3 far image DS
+71d5 far image DS
+71da far image DS
+72e4 far image DS
+72ec far image DS
+6cd0 drop table
+6f3b far tile DS
+6f3b far dst ES
+6f3b drop dst_segment
+6fb6 far cell ES
+6fb6 drop dst_segment
+7449 far src DS
+751d far colour_map DS
+7757 far src DS
+7a89 far dst DS
+7a8b far dst DS
+7d24 drop data_segment
+8520 drop data_segment
+8765 drop data_segment
+c9fa far codes DS
+c9fa drop table_segment
+c833 far buffer DS
+c97d far packed DS

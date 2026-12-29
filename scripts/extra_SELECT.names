@@ -1,0 +1,10 @@
+# corrections of ghidra/maps for the C source: real sizes, and without the names that exist only for the display in Ghidra
+x	1158:083e
+x	1afd:0838
+x	1afd:083a
+x	1afd:083c
+x	1afd:083e
+x	5c29:083e
+x	1cef:4000
+# full size only here: Ghidra takes accesses through CS for this segment and would show them as parts of the array
+d	1afd:01f4	portrait_buffer	b[5904]	96x123 portrait: 4 planes x 123 rows of 12 bytes

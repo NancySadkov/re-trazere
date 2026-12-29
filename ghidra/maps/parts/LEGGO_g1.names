@@ -1,0 +1,66 @@
+d	0000:0024	ivt_int9_offset	w	Interrupt vector 9
+d	0000:0026	ivt_int9_segment	w	
+d	0000:0090	ivt_int24_offset	w	Interrupt vector 24h
+d	0000:0092	ivt_int24_segment	w	
+d	0000:0200	ivt_int80_offset	w	Interrupt vector 80h, set to 5957:0000 (a lone IRET); never read in LEGGO
+d	0000:0202	ivt_int80_segment	w	
+d	0000:04f0	bios_video_type	VideoType	BiosCommArea.video_type
+d	0000:04f1	bios_locator_type	LocatorType	BiosCommArea.locator
+d	0000:04f2	bios_sound_type	SoundType	BiosCommArea.sound_type
+d	0000:04f3	bios_saved_video_mode	b	BiosCommArea.saved_video_mode
+d	0000:04f4	bios_save_segment	w	BiosCommArea.save_segment
+d	1000:0667	sound_driver	DriverPointer	Far pointer to the loaded sound driver (S00.BIN or R4x.PAC). Offset 0 = API or SoundMailbox, 4 while the driver of types >=2 is started or closed
+d	1000:0671	locator_type	LocatorType	Copy of 0:04f1
+d	1000:0672	pointer_button_state	PointerButtons	bit7 new click (cleared by consumer), bit6 button held
+d	34bf:0214	selected_hero	HeroIndex	Active hero; the Runemaster is the only one who may open spell mixing in town
+d	34bf:0215	room_state_flags	RoomStateFlags	State of the current room and of the retreat order
+d	34bf:021a	disk_operation	DiskOperation	DISK_BUSY while saving or loading; only written in LEGGO
+d	34bf:0226	field_battle_flag	FieldBattle	0 dungeon, ff new wilderness battle, 80 wilderness battle already populated
+d	34bf:0247	screen_mode_flags	ScreenModeFlags	Which screen is open
+d	34bf:0248	selected_character_saved	HeroIndex	Selection to restore when the inventory closes
+d	34bf:12f6	floor_items_db	b[4096]	records: key w (map_x<<4+map_y, dungeon<<4+level), size w, then piles: position b, entries-1 b, (item b, count-1 b)...; the current room's record is kept last at +floor_items_size
+d	34bf:4704	missile_list	MissileEntry[48]	Missiles in flight, missile_count+1 entries
+d	34bf:6cbf	txt_character_name_line	CharacterNameLine	String indices patched at +7,+8,+0ah
+d	34bf:6ccb	txt_level_line	LevelLine	Level patched at +10h
+d	34bf:6cdf	txt_steed_line	b[41]	Text before the steed name
+d	34bf:6d08	txt_experience_gold_line	ExperienceGoldLine	Experience and gold numbers patched
+d	34bf:74e2	inventory_hot_areas	HotArea[9]	Item grid, equip, drop, disk, exit, portraits 0-3
+d	34bf:753c	dungeon_hot_areas	HotArea[18]	Rectangles of the dungeon screen, same order as dungeon_click_handlers
+d	34bf:7ed6	txt_statistics	StatisticsText	Af Df Ac Str Int Spd Dex Con Lck and hits template
+d	34bf:7fb2	txt_map_town_name	MapTownLine	Column at +1, string index at +7
+d	34bf:7fbc	txt_map_level	MapLevelLine	" - Level 0", digit at +9
+d	34bf:7ff8	pointer_save_under	PointerSaveUnder	Screen contents under the mouse pointer
+d	34bf:aaf0	portrait_frame_corner		21 rows of 1 word, 3 planes: upper left quarter of a portrait frame
+d	34bf:ab6e	portrait_frame_end		Ornament above and (flipped) below the row of portraits
+d	34bf:ab8c	portrait_frame_joint		Ornament between two portraits
+d	34bf:abb6	item_slot_corner		12 rows, upper left quarter of an item slot
+d	34bf:abfe	button_slot_corner		Same for the four command icons
+d	34bf:ac46	inventory_button_images	uint[192]	4 images 16x16, 3 planes: button n uses colour map inventory_button_colours[n^3]
+d	34bf:adc6	border_top_left_image		Frame of the inventory screen
+d	34bf:ae7a	border_top_image		
+d	34bf:aece	border_top_right_image		3 words x 14 rows
+d	34bf:afca	border_bottom_left_image		2 words x 16 rows; drawn with SI left by the piece before it
+d	34bf:b08a	border_bottom_image		
+d	34bf:b0de	border_bottom_right_image		
+d	34bf:b1da	border_left_image		11 rows
+d	34bf:b21c	window_corner_image		7 rows of 1 word, 3 planes
+d	34bf:b246	window_edge_h_images		8 pieces of 2ah bytes, 16x7
+d	34bf:b396	window_edge_v_images		8 pieces of 60h bytes, 16x16
+d	34bf:b696	monster_colour_maps	ColourMap[208]	by MonsterStats.colour_map
+d	34bf:bb76	burst_colour_maps	ColourMap[16]	by the high nibble of EffectFlash.frame
+d	34bf:bbd6	stationary_spell_colour_maps	ColourMap[16]	by effect rune - 4
+d	34bf:bc36	missile_colour_maps	ColourMap[16]	by effect rune - 4
+d	34bf:bf46	inventory_button_colours	b[4]	
+d	34bf:7630	screen_colour_table	b[16]	colours of the three lines under the statistics at 0ch-0eh; first entries logical to palette colour
+d	34bf:727e	room_exit_shapes	b[16]	map glyph - 1 for templates 0 and 1 by orientation bits
+d	34bf:7698	stationary_spell_heights	w[4]	offset above the cell, per frame
+d	34bf:76a0	missile_half_step_x	w[16]	x offset by direction*2 + half step
+d	34bf:76c0	missile_half_step_y	w[16]	y offset by direction*2 + half step
+d	34bf:730e	floor_item_image_offsets	w[55]	big and small floor pictures by ItemType.icon, the next entry is the end
+d	34bf:6acc	confirm_save_slot_digits	w	Slot digits inside msg_confirm_save
+d	34bf:6b18	confirm_load_slot_digits	w	Slot digits inside msg_confirm_load
+d	4176:0000	loaded_magic_low	w	2e1f in a valid save game (start of the back buffer, load area)
+d	4176:0002	loaded_magic_high	w	4c3d in a valid save game
+d	1000:0673	pointer_key_state	PointerKeyState	Keys down now and at the previous poll
+f	1000:152a	click_room_view		Left click in the room: converts pointer to iso cell (0-9,0-9). If the hero has a targeted spell pending (flag 0x40) launches it there; if teleport is armed (flag 8) and the cell is empty and reachable, jumps there with burst 0ch; otherwise sets the walk target (stepping beside walls/objects). Clicking an exit cell (tile 1-4) sends all four heroes unless objects/behaviour bits 0x18 forbid it. IN: DI=hero. The loop that sends all four heroes counts value from 4 (heroes[0]) in steps of HERO_SIZE: value + 2 is target, value + 10 path_steps_left
+f	1000:01a1	import_select_characters		Converts SELECT.EXE block (seg cs:068b): 4 bytes &1f -> char+4c; if 4th has bit 0x10 its palette is copied from slot 1 (hero_colour_maps + 6 to + 12h, 6 bytes per hero); then per char 7 stat bytes (AC,str,int,spd,dex,con,luck -> current+base) and HP byte (max+current); then the FC-delimited name text: first name / rest of name / home place into string slots 18h+2i,19h+2i,20h+i and the "<name>'s" corpse string 5fh+i

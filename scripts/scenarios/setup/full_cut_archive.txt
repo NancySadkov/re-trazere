@@ -1,0 +1,6 @@
+# an archive ends inside a file: reading gives too few bytes
+full
+disk a 720 dist1
+disk a 720 dist2
+cut LEGEND02.TZF 10000
+keys enter y down*3 enter y y up*2 enter enter enter y enter enter

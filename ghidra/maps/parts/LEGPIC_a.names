@@ -1,0 +1,16 @@
+d	0000:0024	int9_vector	FarVector	Keyboard interrupt vector.
+d	0000:04f0	bios_comm	BiosCommArea	Shared by all programs.
+d	1000:02e1	last_scancode	ScanCode	Last make code, 0 = none.
+d	1000:091d	video_type	VideoType	Copy of 0000:04F0.
+d	204a:005c	script_m_tap	b[15]	Animation script for M.TAP, commands are TapOp.
+d	204a:006b	script_d_tap	b[187]	Animation script for D.TAP, FF terminated.
+d	dac3	msg_menu	b[53]	"F1 to load an old game" / "Any key for new game".
+d	daf8	msg_which_file	b[61]	"Which file do you wish" / "to LOAD? (0-9)" / "Escape to abort".
+d	db35	msg_ready_to_load	b[31]	"Ready to LOAD file" / "LEGEND0"; continues with the digit.
+d	db55	msg_ready_to_load_tail	b[51]	".SAV" / "Escape to abort" / "Press any key to continue".
+d	db88	msg_load_failure	b[16]	"Load failure".
+d	db98	msg_replace_disk	b[35]	"Please replace LEGEND boot disk".
+d	dbbb	msg_press_any_key	b[29]	"Press any key to continue".
+d	0000:0463	bios_crtc_port	w	BIOS data: CRTC index port.
+d	10fb:7d00	packed_picture	b[24000]	.PAC file as loaded
+d	10fb:05fe	caller_Stack_5fe	w	Display only: word on the stack (109b:05fe): return address, or the saved AX/carry of the DOS read. Not part of frame_buffer.

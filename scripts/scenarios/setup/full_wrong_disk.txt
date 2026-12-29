@@ -1,0 +1,7 @@
+# the wrong disk, twice, then the right one, for both disks
+full
+disk a 720 dist1
+disk a 720 dist2
+installed 15   # all but NOEXT: a name without a point does not fit "*.*"
+keys enter y down*3 enter y y up*2 enter enter enter y swap:a2 enter enter swap:a1 enter enter swap:a2 enter
+screen This is not the right disk

@@ -1,0 +1,50 @@
+# Requests for the WORLD, DUNGEON and GAME disk (16d8, 1700, 1721), each twice; picture files that cannot be opened (load_file)
+set fail open PACS\A00.PAC times 2
+wait idle
+shot world_disk
+key space
+wait idle
+key a
+wait 6
+fail off
+fail open PACS\A07.PAC times 2
+fail open PACS\A0C.PAC
+town 1
+wait idle
+shot load_error
+click 100 100
+wait idle
+key enter
+wait 20
+key space
+wait 12
+expect screen_mode_flags & 0x40
+shot town
+click town_regions[6]
+wait 6
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+fail off
+fail open SPIT\M00.PAC times 2
+fail open PACS\F0.PAC times 2
+fail open PACS\F2.PAC
+fail disk times 3
+dungeon 0
+wait idle
+shot dungeon_disk
+key space
+wait idle
+key space
+wait idle
+shot game_disk
+key space
+wait idle
+key space
+wait idle
+shot fixture_error
+key space
+wait 20
+shot dungeon
+expect screen_mode_flags & 0x80
+expect heroes[0].hp != 0

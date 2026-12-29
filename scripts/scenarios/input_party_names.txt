@@ -1,0 +1,23 @@
+# Party of SELECT with the other pictures of the heroes (bit 10h of the fourth picture byte) and names of two parts (import_select_characters 01a1, load_party_sprites 12ed)
+set party 0x13 BERT/AX:smathost A/B:x SLIM:longesthom ZOGZOGZO/G:fagranc
+wait 5
+expect heroes[3].misc_flags & 0x10
+town 1
+until screen_mode_flags & 0x40 max 60
+wait 5
+shot town
+click town_regions[4]
+wait idle
+click inventory_hot_areas[6]
+wait idle
+shot second
+click inventory_hot_areas[8]
+wait idle
+shot fourth
+click inventory_hot_areas[4]
+wait 6
+dungeon 0
+wait 25
+key f4
+wait 4
+shot dungeon

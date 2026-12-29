@@ -1,0 +1,57 @@
+/* LEGGO data: messages of the overland map and patched name lines.
+   The order and sizes give every variable its original offset. */
+#include "leg.h"
+
+uint8_t msg_under_siege[5] = {0, 0x7f, 0x80, 0x81, 0xff};  /* 8866 <site> is under siege */
+uint8_t msg_approaching[3] = {0xab, 0, 0xff};  /* 886b You are approaching <site> */
+uint8_t msg_men_reach[6] = {0xac, 0x24, 0, 0xad, 0, 0xff};  /* 886e The men of <keep> reach <site> */
+uint8_t msg_site_status[7] = {0xfc, 1, 0x13, 0xfe, 0, 0xfd, 0xe};  /* 8874 hover line: site name - defence state */
+Word status_line_site = W_FORWARD;  /* 887b  */
+uint8_t status_line_dash = 0;  /* 887c 66h = the word printed as dash, ffh ends the line */
+Word status_line_word1 = W_FORWARD;  /* 887d  */
+Word status_line_word2 = W_FORWARD;  /* 887e  */
+uint8_t gap_34bf_887f[1] = {0xff};  /* 887f  */
+uint8_t msg_date[7] = {0xfc, 1, 0x13, 0xfe, 0, 0xfd, 0xe};  /* 8880 weekday, the day suffix of month year */
+Word date_line_weekday = W_FORWARD;  /* 8887  */
+uint8_t gap_34bf_8888[2] = {0x7a, 0xf8};  /* 8888  */
+uint8_t date_line_day = 0;  /* 888a  */
+uint8_t gap_34bf_888b[2] = {0, 0xfb};  /* 888b  */
+Word date_line_suffix = W_FORWARD;  /* 888d  */
+uint8_t gap_34bf_888e[1] = {0x24};  /* 888e  */
+Word date_line_month = W_FORWARD;  /* 888f  */
+uint8_t gap_34bf_8890[1] = {0xf8};  /* 8890  */
+uint16_t date_line_year = 0;  /* 8891  */
+uint8_t gap_34bf_8893[1] = {0xff};  /* 8893  */
+uint8_t msg_repels_attack[6] = {0, 0x26, 0x7a, 0x82, 0x83, 0xff};  /* 8894 <site> smashes the Evil attack (word 26) */
+uint8_t msg_site_falls[6] = {0, 0x84, 0x85, 0x8d, 0x83, 0xff};  /* 889a <site> falls to Enemy attack */
+uint8_t msg_destroys_hordes[6] = {0, 0x86, 0x7a, 0x82, 0x87, 0xff};  /* 88a0 <site> destroys the Evil hoardes */
+uint8_t msg_men_repulsed[6] = {0xac, 0x24, 0, 0xae, 0xaf, 0xff};  /* 88a6 The men of <keep> are repulsed */
+uint8_t msg_liberated[4] = {0, 0x7f, 0xb0, 0xff};  /* 88ac <site> is liberated */
+uint8_t msg_reinforced[4] = {0, 0x7f, 0xb1, 0xff};  /* 88b0 <site> is reinforced */
+/* 88b4 Midnight and new Evil walks the land */
+uint8_t msg_midnight_evil[39] = {GAME_DATA};
+uint8_t txt_centered_word_a[1] = {0xfc};  /* 88db template: position, colour, word (used by print_centred_word) */
+uint8_t centred_word_column = 0;  /* 88dc  */
+uint8_t centred_word_row = 3;  /* 88dd  */
+uint8_t gap_34bf_88de[1] = {0xfe};  /* 88de  */
+uint8_t centred_word_colour = 0xc;  /* 88df  */
+uint8_t gap_34bf_88e0[2] = {0xfd, 0xf};  /* 88e0  */
+Word centred_word_index = W_FORWARD;  /* 88e2  */
+uint8_t gap_34bf_88e3[1] = {0xff};  /* 88e3  */
+uint8_t fmt_centred_item_word[1] = {0xfc};  /* 88e4 same with f9 prefix for item dictionary */
+uint8_t centred_item_word_column = 0;  /* 88e5  */
+uint8_t centred_item_word_row = 3;  /* 88e6  */
+uint8_t gap_34bf_88e7[1] = {0xfe};  /* 88e7  */
+uint8_t centred_item_word_colour = 0xa;  /* 88e8  */
+uint8_t gap_34bf_88e9[3] = {0xfd, 0xf, 0xf9};  /* 88e9  */
+uint8_t centred_item_word_index = 0;  /* 88ec  */
+uint8_t gap_34bf_88ed[1] = {0xff};  /* 88ed  */
+uint8_t fmt_equipped_item[4] = {0xfe, 0xb, 0xfd, 0};  /* 88ee template patched with two item name words */
+uint8_t equipped_item_text_code = 0xf9;  /* 88f2 f9h item word follows; without an item the slot byte is stored here */
+uint8_t equipped_item_word1 = 0;  /* 88f3  */
+uint8_t equipped_item_word2_code = 0xf9;  /* 88f4  */
+uint8_t equipped_item_word2 = 0;  /* 88f5  */
+uint8_t gap_34bf_88f6[1] = {0xff};  /* 88f6  */
+uint8_t fmt_character_name[7] = {0xfc, 5, 0x13, 0xfe, 7, 0xfd, 0xc};  /* 88f7 template patched with name words 18+2n, 19+2n */
+Word hero_name_word1 = W_FORWARD;  /* 88fe 18h+2*hero */
+Word hero_name_word2 = W_FORWARD;  /* 88ff 19h+2*hero */

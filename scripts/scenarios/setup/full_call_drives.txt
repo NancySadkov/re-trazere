@@ -1,0 +1,6 @@
+# functions for drives and ports
+full
+disk a 720 dist1
+disk a 720 dist2
+disk b 1440
+keys enter call:find_drive_by_media(0) call:find_drive_by_media(1) call:find_drive_by_media(2) call:find_drive_by_media(3) call:find_drive_by_media(4) call:find_drive_by_media(5) call:get_drive_count_45f4() call:test_drive_ready(0) call:test_drive_ready(1) call:test_drive_ready(2) call:is_port_25d_absent() call:empty_stub_config() call:empty_stub_batch() call:check_dest_disk_label(1) altx y

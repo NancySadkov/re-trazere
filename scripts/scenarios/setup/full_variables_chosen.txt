@@ -1,0 +1,6 @@
+# variables of the texts with everything chosen
+full
+disk a 720 dist1
+disk a 720 dist2
+poke text_copying '[$SndCard$][$SrcDrv$][$SrcMedia$][$DstDrv$][$DstMedia$][$DstRootDir$][$VidCard$][$Zpath$][$DataDrv$]'
+keys enter y down*3 enter y y up*2 enter enter enter y altx y

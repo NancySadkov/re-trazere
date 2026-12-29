@@ -1,0 +1,31 @@
+# The Ancient reads the rune signs of the selected item
+wait 3
+town 22
+until current_scene != 0xff max 60
+wait 5
+key 1
+wait 3
+shot nothing
+key space
+wait 3
+poke heroes[0].inventory[7] = 104
+poke heroes[0].held_index = 7
+key 1
+wait 3
+shot staff
+key space
+wait 3
+poke heroes[0].inventory[7] = 114
+poke heroes[0].held_index = 7
+key 1
+wait 3
+shot wand
+key space
+wait 3
+poke heroes[0].inventory[7] = 68
+poke heroes[0].held_index = 7
+key 1
+wait 3
+shot other
+key space
+wait 3

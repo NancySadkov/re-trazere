@@ -1,0 +1,14 @@
+# Quit from the disk menu
+# written by gen_save.py
+wait 3
+town 1
+until screen_mode_flags & 0x40 max 60
+wait 6
+click town_regions[4]
+wait idle
+key numlock
+wait idle
+key f5
+wait idle
+key y
+wait exit

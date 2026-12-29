@@ -1,0 +1,14 @@
+# The King is lost and won back within 50 frames
+wait 3
+poke king_garrison = 0x8010
+wait 20
+shot enemy_king
+print game_over_countdown
+poke king_garrison = 100
+wait 4
+expect game_over_countdown == 0
+poke king_garrison = 0x8010
+wait 2
+expect game_over_countdown > 40
+poke king_garrison = 0
+wait 2

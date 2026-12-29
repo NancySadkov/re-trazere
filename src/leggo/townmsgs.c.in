@@ -1,0 +1,75 @@
+/* LEGGO data: texts of stables, donations, armies, sewers and rune sellers.
+   The order and sizes give every variable its original offset. */
+#include "leg.h"
+
+char txt_horse_menu = -2;  /* 91f4 Control text */
+/* 91f5  */
+uint8_t gap_34bf_91f5[88] = {GAME_DATA};
+char txt_horse_offer = -4;  /* 924d Control text */
+uint8_t gap_34bf_924e[5] = {0x17, 9, 0xf7, 0, 0};  /* 924e  */
+uint8_t horse_offer_price = 0;  /* 9253 Low byte of the price in txt_horse_offer */
+/* 9254  */
+uint8_t gap_34bf_9254[80] = {GAME_DATA};
+char txt_donate_menu = -2;  /* 92a4 Control text */
+/* 92a5  */
+uint8_t gap_34bf_92a5[124] = {GAME_DATA};
+NEAR_PTR(uint8_t) scene_menu_texts[7] = {0x932f, 0x937b, 0x93a9, 0x93b9, 0x9408, 0x944c, 0x947c};  /* 9321 texts of scenes 9..0f (Guild..Enemy Banner) */
+/* 932f  */
+uint8_t gap_34bf_932f[372] = {GAME_DATA};
+char txt_hide_success = -2;  /* 94a3 Control text */
+/* 94a4  */
+uint8_t gap_34bf_94a4[94] = {GAME_DATA};
+char txt_hide_failed = -2;  /* 9502 Control text */
+/* 9503  */
+uint8_t gap_34bf_9503[96] = {GAME_DATA};
+char txt_army_destroyed = -4;  /* 9563 Control text */
+/* 9564  */
+uint8_t gap_34bf_9564[87] = {GAME_DATA};
+char txt_army_moves_on = -4;  /* 95bb Control text */
+/* 95bc  */
+uint8_t gap_34bf_95bc[72] = {GAME_DATA};
+char txt_horses_eaten = -4;  /* 9604 Control text */
+/* 9605  */
+uint8_t gap_34bf_9605[43] = {GAME_DATA};
+uint8_t txt_enter_sewer[12] = {0x45, 0x6e, 0x74, 0x65, 0x72, 0x20, 0x53, 0x65, 0x77, 0x65, 0x72, 0xff};  /* 9630  */
+/* 963c Balenhalm greeting at stage 6 */
+uint8_t txt_ratmen_in_sewers[78] = {GAME_DATA};
+/* 968a  */
+uint8_t txt_you_may_visit[18] = {GAME_DATA};
+uint8_t txt_numbered_line[2] = {0xfc, 0x17};  /* 969c Menu line template {row, digit} patched for lists */
+uint8_t numbered_line_row = 7;  /* 969e Row in txt_numbered_line */
+uint8_t numbered_line_digit = 0x31;  /* 969f Digit character in txt_numbered_line */
+uint8_t gap_34bf_96a0[2] = {0x2e, 0xff};  /* 96a0  */
+char txt_no_runes_on_item = -2;  /* 96a2 Control text */
+/* 96a3  */
+uint8_t gap_34bf_96a3[50] = {GAME_DATA};
+char txt_runes_on_item = -2;  /* 96d5 Control text */
+/* 96d6  */
+uint8_t gap_34bf_96d6[51] = {GAME_DATA};
+char txt_present_item = -2;  /* 9709 Control text */
+/* 970a  */
+uint8_t gap_34bf_970a[36] = {GAME_DATA};
+char txt_all_runes_known = -2;  /* 972e Control text */
+/* 972f  */
+uint8_t gap_34bf_972f[36] = {GAME_DATA};
+char txt_choose_rune = -2;  /* 9753 Control text */
+/* 9754  */
+uint8_t gap_34bf_9754[21] = {GAME_DATA};
+char txt_rune_offer = -2;  /* 9769 Control text */
+uint8_t gap_34bf_976a[6] = {6, 0xfd, 0xf, 0xfc, 0x1d, 4};  /* 976a  */
+uint8_t rune_offer_glyph = 0;  /* 9770 Rune sign in txt_rune_offer */
+uint8_t gap_34bf_9771[1] = {0xff};  /* 9771  */
+char txt_rune_price = -4;  /* 9772 Control text */
+uint8_t gap_34bf_9773[5] = {0x17, 0xa, 0xf7, 0, 0};  /* 9773  */
+uint16_t rune_offer_price = 0;  /* 9778 Number shown in txt_rune_price */
+/* 977a  */
+uint8_t gap_34bf_977a[41] = {GAME_DATA};
+uint16_t rune_prices[16] = {0x1f4, 0x7d0, 0x3e8, 0x5dc, 0x3e8, 0x3e8, 0x7d0, 0x5dc, 0x5dc, 0xbb8, 0x5dc, 0xbb8, 0xfa0, 0x1f40, 0x3a98, 0x4e20};  /* 97a3 500,2000,1000,1500,1000,1000,2000,1500,1500,3000,1500,3000,4000,8000,15000,20000 */
+NEAR_PTR(uint8_t) rune_description_texts[16] = {0x97e6, 0x9817, 0x97e3, 0x9848, 0x97e4, 0x97e5, 0x986d, 0x9899, 0x98cb, 0x98fa, 0x9926, 0x995a, 0x9988, 0x99b4, 0x99de, 0x9a0b};  /* 97c3 Descriptions printed by the Ancient */
+/* 97e3  */
+uint8_t gap_34bf_97e3[598] = {GAME_DATA};
+char txt_reagent_offer = -4;  /* 9a39 Control text */
+uint8_t gap_34bf_9a3a[8] = {0x17, 5, 0x41, 0x74, 0x20, 0xf7, 0, 0};  /* 9a3a  */
+uint8_t reagent_offer_price = 0;  /* 9a42 Low byte of the number in txt_reagent_offer */
+/* 9a43  */
+uint8_t gap_34bf_9a43[83] = {GAME_DATA};

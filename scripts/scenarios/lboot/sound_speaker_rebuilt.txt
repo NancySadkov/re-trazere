@@ -1,0 +1,4 @@
+# sound type 3
+set sound 3
+set rebuilt LEGPIC SELECT LEGGO
+include new_game

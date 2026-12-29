@@ -1,0 +1,16 @@
+/* SELECT data: pictures of the mouse pointer, tables of the PAC decompressor.
+   The order and sizes give every variable its original offset. */
+#include "program.h"
+
+/* 0000 First of 4 blocks at 60h steps holding shifted 24x16 2bpp images; mask set follows at +30h of each 60h block. The EGA planes (0060) and mask (00e0) overlay this area on EGA/VGA. */
+uint8_t far cursor_cga_images[96] = {GAME_DATA};
+/* 0060 Pointer picture for EGA/VGA: planes 3, 2, 1, 0, 16 rows of 16 pixels each. On CGA the shifted copies of the cursor overwrite it. */
+uint16_t far cursor_ega_planes[64] = {GAME_DATA};
+uint16_t far cursor_ega_mask[16] = {0xc0, 0xe0, 0xf0, 0xf8, 0xfc, 0xfe, 0xff, 0x80ff, 0x80ff, 0xff, 0xfe, 0x6f, 0xf, 0x8007, 0x8007, 3};  /* 00e0 Pointer shape for EGA/VGA, 16 rows; inverted before it is ANDed to the screen. */
+/* 0100 Two pixel phases of A0h bytes: image 50h + mask 50h. */
+uint8_t far cursor_tandy_images[320] = {GAME_DATA};
+uint8_t far pac_pair_codes[256] = {0};  /* 0240 Depacker table. */
+uint8_t far pac_pair_second[256] = {0};  /* 0340 Depacker table. */
+uint8_t far pac_pair_first[256] = {0};  /* 0440 Depacker table. */
+uint8_t far pac_code_lookup[256] = {0};  /* 0540 Depacker table. */
+uint8_t far gap_1a78_0640[528] = {0};  /* 0640  */

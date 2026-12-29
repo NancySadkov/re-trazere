@@ -1,0 +1,33 @@
+# The Ancient asks for his staff
+# written by gen_story.py
+set load story_04
+wait idle
+click inventory_hot_areas[4]
+wait 10
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+town 22
+until current_scene != 0xff max 60
+wait 5
+shot ask
+expect quest_stage == QUEST_DARK_TOWER
+click town_regions[6]
+until screen_mode_flags == 0 max 20
+wait 3
+town 7
+until current_scene != 0xff max 60
+wait 5
+click town_regions[4]
+wait idle
+key numlock
+wait idle
+key f10
+wait idle
+key 5
+wait idle
+key enter
+wait idle
+key enter
+wait idle
+savefile LEGEND05.SAV story_05

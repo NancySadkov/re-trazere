@@ -1,0 +1,525 @@
+# named in out/LEGGO.c by maps/LEGGO.expr
+c	FACING_MASK	0x3	one of the 4 facings, sides or directions of a step
+c	CELL_HALF_WIDTH	0x10	a floor cell is a diamond of 32x16 pixels
+c	CELL_HALF_HEIGHT	0x8
+c	SPELL_FRAME_MASK	0x3	stationary spell: 4 pictures
+c	ROOM_EXIT_SHAPE_MASK	0xf	map picture by exits: 16 combinations
+c	REGENERATION_FRAME_MASK	0xf	healing song: every 16th frame
+c	ACTOR_INDEX_MASK	0xf	occupancy code f0-fb: number of the actor
+c	DIRECTION_VARIABLE_MASK	0xf	number in RoomTrigger.args
+c	ROOM_KEEP_BITS	0x1f	room code without the three bits for flip and transpose
+c	WEAPON_NO_BACKSTAB	0x80	WeaponStats.flat_damage
+c	LUCK_ROLL_MASK	0x7	saved if luck is greater than the roll
+c	HELD_LINE_END_2_WORDS	0xa	txt_held_item_line: place after the first name word and TXT_ITEM_WORD
+c	FLOOR_SHAPE_BYTES	0xc0	32x16 pixels, 3 planes
+c	MIX_LARGE_RUNE_BYTES	0x180	32x32 pixels, 3 planes
+c	CHART_COLUMN_RUNES	0x8	the recipe chart shows runes 8-15 in the second column
+c	SITE_TOWN_SHOPS_BITS	0x30	site_type of a town: number of its set of shops
+c	SITE_VILLAGE_SHOPS_BITS	0x70	site_type of a village: number of its pair of shops
+c	ACTION_TEXT_COLOURS_CGA	0xbf60	CGA: the normal colours from the third entry on
+c	FACING_AXIS_BIT	0x1	facings 0/2 and 1/3 are the two axes; also the difference between two axes
+c	DAYS_PER_WEEK	0x7
+c	FLASH_BURST_FRAME	0x8	effect_start_frame of the burst; it has a sound of its own
+c	NOT_THERE	0x80	Cell.x: the actor is not in the room yet; Cell.y: dead or gone
+c	KEY_USED	0xff	LockedDoor.key: the door is unlocked
+c	REINFORCEMENTS_ON	0xff	reinforcements_enabled
+c	TRIGGER_NO_ACTOR	0xff	RoomTrigger.args of a teleporter: list end
+c	RUNE_ROW_MASK	0x3	rune buttons: 4 rows
+c	RUNE_COLUMN_MASK	0xc	and columns of 4 runes
+c	COLOUR_HERO_TAKES	0x2	text colours of the messages
+c	COLOUR_MONSTER_HURT	0xb
+c	COLOUR_HERO_HURT	0x6
+c	INK_MASK	0xf	colour 0-15 in a ColourMap byte
+c	TEXT_PAPER	0xf	background of texts and menus
+c	TOWN_BAR_FRAME_COLOUR	0x4
+c	MOB_PICTURE_ROWS	0xf
+c	RECLOTHE_PAPER	0xf
+c	TOWN_BAR_COLOUR	0xc
+c	TXT_ITEM_WORD	0xf9	
+c	TILE_FIRST_FLOOR	5	
+c	SONG_MASK	0x7	
+c	SEG_OBJECT_GFX	0x29f4	
+c	SEG_HERO_SPRITES	0x4a56	
+c	SEG_TILES	0x1d47	
+c	SEG_DATA	0x34bf	
+c	SEG_BACK_BUFFER	0x4176	
+c	ROOM_TEMPLATE_MASK	0xf	
+c	ROOM_SIZE	0xa	
+c	ROOM_ORIGIN_Y	0x6	
+c	ROOM_ORIGIN_X	0x90	
+c	PORTRAIT_FRAME	0x180	
+c	OUTLINE_UNCHANGED	0x1	
+c	OCC_FIXTURE_END	0x90	
+c	OCC_ACTOR	0xf0	
+c	NUM_BLANK_2	0x40	
+c	NUM_BLANK_1	0x80	
+c	NO_POINTER	0xffff	
+c	MIXED_SPELL_SLOTS	0xa	
+c	MAP_SIZE	0x10	
+c	INVENTORY_LAST	0xf	
+c	HERO_SIZE	0x80	
+c	HERO_COUNT	4	
+c	HERO_BANK_BYTES	0x3c00	
+c	FLOOR_RECORD_HEADER	0x4	
+c	BLANK	0x20	
+c	ACTOR_FIRST_MONSTER	0x4	
+c	ACTION_USE_OFFHAND	0x6	
+c	ACTION_USE_ITEM	0x8	
+c	ACTION_TAKE	0x1	
+c	ACTION_SHUT	0x4	
+c	ACTION_PUSH	0x0	
+c	ACTION_OPEN	0x3	
+c	ACTION_LOOK	0x2	
+c	ACTION_CLASS	0x5	
+c	ACTION_CALL_PARTY	0x9	
+c	ACTION_ATTACK	0x7	
+c	SEG_CODE	0x1000	
+c	STACK_TOP	0xa32	top of the main program's stack
+c	PROGRAM_END_SEGMENT	0x5b16	first paragraph after the program image
+c	WORK_BUFFER_PARAGRAPHS	0x7d0	
+c	SOUND_PARAGRAPHS_SPEAKER	0x18d	
+c	SOUND_PARAGRAPHS_S00	0x2f8	
+c	MUSIC_PARAGRAPHS_ROLAND	0x2bf	
+c	MUSIC_PARAGRAPHS_ADLIB	0x435	
+c	SAVE_SIZE	0x67c4	saved part of the data segment
+c	DISK_FULL_KB	0x1a	free space below this after a short write = disk full
+c	NEW_GAME_PICTURE_TICKS	0xc8	
+c	FRAME_TICKS	0x6	timer ticks per game frame
+c	PIT_DIVISOR_BYTE	0x55	divisor 5555h = 54.6 Hz
+c	PIT_FULL_BYTE	0xff	
+c	PIT_CH0_MODE3	0x3e	
+c	BIOS_TICK_RATIO	0x3	
+c	ISR_INT9_OFFSET	0x611	
+c	ISR_INT24_OFFSET	0x504	
+c	ISR_INT8_OFFSET	0x4c5	
+c	IVT_INT9	0x24	
+c	IVT_INT24	0x90	
+c	IVT_INT80	0x200	
+c	DRIVER_TICK	0x2	
+c	DRIVER_PLAY	0x1	
+c	DRIVER_STOP	0x3	
+c	DRIVER_CLOSE	0xa	
+c	DRIVER_INIT_ADLIB	0x1	
+c	DRIVER_INIT_ROLAND	0x4	
+c	DRIVER_ENTRY_OFFSET	0x4	
+c	VOICE_MUSIC	0x1	
+c	VOICE_EFFECT	0x7	
+c	SOUND_EFFECT_COUNT	0x11	
+c	POINTER_MAX_X	0x136	
+c	POINTER_MAX_Y	0xb8	
+c	POINTER_ACCEL_TICKS	0xc	
+c	POINTER_MAX_SPEED	0x5	
+c	POINTER_ROWS	0x10	
+c	SCREEN_WIDTH	0x140	
+c	RNG_ZERO_SUBSTITUTE	0xff	
+c	FLASH_LAST_FRAME_A	0x8	
+c	FLASH_LAST_FRAME_B	0xc	
+c	OBJ_EFFECT_FLASH	0x10	
+c	OBJ_STATIONARY_SPELL	0x40	
+c	OBJ_MISSILE	0x50	
+c	OBJ_ACTOR	0xf0	
+c	REAGENT_LIMIT	0x3e7	
+c	CHEAT_HP	0x3e7	
+c	LEVEL_LIMIT	0x16	
+c	FORCED_DISK_MENU	0xff	
+c	CAST_DELAY_LIMIT	0xa	
+c	FIXTURE_BLOCK_BYTES	0xfa8	
+c	FIXTURE_COMMON_WORDS	0x888	
+c	FIXTURE_BLOCK_A_WORDS	0x47c	
+c	FIXTURE_BLOCK_B_WORDS	0x358	
+c	FIXTURE_BLOCKS_B	0x8f8	offset after the first group of blocks
+c	TILE_SET_COUNT	0x7	
+c	TILE_SHAPE_BYTES	0x600	
+c	TILE_SHAPE_WORDS	0x300	
+c	TILE_CODES	0x2a00	offset of the code tables in TILESX
+c	TILE_CODE_BYTES	0x200	
+c	TILE_CODE_WORDS	0x100	
+c	ASCII_LOWER_CASE	0x20	
+c	ASCII_LOWER_CASE2	0x2020	
+c	OPCODE_NOP	0x90	patched over the RET of expand_3plane_word: run the outline code
+c	OPCODE_RET	0xc3	
+c	TILE_EXIT_FIRST	0x1	exit tile; the party cannot be switched while a hero stands on it
+c	EQUIP_SLOT_LAST	0x8	
+c	SELECT_PICTURE_BITS	0x1f	
+c	MISC_ALTERNATE_PICTURE	0x10	
+c	NAME_FIELD_BYTES	0x11	two name words and their length bytes
+c	NAME_TEXT_BYTES	0x10	
+c	ITEM_WORD_CORPSE_FIRST	0x5f	item_word_list index of "<hero>'s"
+c	ASCII_QUOTE	0x27	
+c	ASCII_S	0x73	
+c	MUSIC_DIGIT_DUNGEON	0x31	second digit of PACS/R??.PAC
+c	MUSIC_DIGIT_OVERLAND	0x32	
+c	MUSIC_DIGIT_ROLAND	0x30	first digit
+c	MUSIC_DIGIT_SPEAKER	0x34	
+c	MUSIC_DIGIT_ADLIB	0x38	
+c	TUNE_LOOP_FLAG	0x80	
+c	MAILBOX_STOP	0xff	
+c	POINTER_KEYS_FIRE	0x10	
+c	WINDOW_BORDER	0x7	
+c	WINDOW_INSIDE_X	0x8	
+c	WINDOW_CORNER_WIDTH	0x10	
+c	WINDOW_CORNER_IMAGE	0xb21c	
+c	WINDOW_CORNER_DIMS	0x701	7 rows, 1 word
+c	WINDOW_EDGE_H_IMAGES	0xb246	
+c	WINDOW_EDGE_H_BYTES	0x2a	
+c	WINDOW_EDGE_V_IMAGES	0xb396	
+c	WINDOW_EDGE_V_BYTES	0x60	
+c	WINDOW_EDGE_V_DIMS	0x1001	
+c	WINDOW_PIECE_MASK	0x7	8 random pieces
+c	BLIT3_ENTRY	0x71d3	
+c	BLIT3_FLIP_V_ENTRY	0x71c0	
+c	BLIT3_MIRROR_H_ENTRY	0x72ec	
+c	SCREEN_RIGHT_MARGIN_X	0x130	
+c	SCREEN_BOTTOM_MARGIN_Y	0xc0	
+c	INV_PANEL_X	0x1c	
+c	INV_PANEL_Y	0x84	
+c	INV_PANEL_WIDTH	0xf1	
+c	INV_PANEL_HEIGHT	0x31	
+c	SLOT_CORNER_IMAGE	0xabb6	
+c	SLOT_CORNER_IMAGE_BUTTONS	0xabfe	
+c	SLOT_CORNER_DIMS	0xc01	
+c	SLOT_MIRROR_X	0xf	
+c	SLOT_MIRROR_Y	0xb	
+c	SLOT_SIZE	0x18	
+c	SLOT_GRID_X	0x19	
+c	SLOT_GRID_Y	0x85	
+c	SLOT_BUTTONS_X	0xd9	
+c	SLOT_COLUMNS	0x8	
+c	BUTTON_IMAGES	0xac46	
+c	BUTTON_DIMS	0x1001	
+c	BUTTON_X_LEFT	0xe0	
+c	BUTTON_X_RIGHT	0xf8	
+c	BUTTON_Y_TOP	0x88	
+c	BUTTON_Y_BOTTOM	0xa0	
+c	CROSS_COLOUR_MAP	0x29	
+c	CROSS_IMAGE	0x9978	in 29f4 (UINV.PAC)
+c	CROSS_DIMS	0x1001	
+c	STATS_PANEL_X	0x18	
+c	STATS_PANEL_Y	0x11	
+c	STATS_PANEL_WIDTH	0xe8	
+c	STATS_PANEL_HEIGHT	0x67	
+c	STATS_LINE_X	0x28	
+c	STATS_LINE_WIDTH	0xd8	
+c	STATS_TEXT_X	0x48	
+c	STATS_TEXT_Y	0x38	
+c	STATS_TEXT_WIDTH	0xb7	
+c	STATS_TEXT_HEIGHT	0x17	
+c	STATS_COUNT_LAST	0x8	
+c	STATS_HP_FIELD	0x24	
+c	STAT_BYTE_FIRST	0x3	layout entries below are words
+c	BORDER_TILE_WIDTH	0xe	
+c	BORDER_TILES	0x12	
+c	BORDER_TOP_LEFT	0xadc6	
+c	BORDER_TOP	0xae7a	
+c	BORDER_TOP_RIGHT	0xaece	
+c	BORDER_BOTTOM	0xb08a	
+c	BORDER_BOTTOM_RIGHT	0xb0de	
+c	BORDER_LEFT	0xb1da	
+c	BORDER_TOP_Y	0x2	
+c	BORDER_BOTTOM_Y	0xb8	
+c	BORDER_BOTTOM_LEFT_Y	0xb6	
+c	BORDER_LEFT_ROWS	0xb	
+c	ARMOUR_DISPLAY_BASE	0xa	shown armour = 10 - armour
+c	ASCII_PLUS	0x2b	
+c	ASCII_MINUS	0x2d	
+c	TWO_DIGITS	0x64	
+c	ONE_DIGIT	0xa	
+c	PORTRAIT_X	0x11d	
+c	PORTRAIT_Y	0x19	
+c	PORTRAIT_SPACING	0x28	
+c	PORTRAIT_FRAME_DIMS	0x1501	
+c	PORTRAIT_FRAME_X	0x119	
+c	PORTRAIT_FRAME_Y	0x14	
+c	PORTRAIT_FRAME_IMAGE	0xaaf0	
+c	PORTRAIT_FRAME_COLOURS	0x68	
+c	PORTRAIT_JOINT_IMAGE	0xab8c	
+c	PORTRAIT_END_IMAGE	0xab6e	
+c	PORTRAIT_END_DIMS	0x501	
+c	OVAL_INSETS	0x12	
+c	MESSAGE_WIDTH_LAST	0x1a	
+c	HERO_NAME_WORD	0x18	
+c	HOME_NAME_WORD	0x20	
+c	CLASS_NAME_WORD	0xa7	
+c	STEED_NAME_WORD	0xb5	
+c	SITE_NAME_WORD	0x46	
+c	ITEMF_TYPE_BITS	0x30	
+c	SONG_DEFENCE_FIELD	0xe	
+c	SONG_DEFENCE_FACTOR	0x19	defence bonus = amount * 25 / 2
+c	ITEM_ICON_ROW1_Y	0x88	
+c	ITEM_ICON_ROW2_Y	0xa0	
+c	ITEM_ICON_X	0x20	
+c	ITEM_ICON_SIZE	0x11	
+c	ITEM_ICON_IMAGE	0x84ae	
+c	ITEM_ICON_DIMS	0xf01	
+c	OUTLINE_EQUIPPED	0x6	
+c	OUTLINE_HELD	0xb	
+c	OUTLINE_HELD_EQUIPPED	0x9	
+c	OUTLINE_POINTS	0x8	
+c	FIELD_AFTER_EQUIPMENT	0x9	equipment[9] is held_index
+c	FLOOR_ITEM_X	0x98	
+c	FLOOR_ITEM_IMAGES	0x7b9c	
+c	FLOOR_ITEM_ROW_BYTES	0x6	
+c	CELL_LOW_NIBBLE	0xf	
+c	ACTOR_FLAGS_DRAWN	0x7b	
+c	SIZE_CLASS_HERO	0x3	
+c	MONSTER_COLOUR_MAPS	0xb696	
+c	SHADOW_COLOURS	0x4606	
+c	SPRITE_FRAME_UNIT	0x60	times 4 = 180h bytes per frame
+c	ACTOR_ORIGIN_Y	0xfff3	
+c	BURST_COLOUR_MAPS	0xbb76	
+c	BURST_IMAGES	0x8d0	
+c	SPELL_COLOUR_MAPS	0xbbd6	
+c	SPELL_IMAGES	0x156c	
+c	SPELL_IMAGE_BYTES	0xae	
+c	SPELL_IMAGE_DIMS	0x1d02	
+c	MISSILE_COLOUR_MAPS	0xbc36	
+c	MISSILE_IMAGES	0x30	
+c	MISSILE_IMAGE_BYTES	0x45	
+c	MISSILE_IMAGE_DIMS	0x1701	
+c	MISSILE_ORIGIN_Y	0xfff7	
+c	RUNE_FIRST_EFFECT	0x4	
+c	HERO_SPRITE_FILE_FIRST	0x1a	SPIT/M1A.PAC
+c	HERO_SPRITE_FILE_ALTERNATE	0x4	
+c	RETREAT_ICON_A_IMAGE	0xa586	
+c	RETREAT_ICON_B_IMAGE	0xa5e6	
+c	RETREAT_ICON_X	0x120	
+c	RETREAT_ICON_A_Y	0x19	
+c	RETREAT_ICON_B_Y	0x13	
+c	RETREAT_ICON_A_DIMS	0x602	
+c	RETREAT_ICON_B_DIMS	0xa01	
+c	DUNGEON_AREAS_BYTES	0x24	size of dungeon_click_handlers
+c	INVENTORY_AREAS_BYTES	0x12	size of inventory_click_handlers
+c	DUNGEON_KEY_COUNT	0xa	entries of dungeon_key_handlers
+c	FUNCTION_KEY_HEROES	0x4	F1-F4 select a hero
+c	ROOM_CLICK_X_HALF_TILE	0x10	
+c	ACTION_BITS_OPEN_SHUT	0x18	
+c	EFFECT_KIND_TELEPORT	0xc	
+c	QUEST_ITEM_KEY_FIRST	0x85	
+c	QUEST_ITEM_END	0x9d	
+c	CORPSE_FIRST	0x99	
+c	MYSTIC_FIRST	0x59	
+c	MYSTIC_END	0x5d	
+c	USABLE_BAG_END	0x66	
+c	LUCK_ITEM_FIRST	0x83	
+c	LUCK_ITEM_END	0x85	
+c	REAGENT_BAG_FIRST	0x5e	
+c	REAGENT_INDEX_REVERSE	0x7	
+c	REAGENT_BAG_BASE	0x10	
+c	REAGENT_BAG_RANDOM	0xf	
+c	LUCK_TRIES	0x9	9 for the Craven Image, 17 for the Holy Relic
+c	MAP_WINDOW_X	0x30	
+c	MAP_WINDOW_Y	0x8	
+c	MAP_WINDOW_WIDTH	0xd0	
+c	MAP_WINDOW_HEIGHT	0x91	
+c	MAP_TITLE_COLUMNS	0x1e	
+c	MAP_COLOURS	0x35	
+c	MAP_ROOMS_X	0x60	
+c	MAP_ROOMS_Y	0x18	
+c	MAP_MARK_OFFSET	0x3cc	row 24, column 12
+c	MAP_MARK_COLOUR	0x6	
+c	MAP_MARK_CHAR	0x7d	
+c	MAP_LAST_ROW	0xf	
+c	GRID_X	0x1c	
+c	GRID_ROW2_Y	0x9c	
+c	DISK_MENU_SLOT_LAST	0xa	
+c	QUIT_MENU_INDEX	0x4	F5 - F1
+c	SAVE_MENU_INDEX	0x9	F10 - F1
+c	HOME_NAME_RUNEMASTER	0x23	
+c	CHEAT_TA	0x6174	
+c	CHEAT_G	0x67	
+c	CHEAT_ON	0x6e6f	
+c	CHEAT_E	0x65	
+c	CHEAT_TW	0x7774	
+c	CHEAT_O	0x6f	
+c	CHEAT_GO	0x6f67	
+c	CHEAT_D	0x64	
+c	CHEAT_ALL	0xffff	
+c	CHEAT_GOLD_HI	0x14	
+c	CHEAT_QUEST_STAGE	0xd	
+c	MISC_INVULNERABLE	0x80	
+c	MISC_KEEP_BITS	0x1f	
+c	FIXTURE_FILE_COMMON	0x32	PACS/F2.PAC
+c	FIXTURE_SET_COUNT	0x8	
+c	FIXTURE_COMMON_DEST	0x8bea	
+c	TILE_FILE_DEST	0x1adc	
+c	TILE_SHAPES_DEST	0x739c	
+c	SONG_WINDOW_X	0x20	
+c	SONG_WINDOW_Y	0x28	
+c	SONG_WINDOW_WIDTH	0xf0	
+c	SONG_WINDOW_HEIGHT	0x5c	
+c	SONG_NUMBERS_OFFSET	0xa05	row 64, column 5
+c	SONG_TITLES_OFFSET	0xa07	
+c	SONG_TITLE_COLOUR	0xa	
+c	SONG_TITLE_WORD	0x8f	
+c	SONG_COUNT	0x8	
+c	TEXT_ROW_OFFSET	0x140	8 pixel rows
+c	SONG_LIST_X	0x36	
+c	SONG_LIST_X_END	0x118	
+c	SONG_LIST_Y	0x40	
+c	CAST_LIST_X	0x38	
+c	CAST_LIST_X_END	0x108	
+c	CAST_LIST_Y	0x38	
+c	LAST_SLOT	0x9	
+c	NO_CHOICE	0xffff	
+c	CAST_WAITING	0xff	
+c	ACTOR_FLAGS_RAGE	0x21	
+c	PERCENT	0x64	
+c	CORRIDOR_ROOM_DOTS	0x2	template numbers 0 and 1 are drawn by their exits
+c	IDLE_SCRIPT_START	0x5	
+c	SCROLL_TICKS_START	0x3	
+c	TUNE_COUNT_SPEAKER	0x9	number of tunes + 1
+c	POINTER_PLANE_BYTES	0x280	16 rows of 40 bytes
+c	TANDY_POINTER_COPY_BYTES	0xa0	picture + mask, the second copy is for odd x
+c	WINDOW_PIECE_SIZE	0x10	
+c	STATS_LINES_YX	0xe6b	y 6bh; the high byte is replaced
+c	STATS_LINE_COLOUR_FIRST	0xe	
+c	STATS_LINE_COLOUR_LAST	0xc	
+c	BORDER_TOP_LEFT_DIMS	0xf02	
+c	BORDER_TILE_DIMS	0xe01	
+c	BORDER_RIGHT_DIMS	0xe03	
+c	BORDER_BOTTOM_LEFT_DIMS	0x1002	
+c	BORDER_LEFT_DIMS	0xb01	
+c	BORDER_LEFT_YX	0xf11	15 pieces from y 11h
+c	STATS_TEXT_COLOUR	0xf	
+c	FLAG_OFF	0xff	guard_flag and backstab_flag: 0 = yes
+c	HERO_NAME_FROM_HOME_WORD	0x14	(home word - 14h) * 2 = first name word
+c	STAT_BYTES_LAST	0xc	offset of the last of 7 base/current pairs
+c	STAT_INDEX_MASK	0x7	
+c	ITEM_ICON_COLOUR	0xc	
+c	MSG_CLOSE	0xff	end of text; also requests "can't use that"
+c	ITEM_WORD_NONE	0xff	
+c	CANNOT_USE_NAME_BASE	0xc	(hero + 0ch) * 2 = first name word
+c	PORTRAIT_FRAME_MIRROR_X	0x17	
+c	PORTRAIT_FRAME_MIRROR_Y	0x14	
+c	PORTRAIT_END_X	0x128	
+c	PORTRAIT_END_TOP_Y	0x13	
+c	PORTRAIT_END_BOTTOM_Y	0xb1	
+c	PORTRAIT_JOINT_Y	0x39	
+c	PORTRAIT_JOINT_X	0x127	
+c	PORTRAIT_JOINT_DIMS	0x701	
+c	OVAL_X	0x11	
+c	OVAL_Y	0x3	
+c	OVAL_FIRST_WIDTH	0x4	
+c	FLOOR_ITEM_CELL_ROWS	0x10	
+c	OUTLINE_CYCLE_MASK	0x7	
+c	PATH_NOT_PLANNED	0xff	Actor.path_steps_left: no path, search again
+c	DISK_BUTTON_INDEX	0x3	
+c	NOT_HELD	0xff	HeroRecord.held_index
+c	QUEST_STAGE_MASK	0x7f	
+c	REAGENT_COUNT	0x8	
+c	BYTES_PER_KB	0x400	
+c	SONG_LAST_ROW_REV	0x1	9 - row, exclusive: 8 rows
+c	NO_CHOICE_BYTE	0xff	
+c	SIX_SIDES	0x6	
+c	D8_MASK	0x7	
+c	IRET_STUB_SEGMENT	0x5957	5957:0000 holds a lone IRET, the handler put into vector 80h
+c	BORDER_TILES_X	0x20	the 18 pieces of the top and bottom border start here
+c	DS_PARTY_SPRITE_FILES	0x26e	offset of party_sprite_files
+c	DS_MONSTER_SPRITE_FILES	0x272	offset of monster_sprite_files
+c	DS_REAGENT_STOCK	0x204	offset of reagent_stock
+c	DS_WORLD_DISK_PROBE	0x807a	offset of world_disk_probe_name
+c	DS_DUNGEON_DISK_PROBE	0x80c0	offset of dungeon_disk_probe_name
+c	DS_GAME_DISK_PROBE	0x8108	offset of game_disk_probe_name
+c	DS_SAVE_FILE_NAME	0x68ed	offset of save_file_name
+c	SS_CATEGORY_THRESHOLDS	0x20	offset of item_category_thresholds in the stack segment
+c	SS_ACTOR_OFFSET_TABLES	0x2a	offset of actor_offset_tables in the stack segment
+c	SS_OUTLINE_DX	0xe	offset of outline_offsets - 2: indexed by pass 1-8 * 2
+c	SS_OUTLINE_DY	0xf	
+c	SS_POINTER_SPRITE	0x2b2	offset of pointer_sprite_tandy_cga in the stack segment
+c	SS_POINTER_PLANES_EGA	0x312	offset of pointer_planes_ega in the stack segment
+c	SS_POINTER_MASK_EGA	0x392	offset of pointer_mask_ega in the stack segment
+c	HERO_FIELD_HP	0x22	offset of HeroRecord.hp
+c	HERO_FIELD_HP_MAX	0x24	offset of HeroRecord.hp_max
+c	TANDY_ROW_MASK	0xfc	y without the number of the interlaced bank (4 banks)
+c	CGA_ROW_MASK	0xfe	y without the number of the interlaced bank (2 banks)
+enum	HeroIndex	1		Hero slot order in heroes[]
+c	HERO_BERSERKER	0x0	
+c	HERO_TROUBADOUR	0x1	
+c	HERO_ASSASSIN	0x2	
+c	HERO_RUNEMASTER	0x3	
+enum	RoomStateFlags	1		room_state_flags
+c	ROOM_BOSS_REQUESTED	0x08	set by trigger 14h; the next fixed room entered for the first time gets the boss, create_boss_encounter clears it
+c	ROOM_PARTY_RETREATING	0x10	party in flight: set by the retreat order or by monsters following into the next room; icon flashes, the next room starts as touched, waiting reserves always come, the party runs on to another exit if it can
+c	ROOM_PREVIOUS_UNTOUCHED	0x20	the previous room was untouched
+c	ROOM_FIRST_VISIT	0x40	generate monsters and loot
+c	ROOM_UNTOUCHED	0x80	nothing done here since entry; the previous room's bit is kept in ROOM_PREVIOUS_UNTOUCHED
+enum	FieldBattle	1		field_battle_flag
+c	FIELD_NONE	0x0	dungeon
+c	FIELD_POPULATED	0x80	wilderness battle, armies placed
+c	FIELD_NEW	0xff	new wilderness battle
+enum	ScreenModeFlags	1		screen_mode_flags
+c	MODE_SAVE_FORBIDDEN	0x01	disk icon crossed out
+c	MODE_SPELL_MIXING	0x10	
+c	MODE_INVENTORY	0x20	
+c	MODE_LEFT_DUNGEON	0x40	town or map after a dungeon or battle
+c	MODE_DUNGEON	0x80	
+enum	PointerButtons	1		pointer_button_state
+c	POINTER_HELD	0x40	button is down
+c	POINTER_CLICK	0x80	new click, cleared by the consumer
+enum	PointerKeys	1		pointer_key_bits, same order as pointer_key_scancodes
+c	PKEY_UP	0x01	
+c	PKEY_DOWN	0x02	
+c	PKEY_LEFT	0x04	
+c	PKEY_RIGHT	0x08	
+c	PKEY_CTRL	0x10	fire
+c	PKEY_KP5	0x20	fire
+enum	DiskOperation	1		disk_operation; written only
+c	DISK_BUSY	0x0	while a game is saved or loaded
+c	DISK_IDLE	0xff	
+enum	ItemCategory	2		get_item_category; equals the equipment slot
+c	CATEGORY_HELM	0x0	
+c	CATEGORY_AMULET	0x1	
+c	CATEGORY_BOOTS	0x2	
+c	CATEGORY_SHIELD	0x3	
+c	CATEGORY_BODY	0x4	robes, mail, bracers
+c	CATEGORY_HANDS	0x5	gloves and rings
+c	CATEGORY_WEAPON	0x6	
+c	CATEGORY_USABLE	0x7	bags, staffs, wands, scrolls, keys, potions
+c	CATEGORY_INSTRUMENT	0x8	instruments and Mixing Bowl
+enum	EquipSlot	1		index into HeroRecord.equipment
+c	SLOT_HELM	0x0	
+c	SLOT_AMULET	0x1	
+c	SLOT_BOOTS	0x2	
+c	SLOT_SHIELD	0x3	
+c	SLOT_BODY	0x4	
+c	SLOT_HANDS	0x5	
+c	SLOT_WEAPON	0x6	
+c	SLOT_OFFHAND	0x7	usable item or key
+c	SLOT_INSTRUMENT	0x8	
+c	SLOT_NONE	0xff	
+enum	SoundEffect	1		play_sound_effect; only the numbers proven by their callers
+c	SFX_HERO_HURT	0x0	
+c	SFX_BURST	0x4	visual effect starting at frame 8
+c	SFX_MELEE_HIT	0x5	
+c	SFX_PRESSURE_PLATE	0x9	
+c	SFX_RETREAT_ALARM	0xf	
+enum	Song	1		active_song bits 0-2, bit number in songs_known
+c	SONG_DEXTERITY	0x0	
+c	SONG_STRENGTH	0x1	
+c	SONG_DEFENCE	0x2	
+c	SONG_CONSTITUTION	0x3	
+c	SONG_ARMOUR	0x4	
+c	SONG_HEALING_RATE	0x5	
+c	SONG_INTELLIGENCE	0x6	
+c	SONG_SPEED	0x7	
+c	SONG_NONE	0xff	
+s	0xe	SoundMailbox		Start of an R4x.PAC driver (sound types 2 and 3), written instead of calling it | +04 b init_entry far entry for init and shutdown | +08 w music_number tune+1, 0ffh stops | +0a b effect_number driver sound+1 | +0b b stop_effect ff stops
+s	0x2	MissileEntry		missile_list entry | +00 b cell_xy packed (x<<4)+y | +01 b motion bit7 half step, bits 4-6 direction, low nibble missile_spell_nodes index
+s	0x4	NumberField		Operand of text code f7 | +00 b number_hi | +01 b blanks bits 16-23.. of the number; bit7 and bit6 replace leading digits by blanks | +02 w number_lo
+s	0x2c	ExperienceGoldLine		txt_experience_gold_line | +14 w experience_hi | +16 w experience_lo | +26 w gold_hi | +28 w gold_lo
+s	0xa9	StatisticsText		txt_statistics; the numbers are placed by stat_display_layout | +2b c armour_sign | +2d b armour_hi | +2e b armour_blanks | +2f b armour_value
+s	0x5	PointerRowTandy		one row of the mouse pointer, 10 pixels of 4 bits | +00 w left | +02 w middle | +04 b right
+s	0x3	PointerRowCga		one row of the mouse pointer, 12 pixels of 2 bits | +00 w left | +02 b right
+s	0x82	PointerSaveUnder		screen contents under the mouse pointer | +00 w screen_offset | +02 b[128] pixels rows of the video type; EGA 4 planes of 16 words
+s	0xc	CharacterNameLine		txt_character_name_line, text of the inventory header | +07 b first_name_word | +08 b last_name_word | +0a b home_word
+s	0x14	LevelLine		txt_level_line | +10 b level
+s	0xa	MapTownLine		txt_map_town_name | +01 b column | +07 b town_word
+s	0xb	MapLevelLine		txt_map_level | +09 b digit
+s	0x2	PointerKeyState		pointer keys, updated by INT 9 and read as one word by poll_pointer_input | +0 PointerKeys now keys down | +1 PointerKeys previous keys down at the last poll
+u	DriverPointer		SoundMailbox~far* mailbox | FarVector half
+c	CS_POINTER_KEYS	0x694	offset of pointer_key_scancodes in the code segment
+c	CS_OVAL_INSETS	0xfa0	offset of the inset table of clear_portrait_oval in the code segment
+s	0x80	HeroStatView		HeroRecord with its attributes +10..+1d as bytes, for code that picks one by byte offset | +00 b[16] actor_part first 10h bytes, see Actor | +10 b[14] stat_bytes current and base value in turn: armour, strength, intelligence, speed, dexterity, constitution, luck | +1e w defence_bonus | +20 w attack_bonus | +22 w hp | +24 w hp_max | +26 Item[16] inventory | +36 b[9] equipment inventory index per EquipSlot, ff none | +3f b held_index | +4a HeroClass hero_class
+c	CS_FIXTURE_FILE_DIGITS	0x208b	offset of dungeon_fixture_file_digit in the code segment
+c	CS_FIXTURE_VARIANT_A	0x2093	offset of fixture_variant_block_a in the code segment
+c	CS_FIXTURE_VARIANT_B	0x209b	offset of fixture_variant_block_b in the code segment

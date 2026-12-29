@@ -1,0 +1,96 @@
+# UnShrine: each riddle wrong, cancelled, and all three right
+wait 3
+poke unshrine_node = 0x70
+poke unshrine_phase = 8
+town 23
+until current_scene != 0xff max 60
+wait 5
+shot voice
+key 2
+wait 3
+key 1
+wait 3
+shot riddle1
+key d r u i d
+wait 3
+key enter
+wait 3
+shot wrong1
+key space
+wait 3
+click town_regions[11] 40 36
+wait 3
+key t e t r a h
+wait 3
+key a g a e l
+wait 3
+key enter
+wait 3
+shot riddle2
+key f a g r a n
+wait 3
+key c
+wait 3
+key enter
+wait 3
+shot wrong2
+key esc
+wait 3
+key 1
+wait 3
+key l o r d space t
+wait 3
+key e t r a h a
+wait 3
+key g a e l
+wait 3
+key enter
+wait 3
+key esc
+wait 3
+shot cancelled2
+key 1
+wait 3
+key t e t r a h
+wait 3
+key a g a e l
+wait 3
+key enter
+wait 3
+key s k a l e t
+wait 3
+key space r h a
+wait 3
+key enter
+wait 3
+shot riddle3
+key g o l d
+wait 3
+key enter
+wait 3
+shot wrong3
+key 1
+wait 3
+key 1
+wait 3
+key t e t r a h
+wait 3
+key a g a e l
+wait 3
+key enter
+wait 3
+key s k a l e t
+wait 3
+key space r h a
+wait 3
+key enter
+wait 3
+key a space m y s t
+wait 3
+key i c space o n e
+wait 3
+key enter
+until screen_mode_flags & 0x80 max 60
+wait 12
+shot dungeon
+expect dungeon_index == DUNGEON_UNSHRINE

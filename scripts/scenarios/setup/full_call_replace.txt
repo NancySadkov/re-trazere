@@ -1,0 +1,5 @@
+# replace_file
+full
+disk a 720 dist1
+disk a 720 dist2
+keys enter y down*3 enter y y up*2 enter enter enter y enter swap:a2 call:replace_file("README.TXT","NEW.TXT") altx y
